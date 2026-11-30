@@ -15,6 +15,9 @@ import { ICON, RADIO_ICONS, SLOT_ICONS } from "./virtual-icons";
  * - Mobile never gets Pointer Lock, so while playing we switch Input into touch-lock mode
  *   (input.setTouchLock) – the game gates look / fire / chat on `input.locked`.
  * - Menu button opens the game's ESC menu, "LANJUT" closes it.
+ * - Custom layout: tombol gear (baris kiri-atas) membuka editor. Pemain menggeser, memperbesar /
+ *   memperkecil, atau menyembunyikan tiap tombol (termasuk analog). Hasilnya tersimpan di
+ *   localStorage dan dipakai lagi pada sesi berikutnya. Lihat bagian "CUSTOM LAYOUT" di bawah.
  */
 
 export interface VirtualKeyMappingOptions {
@@ -44,6 +47,10 @@ export interface VirtualKeyMappingOptions {
   hideHudUnderControls?: boolean;
   /** CSS selector of the game HUD root (default "#pbhud"). */
   hudSelector?: string;
+  /** Pemain boleh mengatur tata letak tombol sendiri (default true). */
+  customizable?: boolean;
+  /** Kunci localStorage untuk menyimpan tata letak pemain (default "pb.vkm.layout.v1"). */
+  storageKey?: string;
 }
 
 interface ButtonConfig {
@@ -63,12 +70,28 @@ interface ButtonConfig {
   onTap?: () => void;
   /** Offset from bottom-right in px (before scale). */
   br?: { x: number; y: number; size: number };
+  /** Id unik: kalau diisi, tombol ini bisa diatur pemain (pindah / ukuran / sembunyi). */
+  id?: string;
+  /** Tombol inti: boleh dipindah / diperbesar tapi tidak boleh disembunyikan. */
+  core?: boolean;
 }
+
+/** Pengaturan satu tombol oleh pemain. x / y = pecahan lebar / tinggi layar, s = skala ukuran. */
+interface ItemLayout {
+  x: number;
+  y: number;
+  s: number;
+  hidden: boolean;
+}
+
+const DEFAULT_STORAGE_KEY = "pb.vkm.layout.v1";
 
 const clamp = (v: number, min: number, max: number) =>
   Math.max(min, Math.min(max, v));
 
 const TAP_MS = 70;
+const ITEM_SCALE_MIN = 0.5;
+const ITEM_SCALE_MAX = 2;
 
 /**
  * Cara tombol radio mengirim key ke game:
@@ -150,6 +173,17 @@ export class VirtualKeyMapping {
   private hideHudUnderControls: boolean;
   private hudSelector: string;
 
+  // Custom layout (diatur pemain)
+  private storageKey: string;
+  private customizable: boolean;
+  private defaults: { opacity: number; scale: number };
+  private layout: Record<string, ItemLayout> = {};
+  private editables = new Map<string, { el: HTMLElement; label: string; core: boolean }>();
+  private editing = false;
+  private selected: string | null = null;
+  private snapshot: { items: Record<string, ItemLayout>; opacity: number; scale: number } | null = null;
+  private panel: HTMLDivElement | null = null;
+
   /** Fallback menu state when window.__pb is not available. */
   private localMenu = false;
 
@@ -203,6 +237,11 @@ export class VirtualKeyMapping {
     this.haptics = options.haptics ?? true;
     this.hideHudUnderControls = options.hideHudUnderControls ?? false;
     this.hudSelector = options.hudSelector ?? "#pbhud";
+
+    this.storageKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
+    this.customizable = options.customizable ?? true;
+    this.defaults = { opacity: this.opacity, scale: this.uiScale };
+    if (this.customizable) this.loadLayout();
   }
 
   // ==========================================================
@@ -271,6 +310,11 @@ export class VirtualKeyMapping {
     this.joy = null;
     this.stick = null;
     this.sendBtn = null;
+    this.panel = null;
+    this.editing = false;
+    this.selected = null;
+    this.snapshot = null;
+    this.editables.clear();
   }
 
   setEnabled(enabled: boolean): void {
@@ -280,7 +324,7 @@ export class VirtualKeyMapping {
       this.releaseAll();
     }
 
-    this.input.setTouchLock(enabled && this.playing && !this.paused);
+    this.input.setTouchLock(enabled && this.playing && !this.paused && !this.editing);
     this.syncState();
   }
 
@@ -376,8 +420,11 @@ export class VirtualKeyMapping {
   private setMenuOpen(open: boolean): void {
     this.paused = open;
 
+    // Menu game terbuka saat editor aktif: editor dibatalkan supaya tidak saling menimpa
+    if (open && this.editing) this.exitEditor(false);
+
     this.releaseAll();
-    this.input.setTouchLock(this.enabled && this.playing && !open);
+    this.input.setTouchLock(this.enabled && this.playing && !open && !this.editing);
     this.syncState();
 
     // The game's menu may live in the top layer too: be the LAST layer so MENU stays reachable
@@ -506,6 +553,7 @@ export class VirtualKeyMapping {
       this.playing &&
       !this.paused &&
       !this.destroyed &&
+      !this.editing &&
       !this.input.chatOpen
     );
   }
@@ -520,6 +568,9 @@ export class VirtualKeyMapping {
 
     this.input.setTouchLock(true);
     this.syncState();
+
+    // Tombol inti (gear / menu / analog) yang tersimpan di luar layar (ukuran layar berubah): kembalikan
+    window.setTimeout(() => this.rescueCore(), 400);
   }
 
   /**
@@ -551,6 +602,7 @@ export class VirtualKeyMapping {
     root.classList.toggle("vkm-paused", this.playing && this.paused);
     root.classList.toggle("vkm-collapsed", this.collapsed);
     root.classList.toggle("vkm-chat", this.input.chatOpen);
+    root.classList.toggle("vkm-editing", this.editing);
 
     this.syncTransition();
 
@@ -568,6 +620,7 @@ export class VirtualKeyMapping {
       this.paused,
       this.collapsed,
       this.input.chatOpen,
+      this.editing,
     ].join();
 
     if (sig !== this.stateSig) {
@@ -606,6 +659,7 @@ export class VirtualKeyMapping {
       this.playing &&
       !this.paused &&
       !this.collapsed &&
+      !this.editing &&
       !this.input.chatOpen;
 
     if (!hudRoot || !showing) {
@@ -1073,6 +1127,65 @@ export class VirtualKeyMapping {
       .vkm-root.vkm-collapsed .vkm-hud > :not(.vkm-top) { display: none; }
       .vkm-root.vkm-collapsed .vkm-top .vkm-btn:not(.vkm-keep) { display: none; }
 
+      /* ---------- Editor tata letak (diatur pemain) ---------- */
+      .vkm-hidden { display: none !important; }
+      .vkm-root.vkm-editing .vkm-hidden { display: flex !important; opacity: .3 !important; }
+      .vkm-root.vkm-editing .vkm-ed {
+        outline: 1.5px dashed rgba(255,255,255,.6);
+        outline-offset: 3px;
+        cursor: move;
+      }
+      .vkm-root.vkm-editing .vkm-ed.vkm-sel {
+        outline: 2px solid var(--vkm-accent);
+        box-shadow: 0 0 16px rgba(34,211,238,.7);
+      }
+
+      .vkm-ed-panel {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+        width: clamp(230px, 44vw, 340px);
+        max-height: calc(100% - 24px);
+        overflow: auto;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(10, 16, 28, .93);
+        border: 1px solid rgba(34,211,238,.45);
+        box-shadow: 0 10px 36px rgba(0,0,0,.55);
+        font: 600 12px/1.35 system-ui, sans-serif;
+        color: #e8f7ff;
+        pointer-events: auto;
+        z-index: 20;
+      }
+      .vkm-root.vkm-editing .vkm-ed-panel { display: block; }
+      .vkm-ed-title { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+      .vkm-ed-hint { opacity: .7; font-weight: 500; margin-bottom: 6px; }
+      .vkm-ed-sel { margin-bottom: 6px; color: var(--vkm-accent); min-height: 16px; }
+      .vkm-ed-row {
+        display: grid;
+        grid-template-columns: 88px 1fr 40px;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0;
+      }
+      .vkm-ed-row input[type="range"] { width: 100%; margin: 0; accent-color: #22d3ee; }
+      .vkm-ed-row b { text-align: right; font-weight: 800; }
+      .vkm-ed-actions { display: flex; gap: 6px; margin: 6px 0; }
+      .vkm-ed-btn {
+        flex: 1;
+        padding: 8px 6px;
+        font: 800 11px system-ui, sans-serif;
+        color: #fff;
+        background: rgba(255,255,255,.10);
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .vkm-ed-btn:disabled { opacity: .35; cursor: default; }
+      .vkm-ed-primary { background: linear-gradient(160deg, #35d9f2, #0b8fb0); border-color: rgba(255,255,255,.5); }
+
       /* ---------- Portrait hint (never blocks touches) ---------- */
       .vkm-rotate { display: none; }
       @media (orientation: portrait) {
@@ -1119,6 +1232,7 @@ export class VirtualKeyMapping {
     this.stick = document.createElement("div");
     this.stick.className = "vkm-stick";
     this.ghost.appendChild(this.stick);
+    this.makeEditable("joystick", this.ghost, "Analog", true);
     this.bindJoystick(this.ghost);
 
     // Everything else lives in the HUD group
@@ -1135,10 +1249,12 @@ export class VirtualKeyMapping {
     }
 
     this.createSendButton();
+    this.createEditorPanel();
+    this.applyLayout();
 
     const rotate = document.createElement("div");
     rotate.className = "vkm-rotate";
-    rotate.textContent = "Putar ke landscape untuk bermain";
+    rotate.textContent = "Rotate to landscape to play";
     root.appendChild(rotate);
 
     this.attachRoot();
@@ -1199,7 +1315,21 @@ export class VirtualKeyMapping {
     bar.className = "vkm-row vkm-top";
     this.topBar = bar;
 
+    // Gear: buka editor tata letak (pemain mengatur posisi / ukuran / tampil tombolnya sendiri)
+    if (this.customizable && this.showControls) {
+      this.makeButton(bar, {
+        id: "edit",
+        core: true,
+        label: "Customize button layout",
+        html: ICON.settings,
+        always: true,
+        onTap: () => this.openEditor(),
+      });
+    }
+
     this.makeButton(bar, {
+      id: "menu",
+      core: true,
       label: "Menu",
       html: ICON.menu,
       className: "vkm-keep vkm-menu-btn",
@@ -1208,6 +1338,7 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(bar, {
+      id: "score",
       label: "Scoreboard",
       html: ICON.score,
       key: this.keys.scoreboard,
@@ -1215,6 +1346,7 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(bar, {
+      id: "chat",
       label: "Chat",
       html: ICON.chat,
       onTap: () => this.tapKeyEvent("Enter"),
@@ -1235,14 +1367,16 @@ export class VirtualKeyMapping {
     // T: ganti senjata. Game membacanya dari event keyboard (sama seperti di desktop),
     // jadi dikirim sebagai keydown + keyup sungguhan, bukan virtual key.
     this.makeButton(row, {
-      label: "Ganti senjata",
+      id: "changeWeapon",
+      label: "Switch weapon",
       html: ICON.weaponMenu,
       className: "vkm-num vkm-sep",
       onTap: () => this.tapKeyEvent(this.keys.dualWeapon, document.body, TAP_MS),
     });
 
     this.makeButton(row, {
-      label: "Buang senjata",
+      id: "drop",
+      label: "Drop weapon",
       html: ICON.drop,
       key: this.keys.drop,
       className: "vkm-num",
@@ -1258,7 +1392,8 @@ export class VirtualKeyMapping {
 
     PB_KEYS.slots.forEach((code, index) => {
       this.makeButton(row, {
-        label: `Senjata ${index + 1}`,
+        id: `slot${index + 1}`,
+        label: `Weapon ${index + 1}`,
         html: SLOT_ICONS[index]
           ? `${SLOT_ICONS[index]}<span class="vkm-badge">${index + 1}</span>`
           : String(index + 1),
@@ -1297,7 +1432,8 @@ export class VirtualKeyMapping {
     this.radioRow = row;
 
     this.makeButton(row, {
-      label: "Menu radio",
+      id: "radio",
+      label: "Radio menu",
       html: ICON.radioMenu,
       className: "vkm-num vkm-radio-menu vkm-sep",
       onTap: () => this.toggleRadioUi(),
@@ -1373,7 +1509,8 @@ export class VirtualKeyMapping {
     const hud = this.hud!;
 
     this.makeButton(hud, {
-      label: "Tembak",
+      id: "fire",
+      label: "Fire",
       html: ICON.fire,
       className: "vkm-round vkm-fire",
       mouse: 0,
@@ -1383,7 +1520,8 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(hud, {
-      label: "Lompat",
+      id: "jump",
+      label: "Jump",
       html: ICON.jump,
       className: "vkm-round",
       key: this.keys.jump,
@@ -1391,7 +1529,8 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(hud, {
-      label: "Jongkok",
+      id: "crouch",
+      label: "Crouch",
       html: ICON.crouch,
       className: "vkm-round",
       key: this.keys.crouch,
@@ -1401,7 +1540,8 @@ export class VirtualKeyMapping {
 
     // Q (last weapon): bottom of the left column, below CROUCH
     this.makeButton(hud, {
-      label: "Senjata terakhir",
+      id: "lastWeapon",
+      label: "Last weapon",
       html: ICON.swap,
       className: "vkm-round",
       key: this.keys.lastWeapon,
@@ -1409,6 +1549,7 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(hud, {
+      id: "reload",
       label: "Reload",
       html: ICON.reload,
       className: "vkm-round",
@@ -1417,7 +1558,8 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(hud, {
-      label: "Aksi",
+      id: "action",
+      label: "Action",
       html: ICON.action,
       className: "vkm-round",
       key: this.keys.action,
@@ -1430,7 +1572,8 @@ export class VirtualKeyMapping {
     joyKeys.className = "vkm-row vkm-above-joy";
 
     this.makeButton(joyKeys, {
-      label: "Bidik",
+      id: "aim",
+      label: "Aim",
       html: ICON.aim,
       className: "vkm-round vkm-aim",
       mouse: 2,
@@ -1445,6 +1588,7 @@ export class VirtualKeyMapping {
     sideKeys.className = "vkm-row vkm-beside-joy";
 
     this.makeButton(sideKeys, {
+      id: "dual",
       label: "Dual",
       html: ICON.dual,
       className: "vkm-round",
@@ -1452,6 +1596,7 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(sideKeys, {
+      id: "laser",
       label: "Laser",
       html: ICON.laser,
       className: "vkm-round",
@@ -1462,7 +1607,8 @@ export class VirtualKeyMapping {
 
     // Balik badan (quick turn 180 degrees): calls Game.quickTurn() directly, so it never fires the Dual key (F)
     this.makeButton(hud, {
-      label: "Balik badan",
+      id: "turn",
+      label: "Quick turn",
       html: ICON.turn,
       className: "vkm-round",
       onTap: () => this.game()?.quickTurn?.(),
@@ -1470,7 +1616,8 @@ export class VirtualKeyMapping {
     });
 
     this.makeButton(hud, {
-      label: "Jalan pelan",
+      id: "walk",
+      label: "Walk",
       html: ICON.walk,
       className: "vkm-round",
       key: this.keys.walk,
@@ -1504,6 +1651,10 @@ export class VirtualKeyMapping {
       button.style.height = `calc(${size}px * ${s})`;
     }
 
+    // Didaftarkan SEBELUM listener tombol: saat editor aktif, editor yang menangani sentuhan
+    // (tombol sendiri berhenti karena `active` false), dan tap gear tidak ikut menggeser dirinya.
+    if (cfg.id) this.makeEditable(cfg.id, button, cfg.label, cfg.core === true);
+
     let pid: number | null = null;
     let last = { x: 0, y: 0 };
     let timer = 0;
@@ -1529,7 +1680,7 @@ export class VirtualKeyMapping {
       this.syncTransition();
 
       const allowed = cfg.always
-        ? this.enabled && this.playing && !this.input.chatOpen
+        ? this.enabled && this.playing && !this.editing && !this.input.chatOpen
         : this.active;
 
       if (!allowed) return;
@@ -1763,7 +1914,7 @@ export class VirtualKeyMapping {
     btn.tabIndex = -1;
     btn.className = "vkm-send";
     btn.innerHTML = ICON.send;
-    btn.setAttribute("aria-label", "Kirim chat");
+    btn.setAttribute("aria-label", "Send chat");
 
     // Never let the tap steal focus from the chat field (that would close the keyboard / chat).
     const keepFocus = (e: Event) => e.preventDefault();
@@ -1942,7 +2093,10 @@ export class VirtualKeyMapping {
     const c = this.readJoyCenter();
     if (c) this.joyCenter = { x: c.x, y: c.y };
 
-    const travel = this.joySize * 0.32;
+    // Ukuran basis di layar (sudah termasuk ukuran yang diatur pemain lewat editor tata letak)
+    const shown = c ? c.r * 2 : this.joySize;
+    const zoom = shown / this.joySize || 1;
+    const travel = shown * 0.32;
 
     let dx = x - this.joyCenter.x;
     let dy = y - this.joyCenter.y;
@@ -1955,7 +2109,8 @@ export class VirtualKeyMapping {
       dy *= k;
     }
 
-    this.stick.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    // stick berada di dalam basis yang diskalakan: geser dalam satuan lokal
+    this.stick.style.transform = `translate3d(${dx / zoom}px, ${dy / zoom}px, 0)`;
     this.applyDirection(dx / travel, dy / travel);
   }
 
@@ -1980,6 +2135,431 @@ export class VirtualKeyMapping {
 
     if (this.stick) this.stick.style.transform = "translate3d(0,0,0)";
     this.joy?.classList.remove("vkm-show");
+  }
+
+  // ==========================================================
+  // CUSTOM LAYOUT
+  // Pemain memindah, memperbesar / memperkecil, dan menyembunyikan tiap tombol lewat tombol gear.
+  // Disimpan di localStorage (storageKey). Posisi disimpan sebagai pecahan lebar / tinggi layar,
+  // jadi tetap masuk akal di layar berukuran lain. Tombol inti (analog, menu, gear) tidak bisa
+  // disembunyikan, supaya pemain tidak mengunci dirinya dari editor.
+  // ==========================================================
+
+  /** True selama editor tata letak terbuka. */
+  get isEditing(): boolean {
+    return this.editing;
+  }
+
+  /** Buka editor tata letak (sama seperti menekan tombol gear di baris kiri-atas). */
+  openEditor(retry = true): void {
+    if (!this.customizable || !this.root || this.destroyed || this.editing) return;
+    if (!this.enabled || !this.playing || this.collapsed || this.input.chatOpen) return;
+
+    // Menu ESC game sedang terbuka: tutup dulu, lalu buka editor
+    if (this.paused) {
+      if (!retry) return;
+
+      this.closeMenu();
+      window.setTimeout(() => this.openEditor(false), 250);
+      return;
+    }
+
+    this.rescueCore();
+
+    this.snapshot = {
+      items: JSON.parse(JSON.stringify(this.layout)),
+      opacity: this.opacity,
+      scale: this.uiScale,
+    };
+
+    this.editing = true;
+
+    this.releaseAll();
+    this.input.setTouchLock(false);
+    this.selectEditable(null);
+    this.attachRoot();
+    this.syncState();
+  }
+
+  /** Tutup editor. save=false membatalkan semua perubahan sejak editor dibuka. */
+  closeEditor(save = true): void {
+    this.exitEditor(save);
+  }
+
+  /** Kembalikan semua tombol ke posisi / ukuran bawaan dan hapus pengaturan tersimpan. */
+  resetLayout(): void {
+    this.layout = {};
+    this.opacity = this.defaults.opacity;
+    this.uiScale = this.defaults.scale;
+
+    try {
+      localStorage.removeItem(this.storageKey);
+    } catch {
+      // ignore
+    }
+
+    this.applyVars();
+    this.applyLayout();
+    this.refreshPanel();
+  }
+
+  private exitEditor(save: boolean): void {
+    if (!this.editing) return;
+
+    if (save) {
+      this.saveLayout();
+    } else if (this.snapshot) {
+      this.layout = this.snapshot.items;
+      this.opacity = this.snapshot.opacity;
+      this.uiScale = this.snapshot.scale;
+      this.applyVars();
+      this.applyLayout();
+    }
+
+    this.snapshot = null;
+    this.editing = false;
+    this.selectEditable(null);
+
+    this.input.setTouchLock(this.enabled && this.playing && !this.paused);
+    this.syncState();
+    this.scanHud();
+  }
+
+  private loadLayout(): void {
+    try {
+      const raw = localStorage.getItem(this.storageKey);
+      if (!raw) return;
+
+      const data = JSON.parse(raw) as {
+        v?: number;
+        items?: Record<string, Partial<ItemLayout>>;
+        opacity?: unknown;
+        scale?: unknown;
+      };
+
+      if (!data || data.v !== 1 || !data.items || typeof data.items !== "object") return;
+
+      const num = (v: unknown, d: number) =>
+        typeof v === "number" && Number.isFinite(v) ? v : d;
+
+      for (const [id, o] of Object.entries(data.items)) {
+        if (!o || typeof o !== "object") continue;
+
+        this.layout[id] = {
+          x: clamp(num(o.x, 0), -1.5, 1.5),
+          y: clamp(num(o.y, 0), -1.5, 1.5),
+          s: clamp(num(o.s, 1), ITEM_SCALE_MIN, ITEM_SCALE_MAX),
+          hidden: o.hidden === true,
+        };
+      }
+
+      if (typeof data.opacity === "number") this.opacity = clamp(data.opacity, 0.25, 1);
+      if (typeof data.scale === "number") this.uiScale = clamp(data.scale, 0.7, 1.5);
+    } catch {
+      // storage kosong / rusak / diblokir: pakai tata letak bawaan
+    }
+  }
+
+  private saveLayout(): void {
+    const r4 = (n: number) => Math.round(n * 10000) / 10000;
+    const items: Record<string, ItemLayout> = {};
+
+    for (const [id, o] of Object.entries(this.layout)) {
+      const same = Math.abs(o.x) < 1e-4 && Math.abs(o.y) < 1e-4 && o.s === 1 && !o.hidden;
+
+      if (same) {
+        delete this.layout[id];
+        continue;
+      }
+
+      items[id] = { x: r4(o.x), y: r4(o.y), s: r4(o.s), hidden: o.hidden };
+    }
+
+    try {
+      localStorage.setItem(
+        this.storageKey,
+        JSON.stringify({ v: 1, items, opacity: this.opacity, scale: this.uiScale }),
+      );
+    } catch {
+      // storage penuh / diblokir: tata letak hanya berlaku di sesi ini
+    }
+  }
+
+  private entry(id: string): ItemLayout {
+    if (!this.layout[id]) this.layout[id] = { x: 0, y: 0, s: 1, hidden: false };
+    return this.layout[id];
+  }
+
+  /** Terapkan posisi / ukuran / sembunyi milik satu tombol. */
+  private applyOne(id: string): void {
+    const ed = this.editables.get(id);
+    if (!ed) return;
+
+    const o = this.layout[id];
+    const tx = o ? `${o.x * window.innerWidth}px ${o.y * window.innerHeight}px` : "";
+
+    // `translate` / `scale` berdiri sendiri: tidak bentrok dengan transform efek tekan (.vkm-on)
+    ed.el.style.setProperty("translate", tx);
+    ed.el.style.setProperty("scale", o && o.s !== 1 ? String(o.s) : "");
+    ed.el.classList.toggle("vkm-hidden", !!o?.hidden && !ed.core);
+
+    // Z / X / C dan deretan nomor radio ikut berpindah bersama tombol Radio
+    if (id === "radio") {
+      this.topBar
+        ?.querySelectorAll<HTMLElement>(".vkm-radio-grp")
+        .forEach((b) => b.style.setProperty("translate", tx));
+      this.radioNums?.style.setProperty("translate", tx);
+    }
+  }
+
+  private applyLayout(): void {
+    for (const id of this.editables.keys()) this.applyOne(id);
+  }
+
+  /** Jaga tombol tetap berada di dalam layar (dipakai saat menggeser / mengubah ukuran). */
+  private clampOne(id: string): void {
+    const ed = this.editables.get(id);
+    const o = this.layout[id];
+
+    if (!ed || !o) return;
+
+    const r = ed.el.getBoundingClientRect();
+
+    if (r.width < 1 || r.height < 1) return;
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const m = 2;
+
+    let sx = 0;
+    let sy = 0;
+
+    if (r.left < m) sx = m - r.left;
+    else if (r.right > W - m) sx = W - m - r.right;
+
+    if (r.top < m) sy = m - r.top;
+    else if (r.bottom > H - m) sy = H - m - r.bottom;
+
+    if (!sx && !sy) return;
+
+    o.x += sx / W;
+    o.y += sy / H;
+    this.applyOne(id);
+  }
+
+  /** Tombol inti yang tersimpan sepenuhnya di luar layar kembali ke posisi bawaan. */
+  private rescueCore(): void {
+    for (const [id, ed] of this.editables) {
+      if (!ed.core || !this.layout[id]) continue;
+
+      const r = ed.el.getBoundingClientRect();
+
+      if (r.width < 1 || r.height < 1) continue;
+
+      if (r.right < 0 || r.left > window.innerWidth || r.bottom < 0 || r.top > window.innerHeight) {
+        delete this.layout[id];
+        this.applyOne(id);
+      }
+    }
+  }
+
+  /** Daftarkan elemen sebagai bagian yang bisa digeser pemain saat editor aktif. */
+  private makeEditable(id: string, el: HTMLElement, label: string, core = false): void {
+    if (!this.customizable) return;
+
+    this.editables.set(id, { el, label, core });
+    el.classList.add("vkm-ed");
+
+    let pid: number | null = null;
+    let sx = 0;
+    let sy = 0;
+    let bx = 0;
+    let by = 0;
+
+    el.addEventListener("pointerdown", (e) => {
+      if (!this.editing || pid !== null) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const o = this.entry(id);
+
+      pid = e.pointerId;
+      sx = e.clientX;
+      sy = e.clientY;
+      bx = o.x * window.innerWidth;
+      by = o.y * window.innerHeight;
+
+      this.selectEditable(id);
+
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {
+        // optional
+      }
+    });
+
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== pid || !this.editing) return;
+
+      e.preventDefault();
+
+      const o = this.entry(id);
+
+      o.x = (bx + e.clientX - sx) / window.innerWidth;
+      o.y = (by + e.clientY - sy) / window.innerHeight;
+
+      this.applyOne(id);
+      this.clampOne(id);
+    });
+
+    const end = (e: PointerEvent) => {
+      if (e.pointerId === pid) pid = null;
+    };
+
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+    el.addEventListener("lostpointercapture", end);
+  }
+
+  private selectEditable(id: string | null): void {
+    if (this.selected) this.editables.get(this.selected)?.el.classList.remove("vkm-sel");
+
+    this.selected = id;
+
+    if (id) this.editables.get(id)?.el.classList.add("vkm-sel");
+
+    this.refreshPanel();
+  }
+
+  private createEditorPanel(): void {
+    if (!this.customizable || !this.root) return;
+
+    const panel = document.createElement("div");
+
+    panel.className = "vkm-ed-panel";
+    panel.setAttribute("data-vkm-ignore", "");
+    panel.innerHTML = `
+      <div class="vkm-ed-title">Customize button layout</div>
+      <div class="vkm-ed-hint">Drag a button to where you want it.</div>
+      <div class="vkm-ed-sel"></div>
+      <label class="vkm-ed-row"><span>Button size</span><input class="vkm-ed-size" type="range" min="50" max="200" step="5"><b class="vkm-ed-size-v"></b></label>
+      <div class="vkm-ed-actions">
+        <button type="button" class="vkm-ed-btn vkm-ed-toggle">Hide</button>
+        <button type="button" class="vkm-ed-btn vkm-ed-reset1">Reset button</button>
+      </div>
+      <label class="vkm-ed-row"><span>Opacity</span><input class="vkm-ed-opa" type="range" min="25" max="100" step="5"><b class="vkm-ed-opa-v"></b></label>
+      <label class="vkm-ed-row"><span>Scale all</span><input class="vkm-ed-scl" type="range" min="70" max="150" step="5"><b class="vkm-ed-scl-v"></b></label>
+      <div class="vkm-ed-actions">
+        <button type="button" class="vkm-ed-btn vkm-ed-all">Reset all</button>
+        <button type="button" class="vkm-ed-btn vkm-ed-cancel">Cancel</button>
+        <button type="button" class="vkm-ed-btn vkm-ed-primary vkm-ed-save">Save</button>
+      </div>`;
+
+    this.root.appendChild(panel);
+    this.panel = panel;
+
+    const q = <T extends HTMLElement>(sel: string) => panel.querySelector(sel) as T;
+
+    q<HTMLInputElement>(".vkm-ed-size").addEventListener("input", (e) => {
+      if (!this.selected) return;
+
+      this.entry(this.selected).s = clamp(
+        Number((e.target as HTMLInputElement).value) / 100,
+        ITEM_SCALE_MIN,
+        ITEM_SCALE_MAX,
+      );
+
+      this.applyOne(this.selected);
+      this.refreshPanel();
+    });
+
+    q<HTMLInputElement>(".vkm-ed-size").addEventListener("change", () => {
+      if (this.selected) this.clampOne(this.selected);
+    });
+
+    q<HTMLButtonElement>(".vkm-ed-toggle").addEventListener("click", () => {
+      const ed = this.selected ? this.editables.get(this.selected) : null;
+
+      if (!this.selected || !ed || ed.core) return;
+
+      const o = this.entry(this.selected);
+
+      o.hidden = !o.hidden;
+      this.applyOne(this.selected);
+      this.refreshPanel();
+    });
+
+    q<HTMLButtonElement>(".vkm-ed-reset1").addEventListener("click", () => {
+      if (!this.selected) return;
+
+      delete this.layout[this.selected];
+      this.applyOne(this.selected);
+      this.refreshPanel();
+    });
+
+    q<HTMLInputElement>(".vkm-ed-opa").addEventListener("input", (e) => {
+      this.opacity = clamp(Number((e.target as HTMLInputElement).value) / 100, 0.25, 1);
+      this.applyVars();
+      this.refreshPanel();
+    });
+
+    q<HTMLInputElement>(".vkm-ed-scl").addEventListener("input", (e) => {
+      this.uiScale = clamp(Number((e.target as HTMLInputElement).value) / 100, 0.7, 1.5);
+      this.applyVars();
+      this.refreshPanel();
+    });
+
+    q<HTMLInputElement>(".vkm-ed-scl").addEventListener("change", () => {
+      for (const id of Object.keys(this.layout)) this.clampOne(id);
+    });
+
+    q<HTMLButtonElement>(".vkm-ed-all").addEventListener("click", () => {
+      this.layout = {};
+      this.opacity = this.defaults.opacity;
+      this.uiScale = this.defaults.scale;
+
+      this.applyVars();
+      this.applyLayout();
+      this.refreshPanel();
+    });
+
+    q<HTMLButtonElement>(".vkm-ed-cancel").addEventListener("click", () => this.exitEditor(false));
+    q<HTMLButtonElement>(".vkm-ed-save").addEventListener("click", () => this.exitEditor(true));
+  }
+
+  private refreshPanel(): void {
+    const panel = this.panel;
+
+    if (!panel) return;
+
+    const q = <T extends HTMLElement>(sel: string) => panel.querySelector(sel) as T;
+    const ed = this.selected ? this.editables.get(this.selected) : null;
+    const o = this.selected ? this.layout[this.selected] : undefined;
+    const pct = (n: number) => `${Math.round(n * 100)}%`;
+
+    q(".vkm-ed-sel").textContent = ed
+      ? `Selected: ${ed.label}`
+      : "Tap a button to adjust its size";
+
+    const size = q<HTMLInputElement>(".vkm-ed-size");
+
+    size.disabled = !ed;
+    size.value = String(Math.round((o?.s ?? 1) * 100));
+    q(".vkm-ed-size-v").textContent = pct(o?.s ?? 1);
+
+    const toggle = q<HTMLButtonElement>(".vkm-ed-toggle");
+
+    toggle.disabled = !ed || ed.core;
+    toggle.textContent = o?.hidden ? "Show" : "Hide";
+
+    q<HTMLButtonElement>(".vkm-ed-reset1").disabled = !ed;
+
+    q<HTMLInputElement>(".vkm-ed-opa").value = String(Math.round(this.opacity * 100));
+    q(".vkm-ed-opa-v").textContent = pct(this.opacity);
+
+    q<HTMLInputElement>(".vkm-ed-scl").value = String(Math.round(this.uiScale * 100));
+    q(".vkm-ed-scl-v").textContent = pct(this.uiScale);
   }
 
   // ==========================================================
