@@ -27,6 +27,11 @@ An unofficial, open-source web version of Point Blank—an experiment to bring t
 | **Assets** | [Download](https://github.com/fitri-hy/PBLabs/releases) automatically via `npm run download -- --assets --<tag>` or place assets manually in the `public/assets/` folder |
 
 ---
+## Fresh Installation & Start (Windows)
+
+Right-click the `run_fresh.bat` file and select **Run as administrator**.
+
+---
 
 ## Quick Start
 
