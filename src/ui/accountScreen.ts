@@ -70,60 +70,323 @@ function ensureStyles(): void {
       flex: 1 1 auto;
       display: none;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 56px 64px;
+      justify-content: flex-start;
+      padding: 40px 56px 56px;
       min-width: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--pb-line-strong) transparent;
     }
-    .pb-acc__hero { overflow: hidden; }
 
     /* Wordmark: solid accent tile + heavy condensed type, slightly italicised */
-    .pb-acc__wordmark {
+.pb-acc__wordmark {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: fit-content;
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(64px, 9vw, 176px);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--pb-text);
+  transform: skewX(-7deg);
+  transform-origin: left bottom;
+  white-space: nowrap;
+}
+.pb-acc__wm-pb {
+  flex: 0 0 auto;
+  padding: 0.05em 0.2em 0.02em 0.1em;
+  background: var(--pb-accent);
+  color: var(--pb-on-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.14em) 100%, 0 100%);
+}
+.pb-acc__wm-labs {
+  flex: 0 0 auto;
+  padding: 0.05em 0 0.02em 0.14em;
+}
+
+.pb-acc__rule {
+  position: relative;
+  width: min(100%, 420px);
+  height: 1px;
+  margin: 26px 0 0;
+  background: var(--pb-line-strong);
+}
+
+.pb-acc__rule::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 72px;
+  height: 3px;
+  background: var(--pb-accent);
+}
+
+.pb-acc__tagline {
+  margin: 20px 0 24px;
+  max-width: 420px;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--pb-muted);
+}
+
+.pb-acc__stage {
+  position: relative;
+  width: 100%;
+  height: min(95vh, 960px);
+  min-height: 560px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: -48px; /* ubah ke -24px atau -72px jika ingin makin dempet */
+}
+
+    /* Landing stage: two hero fighters side by side (REBEL left, SWAT right), each drag to rotate */
+    .pb-acc__stage {
+      position: relative;
+      width: 100%;
+      height: min(75vh, 720px);
+  min-height: 420px;
+      margin-top: 8px;
       display: flex;
-      align-items: stretch;
+      gap: 12px;
+    }
+.pb-land-fighter {
+  position: relative;
+  flex: 0 1 auto;
+  width: clamp(220px, 28vw, 360px);
+  min-width: 0;
+}
+    .pb-land-stage-host { position: absolute; inset: 0; }
+    .pb-land-stage-host canvas { left: 0 !important; top: 0 !important; }
+.pb-land-fighter-name {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+    .pb-land-fighter[data-team="rebel"] .pb-land-fighter-name { color: #ff7a59; }
+    .pb-land-fighter[data-team="swat"] .pb-land-fighter-name { color: var(--pb-accent); }
+    .pb-land-hint { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pb-muted); margin-top: 8px; text-align: center; }
+    .pb-land-loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--pb-muted);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .pb-land-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .pb-land-cta button {
+      appearance: none;
+      height: 48px;
+      padding: 0 26px;
+      border: 1px solid var(--pb-line-strong);
+      background: transparent;
+      color: var(--pb-text);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .pb-land-cta button:hover { border-color: var(--pb-accent); background: rgba(76, 195, 255, 0.1); }
+    .pb-land-cta button:first-child {
+      background: var(--pb-accent);
+      border-color: var(--pb-accent);
+      color: var(--pb-on-accent);
+    }
+    .pb-land-cta button:first-child:hover { background: var(--pb-accent-hover); }
+
+    /* Landing sections (weapons / maps / stats) */
+    .pb-land-sec { margin-top: 44px; width: 100%; }
+    .pb-land-sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+    .pb-land-sec-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1;
       margin: 0;
+      text-transform: uppercase;
+    }
+    .pb-land-sec-note { font-size: 13px; color: var(--pb-muted); }
+    .pb-land-weapons { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; }
+    .pb-land-wcard {
+      flex: 0 0 210px;
+      text-align: left;
+      appearance: none;
+      background: var(--pb-panel);
+      border: 1px solid var(--pb-line);
+      color: var(--pb-text);
+      padding: 16px;
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+    }
+    .pb-land-wcard:hover { border-color: var(--pb-line-strong); }
+    .pb-land-wcard[aria-pressed="true"] { border-color: var(--pb-accent); }
+    .pb-land-wname {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .pb-land-bar-row { display: grid; grid-template-columns: 58px 1fr 34px; align-items: center; gap: 8px; margin-top: 7px; font-size: 12px; color: var(--pb-muted); }
+    .pb-land-bar { height: 5px; background: var(--pb-line); }
+    .pb-land-bar i { display: block; height: 100%; background: var(--pb-accent); }
+    .pb-land-bar-row b { color: var(--pb-text); font-weight: 600; text-align: right; }
+    .pb-land-maps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pb-land-mcard {
+      appearance: none;
+      text-align: left;
+      background: var(--pb-panel);
+      border: 1px solid var(--pb-line);
+      color: var(--pb-text);
+      padding: 0;
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+      overflow: hidden;
+    }
+    .pb-land-mcard:hover { border-color: var(--pb-line-strong); }
+    .pb-land-mthumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0e151d;
+    }
+    .pb-land-mthumb-wrap { position: relative; }
+    .pb-land-mthumb-wrap .pb-land-loading { font-size: 11px; }
+    .pb-land-mbody { padding: 10px 12px 12px; }
+    .pb-land-mname {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    .pb-land-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pb-land-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--pb-accent);
+      border: 1px solid rgba(76, 195, 255, 0.4);
+      padding: 2px 7px;
+    }
+    /* Preview modal (weapon + map 3D) */
+    .pb-land-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 10, 15, 0.88);
+      padding: 20px;
+    }
+    .pb-land-modal-card {
+      position: relative;
+      width: min(920px, 100%);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      background: var(--pb-panel);
+      border: 1px solid var(--pb-line);
+      padding: 18px 18px 16px;
+    }
+    .pb-land-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .pb-land-modal-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1;
+      margin: 0;
+    }
+    .pb-land-modal-sub { color: var(--pb-muted); font-size: 13px; margin-top: 4px; }
+    .pb-land-modal-close {
+      appearance: none;
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--pb-line-strong);
+      background: transparent;
+      color: var(--pb-text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .pb-land-modal-close:hover { border-color: var(--pb-accent); }
+    .pb-land-modal-stage {
+      position: relative;
+      width: 100%;
+      height: min(56vh, 480px);
+      min-height: 280px;
+      margin-top: 14px;
+      background: rgba(12, 17, 23, 0.6);
+      border: 1px solid var(--pb-line);
+      overflow: hidden;
+    }
+    .pb-land-modal-stage canvas { display: block; }
+    .pb-land-modal-host { position: absolute; inset: 0; }
+    .pb-land-modal-host canvas { left: 0 !important; top: 0 !important; }
+    .pb-land-modal-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .pb-land-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .pb-land-stat-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; }
+    .pb-land-stat-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pb-land-online-n {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 800;
-      font-size: clamp(64px, 9vw, 176px);
-      line-height: 0.9;
-      letter-spacing: -0.015em;
-      text-transform: uppercase;
-      color: var(--pb-text);
-      transform: skewX(-7deg);
-      transform-origin: left bottom;
-      white-space: nowrap;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--pb-accent);
     }
-    .pb-acc__wm-pb {
-      padding: 0.05em 0.2em 0.02em 0.1em;
-      background: var(--pb-accent);
-      color: var(--pb-on-accent);
-      clip-path: polygon(0 0, 100% 0, calc(100% - 0.14em) 100%, 0 100%);
-    }
-    .pb-acc__wm-labs {
-      padding: 0.05em 0 0.02em 0.14em;
-    }
-    .pb-acc__rule {
-      position: relative;
-      width: min(100%, 420px);
-      height: 1px;
-      margin-top: 26px;
-      background: var(--pb-line-strong);
-    }
-    .pb-acc__rule::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: -1px;
-      width: 72px;
-      height: 3px;
-      background: var(--pb-accent);
-    }
-    .pb-acc__tagline {
-      margin: 20px 0 0;
-      max-width: 420px;
-      font-size: 18px;
-      line-height: 1.5;
-      color: var(--pb-muted);
-    }
+    .pb-land-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .pb-land-table th, .pb-land-table td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--pb-line); }
+    .pb-land-table th { color: var(--pb-muted); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .pb-land-table td:last-child, .pb-land-table th:last-child { text-align: right; }
+    .pb-land-empty { color: var(--pb-muted); font-size: 13px; } .pb-acc__tagline { margin-bottom: 24px; } 
+
+.pb-land-rank {
+  flex: 0 0 24px;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-repeat: no-repeat;
+}
+
+.pb-land-cm {
+  flex: 0 0 24px;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
 
     /* Panel (right) */
     .pb-acc__panel {
@@ -284,7 +547,17 @@ function ensureStyles(): void {
       -webkit-box-shadow: 0 0 0 1000px #0c1117 inset !important;
       transition: background-color 5000s ease-in-out 0s;
     }
+.pb-land-cell-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  line-height: 1.2;
+}
 
+.pb-land-cell-title {
+  display: inline-block;
+}
     .pb-acc__peek {
       flex: 0 0 auto;
       width: 44px;
@@ -380,6 +653,47 @@ function ensureStyles(): void {
     }
     .pb-acc__field :focus-visible { outline: none; }
 
+    /* Mobile / tablet portrait: the landing is the first screen, the account panel follows below it
+       (one scrollable page; the desktop keeps the two-column split further down) */
+    @media (max-width: 899px) {
+      .pb-acc { flex-direction: column; overflow-y: auto; }
+      .pb-acc__hero {
+        display: flex;
+        flex: 0 0 auto;
+        overflow: visible;
+        padding:
+          max(24px, env(safe-area-inset-top))
+          max(18px, env(safe-area-inset-right))
+          8px
+          max(18px, env(safe-area-inset-left));
+      }
+      .pb-acc__panel {
+        flex: 0 0 auto;
+        min-height: 0;
+        overflow: visible;
+        border-left: 0;
+        border-top: 1px solid var(--pb-line);
+      }
+	.pb-acc__wordmark {
+	  display: flex;
+	  justify-content: flex-start;
+	  align-items: stretch;
+	  width: fit-content;
+	  margin: 0;
+	  font-family: 'Barlow Condensed', sans-serif;
+	  font-weight: 800;
+	  font-size: clamp(64px, 9vw, 176px);
+	  line-height: 0.9;
+	  letter-spacing: -0.015em;
+	  text-transform: uppercase;
+	  color: var(--pb-text);
+	  transform: skewX(-7deg);
+	  transform-origin: left bottom;
+	  white-space: nowrap;
+	}
+      .pb-acc__tagline { font-size: 16px; }
+    }
+
     /* Touch devices: bigger tap targets */
     @media (pointer: coarse) {
       .pb-acc__tab { min-height: 44px; padding-bottom: 14px; }
@@ -460,6 +774,7 @@ function ensureStyles(): void {
     }
     /* Very narrow landscape: form only */
     @media (orientation: landscape) and (max-height: 560px) and (max-width: 639px) {
+      .pb-acc { flex-direction: row; overflow: hidden; }
       .pb-acc__hero { display: none; }
       .pb-acc__panel { width: 100%; }
     }
@@ -491,11 +806,82 @@ export function showAccountScreen(): Promise<AccountSession> {
       <div class="pb-acc__bg"></div>
       <div class="pb-acc__shade"></div>
 
-      <section class="pb-acc__hero" aria-hidden="true">
+      <section class="pb-acc__hero" aria-label="PBLabs landing">
         <h1 class="pb-acc__wordmark" aria-label="PB Labs"><span class="pb-acc__wm-pb">PB</span><span class="pb-acc__wm-labs">Labs</span></h1>
         <div class="pb-acc__rule"></div>
         <p class="pb-acc__tagline">Experience the legendary PBLabs FPS action directly in your browser—no downloads required!</p>
+        <div class="pb-acc__stage" id="pb-land-stage">
+          <div class="pb-land-fighter" data-team="rebel">
+            <div class="pb-land-stage-host" id="pb-land-stage-rebel"></div>
+            <div class="pb-land-loading" id="pb-land-stage-rebel-loading">Loading REBEL…</div>
+            <div class="pb-land-fighter-name" id="pb-land-rebel-name"></div>
+          </div>
+          <div class="pb-land-fighter" data-team="swat">
+            <div class="pb-land-stage-host" id="pb-land-stage-swat"></div>
+            <div class="pb-land-loading" id="pb-land-stage-swat-loading">Loading SWAT…</div>
+            <div class="pb-land-fighter-name" id="pb-land-swat-name"></div>
+          </div>
+        </div>
+
+		<!--
+        <div class="pb-land-cta" id="pb-land-cta">
+          <button type="button" id="pb-land-play">Main sekarang</button>
+          <button type="button" id="pb-land-shop">Lihat shop</button>
+        </div>
+		-->
+		
+        <section class="pb-land-sec" id="pb-land-weapons-sec">
+          <div class="pb-land-sec-head">
+            <h2 class="pb-land-sec-title">Best weapons</h2>
+          </div>
+          <div class="pb-land-weapons" id="pb-land-weapons"></div>
+        </section>
+
+        <section class="pb-land-sec" id="pb-land-maps-sec">
+          <div class="pb-land-sec-head">
+            <h2 class="pb-land-sec-title">Best Maps</h2>
+          </div>
+          <div class="pb-land-maps" id="pb-land-maps"></div>
+        </section>
+
+        <section class="pb-land-sec" id="pb-land-stats-sec">
+          <div class="pb-land-sec-head">
+            <h2 class="pb-land-sec-title">Live stats</h2>
+            <span class="pb-land-sec-note" id="pb-land-stats-note"></span>
+          </div>
+          <div class="pb-land-stats">
+            <div class="pb-land-stat-card">
+              <div class="pb-land-stat-title">Online now</div>
+              <div class="pb-land-online-n" id="pb-land-online">–</div>
+            </div>
+            <div class="pb-land-stat-card">
+              <div class="pb-land-stat-title">Top clans</div>
+              <div id="pb-land-clans"><p class="pb-land-empty">Loading…</p></div>
+            </div>
+            <div class="pb-land-stat-card">
+              <div class="pb-land-stat-title">Top players</div>
+              <div id="pb-land-players"><p class="pb-land-empty">Loading…</p></div>
+            </div>
+          </div>
+        </section>
       </section>
+
+      <div class="pb-land-modal" id="pb-land-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pb-land-modal-title">
+        <div class="pb-land-modal-card">
+          <div class="pb-land-modal-head">
+            <div>
+              <h3 class="pb-land-modal-title" id="pb-land-modal-title"></h3>
+              <div class="pb-land-modal-sub" id="pb-land-modal-sub"></div>
+            </div>
+            <button type="button" class="pb-land-modal-close" id="pb-land-modal-close" aria-label="Tutup">×</button>
+          </div>
+          <div class="pb-land-modal-stage" id="pb-land-modal-stage">
+            <div class="pb-land-modal-host" id="pb-land-modal-host"></div>
+            <div class="pb-land-loading" id="pb-land-modal-loading">Loading preview…</div>
+          </div>
+          <div class="pb-land-modal-stats" id="pb-land-modal-stats"></div>
+        </div>
+      </div>
 
       <main class="pb-acc__panel">
         <div class="pb-acc__brand">
@@ -702,5 +1088,364 @@ export function showAccountScreen(): Promise<AccountSession> {
     if (window.matchMedia("(pointer: fine)").matches) {
       setTimeout(() => usernameInput.focus(), 100);
     }
+
+    // ---- Landing (hero column): live data from GET /api/landing — never blocks the account form;
+    // every section here degrades on its own if the endpoint or a 3D load fails.
+    interface LandingWeapon { item_id: number; name: string; damage: number; fire_delay: number; range: number; bullet_loaded: number; bullet_total: number }
+    interface LandingMap { id: string; name: string; pack?: string; mapId: number | null; bounds?: { min: number[]; max: number[] } }
+    interface LandingData {
+      online: number;
+      clans: { name: string; rank: number; point: number; matches: number; match_wins: number; logo: string | number }[];
+      players: { nickname: string; rank: number; total_matches: number; total_kills: number; kills_count: number; deaths_count: number; headshots_count: number; mvp_count: number }[];
+      weapons: LandingWeapon[];
+      mapModes: Record<string, string[]>;
+    }
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => overlay.querySelector<T>(sel);
+    const heroCol = $<HTMLElement>(".pb-acc__hero")!;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+    const fmt = (n: number) => new Intl.NumberFormat("id-ID").format(n);
+
+    // CTA: both land on the account form — the game itself starts only after a session exists.
+    $("#pb-land-play")?.addEventListener("click", () => usernameInput.focus());
+    $("#pb-land-shop")?.addEventListener("click", () => $("#pb-land-weapons-sec")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+
+    const bar = (label: string, value: number, max: number, tip: string) =>
+      `<div class="pb-land-bar-row" title="${esc(tip)}"><span>${esc(label)}</span><span class="pb-land-bar"><i style="width:${Math.min(100, Math.round((value / Math.max(1, max)) * 100))}%"></i></span><b>${Math.round(value)}</b></div>`;
+
+    // --- shared preview modal (weapon + map 3D; three.js is lazily imported only from the click path) ---
+    const modalEl = $("#pb-land-modal")!;
+    const modalSub = $("#pb-land-modal-sub")!;
+    const modalStats = $("#pb-land-modal-stats")!;
+    function openModal(title: string, sub: string): void {
+      $("#pb-land-modal-title")!.textContent = title;
+      modalSub.textContent = sub;
+      modalStats.innerHTML = "";
+      modalEl.hidden = false;
+      $("#pb-land-modal-close")?.focus();
+    }
+    function closeModal(): void {
+      modalEl.hidden = true;
+      weaponPreviewToken++;
+      mapToken++;
+      mapDispose?.();
+      mapDispose = null;
+    }
+    $("#pb-land-modal-close")?.addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });
+    overlay.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modalEl.hidden) closeModal(); });
+
+    // --- showcase weapons (preview3d, lazily imported: three.js stays out of the login path) ---
+    let weaponPreview: { el: HTMLCanvasElement; resize(w: number, h: number): void; show(id: number, chara: boolean): Promise<void>; dispose(): void } | null = null;
+    let weaponPreviewToken = 0;
+    async function showWeaponPreview(w: LandingWeapon): Promise<void> {
+      const host = $("#pb-land-modal-host")!;
+      const stage = $("#pb-land-modal-stage")!;
+      const loading = $("#pb-land-modal-loading")!;
+      const nameEl = $("#pb-land-modal-title")!;
+      openModal(w.name, "Weapon preview");
+      stage.hidden = false;
+      loading.hidden = false;
+      nameEl.textContent = w.name;
+      host.style.opacity = "0";
+      const tk = ++weaponPreviewToken;
+      try {
+        if (!weaponPreview) {
+          const { ItemPreview } = await import("../lobby/screens/preview3d.ts");
+          if (tk !== weaponPreviewToken) return;
+          weaponPreview = new ItemPreview(host.clientWidth || 640, host.clientHeight || 300);
+          host.appendChild(weaponPreview.el);
+          weaponPreview.resize(host.clientWidth || 640, host.clientHeight || 300);
+        }
+        if (tk !== weaponPreviewToken) return;
+        weaponPreview.resize(host.clientWidth || 640, host.clientHeight || 300);
+        await weaponPreview.show(w.item_id, false);
+        if (tk !== weaponPreviewToken) return;
+        loading.hidden = true;
+        host.style.opacity = "1";
+      } catch {
+        if (tk !== weaponPreviewToken) return;
+        loading.textContent = "Preview 3D tidak tersedia";
+      }
+    }
+
+    function renderWeapons(weapons: LandingWeapon[]): void {
+      const box = $("#pb-land-weapons")!;
+      if (!weapons.length) { box.innerHTML = `<p class="pb-land-empty">Weapon data is not yet available.</p>`; return; }
+      const maxDmg = Math.max(...weapons.map((w) => w.damage), 1);
+      const maxRps = Math.max(...weapons.map((w) => 1 / Math.max(0.01, w.fire_delay)), 1);
+      const maxRange = Math.max(...weapons.map((w) => w.range), 1);
+      box.innerHTML = weapons.map((w) =>
+        `<button type="button" class="pb-land-wcard" data-item="${w.item_id}" aria-pressed="false">
+           <div class="pb-land-wname">${esc(w.name)}</div>
+           ${bar("Damage", w.damage, maxDmg, `Damage ${w.damage}`)}
+           ${bar("Fire rate", 1 / Math.max(0.01, w.fire_delay), maxRps, `Jeda tembak ${w.fire_delay} dtk — ${(1 / Math.max(0.01, w.fire_delay)).toFixed(1)}/dtk`)}
+           ${bar("Range", w.range, maxRange, `Range ${w.range} m`)}
+           <div class="pb-land-bar-row"><span>Mag</span><span></span><b>${w.bullet_loaded}/${w.bullet_total}</b></div>
+         </button>`).join("");
+      box.querySelectorAll<HTMLButtonElement>(".pb-land-wcard").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".pb-land-wcard").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          const w = weapons.find((x) => x.item_id === Number(btn.dataset.item));
+          if (w) { openModal(w.name, "Weapon preview"); void showWeaponPreview(w); }
+        });
+      });
+    }
+
+    // --- maps: index.json (id/name/mapId/bounds) joined with the modes from /api/landing ---
+    let mapDispose: (() => void) | null = null;
+    let mapToken = 0;
+    async function showMapPreview(m: LandingMap, modes: string[] = []): Promise<void> {
+      const stage = $("#pb-land-modal-stage")!;
+      const loading = $("#pb-land-modal-loading")!;
+      const nameEl = $("#pb-land-modal-title")!;
+      openModal(m.name, "Map preview");
+      modalStats.innerHTML = modes.map((md) => `<span class="pb-land-badge">${esc(md)}</span>`).join("");
+      stage.hidden = false;
+      loading.hidden = false;
+      nameEl.textContent = m.name;
+      $("#pb-land-modal-host")!.innerHTML = "";
+      const tk = ++mapToken;
+      mapDispose?.();
+      mapDispose = null;
+      stage.querySelectorAll("canvas").forEach((c) => c.remove());
+      try {
+        const THREE = await import("three");
+        const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+        if (tk !== mapToken) return;
+        const { registerModelCompressedTextures } = await import("../render/compressedTex.ts");
+        if (tk !== mapToken) return;
+        const gltf = await registerModelCompressedTextures(new GLTFLoader()).loadAsync(`/assets/maps/${m.id}/visual.glb`);
+        if (tk !== mapToken) return;
+        const canvas = document.createElement("canvas");
+        stage.insertBefore(canvas, loading);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0c1117);
+        const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 5000);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x404050, 1.6));
+        const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+        sun.position.set(1, 2, 0.6);
+        scene.add(sun);
+        const model = gltf.scene;
+        scene.add(model);
+        const box = new THREE.Box3().setFromObject(model);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const radius = Math.max(size.x, size.y, size.z) * 0.5 || 50;
+        const dist = radius * 1.9;
+        const fit = () => {
+          const w = stage.clientWidth || 640, h = stage.clientHeight || 360;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        };
+        fit();
+        let az = 0.7, pol = 1.0, dragging = false, lx = 0, ly = 0;
+        const place = () => {
+          camera.position.set(
+            center.x + dist * Math.sin(pol) * Math.sin(az),
+            center.y + dist * Math.cos(pol),
+            center.z + dist * Math.sin(pol) * Math.cos(az),
+          );
+          camera.lookAt(center.x, center.y, center.z);
+        };
+        place();
+        renderer.render(scene, camera);
+        loading.hidden = true;
+        const onDown = (e: PointerEvent) => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); };
+        const onMove = (e: PointerEvent) => {
+          if (!dragging) return;
+          az -= (e.clientX - lx) * 0.008;
+          pol = Math.max(0.15, Math.min(1.45, pol - (e.clientY - ly) * 0.006));
+          lx = e.clientX; ly = e.clientY;
+          place();
+          renderer.render(scene, camera);
+        };
+        const onUp = () => { dragging = false; };
+        canvas.addEventListener("pointerdown", onDown);
+        canvas.addEventListener("pointermove", onMove);
+        canvas.addEventListener("pointerup", onUp);
+        canvas.addEventListener("pointercancel", onUp);
+        const ro = new ResizeObserver(() => { fit(); place(); renderer.render(scene, camera); });
+        ro.observe(stage);
+        mapDispose = () => {
+          mapToken++;
+          ro.disconnect();
+          canvas.removeEventListener("pointerdown", onDown);
+          canvas.removeEventListener("pointermove", onMove);
+          canvas.removeEventListener("pointerup", onUp);
+          canvas.removeEventListener("pointercancel", onUp);
+          scene.traverse((o) => {
+            const mesh = o as { isMesh?: boolean; geometry?: { dispose(): void }; material?: unknown };
+            if (mesh.isMesh) {
+              mesh.geometry?.dispose();
+              const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as { dispose?: () => void }[];
+              mats.forEach((mt) => mt?.dispose?.());
+            }
+          });
+          renderer.dispose();
+          renderer.forceContextLoss();
+          canvas.remove();
+        };
+      } catch {
+        if (tk !== mapToken) return;
+        loading.textContent = "Preview 3D tidak tersedia";
+      }
+    }
+
+    function renderMaps(maps: LandingMap[], mapModes: Record<string, string[]>): void {
+      const box = $("#pb-land-maps")!;
+      if (!maps.length) { box.innerHTML = `<p class="pb-land-empty">The list of folders is not yet available.</p>`; return; }
+      box.innerHTML = maps.map((m) => {
+        const modes = (m.mapId != null ? mapModes[String(m.mapId)] : undefined) ?? [];
+        const badges = modes.length
+          ? modes.map((md) => `<span class="pb-land-badge">${esc(md)}</span>`).join("")
+          : `<span class="pb-land-badge">Unknown</span>`;
+        const img = (m.pack ?? m.name) ? `/assets/ui/cross-hud/radar/${encodeURIComponent(m.pack ?? m.name)}.png` : "";
+        return `<button type="button" class="pb-land-mcard" data-map="${esc(m.id)}" aria-pressed="false">${img ? `<span class="pb-land-mthumb-wrap"><img class="pb-land-mthumb" src="${esc(img)}" alt="${esc(m.name)}" loading="lazy" onerror="this.remove()" /></span>` : ""}<span class="pb-land-mbody"><span class="pb-land-mname">${esc(m.name)}</span><span class="pb-land-badges">${badges}</span></span></button>`;
+      }).join("");
+      box.querySelectorAll<HTMLButtonElement>(".pb-land-mcard").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".pb-land-mcard").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          const m = maps.find((x) => x.id === btn.dataset.map);
+          if (m) { const modes = (m.mapId != null ? mapModes[String(m.mapId)] : undefined) ?? []; void showMapPreview(m, modes); }
+        });
+      });
+    }
+
+    function renderStats(meta: LandingData): void {
+	  $("#pb-land-online")!.textContent = String(meta.online);
+
+	  const clansEl = $("#pb-land-clans")!;
+	  clansEl.innerHTML = meta.clans.length
+		? `<table class="pb-land-table"><tr><th>Clan</th><th>Point</th><th>Win</th></tr>${meta.clans
+			.map(
+			  (c) =>
+				`<tr><td><span class="pb-land-cell-inline"><canvas class="pb-land-cm" data-logo="${Number(c.logo) >>> 0}" width="24" height="24"></canvas><span class="pb-land-cell-title">${esc(c.name)}</span></span></td><td>${fmt(Number(c.point))}</td><td>${fmt(Number(c.match_wins))}/${fmt(Number(c.matches))}</td></tr>`
+			)
+			.join("")}</table>`
+		: `<p class="pb-land-empty">No clan yet.</p>`;
+
+	  const playersEl = $("#pb-land-players")!;
+	  playersEl.innerHTML = meta.players.length
+		? `<table class="pb-land-table"><tr><th>Player</th><th>Match</th><th>K/D</th></tr>${meta.players
+			.map(
+			  (p) =>
+				`<tr><td><span class="pb-land-cell-inline"><span class="pb-land-rank" style="background-image:url(/assets/ui/cross/atlas/interface_level_icon.png);background-position:-${(Number(p.rank) % 10) * 24}px -${Math.floor(Number(p.rank) / 10) * 24}px" title="Rank ${Number(p.rank)}"></span><span class="pb-land-cell-title">${esc(p.nickname)}</span></span></td><td>${fmt(Number(p.total_matches))}</td><td>${fmt(Number(p.kills_count))}/${fmt(Number(p.deaths_count))}</td></tr>`
+			)
+			.join("")}</table>`
+		: `<p class="pb-land-empty">No player data available.</p>`;
+
+	  void import("../lobby/clanMark.ts")
+		.then(async (m) => {
+		  const cv = clansEl.querySelectorAll<HTMLCanvasElement>("canvas.pb-land-cm");
+		  if (!cv.length) return;
+		  const atlas = await m.loadClanMarkAtlas("/assets/ui/clanmark/");
+		  cv.forEach((c) => {
+			const g = c.getContext("2d");
+			if (!g || !m.drawClanMark(g, Number(c.dataset.logo) >>> 0, 0, 0, 24, atlas)) c.remove();
+		  });
+		})
+		.catch(() => clansEl.querySelectorAll("canvas.pb-land-cm").forEach((c) => c.remove()));
+	}
+
+    // --- hero character 3D: two fighters simultaneously (REBEL left, SWAT right), each drag-to-rotate via ItemPreview, random from all chars ---
+    interface CharaIndexEntry { itemId: number; itemName?: string; name?: string; team?: string }
+    const CHARA_INDEX_URL = "/assets/chars/index.json";
+    let heroPreviews: { el: HTMLCanvasElement; resize(w: number, h: number): void; show(id: number, chara: boolean, weaponId?: number): Promise<void>; dispose(): void }[] = [];
+    let heroToken = 0; const HERO_WEAPON_ID = 103004; // K-2 primary (verified weapons model index + DB), held like the lobby showroom
+    const pickRandom = <T,>(list: T[]): T | undefined => list[Math.floor(Math.random() * list.length)];
+    /** Fetch the character index once and pick one random REBEL (red) and one random SWAT (blue). */
+    async function loadHeroChars(): Promise<{ red?: CharaIndexEntry; blue?: CharaIndexEntry }> {
+      const r = await fetch(CHARA_INDEX_URL);
+      if (!r.ok) throw new Error(String(r.status));
+      const raw = await r.json() as { chars?: CharaIndexEntry[] } | CharaIndexEntry[];
+      const chars = (Array.isArray(raw) ? raw : raw.chars ?? []).filter((c) => c && Number.isFinite(c.itemId));
+      const redList = chars.filter((c) => c.team === "red" || (!c.team && /^601/.test(String(c.itemId))));
+      const blueList = chars.filter((c) => c.team === "blue" || (!c.team && /^602/.test(String(c.itemId))));
+      return { red: pickRandom(redList), blue: pickRandom(blueList) };
+    }
+    async function initHeroes(): Promise<void> {
+      const tk = ++heroToken;
+      const rebelHost = $("#pb-land-stage-rebel")!;
+      const swatHost = $("#pb-land-stage-swat")!;
+      const rebelLoading = $("#pb-land-stage-rebel-loading")!;
+      const swatLoading = $("#pb-land-stage-swat-loading")!;
+      rebelLoading.hidden = false;
+      swatLoading.hidden = false;
+      rebelHost.style.opacity = "0";
+      swatHost.style.opacity = "0";
+      try {
+        const [{ red, blue }, { ItemPreview }] = await Promise.all([
+          loadHeroChars(),
+          import("../lobby/screens/preview3d.ts"),
+        ]);
+        if (tk !== heroToken) return;
+        const rebelName = red?.itemName || red?.name || "REBEL";
+        const swatName = blue?.itemName || blue?.name || "SWAT";
+        $("#pb-land-rebel-name")!.textContent = rebelName;
+        $("#pb-land-swat-name")!.textContent = swatName;
+        // REBEL (red) on the left and SWAT (blue) on the right now occupy separate hosts.
+        const rebelPreview = new ItemPreview(rebelHost.clientWidth || 320, rebelHost.clientHeight || 420);
+        rebelHost.appendChild(rebelPreview.el);
+        rebelPreview.resize(rebelHost.clientWidth || 320, rebelHost.clientHeight || 420);
+        const swatPreview = new ItemPreview(swatHost.clientWidth || 320, swatHost.clientHeight || 420);
+        swatHost.appendChild(swatPreview.el);
+        swatPreview.resize(swatHost.clientWidth || 320, swatHost.clientHeight || 420);
+        heroPreviews = [rebelPreview, swatPreview];
+        await Promise.all([
+          red ? rebelPreview.show(red.itemId, true, HERO_WEAPON_ID) : Promise.resolve(),
+          blue ? swatPreview.show(blue.itemId, true, HERO_WEAPON_ID) : Promise.resolve(),
+        ]);
+        if (tk !== heroToken) return;
+        rebelLoading.hidden = true;
+        swatLoading.hidden = true;
+        rebelHost.style.opacity = "1";
+        swatHost.style.opacity = "1";
+      } catch {
+        if (tk !== heroToken) return;
+        rebelLoading.textContent = "Preview 3D tidak tersedia";
+        swatLoading.textContent = "Preview 3D tidak tersedia";
+      }
+    }
+    void initHeroes();
+    // --- live data + map index (both same-origin; failures leave the sections with their empty states) ---
+    void (async () => {
+      const [landingRes, mapsRes] = await Promise.allSettled([
+        fetch(`${location.origin}/api/landing`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+        fetch("/assets/maps/index.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+      ]);
+      const data = landingRes.status === "fulfilled" ? (landingRes.value as LandingData) : null;
+      const rawMaps = mapsRes.status === "fulfilled" ? (Array.isArray(mapsRes.value) ? mapsRes.value : mapsRes.value?.maps ?? []) : [];
+      const maps: LandingMap[] = (rawMaps as LandingMap[]).filter((m) => m && m.id);
+      if (data) {
+        renderWeapons(data.weapons ?? []);
+        renderStats(data);
+        $("#pb-land-stats-note")!.textContent = "update langsung dari server";
+      } else {
+        renderWeapons([]);
+        $("#pb-land-online")!.textContent = "0";
+        $("#pb-land-clans")!.innerHTML = `<p class="pb-land-empty">Clan data is not yet available.</p>`;
+        $("#pb-land-players")!.innerHTML = `<p class="pb-land-empty">Player data is not yet available.</p>`;
+      }
+      const filteredMaps = maps.length > 4 ? maps.sort(() => Math.random() - 0.5).slice(0, 4) : maps;
+      renderMaps(filteredMaps, data?.mapModes ?? {});
+    })();
+
+    // on successful login the overlay unmounts: release the 3D previews and their GL contexts
+    const landCleanup = () => {
+      heroToken++; weaponPreviewToken++; mapToken++;
+      mapDispose?.();
+      mapDispose = null;
+      heroPreviews.forEach((p) => p.dispose());
+      heroPreviews = [];
+      weaponPreview?.dispose();
+      weaponPreview = null;
+    };
+    const origRemove = overlay.remove.bind(overlay);
+    (overlay as HTMLElement).remove = () => { landCleanup(); origRemove(); };
   });
 }

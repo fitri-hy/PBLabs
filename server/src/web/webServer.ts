@@ -130,6 +130,35 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, pa
       });
       return;
     }
+    if (req.method === "GET" && pathname === "/api/landing") {
+      // Public landing-page data (src/ui/accountScreen.ts hero): live online count, top clans (system_clan),
+      // most active players (player_stat_basics joined to accounts.nickname; there is no per-match history
+      // table, so "recent matches" reads the aggregate match totals), featured weapon stats
+      // (system_item_statistics) and the game modes each map offers (system_map_matches, keyed by mapId).
+      const q = async (sql: string, fallback: unknown[] = []) => {
+        try { return (await pool.query(sql)).rows; } catch { return fallback; }
+      };
+      const [onlineRows, clans, players, weapons, mapModes] = await Promise.all([
+        q(`SELECT count(*)::int AS n FROM accounts WHERE online`),
+        q(`SELECT id, name, rank, point, exp, matches, match_wins, logo FROM system_clan ORDER BY point DESC, exp DESC LIMIT 10`),
+        q(`SELECT a.nickname, a.rank, s.total_matches, s.total_kills, s.kills_count, s.deaths_count, s.headshots_count, s.mvp_count
+             FROM player_stat_basics s JOIN accounts a ON a.player_id = s.owner_id
+             ORDER BY s.total_matches DESC, s.total_kills DESC LIMIT 10`),
+        q(`SELECT item_id, name, damage, fire_delay, range, bullet_loaded, bullet_total FROM system_item_statistics
+             ORDER BY random() LIMIT 12`),
+        q(`SELECT map_id, string_agg(DISTINCT mode_name, ',' ORDER BY mode_name) AS modes FROM system_map_matches GROUP BY map_id`),
+      ]);
+      sendJson(res, 200, {
+        ok: true,
+        online: Number(onlineRows[0]?.n ?? 0),
+        clans,
+        players,
+        weapons,
+        mapModes: Object.fromEntries(mapModes.map((r: { map_id: number; modes: string }) => [r.map_id, String(r.modes ?? "").split(",").filter(Boolean)])),
+        generatedAt: new Date().toISOString(),
+      });
+      return;
+    }
     if (req.method === "POST" && pathname === "/api/kick") {
       // The Auth of the entry node reaches the session that lives on another VPS. Guarded by PB_TICKET_SECRET (the
       // secret every node already shares) and, without one, by loopback only: an open kick endpoint would be a griefing tool.
