@@ -3,7 +3,7 @@ import { EquipSlot, ItemEquipType, type InventoryItem } from "../types.ts";
 import type { PlayerStore } from "../state/PlayerStore.ts";
 import type { ShopOffer, ShopOption, ShopStore } from "../state/ShopStore.ts";
 import { filterOffers, priceIn, type Currency } from "../state/ShopStore.ts";
-import { charaTeamOf, countIsSeconds, equipSlotOf, isStockObjectId, itemTerm, matchesFilter, tabOf, type ItemFilter, type ItemTab, type ItemTerm } from "../state/itemInfo.ts";
+import { ItemClass, charaTeamOf, countIsSeconds, equipSlotOf, isStockObjectId, itemClass, itemTerm, matchesFilter, tabOf, type ItemFilter, type ItemTab, type ItemTerm } from "../state/itemInfo.ts";
 import { itemName } from "../state/itemNames.ts";
 import { isItemShown } from "../state/weaponSupport.ts";
 import { iconOf } from "./icons.ts";
@@ -162,14 +162,32 @@ export function inventoryData(p: PlayerStore, ui: MenuUi, serverLabel?: string, 
   };
 }
 
+/** Permanent character ids the player already owns. The server injects the `basic` templates (Red Bulls,
+ * Acid Pol, Tarantula, Keen Eyes) into every inventory as Permanent stock rows, and a shop-bought Permanent
+ * character lands in player_items / 2453 the same way: both spellings count as owned. Temporary / Durable
+ * copies stay buyable (they are duration variants, not duplicates). */
+export function ownedPermanentCharas(p: PlayerStore): Set<number> {
+  const out = new Set<number>();
+  for (const it of p.state.inventory.values()) {
+    if (itemClass(it.itemId) === ItemClass.Character && (it.equip === ItemEquipType.Permanent || isStockObjectId(it.objectId))) out.add(it.itemId);
+  }
+  for (const c of p.state.charaInfo?.charas ?? []) {
+    if (p.state.inventory.has(c.objectId)) continue; // already counted above, with its equip type
+    // a 2453 row with no inventory twin is the stock/basic character (its Auth row failed to INSERT)
+    if (itemClass(c.itemId) === ItemClass.Character) out.add(c.itemId);
+  }
+  return out;
+}
+
 /** Offers of the tab / filter / search; items with an icon first (itemId order kept inside each group). Weapons not
- * complete in 2017 are hidden (state/weaponSupport.ts). */
-export function shopOffers(shop: ShopStore, ui: MenuUi): ShopOffer[] {
+ * complete in 2017 are hidden (state/weaponSupport.ts). Characters the player already owns permanently are
+ * hidden too: `owned` is ownedPermanentCharas(player), omitted only by callers with no player session. */
+export function shopOffers(shop: ShopStore, ui: MenuUi, owned?: ReadonlySet<number>): ShopOffer[] {
   const q = ui.search.trim().toLowerCase();
   const base = ui.hot
     ? shop.offers.filter((o) => o.options.some((x) => x.tag === 1 || x.tag === 2) && (!q || itemName(o.itemId).name.toLowerCase().includes(q)))
     : filterOffers(shop.offers, ui.tab, ui.filter, ui.search, (id) => itemName(id).name);
-  const list = base.filter((o) => o.options.some((x) => isItemShown(x.itemId)));
+  const list = base.filter((o) => o.options.some((x) => isItemShown(x.itemId)) && !(owned?.has(o.itemId) && itemClass(o.itemId) === ItemClass.Character));
   return [...list.filter((o) => iconOf(o.itemId)), ...list.filter((o) => !iconOf(o.itemId))];
 }
 
@@ -183,7 +201,7 @@ function slotPrice(o: ShopOffer, c: Currency): string {
 }
 
 export function shopData(p: PlayerStore, shop: ShopStore, ui: MenuUi, serverLabel?: string): MenuData {
-  const list = shopOffers(shop, ui);
+  const list = shopOffers(shop, ui, ownedPermanentCharas(p));
   const sel = ui.selected !== null ? shop.offer(ui.selected) : undefined;
   const lp = loadoutPanel(p, ui.tab);
   const t = p.teamCharas();

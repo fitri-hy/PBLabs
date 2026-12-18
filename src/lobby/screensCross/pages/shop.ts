@@ -4,7 +4,7 @@
 // slot<i>", openBuy + "buy" radio / currency / SBN_Buy (the same 1029 / 1045 path as the 2017 lobby).
 import type { GNode, I3Gui } from "../../ui/i3Gui.ts";
 import { MAIN_BUTTONS, SHOP_SUBS, SHOP_TABS } from "../../core/model.ts";
-import { MAX_OPTIONS, optionText, shopOffers, termText } from "../../screens/model.ts";
+import { MAX_OPTIONS, optionText, ownedPermanentCharas, shopOffers, termText } from "../../screens/model.ts";
 import { fmtInt } from "../../screens/model.ts";
 import { BuyType } from "../../types.ts";
 import { priceIn, type ShopOffer } from "../../state/ShopStore.ts";
@@ -149,7 +149,7 @@ export class ShopPage {
     for (const n of HIDDEN) gui.hide(n);
     for (const [n, k, f] of MONEY_LABELS) { gui.setText(n, `${ctx.str(k, f)} :`); rightAlign(gui, n); }
     const c = ctx.ctl;
-    const offers = () => (c.session ? shopOffers(c.session.shop, c.menu) : []);
+    const offers = () => (c.session ? shopOffers(c.session.shop, c.menu, ownedPermanentCharas(c.session.player)) : []);
     const sel = (k: number) => offers()[k]?.itemId === c.menu.selected;
     this.grids = {
       weapon: new SlotGrid(gui, c, SLOTS("shopWeaponSlot"), 2, "shopWeaponScrollList", () => offers().length, sel),
@@ -276,7 +276,7 @@ export class ShopPage {
       for (const [btn, f] of FILTERS[t]) gui.setState(btn, t === tab && f === ui.filter ? 2 : 0);
     }
     // the grid: name, the owned term / "Não possui", the currency labels
-    const list = shopOffers(s.shop, ui), grid = this.grids[tab], inv = [...s.player.state.inventory.values()];
+    const list = shopOffers(s.shop, ui, ownedPermanentCharas(s.player)), grid = this.grids[tab], inv = [...s.player.state.inventory.values()];
     // the shop never sits with nothing picked: the tab's OnEnter (vf 0x8, weapon 0xa663f0) and every filter change
     // (CTabWeapon::OnChangeGroup 0xa69290, CTabChara 0xa63d20, CTabItem 0xa5f930) clear the selection (+0xd4 = 0) and
     // call vf 0x18 (0xa66550 -> CShopTab 0xa6c2e0) with slot 0, which picks the list's first goods; only an empty list

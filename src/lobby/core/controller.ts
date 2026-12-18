@@ -22,7 +22,7 @@ import { PacketReader } from "../../net/packet.ts";
 import { friendLocation } from "../../net/friendClient.ts";
 import { chat, splitArgs, ChatType, type ChatLine } from "../../net/chatClient.ts";
 import { sendBugReport, setBugContext, setBugOpener, startFpsProbe } from "../../net/bugReport.ts";
-import { defaultMenuUi, inventoryData, inventoryItems, isUnequippableSlot, shopData, shopOffers, type MenuUi } from "../screens/model.ts";
+import { defaultMenuUi, inventoryData, inventoryItems, isUnequippableSlot, ownedPermanentCharas, shopData, shopOffers, type MenuUi } from "../screens/model.ts";
 import { WIRE_SLOT } from "./slotBadge.ts";
 import { S } from "../screens/strings.ts";
 import { UI_BASE } from "../ui/assets.ts";
@@ -865,7 +865,7 @@ export class Lobby2017 {
       const it = inventoryItems(s.player, this.menu)[this.menu.top + Number(c.slice(4))];
       if (it) { this.set({ selected: it.objectId, confirming: false }); void this.equip(); }
     } else if (this.page === "shop") {
-      const o = shopOffers(this.session!.shop, this.menu)[this.menu.top + Number(c.slice(4))];
+      const o = shopOffers(this.session!.shop, this.menu, ownedPermanentCharas(this.session!.player))[this.menu.top + Number(c.slice(4))];
       if (o) { this.set({ selected: o.itemId, option: 0, confirming: false }); this.openBuy(); }
     }
   }
@@ -1447,7 +1447,7 @@ export class Lobby2017 {
 
   private menuTotal(): number {
     const s = this.session!;
-    return this.page === "inventory" ? inventoryItems(s.player, this.menu).length : shopOffers(s.shop, this.menu).length;
+    return this.page === "inventory" ? inventoryItems(s.player, this.menu).length : shopOffers(s.shop, this.menu, ownedPermanentCharas(s.player)).length;
   }
 
   /** Continuous scroll clamp: any top in [0, total - GRID_PAGE] is valid, like a real listview (not page-quantised). */
@@ -1540,7 +1540,7 @@ export class Lobby2017 {
     const s = this.session!;
     if (p === "hit") {
       if (c === "pageUp" || c === "pageDown") return this.pageMenu(c === "pageUp" ? -1 : 1);
-      if (c.startsWith("slot")) { const o = shopOffers(s.shop, this.menu)[this.menu.top + Number(c.slice(4))]; if (o) this.set({ selected: o.itemId, option: 0, confirming: false }); }
+      if (c.startsWith("slot")) { const o = shopOffers(s.shop, this.menu, ownedPermanentCharas(s.player))[this.menu.top + Number(c.slice(4))]; if (o) this.set({ selected: o.itemId, option: 0, confirming: false }); }
       return;
     }
     if (p === "menu") {

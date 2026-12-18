@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict OCHexBfH7m2nSAiidT3XmtvzplUdrXFlQqNzlHmJkUpAztZ6tkUfwrNoup2kPTi
+\restrict PkalkKZCbSUG1KPiONFK5yFGQGisCvS1A5O1jwYsunewWD5MoBmwvnI6AFV6cgT
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-11-19 07:49:55
+-- Started on 2026-12-18 16:04:04
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -22,7 +22,7 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- TOC entry 369 (class 1255 OID 29778)
+-- TOC entry 369 (class 1255 OID 56654)
 -- Name: insert_account_activity(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
@@ -39,7 +39,7 @@ CREATE FUNCTION public.insert_account_activity() RETURNS trigger
 ALTER FUNCTION public.insert_account_activity() OWNER TO postgres;
 
 --
--- TOC entry 370 (class 1255 OID 29779)
+-- TOC entry 370 (class 1255 OID 56655)
 -- Name: insert_player_stats(); Type: FUNCTION; Schema: public; Owner: postgres
 --
 
@@ -60,7 +60,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- TOC entry 368 (class 1259 OID 31879)
+-- TOC entry 219 (class 1259 OID 56656)
 -- Name: account_api_credentials; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -75,7 +75,7 @@ CREATE TABLE public.account_api_credentials (
 ALTER TABLE public.account_api_credentials OWNER TO postgres;
 
 --
--- TOC entry 219 (class 1259 OID 29780)
+-- TOC entry 220 (class 1259 OID 56667)
 -- Name: accounts_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -90,7 +90,7 @@ CREATE SEQUENCE public.accounts_seq
 ALTER SEQUENCE public.accounts_seq OWNER TO postgres;
 
 --
--- TOC entry 220 (class 1259 OID 29781)
+-- TOC entry 221 (class 1259 OID 56668)
 -- Name: accounts; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -142,7 +142,7 @@ CREATE TABLE public.accounts (
 ALTER TABLE public.accounts OWNER TO postgres;
 
 --
--- TOC entry 221 (class 1259 OID 29865)
+-- TOC entry 222 (class 1259 OID 56752)
 -- Name: anticheat_detections; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -162,7 +162,7 @@ CREATE TABLE public.anticheat_detections (
 ALTER TABLE public.anticheat_detections OWNER TO postgres;
 
 --
--- TOC entry 222 (class 1259 OID 29875)
+-- TOC entry 223 (class 1259 OID 56762)
 -- Name: anticheat_detections_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -178,7 +178,7 @@ ALTER SEQUENCE public.anticheat_detections_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6387 (class 0 OID 0)
--- Dependencies: 222
+-- Dependencies: 223
 -- Name: anticheat_detections_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -186,7 +186,7 @@ ALTER SEQUENCE public.anticheat_detections_id_seq OWNED BY public.anticheat_dete
 
 
 --
--- TOC entry 223 (class 1259 OID 29876)
+-- TOC entry 224 (class 1259 OID 56763)
 -- Name: anticheat_dlls; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -204,7 +204,7 @@ CREATE TABLE public.anticheat_dlls (
 ALTER TABLE public.anticheat_dlls OWNER TO postgres;
 
 --
--- TOC entry 224 (class 1259 OID 29886)
+-- TOC entry 225 (class 1259 OID 56773)
 -- Name: anticheat_dlls_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -220,7 +220,7 @@ ALTER SEQUENCE public.anticheat_dlls_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6388 (class 0 OID 0)
--- Dependencies: 224
+-- Dependencies: 225
 -- Name: anticheat_dlls_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -228,7 +228,7 @@ ALTER SEQUENCE public.anticheat_dlls_id_seq OWNED BY public.anticheat_dlls.id;
 
 
 --
--- TOC entry 225 (class 1259 OID 29887)
+-- TOC entry 226 (class 1259 OID 56774)
 -- Name: anticheat_processes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -246,7 +246,7 @@ CREATE TABLE public.anticheat_processes (
 ALTER TABLE public.anticheat_processes OWNER TO postgres;
 
 --
--- TOC entry 226 (class 1259 OID 29897)
+-- TOC entry 227 (class 1259 OID 56784)
 -- Name: anticheat_processes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -262,7 +262,7 @@ ALTER SEQUENCE public.anticheat_processes_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6389 (class 0 OID 0)
--- Dependencies: 226
+-- Dependencies: 227
 -- Name: anticheat_processes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -270,7 +270,7 @@ ALTER SEQUENCE public.anticheat_processes_id_seq OWNED BY public.anticheat_proce
 
 
 --
--- TOC entry 227 (class 1259 OID 29898)
+-- TOC entry 228 (class 1259 OID 56785)
 -- Name: auth_tokens; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -287,7 +287,7 @@ CREATE TABLE public.auth_tokens (
 ALTER TABLE public.auth_tokens OWNER TO postgres;
 
 --
--- TOC entry 228 (class 1259 OID 29907)
+-- TOC entry 229 (class 1259 OID 56794)
 -- Name: auth_tokens_token_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -303,7 +303,7 @@ ALTER SEQUENCE public.auth_tokens_token_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6390 (class 0 OID 0)
--- Dependencies: 228
+-- Dependencies: 229
 -- Name: auth_tokens_token_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -311,7 +311,7 @@ ALTER SEQUENCE public.auth_tokens_token_id_seq OWNED BY public.auth_tokens.token
 
 
 --
--- TOC entry 229 (class 1259 OID 29908)
+-- TOC entry 230 (class 1259 OID 56795)
 -- Name: banned_hwid; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -328,7 +328,7 @@ CREATE TABLE public.banned_hwid (
 ALTER TABLE public.banned_hwid OWNER TO postgres;
 
 --
--- TOC entry 230 (class 1259 OID 29916)
+-- TOC entry 231 (class 1259 OID 56803)
 -- Name: banned_hwid_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -344,7 +344,7 @@ ALTER SEQUENCE public.banned_hwid_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6391 (class 0 OID 0)
--- Dependencies: 230
+-- Dependencies: 231
 -- Name: banned_hwid_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -352,7 +352,7 @@ ALTER SEQUENCE public.banned_hwid_id_seq OWNED BY public.banned_hwid.id;
 
 
 --
--- TOC entry 231 (class 1259 OID 29917)
+-- TOC entry 232 (class 1259 OID 56804)
 -- Name: base_auto_ban_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -367,7 +367,7 @@ CREATE SEQUENCE public.base_auto_ban_seq
 ALTER SEQUENCE public.base_auto_ban_seq OWNER TO postgres;
 
 --
--- TOC entry 232 (class 1259 OID 29918)
+-- TOC entry 233 (class 1259 OID 56805)
 -- Name: base_auto_ban; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -386,7 +386,7 @@ CREATE TABLE public.base_auto_ban (
 ALTER TABLE public.base_auto_ban OWNER TO postgres;
 
 --
--- TOC entry 233 (class 1259 OID 29939)
+-- TOC entry 234 (class 1259 OID 56826)
 -- Name: base_ban_history_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -401,7 +401,7 @@ CREATE SEQUENCE public.base_ban_history_seq
 ALTER SEQUENCE public.base_ban_history_seq OWNER TO postgres;
 
 --
--- TOC entry 234 (class 1259 OID 29940)
+-- TOC entry 235 (class 1259 OID 56827)
 -- Name: base_ban_history; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -420,7 +420,7 @@ CREATE TABLE public.base_ban_history (
 ALTER TABLE public.base_ban_history OWNER TO postgres;
 
 --
--- TOC entry 235 (class 1259 OID 29961)
+-- TOC entry 236 (class 1259 OID 56848)
 -- Name: base_ban_hwid; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -440,7 +440,7 @@ CREATE TABLE public.base_ban_hwid (
 ALTER TABLE public.base_ban_hwid OWNER TO postgres;
 
 --
--- TOC entry 236 (class 1259 OID 29973)
+-- TOC entry 237 (class 1259 OID 56860)
 -- Name: base_ban_hwid_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -456,7 +456,7 @@ ALTER SEQUENCE public.base_ban_hwid_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6392 (class 0 OID 0)
--- Dependencies: 236
+-- Dependencies: 237
 -- Name: base_ban_hwid_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -464,7 +464,7 @@ ALTER SEQUENCE public.base_ban_hwid_id_seq OWNED BY public.base_ban_hwid.id;
 
 
 --
--- TOC entry 237 (class 1259 OID 29974)
+-- TOC entry 238 (class 1259 OID 56861)
 -- Name: base_nick_history_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -479,7 +479,7 @@ CREATE SEQUENCE public.base_nick_history_seq
 ALTER SEQUENCE public.base_nick_history_seq OWNER TO postgres;
 
 --
--- TOC entry 238 (class 1259 OID 29975)
+-- TOC entry 239 (class 1259 OID 56862)
 -- Name: base_nick_history; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -496,7 +496,7 @@ CREATE TABLE public.base_nick_history (
 ALTER TABLE public.base_nick_history OWNER TO postgres;
 
 --
--- TOC entry 239 (class 1259 OID 29990)
+-- TOC entry 240 (class 1259 OID 56877)
 -- Name: base_redeem_history_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -511,7 +511,7 @@ CREATE SEQUENCE public.base_redeem_history_seq
 ALTER SEQUENCE public.base_redeem_history_seq OWNER TO postgres;
 
 --
--- TOC entry 240 (class 1259 OID 29991)
+-- TOC entry 241 (class 1259 OID 56878)
 -- Name: base_redeem_history; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -526,7 +526,7 @@ CREATE TABLE public.base_redeem_history (
 ALTER TABLE public.base_redeem_history OWNER TO postgres;
 
 --
--- TOC entry 241 (class 1259 OID 30004)
+-- TOC entry 242 (class 1259 OID 56891)
 -- Name: base_report_history_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -541,7 +541,7 @@ CREATE SEQUENCE public.base_report_history_seq
 ALTER SEQUENCE public.base_report_history_seq OWNER TO postgres;
 
 --
--- TOC entry 242 (class 1259 OID 30005)
+-- TOC entry 243 (class 1259 OID 56892)
 -- Name: base_report_history; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -560,7 +560,7 @@ CREATE TABLE public.base_report_history (
 ALTER TABLE public.base_report_history OWNER TO postgres;
 
 --
--- TOC entry 243 (class 1259 OID 30024)
+-- TOC entry 244 (class 1259 OID 56911)
 -- Name: bug_reports; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -586,7 +586,7 @@ CREATE TABLE public.bug_reports (
 ALTER TABLE public.bug_reports OWNER TO postgres;
 
 --
--- TOC entry 244 (class 1259 OID 30033)
+-- TOC entry 245 (class 1259 OID 56920)
 -- Name: bug_reports_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -602,7 +602,7 @@ ALTER SEQUENCE public.bug_reports_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6393 (class 0 OID 0)
--- Dependencies: 244
+-- Dependencies: 245
 -- Name: bug_reports_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -610,7 +610,7 @@ ALTER SEQUENCE public.bug_reports_id_seq OWNED BY public.bug_reports.id;
 
 
 --
--- TOC entry 245 (class 1259 OID 30034)
+-- TOC entry 246 (class 1259 OID 56921)
 -- Name: events; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -633,7 +633,7 @@ ALTER TABLE public.events OWNER TO postgres;
 
 --
 -- TOC entry 6394 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: TABLE events; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -642,7 +642,7 @@ COMMENT ON TABLE public.events IS 'Tabela para armazenar eventos do jogo';
 
 --
 -- TOC entry 6395 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.title; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -651,7 +651,7 @@ COMMENT ON COLUMN public.events.title IS 'Título do evento';
 
 --
 -- TOC entry 6396 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.description; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -660,7 +660,7 @@ COMMENT ON COLUMN public.events.description IS 'Descrição detalhada do evento'
 
 --
 -- TOC entry 6397 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.start_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -669,7 +669,7 @@ COMMENT ON COLUMN public.events.start_date IS 'Data e hora de início do evento'
 
 --
 -- TOC entry 6398 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -678,7 +678,7 @@ COMMENT ON COLUMN public.events.end_date IS 'Data e hora de término do evento';
 
 --
 -- TOC entry 6399 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.image_url; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -687,7 +687,7 @@ COMMENT ON COLUMN public.events.image_url IS 'URL da imagem do evento';
 
 --
 -- TOC entry 6400 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.created_by; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -696,7 +696,7 @@ COMMENT ON COLUMN public.events.created_by IS 'ID do administrador que criou o e
 
 --
 -- TOC entry 6401 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.created_at; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -705,7 +705,7 @@ COMMENT ON COLUMN public.events.created_at IS 'Data e hora de criação do regis
 
 --
 -- TOC entry 6402 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.updated_at; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -714,7 +714,7 @@ COMMENT ON COLUMN public.events.updated_at IS 'Data e hora da última atualizaç
 
 --
 -- TOC entry 6403 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.event_type; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -723,7 +723,7 @@ COMMENT ON COLUMN public.events.event_type IS 'Tipo do evento: tournament, updat
 
 --
 -- TOC entry 6404 (class 0 OID 0)
--- Dependencies: 245
+-- Dependencies: 246
 -- Name: COLUMN events.is_featured; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -731,7 +731,7 @@ COMMENT ON COLUMN public.events.is_featured IS 'Indica se o evento está em dest
 
 
 --
--- TOC entry 246 (class 1259 OID 30048)
+-- TOC entry 247 (class 1259 OID 56935)
 -- Name: events_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -747,7 +747,7 @@ ALTER SEQUENCE public.events_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6405 (class 0 OID 0)
--- Dependencies: 246
+-- Dependencies: 247
 -- Name: events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -755,7 +755,7 @@ ALTER SEQUENCE public.events_id_seq OWNED BY public.events.id;
 
 
 --
--- TOC entry 247 (class 1259 OID 30049)
+-- TOC entry 248 (class 1259 OID 56936)
 -- Name: launcher_access; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -770,7 +770,7 @@ CREATE TABLE public.launcher_access (
 ALTER TABLE public.launcher_access OWNER TO postgres;
 
 --
--- TOC entry 248 (class 1259 OID 30054)
+-- TOC entry 249 (class 1259 OID 56941)
 -- Name: launcher_access_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -786,7 +786,7 @@ ALTER SEQUENCE public.launcher_access_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6406 (class 0 OID 0)
--- Dependencies: 248
+-- Dependencies: 249
 -- Name: launcher_access_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -794,7 +794,7 @@ ALTER SEQUENCE public.launcher_access_id_seq OWNED BY public.launcher_access.id;
 
 
 --
--- TOC entry 249 (class 1259 OID 30055)
+-- TOC entry 250 (class 1259 OID 56942)
 -- Name: macro_suspects; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -813,7 +813,7 @@ CREATE TABLE public.macro_suspects (
 ALTER TABLE public.macro_suspects OWNER TO postgres;
 
 --
--- TOC entry 250 (class 1259 OID 30066)
+-- TOC entry 251 (class 1259 OID 56953)
 -- Name: macro_suspects_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -829,7 +829,7 @@ ALTER SEQUENCE public.macro_suspects_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6407 (class 0 OID 0)
--- Dependencies: 250
+-- Dependencies: 251
 -- Name: macro_suspects_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -837,7 +837,7 @@ ALTER SEQUENCE public.macro_suspects_id_seq OWNED BY public.macro_suspects.id;
 
 
 --
--- TOC entry 251 (class 1259 OID 30067)
+-- TOC entry 252 (class 1259 OID 56954)
 -- Name: news; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -855,7 +855,7 @@ CREATE TABLE public.news (
 ALTER TABLE public.news OWNER TO postgres;
 
 --
--- TOC entry 252 (class 1259 OID 30081)
+-- TOC entry 253 (class 1259 OID 56968)
 -- Name: news_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -871,7 +871,7 @@ ALTER SEQUENCE public.news_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6408 (class 0 OID 0)
--- Dependencies: 252
+-- Dependencies: 253
 -- Name: news_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -879,7 +879,7 @@ ALTER SEQUENCE public.news_id_seq OWNED BY public.news.id;
 
 
 --
--- TOC entry 253 (class 1259 OID 30082)
+-- TOC entry 254 (class 1259 OID 56969)
 -- Name: notifications; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -897,7 +897,7 @@ CREATE TABLE public.notifications (
 ALTER TABLE public.notifications OWNER TO postgres;
 
 --
--- TOC entry 254 (class 1259 OID 30093)
+-- TOC entry 255 (class 1259 OID 56980)
 -- Name: notifications_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -913,7 +913,7 @@ ALTER SEQUENCE public.notifications_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6409 (class 0 OID 0)
--- Dependencies: 254
+-- Dependencies: 255
 -- Name: notifications_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -921,7 +921,7 @@ ALTER SEQUENCE public.notifications_id_seq OWNED BY public.notifications.id;
 
 
 --
--- TOC entry 255 (class 1259 OID 30094)
+-- TOC entry 256 (class 1259 OID 56981)
 -- Name: player_battlepass; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -943,7 +943,7 @@ CREATE TABLE public.player_battlepass (
 ALTER TABLE public.player_battlepass OWNER TO postgres;
 
 --
--- TOC entry 256 (class 1259 OID 30109)
+-- TOC entry 257 (class 1259 OID 56996)
 -- Name: player_bonus; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -962,7 +962,7 @@ CREATE TABLE public.player_bonus (
 ALTER TABLE public.player_bonus OWNER TO postgres;
 
 --
--- TOC entry 257 (class 1259 OID 30128)
+-- TOC entry 258 (class 1259 OID 57015)
 -- Name: player_characters_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -977,7 +977,7 @@ CREATE SEQUENCE public.player_characters_seq
 ALTER SEQUENCE public.player_characters_seq OWNER TO postgres;
 
 --
--- TOC entry 258 (class 1259 OID 30129)
+-- TOC entry 259 (class 1259 OID 57016)
 -- Name: player_characters; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -995,7 +995,7 @@ CREATE TABLE public.player_characters (
 ALTER TABLE public.player_characters OWNER TO postgres;
 
 --
--- TOC entry 259 (class 1259 OID 30146)
+-- TOC entry 260 (class 1259 OID 57033)
 -- Name: player_competitive; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1009,7 +1009,7 @@ CREATE TABLE public.player_competitive (
 ALTER TABLE public.player_competitive OWNER TO postgres;
 
 --
--- TOC entry 260 (class 1259 OID 30155)
+-- TOC entry 261 (class 1259 OID 57042)
 -- Name: player_configs; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1041,7 +1041,7 @@ CREATE TABLE public.player_configs (
 ALTER TABLE public.player_configs OWNER TO postgres;
 
 --
--- TOC entry 261 (class 1259 OID 30202)
+-- TOC entry 262 (class 1259 OID 57089)
 -- Name: player_equipments; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1079,7 +1079,7 @@ CREATE TABLE public.player_equipments (
 ALTER TABLE public.player_equipments OWNER TO postgres;
 
 --
--- TOC entry 262 (class 1259 OID 30259)
+-- TOC entry 263 (class 1259 OID 57146)
 -- Name: player_events; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1105,7 +1105,7 @@ CREATE TABLE public.player_events (
 ALTER TABLE public.player_events OWNER TO postgres;
 
 --
--- TOC entry 263 (class 1259 OID 30294)
+-- TOC entry 264 (class 1259 OID 57181)
 -- Name: player_friends_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1120,7 +1120,7 @@ CREATE SEQUENCE public.player_friends_seq
 ALTER SEQUENCE public.player_friends_seq OWNER TO postgres;
 
 --
--- TOC entry 264 (class 1259 OID 30295)
+-- TOC entry 265 (class 1259 OID 57182)
 -- Name: player_friends; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1136,7 +1136,7 @@ CREATE TABLE public.player_friends (
 ALTER TABLE public.player_friends OWNER TO postgres;
 
 --
--- TOC entry 265 (class 1259 OID 30308)
+-- TOC entry 266 (class 1259 OID 57195)
 -- Name: player_items_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1151,7 +1151,7 @@ CREATE SEQUENCE public.player_items_seq
 ALTER SEQUENCE public.player_items_seq OWNER TO postgres;
 
 --
--- TOC entry 266 (class 1259 OID 30309)
+-- TOC entry 267 (class 1259 OID 57196)
 -- Name: player_items; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1168,7 +1168,7 @@ CREATE TABLE public.player_items (
 ALTER TABLE public.player_items OWNER TO postgres;
 
 --
--- TOC entry 267 (class 1259 OID 30324)
+-- TOC entry 268 (class 1259 OID 57211)
 -- Name: player_messages_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1183,7 +1183,7 @@ CREATE SEQUENCE public.player_messages_seq
 ALTER SEQUENCE public.player_messages_seq OWNER TO postgres;
 
 --
--- TOC entry 268 (class 1259 OID 30325)
+-- TOC entry 269 (class 1259 OID 57212)
 -- Name: player_messages; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1204,7 +1204,7 @@ CREATE TABLE public.player_messages (
 ALTER TABLE public.player_messages OWNER TO postgres;
 
 --
--- TOC entry 269 (class 1259 OID 30350)
+-- TOC entry 270 (class 1259 OID 57237)
 -- Name: player_mission_slots; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1222,7 +1222,7 @@ CREATE TABLE public.player_mission_slots (
 ALTER TABLE public.player_mission_slots OWNER TO postgres;
 
 --
--- TOC entry 270 (class 1259 OID 30365)
+-- TOC entry 271 (class 1259 OID 57252)
 -- Name: player_missions; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1243,7 +1243,7 @@ CREATE TABLE public.player_missions (
 ALTER TABLE public.player_missions OWNER TO postgres;
 
 --
--- TOC entry 271 (class 1259 OID 30390)
+-- TOC entry 272 (class 1259 OID 57277)
 -- Name: player_quickstarts; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1267,7 +1267,7 @@ CREATE TABLE public.player_quickstarts (
 ALTER TABLE public.player_quickstarts OWNER TO postgres;
 
 --
--- TOC entry 272 (class 1259 OID 30419)
+-- TOC entry 273 (class 1259 OID 57306)
 -- Name: player_reports; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1281,7 +1281,7 @@ CREATE TABLE public.player_reports (
 ALTER TABLE public.player_reports OWNER TO postgres;
 
 --
--- TOC entry 273 (class 1259 OID 30428)
+-- TOC entry 274 (class 1259 OID 57315)
 -- Name: player_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1295,7 +1295,7 @@ CREATE TABLE public.player_rewards (
 ALTER TABLE public.player_rewards OWNER TO postgres;
 
 --
--- TOC entry 274 (class 1259 OID 30434)
+-- TOC entry 275 (class 1259 OID 57321)
 -- Name: player_stat_acemodes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1316,7 +1316,7 @@ CREATE TABLE public.player_stat_acemodes (
 ALTER TABLE public.player_stat_acemodes OWNER TO postgres;
 
 --
--- TOC entry 275 (class 1259 OID 30457)
+-- TOC entry 276 (class 1259 OID 57344)
 -- Name: player_stat_basics; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1340,7 +1340,7 @@ CREATE TABLE public.player_stat_basics (
 ALTER TABLE public.player_stat_basics OWNER TO postgres;
 
 --
--- TOC entry 276 (class 1259 OID 30486)
+-- TOC entry 277 (class 1259 OID 57373)
 -- Name: player_stat_battlecups; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1362,7 +1362,7 @@ CREATE TABLE public.player_stat_battlecups (
 ALTER TABLE public.player_stat_battlecups OWNER TO postgres;
 
 --
--- TOC entry 277 (class 1259 OID 30511)
+-- TOC entry 278 (class 1259 OID 57398)
 -- Name: player_stat_battleroyales; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1384,7 +1384,7 @@ CREATE TABLE public.player_stat_battleroyales (
 ALTER TABLE public.player_stat_battleroyales OWNER TO postgres;
 
 --
--- TOC entry 278 (class 1259 OID 30536)
+-- TOC entry 279 (class 1259 OID 57423)
 -- Name: player_stat_clans; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1399,7 +1399,7 @@ CREATE TABLE public.player_stat_clans (
 ALTER TABLE public.player_stat_clans OWNER TO postgres;
 
 --
--- TOC entry 279 (class 1259 OID 30547)
+-- TOC entry 280 (class 1259 OID 57434)
 -- Name: player_stat_dailies; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1421,7 +1421,7 @@ CREATE TABLE public.player_stat_dailies (
 ALTER TABLE public.player_stat_dailies OWNER TO postgres;
 
 --
--- TOC entry 280 (class 1259 OID 30572)
+-- TOC entry 281 (class 1259 OID 57459)
 -- Name: player_stat_mercenaries; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1441,7 +1441,7 @@ CREATE TABLE public.player_stat_mercenaries (
 ALTER TABLE public.player_stat_mercenaries OWNER TO postgres;
 
 --
--- TOC entry 281 (class 1259 OID 30592)
+-- TOC entry 282 (class 1259 OID 57479)
 -- Name: player_stat_seasons; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1465,7 +1465,7 @@ CREATE TABLE public.player_stat_seasons (
 ALTER TABLE public.player_stat_seasons OWNER TO postgres;
 
 --
--- TOC entry 282 (class 1259 OID 30621)
+-- TOC entry 283 (class 1259 OID 57508)
 -- Name: player_stat_weapons; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1489,7 +1489,7 @@ CREATE TABLE public.player_stat_weapons (
 ALTER TABLE public.player_stat_weapons OWNER TO postgres;
 
 --
--- TOC entry 283 (class 1259 OID 30650)
+-- TOC entry 284 (class 1259 OID 57537)
 -- Name: player_titles; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1506,7 +1506,7 @@ CREATE TABLE public.player_titles (
 ALTER TABLE public.player_titles OWNER TO postgres;
 
 --
--- TOC entry 284 (class 1259 OID 30665)
+-- TOC entry 285 (class 1259 OID 57552)
 -- Name: player_vip; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1521,7 +1521,7 @@ CREATE TABLE public.player_vip (
 ALTER TABLE public.player_vip OWNER TO postgres;
 
 --
--- TOC entry 285 (class 1259 OID 30676)
+-- TOC entry 286 (class 1259 OID 57563)
 -- Name: rewards_reward_id_seq1; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1536,7 +1536,7 @@ CREATE SEQUENCE public.rewards_reward_id_seq1
 ALTER SEQUENCE public.rewards_reward_id_seq1 OWNER TO postgres;
 
 --
--- TOC entry 286 (class 1259 OID 30677)
+-- TOC entry 287 (class 1259 OID 57564)
 -- Name: rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1557,7 +1557,7 @@ CREATE TABLE public.rewards (
 ALTER TABLE public.rewards OWNER TO postgres;
 
 --
--- TOC entry 287 (class 1259 OID 30689)
+-- TOC entry 288 (class 1259 OID 57576)
 -- Name: system_access_levels; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1572,7 +1572,7 @@ CREATE TABLE public.system_access_levels (
 ALTER TABLE public.system_access_levels OWNER TO postgres;
 
 --
--- TOC entry 288 (class 1259 OID 30698)
+-- TOC entry 289 (class 1259 OID 57585)
 -- Name: system_access_rights; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1585,7 +1585,7 @@ CREATE TABLE public.system_access_rights (
 ALTER TABLE public.system_access_rights OWNER TO postgres;
 
 --
--- TOC entry 289 (class 1259 OID 30703)
+-- TOC entry 290 (class 1259 OID 57590)
 -- Name: system_battle_box_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1600,7 +1600,7 @@ CREATE TABLE public.system_battle_box_rewards (
 ALTER TABLE public.system_battle_box_rewards OWNER TO postgres;
 
 --
--- TOC entry 290 (class 1259 OID 30710)
+-- TOC entry 291 (class 1259 OID 57597)
 -- Name: system_battle_boxes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1613,7 +1613,7 @@ CREATE TABLE public.system_battle_boxes (
 ALTER TABLE public.system_battle_boxes OWNER TO postgres;
 
 --
--- TOC entry 291 (class 1259 OID 30716)
+-- TOC entry 292 (class 1259 OID 57603)
 -- Name: system_battle_reward_goods; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1627,7 +1627,7 @@ CREATE TABLE public.system_battle_reward_goods (
 ALTER TABLE public.system_battle_reward_goods OWNER TO postgres;
 
 --
--- TOC entry 292 (class 1259 OID 30724)
+-- TOC entry 293 (class 1259 OID 57611)
 -- Name: system_battle_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1641,7 +1641,7 @@ CREATE TABLE public.system_battle_rewards (
 ALTER TABLE public.system_battle_rewards OWNER TO postgres;
 
 --
--- TOC entry 293 (class 1259 OID 30734)
+-- TOC entry 294 (class 1259 OID 57621)
 -- Name: system_battlepass_cards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1658,7 +1658,7 @@ CREATE TABLE public.system_battlepass_cards (
 ALTER TABLE public.system_battlepass_cards OWNER TO postgres;
 
 --
--- TOC entry 294 (class 1259 OID 30747)
+-- TOC entry 295 (class 1259 OID 57634)
 -- Name: system_battlepass_seasons; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1679,7 +1679,7 @@ CREATE TABLE public.system_battlepass_seasons (
 ALTER TABLE public.system_battlepass_seasons OWNER TO postgres;
 
 --
--- TOC entry 295 (class 1259 OID 30769)
+-- TOC entry 296 (class 1259 OID 57656)
 -- Name: system_channels; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1698,7 +1698,7 @@ CREATE TABLE public.system_channels (
 ALTER TABLE public.system_channels OWNER TO postgres;
 
 --
--- TOC entry 296 (class 1259 OID 30786)
+-- TOC entry 297 (class 1259 OID 57673)
 -- Name: system_clan_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1713,7 +1713,7 @@ CREATE SEQUENCE public.system_clan_seq
 ALTER SEQUENCE public.system_clan_seq OWNER TO postgres;
 
 --
--- TOC entry 297 (class 1259 OID 30787)
+-- TOC entry 298 (class 1259 OID 57674)
 -- Name: system_clan; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1750,7 +1750,7 @@ CREATE TABLE public.system_clan (
 ALTER TABLE public.system_clan OWNER TO postgres;
 
 --
--- TOC entry 298 (class 1259 OID 30844)
+-- TOC entry 299 (class 1259 OID 57731)
 -- Name: system_clan_invites_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1765,7 +1765,7 @@ CREATE SEQUENCE public.system_clan_invites_seq
 ALTER SEQUENCE public.system_clan_invites_seq OWNER TO postgres;
 
 --
--- TOC entry 299 (class 1259 OID 30845)
+-- TOC entry 300 (class 1259 OID 57732)
 -- Name: system_clan_invites; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1781,7 +1781,7 @@ CREATE TABLE public.system_clan_invites (
 ALTER TABLE public.system_clan_invites OWNER TO postgres;
 
 --
--- TOC entry 300 (class 1259 OID 30858)
+-- TOC entry 301 (class 1259 OID 57745)
 -- Name: system_clan_ranks; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1796,7 +1796,7 @@ CREATE TABLE public.system_clan_ranks (
 ALTER TABLE public.system_clan_ranks OWNER TO postgres;
 
 --
--- TOC entry 301 (class 1259 OID 30870)
+-- TOC entry 302 (class 1259 OID 57757)
 -- Name: system_competitive_ranks; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1811,7 +1811,7 @@ CREATE TABLE public.system_competitive_ranks (
 ALTER TABLE public.system_competitive_ranks OWNER TO postgres;
 
 --
--- TOC entry 302 (class 1259 OID 30882)
+-- TOC entry 303 (class 1259 OID 57769)
 -- Name: system_coupon_effects; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1824,7 +1824,7 @@ CREATE TABLE public.system_coupon_effects (
 ALTER TABLE public.system_coupon_effects OWNER TO postgres;
 
 --
--- TOC entry 303 (class 1259 OID 30889)
+-- TOC entry 304 (class 1259 OID 57776)
 -- Name: system_direct_libraries; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1838,7 +1838,7 @@ CREATE TABLE public.system_direct_libraries (
 ALTER TABLE public.system_direct_libraries OWNER TO postgres;
 
 --
--- TOC entry 304 (class 1259 OID 30896)
+-- TOC entry 305 (class 1259 OID 57783)
 -- Name: system_event_boost; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1863,7 +1863,7 @@ CREATE TABLE public.system_event_boost (
 ALTER TABLE public.system_event_boost OWNER TO postgres;
 
 --
--- TOC entry 305 (class 1259 OID 30928)
+-- TOC entry 306 (class 1259 OID 57815)
 -- Name: system_event_login; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1883,7 +1883,7 @@ CREATE TABLE public.system_event_login (
 ALTER TABLE public.system_event_login OWNER TO postgres;
 
 --
--- TOC entry 306 (class 1259 OID 30950)
+-- TOC entry 307 (class 1259 OID 57837)
 -- Name: system_event_login_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1897,7 +1897,7 @@ CREATE TABLE public.system_event_login_rewards (
 ALTER TABLE public.system_event_login_rewards OWNER TO postgres;
 
 --
--- TOC entry 307 (class 1259 OID 30956)
+-- TOC entry 308 (class 1259 OID 57843)
 -- Name: system_event_quest; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1911,7 +1911,7 @@ CREATE TABLE public.system_event_quest (
 ALTER TABLE public.system_event_quest OWNER TO postgres;
 
 --
--- TOC entry 308 (class 1259 OID 30964)
+-- TOC entry 309 (class 1259 OID 57851)
 -- Name: system_event_rankup; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1931,7 +1931,7 @@ CREATE TABLE public.system_event_rankup (
 ALTER TABLE public.system_event_rankup OWNER TO postgres;
 
 --
--- TOC entry 309 (class 1259 OID 30986)
+-- TOC entry 310 (class 1259 OID 57873)
 -- Name: system_event_rankup_bonuses; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1947,7 +1947,7 @@ CREATE TABLE public.system_event_rankup_bonuses (
 ALTER TABLE public.system_event_rankup_bonuses OWNER TO postgres;
 
 --
--- TOC entry 310 (class 1259 OID 30997)
+-- TOC entry 311 (class 1259 OID 57884)
 -- Name: system_event_visit; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1963,7 +1963,7 @@ CREATE TABLE public.system_event_visit (
 ALTER TABLE public.system_event_visit OWNER TO postgres;
 
 --
--- TOC entry 311 (class 1259 OID 31011)
+-- TOC entry 312 (class 1259 OID 57898)
 -- Name: system_event_visit_boxes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1979,7 +1979,7 @@ CREATE TABLE public.system_event_visit_boxes (
 ALTER TABLE public.system_event_visit_boxes OWNER TO postgres;
 
 --
--- TOC entry 312 (class 1259 OID 31022)
+-- TOC entry 313 (class 1259 OID 57909)
 -- Name: system_event_xmas; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -1994,7 +1994,7 @@ CREATE TABLE public.system_event_xmas (
 ALTER TABLE public.system_event_xmas OWNER TO postgres;
 
 --
--- TOC entry 313 (class 1259 OID 31032)
+-- TOC entry 314 (class 1259 OID 57919)
 -- Name: system_events_visit_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2009,7 +2009,7 @@ CREATE SEQUENCE public.system_events_visit_seq
 ALTER SEQUENCE public.system_events_visit_seq OWNER TO postgres;
 
 --
--- TOC entry 314 (class 1259 OID 31033)
+-- TOC entry 315 (class 1259 OID 57920)
 -- Name: system_game_rule_bans; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2023,7 +2023,7 @@ CREATE TABLE public.system_game_rule_bans (
 ALTER TABLE public.system_game_rule_bans OWNER TO postgres;
 
 --
--- TOC entry 315 (class 1259 OID 31041)
+-- TOC entry 316 (class 1259 OID 57928)
 -- Name: system_game_rules; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2036,7 +2036,7 @@ CREATE TABLE public.system_game_rules (
 ALTER TABLE public.system_game_rules OWNER TO postgres;
 
 --
--- TOC entry 316 (class 1259 OID 31048)
+-- TOC entry 317 (class 1259 OID 57935)
 -- Name: system_internet_cafe_bonuses; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2052,7 +2052,7 @@ CREATE TABLE public.system_internet_cafe_bonuses (
 ALTER TABLE public.system_internet_cafe_bonuses OWNER TO postgres;
 
 --
--- TOC entry 317 (class 1259 OID 31060)
+-- TOC entry 318 (class 1259 OID 57947)
 -- Name: system_item_statistics; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2072,7 +2072,7 @@ CREATE TABLE public.system_item_statistics (
 ALTER TABLE public.system_item_statistics OWNER TO postgres;
 
 --
--- TOC entry 318 (class 1259 OID 31079)
+-- TOC entry 319 (class 1259 OID 57966)
 -- Name: system_map_matches; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2090,7 +2090,7 @@ CREATE TABLE public.system_map_matches (
 ALTER TABLE public.system_map_matches OWNER TO postgres;
 
 --
--- TOC entry 319 (class 1259 OID 31093)
+-- TOC entry 320 (class 1259 OID 57980)
 -- Name: system_map_rules; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2107,7 +2107,7 @@ CREATE TABLE public.system_map_rules (
 ALTER TABLE public.system_map_rules OWNER TO postgres;
 
 --
--- TOC entry 320 (class 1259 OID 31106)
+-- TOC entry 321 (class 1259 OID 57993)
 -- Name: system_mission_awards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2122,7 +2122,7 @@ CREATE TABLE public.system_mission_awards (
 ALTER TABLE public.system_mission_awards OWNER TO postgres;
 
 --
--- TOC entry 321 (class 1259 OID 31116)
+-- TOC entry 322 (class 1259 OID 58003)
 -- Name: system_mission_stores; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2136,7 +2136,7 @@ CREATE TABLE public.system_mission_stores (
 ALTER TABLE public.system_mission_stores OWNER TO postgres;
 
 --
--- TOC entry 322 (class 1259 OID 31124)
+-- TOC entry 323 (class 1259 OID 58011)
 -- Name: system_mission_stream_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2162,7 +2162,7 @@ CREATE TABLE public.system_mission_stream_rewards (
 ALTER TABLE public.system_mission_stream_rewards OWNER TO postgres;
 
 --
--- TOC entry 323 (class 1259 OID 31155)
+-- TOC entry 324 (class 1259 OID 58042)
 -- Name: system_mission_stream_tasks; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2185,7 +2185,7 @@ CREATE TABLE public.system_mission_stream_tasks (
 ALTER TABLE public.system_mission_stream_tasks OWNER TO postgres;
 
 --
--- TOC entry 324 (class 1259 OID 31179)
+-- TOC entry 325 (class 1259 OID 58066)
 -- Name: system_mission_streams; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2200,7 +2200,7 @@ CREATE TABLE public.system_mission_streams (
 ALTER TABLE public.system_mission_streams OWNER TO postgres;
 
 --
--- TOC entry 325 (class 1259 OID 31188)
+-- TOC entry 326 (class 1259 OID 58075)
 -- Name: system_pc_cafe_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2215,7 +2215,7 @@ CREATE TABLE public.system_pc_cafe_rewards (
 ALTER TABLE public.system_pc_cafe_rewards OWNER TO postgres;
 
 --
--- TOC entry 326 (class 1259 OID 31196)
+-- TOC entry 327 (class 1259 OID 58083)
 -- Name: system_pc_cafes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2229,7 +2229,7 @@ CREATE TABLE public.system_pc_cafes (
 ALTER TABLE public.system_pc_cafes OWNER TO postgres;
 
 --
--- TOC entry 327 (class 1259 OID 31204)
+-- TOC entry 328 (class 1259 OID 58091)
 -- Name: system_permissions; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2243,7 +2243,7 @@ CREATE TABLE public.system_permissions (
 ALTER TABLE public.system_permissions OWNER TO postgres;
 
 --
--- TOC entry 328 (class 1259 OID 31211)
+-- TOC entry 329 (class 1259 OID 58098)
 -- Name: system_player_rank_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2257,7 +2257,7 @@ CREATE TABLE public.system_player_rank_rewards (
 ALTER TABLE public.system_player_rank_rewards OWNER TO postgres;
 
 --
--- TOC entry 329 (class 1259 OID 31217)
+-- TOC entry 330 (class 1259 OID 58104)
 -- Name: system_player_ranks; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2273,7 +2273,7 @@ CREATE TABLE public.system_player_ranks (
 ALTER TABLE public.system_player_ranks OWNER TO postgres;
 
 --
--- TOC entry 330 (class 1259 OID 31231)
+-- TOC entry 331 (class 1259 OID 58118)
 -- Name: system_random_box_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2290,7 +2290,7 @@ CREATE TABLE public.system_random_box_rewards (
 ALTER TABLE public.system_random_box_rewards OWNER TO postgres;
 
 --
--- TOC entry 331 (class 1259 OID 31241)
+-- TOC entry 332 (class 1259 OID 58128)
 -- Name: system_random_boxes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2304,7 +2304,7 @@ CREATE TABLE public.system_random_boxes (
 ALTER TABLE public.system_random_boxes OWNER TO postgres;
 
 --
--- TOC entry 332 (class 1259 OID 31249)
+-- TOC entry 333 (class 1259 OID 58136)
 -- Name: system_redeem_code_rewards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2319,7 +2319,7 @@ CREATE TABLE public.system_redeem_code_rewards (
 ALTER TABLE public.system_redeem_code_rewards OWNER TO postgres;
 
 --
--- TOC entry 333 (class 1259 OID 31258)
+-- TOC entry 334 (class 1259 OID 58145)
 -- Name: system_redeem_codes; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2337,7 +2337,7 @@ CREATE TABLE public.system_redeem_codes (
 ALTER TABLE public.system_redeem_codes OWNER TO postgres;
 
 --
--- TOC entry 334 (class 1259 OID 31275)
+-- TOC entry 335 (class 1259 OID 58162)
 -- Name: system_rules_room; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2357,7 +2357,7 @@ CREATE TABLE public.system_rules_room (
 ALTER TABLE public.system_rules_room OWNER TO postgres;
 
 --
--- TOC entry 335 (class 1259 OID 31294)
+-- TOC entry 336 (class 1259 OID 58181)
 -- Name: system_servers; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2379,7 +2379,7 @@ CREATE TABLE public.system_servers (
 ALTER TABLE public.system_servers OWNER TO postgres;
 
 --
--- TOC entry 336 (class 1259 OID 31312)
+-- TOC entry 337 (class 1259 OID 58205)
 -- Name: system_shop; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2405,7 +2405,7 @@ CREATE TABLE public.system_shop (
 ALTER TABLE public.system_shop OWNER TO postgres;
 
 --
--- TOC entry 337 (class 1259 OID 31347)
+-- TOC entry 338 (class 1259 OID 58240)
 -- Name: system_shop_effects; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2424,7 +2424,7 @@ CREATE TABLE public.system_shop_effects (
 ALTER TABLE public.system_shop_effects OWNER TO postgres;
 
 --
--- TOC entry 338 (class 1259 OID 31368)
+-- TOC entry 339 (class 1259 OID 58261)
 -- Name: system_shop_limited; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2441,7 +2441,7 @@ CREATE TABLE public.system_shop_limited (
 ALTER TABLE public.system_shop_limited OWNER TO postgres;
 
 --
--- TOC entry 339 (class 1259 OID 31381)
+-- TOC entry 340 (class 1259 OID 58274)
 -- Name: system_shop_limited_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2458,7 +2458,7 @@ ALTER SEQUENCE public.system_shop_limited_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 6410 (class 0 OID 0)
--- Dependencies: 339
+-- Dependencies: 340
 -- Name: system_shop_limited_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -2466,7 +2466,7 @@ ALTER SEQUENCE public.system_shop_limited_id_seq OWNED BY public.system_shop_lim
 
 
 --
--- TOC entry 340 (class 1259 OID 31382)
+-- TOC entry 341 (class 1259 OID 58275)
 -- Name: system_shop_repair; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2482,7 +2482,7 @@ CREATE TABLE public.system_shop_repair (
 ALTER TABLE public.system_shop_repair OWNER TO postgres;
 
 --
--- TOC entry 341 (class 1259 OID 31395)
+-- TOC entry 342 (class 1259 OID 58288)
 -- Name: system_shop_sets; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2496,7 +2496,7 @@ CREATE TABLE public.system_shop_sets (
 ALTER TABLE public.system_shop_sets OWNER TO postgres;
 
 --
--- TOC entry 342 (class 1259 OID 31404)
+-- TOC entry 343 (class 1259 OID 58297)
 -- Name: system_sync_endpoints; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2510,7 +2510,7 @@ CREATE TABLE public.system_sync_endpoints (
 ALTER TABLE public.system_sync_endpoints OWNER TO postgres;
 
 --
--- TOC entry 343 (class 1259 OID 31412)
+-- TOC entry 344 (class 1259 OID 58305)
 -- Name: system_template_items; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2526,7 +2526,7 @@ CREATE TABLE public.system_template_items (
 ALTER TABLE public.system_template_items OWNER TO postgres;
 
 --
--- TOC entry 344 (class 1259 OID 31422)
+-- TOC entry 345 (class 1259 OID 58315)
 -- Name: system_title_awards; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2543,7 +2543,7 @@ CREATE TABLE public.system_title_awards (
 ALTER TABLE public.system_title_awards OWNER TO postgres;
 
 --
--- TOC entry 345 (class 1259 OID 31434)
+-- TOC entry 346 (class 1259 OID 58327)
 -- Name: system_titles; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2564,7 +2564,7 @@ CREATE TABLE public.system_titles (
 ALTER TABLE public.system_titles OWNER TO postgres;
 
 --
--- TOC entry 346 (class 1259 OID 31456)
+-- TOC entry 347 (class 1259 OID 58349)
 -- Name: web_adminpanel_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2579,7 +2579,7 @@ CREATE SEQUENCE public.web_adminpanel_id_seq
 ALTER SEQUENCE public.web_adminpanel_id_seq OWNER TO postgres;
 
 --
--- TOC entry 347 (class 1259 OID 31457)
+-- TOC entry 348 (class 1259 OID 58350)
 -- Name: web_adminpanel_log; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2595,7 +2595,7 @@ CREATE TABLE public.web_adminpanel_log (
 ALTER TABLE public.web_adminpanel_log OWNER TO postgres;
 
 --
--- TOC entry 348 (class 1259 OID 31464)
+-- TOC entry 349 (class 1259 OID 58357)
 -- Name: web_config; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2616,7 +2616,7 @@ CREATE TABLE public.web_config (
 ALTER TABLE public.web_config OWNER TO postgres;
 
 --
--- TOC entry 349 (class 1259 OID 31469)
+-- TOC entry 350 (class 1259 OID 58362)
 -- Name: web_history_topup; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2630,7 +2630,7 @@ CREATE TABLE public.web_history_topup (
 ALTER TABLE public.web_history_topup OWNER TO postgres;
 
 --
--- TOC entry 350 (class 1259 OID 31474)
+-- TOC entry 351 (class 1259 OID 58367)
 -- Name: web_log_registros; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2643,7 +2643,7 @@ CREATE TABLE public.web_log_registros (
 ALTER TABLE public.web_log_registros OWNER TO postgres;
 
 --
--- TOC entry 351 (class 1259 OID 31479)
+-- TOC entry 352 (class 1259 OID 58372)
 -- Name: web_news_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2658,7 +2658,7 @@ CREATE SEQUENCE public.web_news_id_seq
 ALTER SEQUENCE public.web_news_id_seq OWNER TO postgres;
 
 --
--- TOC entry 352 (class 1259 OID 31480)
+-- TOC entry 353 (class 1259 OID 58373)
 -- Name: web_news; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2681,7 +2681,7 @@ CREATE TABLE public.web_news (
 ALTER TABLE public.web_news OWNER TO postgres;
 
 --
--- TOC entry 353 (class 1259 OID 31487)
+-- TOC entry 354 (class 1259 OID 58380)
 -- Name: web_post_log_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2696,7 +2696,7 @@ CREATE SEQUENCE public.web_post_log_seq
 ALTER SEQUENCE public.web_post_log_seq OWNER TO postgres;
 
 --
--- TOC entry 354 (class 1259 OID 31488)
+-- TOC entry 355 (class 1259 OID 58381)
 -- Name: web_promotion_log; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2708,7 +2708,7 @@ CREATE TABLE public.web_promotion_log (
 ALTER TABLE public.web_promotion_log OWNER TO postgres;
 
 --
--- TOC entry 355 (class 1259 OID 31492)
+-- TOC entry 356 (class 1259 OID 58385)
 -- Name: web_quickslide_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2723,7 +2723,7 @@ CREATE SEQUENCE public.web_quickslide_id_seq
 ALTER SEQUENCE public.web_quickslide_id_seq OWNER TO postgres;
 
 --
--- TOC entry 356 (class 1259 OID 31493)
+-- TOC entry 357 (class 1259 OID 58386)
 -- Name: web_quickslide; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2739,7 +2739,7 @@ CREATE TABLE public.web_quickslide (
 ALTER TABLE public.web_quickslide OWNER TO postgres;
 
 --
--- TOC entry 357 (class 1259 OID 31500)
+-- TOC entry 358 (class 1259 OID 58393)
 -- Name: web_rankinfo_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2754,7 +2754,7 @@ CREATE SEQUENCE public.web_rankinfo_id_seq
 ALTER SEQUENCE public.web_rankinfo_id_seq OWNER TO postgres;
 
 --
--- TOC entry 358 (class 1259 OID 31501)
+-- TOC entry 359 (class 1259 OID 58394)
 -- Name: web_rankinfo; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2769,7 +2769,7 @@ CREATE TABLE public.web_rankinfo (
 ALTER TABLE public.web_rankinfo OWNER TO postgres;
 
 --
--- TOC entry 359 (class 1259 OID 31510)
+-- TOC entry 360 (class 1259 OID 58403)
 -- Name: web_rcon_config; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2783,7 +2783,7 @@ CREATE TABLE public.web_rcon_config (
 ALTER TABLE public.web_rcon_config OWNER TO postgres;
 
 --
--- TOC entry 360 (class 1259 OID 31515)
+-- TOC entry 361 (class 1259 OID 58408)
 -- Name: web_rcon_logger; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2797,7 +2797,7 @@ CREATE TABLE public.web_rcon_logger (
 ALTER TABLE public.web_rcon_logger OWNER TO postgres;
 
 --
--- TOC entry 361 (class 1259 OID 31521)
+-- TOC entry 362 (class 1259 OID 58414)
 -- Name: web_rcon_respone; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2811,7 +2811,7 @@ CREATE TABLE public.web_rcon_respone (
 ALTER TABLE public.web_rcon_respone OWNER TO postgres;
 
 --
--- TOC entry 362 (class 1259 OID 31527)
+-- TOC entry 363 (class 1259 OID 58420)
 -- Name: web_rcon_token; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2823,7 +2823,7 @@ CREATE TABLE public.web_rcon_token (
 ALTER TABLE public.web_rcon_token OWNER TO postgres;
 
 --
--- TOC entry 363 (class 1259 OID 31530)
+-- TOC entry 364 (class 1259 OID 58423)
 -- Name: web_recharge_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2838,7 +2838,7 @@ CREATE SEQUENCE public.web_recharge_id_seq
 ALTER SEQUENCE public.web_recharge_id_seq OWNER TO postgres;
 
 --
--- TOC entry 364 (class 1259 OID 31531)
+-- TOC entry 365 (class 1259 OID 58424)
 -- Name: web_recharge; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2863,7 +2863,7 @@ CREATE TABLE public.web_recharge (
 ALTER TABLE public.web_recharge OWNER TO postgres;
 
 --
--- TOC entry 365 (class 1259 OID 31541)
+-- TOC entry 366 (class 1259 OID 58434)
 -- Name: web_report_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -2878,7 +2878,7 @@ CREATE SEQUENCE public.web_report_id_seq
 ALTER SEQUENCE public.web_report_id_seq OWNER TO postgres;
 
 --
--- TOC entry 366 (class 1259 OID 31542)
+-- TOC entry 367 (class 1259 OID 58435)
 -- Name: web_report; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2896,7 +2896,7 @@ CREATE TABLE public.web_report (
 ALTER TABLE public.web_report OWNER TO postgres;
 
 --
--- TOC entry 367 (class 1259 OID 31555)
+-- TOC entry 368 (class 1259 OID 58448)
 -- Name: web_session; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -2911,7 +2911,7 @@ CREATE TABLE public.web_session (
 ALTER TABLE public.web_session OWNER TO postgres;
 
 --
--- TOC entry 5290 (class 2604 OID 31560)
+-- TOC entry 5292 (class 2604 OID 58453)
 -- Name: anticheat_detections id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2919,7 +2919,7 @@ ALTER TABLE ONLY public.anticheat_detections ALTER COLUMN id SET DEFAULT nextval
 
 
 --
--- TOC entry 5292 (class 2604 OID 31561)
+-- TOC entry 5294 (class 2604 OID 58454)
 -- Name: anticheat_dlls id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2927,7 +2927,7 @@ ALTER TABLE ONLY public.anticheat_dlls ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 5294 (class 2604 OID 31562)
+-- TOC entry 5296 (class 2604 OID 58455)
 -- Name: anticheat_processes id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2935,7 +2935,7 @@ ALTER TABLE ONLY public.anticheat_processes ALTER COLUMN id SET DEFAULT nextval(
 
 
 --
--- TOC entry 5296 (class 2604 OID 31563)
+-- TOC entry 5298 (class 2604 OID 58456)
 -- Name: auth_tokens token_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2943,7 +2943,7 @@ ALTER TABLE ONLY public.auth_tokens ALTER COLUMN token_id SET DEFAULT nextval('p
 
 
 --
--- TOC entry 5298 (class 2604 OID 31564)
+-- TOC entry 5300 (class 2604 OID 58457)
 -- Name: banned_hwid id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2951,7 +2951,7 @@ ALTER TABLE ONLY public.banned_hwid ALTER COLUMN id SET DEFAULT nextval('public.
 
 
 --
--- TOC entry 5316 (class 2604 OID 31565)
+-- TOC entry 5318 (class 2604 OID 58458)
 -- Name: base_ban_hwid id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2959,7 +2959,7 @@ ALTER TABLE ONLY public.base_ban_hwid ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
--- TOC entry 5336 (class 2604 OID 31566)
+-- TOC entry 5338 (class 2604 OID 58459)
 -- Name: bug_reports id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2967,7 +2967,7 @@ ALTER TABLE ONLY public.bug_reports ALTER COLUMN id SET DEFAULT nextval('public.
 
 
 --
--- TOC entry 5338 (class 2604 OID 31567)
+-- TOC entry 5340 (class 2604 OID 58460)
 -- Name: events id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2975,7 +2975,7 @@ ALTER TABLE ONLY public.events ALTER COLUMN id SET DEFAULT nextval('public.event
 
 
 --
--- TOC entry 5343 (class 2604 OID 31568)
+-- TOC entry 5345 (class 2604 OID 58461)
 -- Name: launcher_access id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2983,7 +2983,7 @@ ALTER TABLE ONLY public.launcher_access ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
--- TOC entry 5345 (class 2604 OID 31569)
+-- TOC entry 5347 (class 2604 OID 58462)
 -- Name: macro_suspects id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2991,7 +2991,7 @@ ALTER TABLE ONLY public.macro_suspects ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 5347 (class 2604 OID 31570)
+-- TOC entry 5349 (class 2604 OID 58463)
 -- Name: news id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -2999,7 +2999,7 @@ ALTER TABLE ONLY public.news ALTER COLUMN id SET DEFAULT nextval('public.news_id
 
 
 --
--- TOC entry 5351 (class 2604 OID 31571)
+-- TOC entry 5353 (class 2604 OID 58464)
 -- Name: notifications id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -3007,7 +3007,7 @@ ALTER TABLE ONLY public.notifications ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
--- TOC entry 5806 (class 2604 OID 31572)
+-- TOC entry 5808 (class 2604 OID 58465)
 -- Name: system_shop_limited id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -3015,8 +3015,8 @@ ALTER TABLE ONLY public.system_shop_limited ALTER COLUMN id SET DEFAULT nextval(
 
 
 --
--- TOC entry 6381 (class 0 OID 31879)
--- Dependencies: 368
+-- TOC entry 6232 (class 0 OID 56656)
+-- Dependencies: 219
 -- Data for Name: account_api_credentials; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3027,20 +3027,20 @@ player1	scrypt$16384$8$5$-6T6OT7JtVWmd34MdlK8oA$dJOHSfMQUjWq4_C7Hcic9qNVLQIjjBqP
 
 
 --
--- TOC entry 6233 (class 0 OID 29781)
--- Dependencies: 220
+-- TOC entry 6234 (class 0 OID 56668)
+-- Dependencies: 221
 -- Data for Name: accounts; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.accounts (username, password, player_id, email, age, ip4_address, mac_address, nickname, nick_color, rank, experience, gold, cash, pc_cafe, access_level, online, clan_id, clan_access, clan_date, coupon_effect, status, last_rank_update, ban_object_id, last_login_date, ribbon, ensign, medal, master_medal, mission_id1, mission_id2, mission_id3, tags, inventory_plus, hwid, stored_pass, token, created_at, base_auto_ban, token_expires, macro_notify, country_flags) FROM stdin;
-player1	qJ+7hnIqT7oI	3	player1@gmail.com	21	192.168.1.66	ce:2a:35:42:8f:02	player1	0	0	136	100157	80065	0	0	f	0	0	0	0	4294967295	0	0	2611180241	10	124	403	147	1	0	0	0	0			h:PAervRna7SkKI1OkGgN1ZmE6IXTGya	2026-11-17 10:36:25.504246		\N	f	0
-player	P69glIXIrMsm	1	player@webclient.local	21	127.0.0.1	6e:40:70:96:bd:06	player	0	53	35942	162750	86113	0	100	f	1	1	20261118	0	4278255616	0	0	2611181012	0	102	382	133	1	0	0	0	0			h:UWCvgANe5DEZPB-wX0_dY_6yV3pPZR	2026-11-13 08:04:39.875502		\N	f	0
+player1	qJ+7hnIqT7oI	3	player1@gmail.com	21	127.0.0.1	92:b4:87:0c:41:d5	player1	0	0	136	100157	80065	0	0	t	0	0	0	0	4278320896	0	0	2612180900	10	124	403	147	1	0	0	0	0			h:JO7Twz0rfufR1rI7J3CiLoSugwQnoa	2026-11-17 10:36:25.504246		\N	f	0
+player	P69glIXIrMsm	1	player@webclient.local	21	127.0.0.1	92:b4:87:0c:41:d5	player	0	53	35942	162750	86113	0	100	f	1	1	20261118	0	4294967295	0	0	2612180859	0	102	382	133	1	0	0	0	0			h:k7yBdjrhOp1Z2U9IAMHiqlhCNhGsMm	2026-11-13 08:04:39.875502		\N	f	0
 \.
 
 
 --
--- TOC entry 6234 (class 0 OID 29865)
--- Dependencies: 221
+-- TOC entry 6235 (class 0 OID 56752)
+-- Dependencies: 222
 -- Data for Name: anticheat_detections; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3049,8 +3049,8 @@ COPY public.anticheat_detections (id, player_id, hwid, ip_address, detection_typ
 
 
 --
--- TOC entry 6236 (class 0 OID 29876)
--- Dependencies: 223
+-- TOC entry 6237 (class 0 OID 56763)
+-- Dependencies: 224
 -- Data for Name: anticheat_dlls; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3069,8 +3069,8 @@ COPY public.anticheat_dlls (id, dll_name, description, detection_type, action, a
 
 
 --
--- TOC entry 6238 (class 0 OID 29887)
--- Dependencies: 225
+-- TOC entry 6239 (class 0 OID 56774)
+-- Dependencies: 226
 -- Data for Name: anticheat_processes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3091,8 +3091,8 @@ COPY public.anticheat_processes (id, process_name, description, detection_type, 
 
 
 --
--- TOC entry 6240 (class 0 OID 29898)
--- Dependencies: 227
+-- TOC entry 6241 (class 0 OID 56785)
+-- Dependencies: 228
 -- Data for Name: auth_tokens; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3101,8 +3101,8 @@ COPY public.auth_tokens (token_id, player_id, token, created_at, expires_at, ip_
 
 
 --
--- TOC entry 6242 (class 0 OID 29908)
--- Dependencies: 229
+-- TOC entry 6243 (class 0 OID 56795)
+-- Dependencies: 230
 -- Data for Name: banned_hwid; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3111,8 +3111,8 @@ COPY public.banned_hwid (id, hwid, reason, banned_by, banned_at, expires_at) FRO
 
 
 --
--- TOC entry 6245 (class 0 OID 29918)
--- Dependencies: 232
+-- TOC entry 6246 (class 0 OID 56805)
+-- Dependencies: 233
 -- Data for Name: base_auto_ban; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3121,8 +3121,8 @@ COPY public.base_auto_ban (object_id, owner_id, username, nickname, type, "time"
 
 
 --
--- TOC entry 6247 (class 0 OID 29940)
--- Dependencies: 234
+-- TOC entry 6248 (class 0 OID 56827)
+-- Dependencies: 235
 -- Data for Name: base_ban_history; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3131,8 +3131,8 @@ COPY public.base_ban_history (object_id, owner_id, type, value, reason, start_da
 
 
 --
--- TOC entry 6248 (class 0 OID 29961)
--- Dependencies: 235
+-- TOC entry 6249 (class 0 OID 56848)
+-- Dependencies: 236
 -- Data for Name: base_ban_hwid; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3141,8 +3141,8 @@ COPY public.base_ban_hwid (id, hardware_id, username, process_name, ip_address, 
 
 
 --
--- TOC entry 6251 (class 0 OID 29975)
--- Dependencies: 238
+-- TOC entry 6252 (class 0 OID 56862)
+-- Dependencies: 239
 -- Data for Name: base_nick_history; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3151,8 +3151,8 @@ COPY public.base_nick_history (object_id, owner_id, old_nick, new_nick, change_d
 
 
 --
--- TOC entry 6253 (class 0 OID 29991)
--- Dependencies: 240
+-- TOC entry 6254 (class 0 OID 56878)
+-- Dependencies: 241
 -- Data for Name: base_redeem_history; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3161,8 +3161,8 @@ COPY public.base_redeem_history (object_id, owner_id, used_token, used_count) FR
 
 
 --
--- TOC entry 6255 (class 0 OID 30005)
--- Dependencies: 242
+-- TOC entry 6256 (class 0 OID 56892)
+-- Dependencies: 243
 -- Data for Name: base_report_history; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3171,8 +3171,8 @@ COPY public.base_report_history (object_id, date, owner_id, owner_nick, sender_i
 
 
 --
--- TOC entry 6256 (class 0 OID 30024)
--- Dependencies: 243
+-- TOC entry 6257 (class 0 OID 56911)
+-- Dependencies: 244
 -- Data for Name: bug_reports; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3181,8 +3181,8 @@ COPY public.bug_reports (id, created_at, account_id, nick, text, room_id, map, m
 
 
 --
--- TOC entry 6258 (class 0 OID 30034)
--- Dependencies: 245
+-- TOC entry 6259 (class 0 OID 56921)
+-- Dependencies: 246
 -- Data for Name: events; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3191,8 +3191,8 @@ COPY public.events (id, title, description, start_date, end_date, image_url, cre
 
 
 --
--- TOC entry 6260 (class 0 OID 30049)
--- Dependencies: 247
+-- TOC entry 6261 (class 0 OID 56936)
+-- Dependencies: 248
 -- Data for Name: launcher_access; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3201,8 +3201,8 @@ COPY public.launcher_access (id, hwid, ip_address, access_time) FROM stdin;
 
 
 --
--- TOC entry 6262 (class 0 OID 30055)
--- Dependencies: 249
+-- TOC entry 6263 (class 0 OID 56942)
+-- Dependencies: 250
 -- Data for Name: macro_suspects; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3211,8 +3211,8 @@ COPY public.macro_suspects (id, username, hwid, avg_interval, pattern_accuracy, 
 
 
 --
--- TOC entry 6264 (class 0 OID 30067)
--- Dependencies: 251
+-- TOC entry 6265 (class 0 OID 56954)
+-- Dependencies: 252
 -- Data for Name: news; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3221,8 +3221,8 @@ COPY public.news (id, title, content, image_url, created_by, created_at, updated
 
 
 --
--- TOC entry 6266 (class 0 OID 30082)
--- Dependencies: 253
+-- TOC entry 6267 (class 0 OID 56969)
+-- Dependencies: 254
 -- Data for Name: notifications; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3231,8 +3231,8 @@ COPY public.notifications (id, title, message, type, active, created_at, expires
 
 
 --
--- TOC entry 6268 (class 0 OID 30094)
--- Dependencies: 255
+-- TOC entry 6269 (class 0 OID 56981)
+-- Dependencies: 256
 -- Data for Name: player_battlepass; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3251,8 +3251,8 @@ COPY public.player_battlepass (owner_id, id, level, premium, points, battlepass_
 
 
 --
--- TOC entry 6269 (class 0 OID 30109)
--- Dependencies: 256
+-- TOC entry 6270 (class 0 OID 56996)
+-- Dependencies: 257
 -- Data for Name: player_bonus; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3271,16 +3271,12 @@ COPY public.player_bonus (owner_id, bonuses, crosshair_color, free_pass, fake_ra
 
 
 --
--- TOC entry 6271 (class 0 OID 30129)
--- Dependencies: 258
+-- TOC entry 6272 (class 0 OID 57016)
+-- Dependencies: 259
 -- Data for Name: player_characters; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.player_characters (object_id, owner_id, id, slot, name, create_date, playtime) FROM stdin;
-1	1	601003	0	Tarantula	2611130105	0
-2	1	602004	1	Keen Eyes	2611130105	0
-3	1	601001	2	REBEL_Male	2611130105	0
-4	1	602002	3	SWAT_Male	2611130105	0
 5	2	601003	0	Tarantula	2611130131	0
 6	2	602004	1	Keen Eyes	2611130131	0
 7	2	601001	2	REBEL_Male	2611130131	0
@@ -3289,14 +3285,16 @@ COPY public.player_characters (object_id, owner_id, id, slot, name, create_date,
 10	3	602004	1	Keen Eyes	2611170336	0
 11	3	601001	2	REBEL_Male	2611170336	0
 12	3	602002	3	SWAT_Male	2611170336	0
-13	1	602067	4	Hide Strike	2611181020	0
-14	1	601068	5	Viper Red Kopasus	2611181020	0
+1	1	601003	0	Tarantula	2611130105	0
+2	1	602004	1	Keen Eyes	2611130105	0
+3	1	601001	2	REBEL_Male	2611130105	0
+4	1	602002	3	SWAT_Male	2611130105	0
 \.
 
 
 --
--- TOC entry 6272 (class 0 OID 30146)
--- Dependencies: 259
+-- TOC entry 6273 (class 0 OID 57033)
+-- Dependencies: 260
 -- Data for Name: player_competitive; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3315,8 +3313,8 @@ COPY public.player_competitive (owner_id, level, points) FROM stdin;
 
 
 --
--- TOC entry 6273 (class 0 OID 30155)
--- Dependencies: 260
+-- TOC entry 6274 (class 0 OID 57042)
+-- Dependencies: 261
 -- Data for Name: player_configs; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3335,8 +3333,8 @@ COPY public.player_configs (owner_id, configs, show_blood, crosshair, hand_pos, 
 
 
 --
--- TOC entry 6274 (class 0 OID 30202)
--- Dependencies: 261
+-- TOC entry 6275 (class 0 OID 57089)
+-- Dependencies: 262
 -- Data for Name: player_equipments; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3350,20 +3348,18 @@ COPY public.player_equipments (owner_id, weapon_primary, weapon_secondary, weapo
 18	103004	202022	301012	407001	508002	601001	602002	1500511	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 19	103004	202022	301012	407001	508002	601001	602002	1500511	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
 20	103004	202022	301012	407001	508002	601001	602002	1500511	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-1	104180	202073	301066	407019	528009	601068	602067	1500511	700197	0	0	0	0	0	0	0	2700008	0	0	0	0	0	0	0	0	0
+1	103004	202022	301012	407001	508002	601001	602004	1500511	0	0	0	0	0	0	0	0	2700008	0	0	0	0	0	0	0	0	0
 \.
 
 
 --
--- TOC entry 6275 (class 0 OID 30259)
--- Dependencies: 262
+-- TOC entry 6276 (class 0 OID 57146)
+-- Dependencies: 263
 -- Data for Name: player_events; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.player_events (owner_id, last_visit_check_day, last_visit_seq_type, last_visit_date, last_xmas_date, last_playtime_date, last_playtime_value, last_playtime_finish, last_login_date, last_quest_date, last_quest_finish, current_playtime_event_id, playtime_completed_levels, next_visit_date, last_visit_reward_day) FROM stdin;
-1	0	0	0	0	2611130000	0	0	0	2611130105	0	1		0	0
 12	0	0	0	0	0	0	0	0	0	0	0		0	0
-3	0	0	0	0	2611170000	0	0	0	2611170336	0	1		0	0
 20	0	0	0	0	0	0	0	0	0	0	0		0	0
 15	0	0	0	0	0	0	0	0	0	0	0		0	0
 16	0	0	0	0	0	0	0	0	0	0	0		0	0
@@ -3371,12 +3367,14 @@ COPY public.player_events (owner_id, last_visit_check_day, last_visit_seq_type, 
 18	0	0	0	0	0	0	0	0	0	0	0		0	0
 19	0	0	0	0	0	0	0	0	0	0	0		0	0
 2	0	0	0	0	2611130000	0	0	0	2611130131	0	1		0	0
+1	0	0	0	0	2611130000	0	0	0	2611130105	0	1		0	0
+3	0	0	0	0	2611170000	0	0	0	2611170336	0	1		0	0
 \.
 
 
 --
--- TOC entry 6277 (class 0 OID 30295)
--- Dependencies: 264
+-- TOC entry 6278 (class 0 OID 57182)
+-- Dependencies: 265
 -- Data for Name: player_friends; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3385,28 +3383,19 @@ COPY public.player_friends (object_id, owner_id, id, state, removed) FROM stdin;
 
 
 --
--- TOC entry 6279 (class 0 OID 30309)
--- Dependencies: 266
+-- TOC entry 6280 (class 0 OID 57196)
+-- Dependencies: 267
 -- Data for Name: player_items; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.player_items (object_id, owner_id, id, name, count, equip) FROM stdin;
 1	1	103001	SG550 DotSight (10 Qty)	10	1
-2	1	103013	G36C Ext. (10 Qty)	2611181012	2
-9	1	602067	Hide Strike (24 hours)	2611191020	2
-10	1	601068	Viper Red Kopasus (24 hours)	2611191020	2
-11	1	700197	A_H_CV_Tiger_Deluxe (24 hours)	2611191021	2
-12	1	104180	OA-93 Super Star (72 hours)	2611211021	2
-13	1	202073	R.B 454 SS8M+S Cobra (24 hours)	2611191022	2
-14	1	301066	Death Scythe (72 hours)	2611211022	2
-15	1	407019	K-413_Traditional (24 hours)	2611191022	2
-16	1	528009	Date palm medical kit (72 hours)	2611211022	2
 \.
 
 
 --
--- TOC entry 6281 (class 0 OID 30325)
--- Dependencies: 268
+-- TOC entry 6282 (class 0 OID 57212)
+-- Dependencies: 269
 -- Data for Name: player_messages; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3415,8 +3404,8 @@ COPY public.player_messages (object_id, owner_id, sender_id, sender_name, clan_i
 
 
 --
--- TOC entry 6282 (class 0 OID 30350)
--- Dependencies: 269
+-- TOC entry 6283 (class 0 OID 57237)
+-- Dependencies: 270
 -- Data for Name: player_mission_slots; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3427,8 +3416,8 @@ COPY public.player_mission_slots (owner_id, slot, card_set_id, current_card, pro
 
 
 --
--- TOC entry 6283 (class 0 OID 30365)
--- Dependencies: 270
+-- TOC entry 6284 (class 0 OID 57252)
+-- Dependencies: 271
 -- Data for Name: player_missions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3440,8 +3429,8 @@ COPY public.player_missions (owner_id, current_mission, card1, card2, card3, car
 
 
 --
--- TOC entry 6284 (class 0 OID 30390)
--- Dependencies: 271
+-- TOC entry 6285 (class 0 OID 57277)
+-- Dependencies: 272
 -- Data for Name: player_quickstarts; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3460,8 +3449,8 @@ COPY public.player_quickstarts (owner_id, list0_map_id, list0_map_rule, list0_ma
 
 
 --
--- TOC entry 6285 (class 0 OID 30419)
--- Dependencies: 272
+-- TOC entry 6286 (class 0 OID 57306)
+-- Dependencies: 273
 -- Data for Name: player_reports; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3480,8 +3469,8 @@ COPY public.player_reports (owner_id, ticket_count, reported_count) FROM stdin;
 
 
 --
--- TOC entry 6286 (class 0 OID 30428)
--- Dependencies: 273
+-- TOC entry 6287 (class 0 OID 57315)
+-- Dependencies: 274
 -- Data for Name: player_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3490,8 +3479,8 @@ COPY public.player_rewards (player_id, reward_id, claimed_at) FROM stdin;
 
 
 --
--- TOC entry 6287 (class 0 OID 30434)
--- Dependencies: 274
+-- TOC entry 6288 (class 0 OID 57321)
+-- Dependencies: 275
 -- Data for Name: player_stat_acemodes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3510,8 +3499,8 @@ COPY public.player_stat_acemodes (owner_id, matches, match_wins, match_loses, ki
 
 
 --
--- TOC entry 6288 (class 0 OID 30457)
--- Dependencies: 275
+-- TOC entry 6289 (class 0 OID 57344)
+-- Dependencies: 276
 -- Data for Name: player_stat_basics; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3530,8 +3519,8 @@ COPY public.player_stat_basics (owner_id, matches, match_wins, match_loses, matc
 
 
 --
--- TOC entry 6289 (class 0 OID 30486)
--- Dependencies: 276
+-- TOC entry 6290 (class 0 OID 57373)
+-- Dependencies: 277
 -- Data for Name: player_stat_battlecups; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3550,8 +3539,8 @@ COPY public.player_stat_battlecups (owner_id, matches, match_wins, match_loses, 
 
 
 --
--- TOC entry 6290 (class 0 OID 30511)
--- Dependencies: 277
+-- TOC entry 6291 (class 0 OID 57398)
+-- Dependencies: 278
 -- Data for Name: player_stat_battleroyales; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3560,8 +3549,8 @@ COPY public.player_stat_battleroyales (owner_id, matches, match_wins, match_lose
 
 
 --
--- TOC entry 6291 (class 0 OID 30536)
--- Dependencies: 278
+-- TOC entry 6292 (class 0 OID 57423)
+-- Dependencies: 279
 -- Data for Name: player_stat_clans; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3580,8 +3569,8 @@ COPY public.player_stat_clans (owner_id, clan_matches, clan_match_wins, clan_mat
 
 
 --
--- TOC entry 6292 (class 0 OID 30547)
--- Dependencies: 279
+-- TOC entry 6293 (class 0 OID 57434)
+-- Dependencies: 280
 -- Data for Name: player_stat_dailies; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3600,8 +3589,8 @@ COPY public.player_stat_dailies (owner_id, matches, match_wins, match_loses, mat
 
 
 --
--- TOC entry 6293 (class 0 OID 30572)
--- Dependencies: 280
+-- TOC entry 6294 (class 0 OID 57459)
+-- Dependencies: 281
 -- Data for Name: player_stat_mercenaries; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3620,8 +3609,8 @@ COPY public.player_stat_mercenaries (owner_id, matches, match_wins, match_loses,
 
 
 --
--- TOC entry 6294 (class 0 OID 30592)
--- Dependencies: 281
+-- TOC entry 6295 (class 0 OID 57479)
+-- Dependencies: 282
 -- Data for Name: player_stat_seasons; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3640,8 +3629,8 @@ COPY public.player_stat_seasons (owner_id, matches, match_wins, match_loses, mat
 
 
 --
--- TOC entry 6295 (class 0 OID 30621)
--- Dependencies: 282
+-- TOC entry 6296 (class 0 OID 57508)
+-- Dependencies: 283
 -- Data for Name: player_stat_weapons; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3660,8 +3649,8 @@ COPY public.player_stat_weapons (owner_id, assault_rifle_kills, assault_rifle_de
 
 
 --
--- TOC entry 6296 (class 0 OID 30650)
--- Dependencies: 283
+-- TOC entry 6297 (class 0 OID 57537)
+-- Dependencies: 284
 -- Data for Name: player_titles; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3680,8 +3669,8 @@ COPY public.player_titles (owner_id, equip_slot1, equip_slot2, equip_slot3, flag
 
 
 --
--- TOC entry 6297 (class 0 OID 30665)
--- Dependencies: 284
+-- TOC entry 6298 (class 0 OID 57552)
+-- Dependencies: 285
 -- Data for Name: player_vip; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3690,8 +3679,8 @@ COPY public.player_vip (owner_id, registered_ip, last_benefit, expirate) FROM st
 
 
 --
--- TOC entry 6299 (class 0 OID 30677)
--- Dependencies: 286
+-- TOC entry 6300 (class 0 OID 57564)
+-- Dependencies: 287
 -- Data for Name: rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3700,8 +3689,8 @@ COPY public.rewards (reward_id, name, description, image_url, duration, count, e
 
 
 --
--- TOC entry 6300 (class 0 OID 30689)
--- Dependencies: 287
+-- TOC entry 6301 (class 0 OID 57576)
+-- Dependencies: 288
 -- Data for Name: system_access_levels; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3713,8 +3702,8 @@ COPY public.system_access_levels (key, name, description, fake_rank) FROM stdin;
 
 
 --
--- TOC entry 6301 (class 0 OID 30698)
--- Dependencies: 288
+-- TOC entry 6302 (class 0 OID 57585)
+-- Dependencies: 289
 -- Data for Name: system_access_rights; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3737,285 +3726,43 @@ COPY public.system_access_rights (level_key, permission_key) FROM stdin;
 
 
 --
--- TOC entry 6302 (class 0 OID 30703)
--- Dependencies: 289
+-- TOC entry 6303 (class 0 OID 57590)
+-- Dependencies: 290
 -- Data for Name: system_battle_box_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_battle_box_rewards (coupon_id, seq, good_id, percent) FROM stdin;
-2800001	0	10439801	10
-2800001	1	10332401	20
-2800001	2	10435701	25
-2800001	3	10435901	25
-2800001	4	10436101	40
-2800001	5	10519901	40
-2800001	6	10520001	40
-2800001	7	10609001	40
-2800001	8	31501601	80
-2800001	9	80035701	80
-2800003	0	10317504	80
-2800003	1	10378804	60
-2800003	2	10325004	50
-2800003	3	10378304	40
-2800003	4	10344904	30
-2800003	5	10475904	80
-2800003	6	10350704	60
-2800003	7	10544404	50
-2800003	8	13614104	40
-2800003	9	10374204	30
-2800003	10	10332404	80
-2800003	11	10322804	60
-2800003	12	10302304	50
-2800003	13	10309204	40
-2800003	14	10327604	30
-2800003	15	10508304	80
-2800003	16	10312304	60
-2800003	17	10374104	50
-2800003	18	10354504	40
-2800003	19	10549504	30
-2800003	20	10452104	80
-2800003	21	10334804	60
-2800003	22	10381904	50
-2800003	23	20211404	40
-2800003	24	10322704	30
-2800003	25	10370204	80
-2800003	26	10342704	60
-2800003	27	10375104	50
-2800003	28	10624204	40
-2800003	29	10359404	30
-2800003	30	10344304	5
-2800004	0	10317504	80
-2800004	1	10378804	60
-2800004	2	10325004	50
-2800004	3	10378304	40
-2800004	4	10344904	30
-2800004	5	10475904	80
-2800004	6	10350704	60
-2800004	7	10544404	50
-2800004	8	13614104	40
-2800004	9	10374204	30
-2800004	10	10332404	80
-2800004	11	10322804	60
-2800004	12	10302304	50
-2800004	13	10309204	40
-2800004	14	10327604	30
-2800004	15	10508304	80
-2800004	16	10312304	60
-2800004	17	10374104	50
-2800004	18	10354504	40
-2800004	19	10549504	30
-2800004	20	10452104	80
-2800004	21	10334804	60
-2800004	22	10381904	50
-2800004	23	20211404	40
-2800004	24	10322704	30
-2800004	25	10370204	80
-2800004	26	10342704	60
-2800004	27	10375104	50
-2800004	28	10624204	40
-2800004	29	10359404	30
-2800004	30	10531204	5
-2800012	0	10317504	80
-2800012	1	10378804	60
-2800012	2	10325004	50
-2800012	3	10378304	40
-2800012	4	10344904	30
-2800012	5	10475904	80
-2800012	6	10350704	60
-2800012	7	10544404	50
-2800012	8	13614104	40
-2800012	9	10374204	30
-2800012	10	10332404	80
-2800012	11	10322804	60
-2800012	12	10302304	50
-2800012	13	10309204	40
-2800012	14	10327604	30
-2800012	15	10508304	80
-2800012	16	10312304	60
-2800012	17	10374104	50
-2800012	18	10354504	40
-2800012	19	10549504	30
-2800012	20	10452104	80
-2800012	21	10334804	60
-2800012	22	10381904	50
-2800012	23	20211404	40
-2800012	24	10322704	30
-2800012	25	10370204	80
-2800012	26	10342704	60
-2800012	27	10375104	50
-2800012	28	10624204	40
-2800012	29	10359404	30
-2800012	30	10364304	5
-2800013	0	10317504	80
-2800013	1	10378804	60
-2800013	2	10325004	50
-2800013	3	10378304	40
-2800013	4	10344904	30
-2800013	5	10475904	80
-2800013	6	10350704	60
-2800013	7	10544404	50
-2800013	8	13614104	40
-2800013	9	10374204	30
-2800013	10	10332404	80
-2800013	11	10322804	60
-2800013	12	10302304	50
-2800013	13	10309204	40
-2800013	14	10327604	30
-2800013	15	10508304	80
-2800013	16	10312304	60
-2800013	17	10374104	50
-2800013	18	10354504	40
-2800013	19	10549504	30
-2800013	20	10452104	80
-2800013	21	10334804	60
-2800013	22	10381904	50
-2800013	23	20211404	40
-2800013	24	10322704	30
-2800013	25	10370204	80
-2800013	26	10342704	60
-2800013	27	10375104	50
-2800013	28	10624204	40
-2800013	29	10359404	30
-2800013	30	10544704	5
-2800015	0	10317504	80
-2800015	1	10378804	60
-2800015	2	10325004	50
-2800015	3	10378304	40
-2800015	4	10344904	30
-2800015	5	10475904	80
-2800015	6	10350704	60
-2800015	7	10544404	50
-2800015	8	13614104	40
-2800015	9	10374204	30
-2800015	10	10332404	80
-2800015	11	10322804	60
-2800015	12	10302304	50
-2800015	13	10309204	40
-2800015	14	10327604	30
-2800015	15	10508304	80
-2800015	16	10312304	60
-2800015	17	10374104	50
-2800015	18	10354504	40
-2800015	19	10549504	30
-2800015	20	10452104	80
-2800015	21	10334804	60
-2800015	22	10381904	50
-2800015	23	20211404	40
-2800015	24	10322704	30
-2800015	25	10370204	80
-2800015	26	10342704	60
-2800015	27	10375104	50
-2800015	28	10624204	40
-2800015	29	10359404	30
-2800015	30	10499004	5
-2800016	0	10317504	80
-2800016	1	10378804	60
-2800016	2	10325004	50
-2800016	3	10378304	40
-2800016	4	10344904	30
-2800016	5	10475904	80
-2800016	6	10350704	60
-2800016	7	10544404	50
-2800016	8	13614104	40
-2800016	9	10374204	30
-2800016	10	10332404	80
-2800016	11	10322804	60
-2800016	12	10302304	50
-2800016	13	10309204	40
-2800016	14	10327604	30
-2800016	15	10508304	80
-2800016	16	10312304	60
-2800016	17	10374104	50
-2800016	18	10354504	40
-2800016	19	10549504	30
-2800016	20	10452104	80
-2800016	21	10334804	60
-2800016	22	10381904	50
-2800016	23	20211404	40
-2800016	24	10322704	30
-2800016	25	10370204	80
-2800016	26	10342704	60
-2800016	27	10375104	50
-2800016	28	10624204	40
-2800016	29	10359404	30
-2800016	30	13601004	5
-2800017	0	10317504	80
-2800017	1	10378804	60
-2800017	2	10325004	50
-2800017	3	10378304	40
-2800017	4	10344904	30
-2800017	5	10475904	80
-2800017	6	10350704	60
-2800017	7	10544404	50
-2800017	8	13614104	40
-2800017	9	10374204	30
-2800017	10	10332404	80
-2800017	11	10322804	60
-2800017	12	10302304	50
-2800017	13	10309204	40
-2800017	14	10327604	30
-2800017	15	10508304	80
-2800017	16	10312304	60
-2800017	17	10374104	50
-2800017	18	10354504	40
-2800017	19	10549504	30
-2800017	20	10452104	80
-2800017	21	10334804	60
-2800017	22	10381904	50
-2800017	23	20211404	40
-2800017	24	10322704	30
-2800017	25	10370204	80
-2800017	26	10342704	60
-2800017	27	10375104	50
-2800017	28	10624204	40
-2800017	29	10359404	30
-2800017	30	10623204	5
 \.
 
 
 --
--- TOC entry 6303 (class 0 OID 30710)
--- Dependencies: 290
+-- TOC entry 6304 (class 0 OID 57597)
+-- Dependencies: 291
 -- Data for Name: system_battle_boxes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_battle_boxes (coupon_id, require_tags) FROM stdin;
 2800001	10
-2800003	10
 2800004	10
 2800012	50
-2800013	10
 2800015	10
-2800016	10
 2800017	10
 \.
 
 
 --
--- TOC entry 6304 (class 0 OID 30716)
--- Dependencies: 291
+-- TOC entry 6305 (class 0 OID 57603)
+-- Dependencies: 292
 -- Data for Name: system_battle_reward_goods; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_battle_reward_goods (reward_type, slot_index, good_id) FROM stdin;
-MVP	0	23401103
-MVP	1	10427703
-MVP	2	10379903
-MVP	3	10373703
-AssistKing	0	23401101
-AssistKing	1	10427701
-AssistKing	2	10379901
-AssistKing	3	10373701
-MultiKill	0	23401102
-MultiKill	1	10427702
-MultiKill	2	10379902
-MultiKill	3	10373702
 \.
 
 
 --
--- TOC entry 6305 (class 0 OID 30724)
--- Dependencies: 292
+-- TOC entry 6306 (class 0 OID 57611)
+-- Dependencies: 293
 -- Data for Name: system_battle_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4027,8 +3774,8 @@ MultiKill	4	80
 
 
 --
--- TOC entry 6306 (class 0 OID 30734)
--- Dependencies: 293
+-- TOC entry 6307 (class 0 OID 57621)
+-- Dependencies: 294
 -- Data for Name: system_battlepass_cards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4087,8 +3834,8 @@ COPY public.system_battlepass_cards (season_id, card_number, required_exp, norma
 
 
 --
--- TOC entry 6307 (class 0 OID 30747)
--- Dependencies: 294
+-- TOC entry 6308 (class 0 OID 57634)
+-- Dependencies: 295
 -- Data for Name: system_battlepass_seasons; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4098,8 +3845,8 @@ COPY public.system_battlepass_seasons (season_id, name, description, enabled, en
 
 
 --
--- TOC entry 6308 (class 0 OID 30769)
--- Dependencies: 295
+-- TOC entry 6309 (class 0 OID 57656)
+-- Dependencies: 296
 -- Data for Name: system_channels; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4141,19 +3888,19 @@ COPY public.system_channels (server_id, id, type, max_rooms, exp_bonus, gold_bon
 
 
 --
--- TOC entry 6310 (class 0 OID 30787)
--- Dependencies: 297
+-- TOC entry 6311 (class 0 OID 57674)
+-- Dependencies: 298
 -- Data for Name: system_clan; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_clan (id, name, name_color, owner_id, rank, exp, point, logo, info, news, create_date, authority, rank_limit, min_age_limit, max_age_limit, join_permission, matches, match_wins, match_loses, max_players, effects, best_exp, best_participants, best_wins, best_kills, best_headshots) FROM stdin;
-1	PBLabs	0	1	0	0	5000	134826505	Welcome to PBLabs		20261118	0	0	0	0	0	0	0	0	250	0	0-0	0-0	0-0	0-0	0-0
+1	PBLabs	0	1	0	0	5000	134826505	Welcome to PBLabs	Playing Happily	20261118	0	0	0	0	0	0	0	0	250	0	0-0	0-0	0-0	0-0	0-0
 \.
 
 
 --
--- TOC entry 6312 (class 0 OID 30845)
--- Dependencies: 299
+-- TOC entry 6313 (class 0 OID 57732)
+-- Dependencies: 300
 -- Data for Name: system_clan_invites; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4162,8 +3909,8 @@ COPY public.system_clan_invites (object_id, clan_id, player_id, invite_date, tex
 
 
 --
--- TOC entry 6313 (class 0 OID 30858)
--- Dependencies: 300
+-- TOC entry 6314 (class 0 OID 57745)
+-- Dependencies: 301
 -- Data for Name: system_clan_ranks; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4221,8 +3968,8 @@ COPY public.system_clan_ranks (id, title, on_next_level, on_all_exp) FROM stdin;
 
 
 --
--- TOC entry 6314 (class 0 OID 30870)
--- Dependencies: 301
+-- TOC entry 6315 (class 0 OID 57757)
+-- Dependencies: 302
 -- Data for Name: system_competitive_ranks; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4252,8 +3999,8 @@ COPY public.system_competitive_ranks (id, tourney_level, points, name) FROM stdi
 
 
 --
--- TOC entry 6315 (class 0 OID 30882)
--- Dependencies: 302
+-- TOC entry 6316 (class 0 OID 57769)
+-- Dependencies: 303
 -- Data for Name: system_coupon_effects; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4284,7 +4031,6 @@ COPY public.system_coupon_effects (item_id, effect_flag) FROM stdin;
 1600191	ExtraThrowGrenade
 1600208	Camoflage50
 1600209	Camoflage99
-1600101	HP10
 1600183	Respawn50
 1600211	ExtraThrowGrenade
 1600169	HollowPoint
@@ -4300,8 +4046,8 @@ COPY public.system_coupon_effects (item_id, effect_flag) FROM stdin;
 
 
 --
--- TOC entry 6316 (class 0 OID 30889)
--- Dependencies: 303
+-- TOC entry 6317 (class 0 OID 57776)
+-- Dependencies: 304
 -- Data for Name: system_direct_libraries; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4327,8 +4073,8 @@ COPY public.system_direct_libraries (seq, name, md5) FROM stdin;
 
 
 --
--- TOC entry 6317 (class 0 OID 30896)
--- Dependencies: 304
+-- TOC entry 6318 (class 0 OID 57783)
+-- Dependencies: 305
 -- Data for Name: system_event_boost; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4340,8 +4086,8 @@ COPY public.system_event_boost (id, begin_date, ended_date, boost_type, boost_va
 
 
 --
--- TOC entry 6318 (class 0 OID 30928)
--- Dependencies: 305
+-- TOC entry 6319 (class 0 OID 57815)
+-- Dependencies: 306
 -- Data for Name: system_event_login; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4351,19 +4097,18 @@ COPY public.system_event_login (id, begin_date, ended_date, name, description, p
 
 
 --
--- TOC entry 6319 (class 0 OID 30950)
--- Dependencies: 306
+-- TOC entry 6320 (class 0 OID 57837)
+-- Dependencies: 307
 -- Data for Name: system_event_login_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_event_login_rewards (event_id, ordinal, good_id) FROM stdin;
-1	0	10310201
 \.
 
 
 --
--- TOC entry 6320 (class 0 OID 30956)
--- Dependencies: 307
+-- TOC entry 6321 (class 0 OID 57843)
+-- Dependencies: 308
 -- Data for Name: system_event_quest; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4373,8 +4118,8 @@ COPY public.system_event_quest (id, begin_date, ended_date) FROM stdin;
 
 
 --
--- TOC entry 6321 (class 0 OID 30964)
--- Dependencies: 308
+-- TOC entry 6322 (class 0 OID 57851)
+-- Dependencies: 309
 -- Data for Name: system_event_rankup; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4384,8 +4129,8 @@ COPY public.system_event_rankup (id, begin_date, ended_date, name, description, 
 
 
 --
--- TOC entry 6322 (class 0 OID 30986)
--- Dependencies: 309
+-- TOC entry 6323 (class 0 OID 57873)
+-- Dependencies: 310
 -- Data for Name: system_event_rankup_bonuses; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4451,8 +4196,8 @@ COPY public.system_event_rankup_bonuses (event_id, rank_id, bonus_exp, bonus_poi
 
 
 --
--- TOC entry 6323 (class 0 OID 30997)
--- Dependencies: 310
+-- TOC entry 6324 (class 0 OID 57884)
+-- Dependencies: 311
 -- Data for Name: system_event_visit; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -4468,84 +4213,28 @@ COPY public.system_event_visit (id, begin_date, ended_date, title, check_days) F
 
 
 --
--- TOC entry 6324 (class 0 OID 31011)
--- Dependencies: 311
+-- TOC entry 6325 (class 0 OID 57898)
+-- Dependencies: 312
 -- Data for Name: system_event_visit_boxes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_event_visit_boxes (event_id, day, good_id_1, good_id_2, is_both) FROM stdin;
-1	1	10327904	10323204	f
-1	2	20209104	20203812	f
-1	3	10429804	10423704	f
-1	4	10429704	10423904	f
-1	5	10323406	10331206	f
-1	6	10424106	10434105	f
-1	7	10513406	10519306	f
-1	8	20207606	20210505	t
-1	9	10327906	10323208	f
-1	10	20209108	20203812	f
-1	11	10429808	10423708	f
-1	12	10429706	10423908	f
-1	13	10323408	10331208	f
-1	14	10424108	10434108	f
-1	15	10513408	10519308	f
-1	16	20207608	20210508	t
-1	17	10327908	10323212	f
-1	18	20209112	20203812	f
-1	19	10429812	10423712	f
-1	20	10429712	10423912	f
-1	21	10323412	10331212	f
-1	22	10424112	10434112	f
-1	23	10513412	10519312	f
-1	24	20207612	20210512	t
-1	25	10327912	10323212	f
-1	26	20209104	20203812	f
-1	27	10429804	10423704	f
-1	28	10429704	10423904	f
-1	29	10323406	10331206	f
-1	30	10424106	10434105	f
-1	31	10513406	10519306	t
-2	1	10327901	10323201	f
-2	2	20209101	20203801	f
-2	3	10429801	10423701	f
-2	4	10429701	10423901	f
-3	1	10327901	10323201	f
-3	2	20209101	20203801	f
-3	3	10429801	10423701	f
-3	4	10429701	10423901	f
-4	1	10327901	10323201	f
-4	2	20209101	20203801	f
-4	3	10429801	10423701	f
-4	4	10429701	10423901	f
-5	1	10323404	10331204	f
-5	2	10424104	10434104	f
-5	3	10513404	10519304	f
-5	4	20207604	20210504	f
-6	1	10323404	10331204	f
-6	2	10424104	10434104	f
-6	3	10513404	10519304	f
-6	4	20207604	20210504	f
-7	1	10323404	10331204	f
-7	2	10424104	10434104	f
-7	3	10513404	10519304	f
-7	4	20207604	20210504	f
 \.
 
 
 --
--- TOC entry 6325 (class 0 OID 31022)
--- Dependencies: 312
+-- TOC entry 6326 (class 0 OID 57909)
+-- Dependencies: 313
 -- Data for Name: system_event_xmas; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_event_xmas (id, begin_date, ended_date, good_id) FROM stdin;
-1	2512250000	2601052359	10310201
 \.
 
 
 --
--- TOC entry 6327 (class 0 OID 31033)
--- Dependencies: 314
+-- TOC entry 6328 (class 0 OID 57920)
+-- Dependencies: 315
 -- Data for Name: system_game_rule_bans; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -5009,8 +4698,8 @@ COPY public.system_game_rule_bans (rule_id, ordinal, filter) FROM stdin;
 
 
 --
--- TOC entry 6328 (class 0 OID 31041)
--- Dependencies: 315
+-- TOC entry 6329 (class 0 OID 57928)
+-- Dependencies: 316
 -- Data for Name: system_game_rules; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -5024,8 +4713,8 @@ COPY public.system_game_rules (id, name) FROM stdin;
 
 
 --
--- TOC entry 6329 (class 0 OID 31048)
--- Dependencies: 316
+-- TOC entry 6330 (class 0 OID 57935)
+-- Dependencies: 317
 -- Data for Name: system_internet_cafe_bonuses; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -5037,8 +4726,8 @@ COPY public.system_internet_cafe_bonuses (id, basic_exp, basic_gold, premium_exp
 
 
 --
--- TOC entry 6330 (class 0 OID 31060)
--- Dependencies: 317
+-- TOC entry 6331 (class 0 OID 57947)
+-- Dependencies: 318
 -- Data for Name: system_item_statistics; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -5157,7 +4846,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 111	103196	AUG A3 PBST2015	45	225	28	0.07	85	100
 112	103144	AUG A3 Russia	45	225	30	0.07	85	100
 113	103192	AUG A3 Rose	45	225	26	0.07	85	100
-114	103233	AUG A3 Spy-Normal	30	150	26	0.07	85	100
 115	103249	AUG A3 Silence	45	225	26	0.07	85	100
 116	103238	AUG A3 Spy-Deluxe	45	225	26	0.07	85	100
 117	103231	AUG A3 Steam	45	225	26	0.07	85	100
@@ -5230,7 +4918,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 184	103055	M4A1 White	30	150	26	0.07	76	100
 185	103060	M4 NON EXT	30	90	26	0.07	76	100
 186	103053	Pindad SS2 V4	30	120	27	0.07	82	75
-187	103061	Pindad SS SS2-V4 ParaSniper Gold	45	180	27	0.07	82	75
 188	103156	Pindad SS2 V4 Gold	45	180	27	0.07	82	75
 189	103118	Pindad SS2 V4 Reload	30	150	26	0.07	82	100
 190	103226	SC-2010 Medical	45	225	30	0.08	85	105
@@ -5244,14 +4931,10 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 198	103218	SCAR-L FC PBNC2015 US	45	225	26	0.07	95	100
 199	103095	SCAR-L Recon	30	150	26	0.07	85	100
 200	103176	SCAR-L Recon	40	200	26	0.07	85	100
-201	103088	SCAR-H LB sniper	30	150	26	0.07	100	100
-202	103070	SCAR-H Std Sil	30	150	26	0.07	76	100
 203	103153	SC-2010	30	150	30	0.08	85	105
 204	103154	SC-2010 Gold	45	225	30	0.08	85	105
 205	103185	SC-2010 NEWBORN 2015	45	225	30	0.08	85	105
 206	103166	SC-2010	40	200	30	0.08	85	105
-207	103014	SG550 SE	45	225	30	0.09	82	160
-208	103035	SG550 SE	40	200	30	0.09	82	160
 209	103001	SG550 DotSight	30	150	30	0.09	82	160
 210	103018	SG550 MB	30	150	30	0.09	82	160
 211	103030	SG550 MB	30	150	30	0.09	82	160
@@ -5262,7 +4945,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 216	103019	SG550 Silver	40	200	30	0.09	82	160
 217	103056	SG550 Silver	40	200	30	0.09	82	160
 218	103020	SG550 White	30	150	30	0.09	82	160
-219	103172	Snow-ball Blaster	30	150	1	0.07	40	45
 220	103123	TAR-21	30	180	25	0.06	85	100
 221	103151	TAR-21 BR Camo	45	225	25	0.06	85	100
 222	103169	TAR-21 Gold	45	225	25	0.06	85	100
@@ -5294,11 +4976,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 248	411022	Compound Bow Blue GrenadeArrow	1	1	80	0.5	95	20
 249	411020	Compound Bow Blue GrenadeArrow	1	1	0	0.5	94	20
 250	411021	Compound Bow Blue GrenadeArrow	1	1	1	0.5	94	20
-251	234001	Compound Bow	10	10	47	1	85	60
-252	234005	Compound Bow Bl	10	10	48	1	85	60
-253	234004	Compound Bow Blue	15	15	48	0.09	85	60
-254	234003	Compound Bow Gold	15	15	47	0.09	85	60
-255	234002	Compound Bow Sl	13	13	47	0.09	85	60
 256	119010	M-7	0	0	40	0.4	43	2
 257	119011	M-7	0	0	40	0.8	43	8
 258	119021	M-7	0	0	85	0.4	43	2
@@ -5325,15 +5002,11 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 279	119004	M-7	0	0	20	0.4	43	30
 280	119008	M-7	0	0	25	0.8	43	6
 281	119009	M-7	0	0	10	0	43	1.7
-282	119027	M-7	0	0	55	0	43	1.7
 283	135001	Cerberus Shotgun	36	36	44	1.5	30	65
 284	213008	ColtPython Black-Pearl	11	44	47	0.29	79	45
-285	214002	DesertEagle Gold	14	42	28	0.35	58	45
-286	214006	DesertEagle Gold	18	54	28	0.35	58	45
 287	214004	DesertEagle Gold	21	63	28	0.35	58	45
 288	214010	DesertEagle Gold	21	63	28	0.35	58	45
 289	214015	DesertEagle BR Camo	21	63	28	0.35	58	45
-290	214009	DesertEagle Gold	14	42	28	0.35	58	45
 291	214011	DesertEagle GRS	21	63	28	0.35	58	45
 292	214016	DesertEagle G E-Sports	21	63	28	0.35	58	45
 293	315003	BoneKnife	0	0	49	1.2	43	1.5
@@ -5345,7 +5018,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 299	118004	Uzi	60	300	19	0.08	80	60
 300	118006	Uzi Micro	60	300	15	0.07	80	56
 301	118009	Uzi Micro	60	300	14	0.07	80	55
-302	118011	Uzi Micro SL	78	390	14	0.07	80	55
 303	118005	Uzi Mini	60	300	17	0.07	80	58
 304	118013	Uzi Mini Gold	80	400	17	0.07	80	58
 305	118008	Uzi Mini	60	300	16	0.07	80	57
@@ -5403,7 +5075,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 357	118067	KrissSuperV Sheep	60	60	21	0.06	80	60
 358	118070	Kriss S V Steam	60	60	21	0.06	80	60
 359	118054	KrissSuperV Summer	60	60	21	0.06	80	60
-360	118028	KrissSuperV 1st-Garena	60	60	21	0.06	80	60
 361	118042	KrissSuperV Toy	60	60	21	0.06	80	60
 362	118027	KrissSuperV Turkey	60	60	21	0.06	80	60
 363	118016	Kriss Vector SV	60	60	21	0.06	80	60
@@ -5492,10 +5163,8 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 446	301037	BallisticKnife GRS	5	5	60	0.8	60	1.5
 447	301039	Ballistic	5	1	60	0.8	60	70
 448	301020	Ballistic	5	1	60	0.8	60	70
-449	301110	BallisticKnife Spy-Normal	5	5	60	0.8	60	1.5
 450	301114	BallisticKnife Spy-Deluxe	5	5	60	0.8	60	1.5
 451	301116	Ballistic Spy-Deluxe	5	1	60	0.8	60	70
-452	301112	Ballistic Spy-Normal	5	1	60	0.8	60	70
 453	301103	Bamboo-Runcing	0	0	85	0.6	70	3
 454	301016	BoneKnife	0	0	64	0.4	43	1.5
 455	301109	BoneKnife Camo-Soldier	0	0	64	0.4	43	1.5
@@ -5532,8 +5201,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 486	301063	Spetnatz Field Shovel	2	2	108	0.6	46	70
 487	301080	Spetnatz Field Shovel Royal	6	6	108	0.6	46	1.95
 488	301081	Spetnatz Field Shovel Royal	6	6	108	0.6	46	70
-489	301053	FryingPan	99	99	30	1	46	1.7
-490	301054	FryingPan	99	99	30	1	46	70
 491	301014	GH5007	0	0	72	0.5	47	1.9
 492	301095	GH5007 4Game	0	0	72	0.5	47	1.9
 493	301096	GH5007 4Game-SE	0	0	72	0.5	47	1.9
@@ -5557,7 +5224,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 511	301032	Hak	0	0	75	0.9	43	1.5
 512	301010	Hak	0	0	75	0.9	43	1.5
 513	301069	Ice Fork	0	0	86	0.5	47	2.2
-514	301068	Icicles	0	0	75	0.25	65	2.2
 515	301021	Keris	0	0	86	0.83	65	1.7
 516	301065	Keris G E-Sports	0	0	86	0.83	65	1.7
 517	301104	Keris PBIC2015	0	0	88	0.83	65	1.7
@@ -5591,11 +5257,9 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 545	301006	MiniAxe	1	1	60	1	46	70
 546	301013	MiniAxe	1	1	60	1	46	70
 547	301028	MiniAxe	1	1	60	1	46	70
-548	301008	MiniAxe	2	2	60	1	46	1.7
 549	301027	MiniAxe	2	2	60	1	46	1.7
 550	301120	Stick Monkey	4	4	108	0.6	46	1.95
 551	301121	Stick Monkey	3	3	108	0.6	46	70
-552	117001	M197	300000	900000	30	0.07	79	7000
 553	202022	Colt45	7	28	25	0.2	83	55
 554	202031	Colt45	7	28	25	0.2	83	55
 555	202007	ColtPython	7	28	47	0.29	79	45
@@ -5639,14 +5303,12 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 593	202037	Glock18 Ex Turkey	20	80	17	0.09	55	45
 594	202025	HK45 Dual	10	30	22	0.4	79	45
 595	202038	HK45 Dual Halloween	10	30	22	0.4	79	45
-596	202023	IMI Uzi 9mm	20	80	16	0.08	50	60
 597	202003	K5	12	48	17	0.22	38	45
 598	202009	K5	12	48	17	0.22	55	45
 599	202024	Kriss Vector SDP	13	39	17	0.07	55	40
 600	202074	Kriss Vector SDP Camo-Soldier	17	51	17	0.07	55	40
 601	202069	Kriss Vector SDP Dark-Days	20	60	17	0.07	55	40
 602	202035	MK23 Reload	12	48	23	0.16	64	45
-603	202075	MK23 Spy-Normal	12	48	20	0.16	64	45
 604	202002	MK23	12	48	20	0.16	64	45
 605	202019	MK23	16	64	20	0.16	64	45
 606	202027	MK23 SILVER	16	64	20	0.16	64	45
@@ -5666,7 +5328,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 620	202054	GL 06 CNY-2015	1	5	50	0.5	95	40
 621	202026	HK69	1	3	42	0.5	95	30
 622	202028	M79	1	3	25	0.6	95	45
-623	202053	MGL-32	6	24	120	3	90	70
 624	116002	RPG7	1	3	2100	0.3	100	70
 625	116003	RPG7 Boss	1	1	1000	0.3	100	70
 626	116001	RPG7 Outpost	1	1	2100	0.3	100	70
@@ -5765,8 +5426,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 719	104080	Kriss S V PBTN	40	280	21	0.07	80	60
 720	104151	KrissSuperV PC-Cafe	30	210	21	0.06	80	60
 721	104152	KrissSuperV PC-Cafe	30	210	21	0.07	80	60
-722	104123	KrissSuperV Russia	45	315	21	0.06	80	60
-723	104124	KrissSuperV Russia	35	210	21	0.07	80	60
 724	104201	KrissSuperV Red	45	315	22	0.06	80	60
 725	104202	KrissSuperV Red	45	315	21	0.07	80	60
 726	104188	KrissSuperV Redemption	45	315	21	0.06	80	60
@@ -5781,8 +5440,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 735	104236	Kriss S V Steam	35	210	21	0.07	80	60
 736	104191	KrissSuperV Summer	45	315	21	0.06	80	60
 737	104192	KrissSuperV Summer	30	210	21	0.07	80	60
-738	104121	KrissSuperV 1st-Garena	45	315	21	0.06	80	60
-739	104122	KrissSuperV 1st-Garena	45	315	21	0.06	80	60
 740	104157	KrissSuperV Toy	45	315	21	0.06	80	60
 741	104158	KrissSuperV Toy	35	210	21	0.07	80	60
 742	104110	KrissSuperV Turkey	45	315	21	0.06	80	60
@@ -5857,7 +5514,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 811	104113	P90MC Latin3	45	225	22	0.07	85	100
 812	104148	P90 MC Latin3 Non-Logo	45	225	22	0.07	85	100
 813	104086	P90MC PBNC	45	225	22	0.07	85	100
-814	104240	P90 MC Spy-Normal	30	150	22	0.07	85	100
 815	104064	P90MC Camo	45	225	22	0.07	85	100
 816	104174	P90 MC Sheep	45	225	22	0.07	85	100
 817	104114	P90 BR-Camo	75	300	24	0.07	85	65
@@ -5900,9 +5556,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 854	104106	PP19-BIZON	53	212	24	0.07	85	65
 855	104162	PP19-BIZON Gold	80	320	24	0.07	85	65
 856	104167	PP19-BIZON Xmas	80	320	25	0.07	85	65
-857	104043	Pindad SS1-R5 Carbine	30	120	25	0.08	73	70
-858	104049	Pindad SS SS1-R5 Carbine Gold	45	180	25	0.08	73	70
-859	104099	Pindad SS SS1-R5 Carbine Reload	30	150	25	0.07	73	70
 860	104057	Spectre NON EX	50	120	23	0.07	70	45
 861	104098	Spectre Reload	50	300	22	0.07	70	65
 862	104009	Spectre SE	50	300	22	0.07	70	45
@@ -5918,8 +5571,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 872	104008	UMP45	25	200	25	0.09	70	50
 873	104046	UMP45	33	260	25	0.09	70	50
 874	104097	UMP45 Reload	25	200	25	0.07	70	65
-875	104023	UMP45 SL	33	264	25	0.09	70	50
-876	104068	UMP45 SL	33	264	25	0.09	70	50
 877	106001	870MCS	8	32	23	1	30	65
 878	106015	870MCS	8	32	23	1	30	65
 879	106002	870MCS E	8	32	23	1	30	65
@@ -5976,7 +5627,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 930	106016	SPAS15 Silver	8	40	25	0.75	50	65
 931	106024	SPAS15 Silver	8	40	25	0.75	50	65
 932	106009	SPAS15 Silver	6	30	25	0.75	30	65
-933	230001	SuperShorty870	6	24	10	0.95	0	30
 934	106039	UTS-15	14	56	19	0.7	10	60
 935	106046	UTS-15	18	72	19	0.7	10	60
 936	106048	UTS-15 Gold	21	84	19	0.7	10	60
@@ -6021,7 +5671,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 975	105103	Cheytac M200 PBNC6	7	42	95	0.35	100	200
 976	105111	Cheytac M200 PBST2015	7	42	95	0.35	100	200
 977	105115	Cheytac M200 PBTC2015	7	42	95	0.35	100	200
-978	105073	Cheytac M200 Russia	7	42	95	0.35	100	200
 979	105105	Cheytac M200 Redemption	7	42	95	0.35	100	200
 980	105148	Cheytac M200 Sakura	7	42	95	0.35	100	200
 981	105124	Cheytac M200 Sheep	7	42	95	0.35	100	200
@@ -6036,7 +5685,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 990	105034	Dsr 1	5	30	84	0.35	100	180
 991	105098	Dsr 1	7	42	84	0.35	100	180
 992	105095	Dsr 1 Gold	8	48	84	0.35	100	180
-993	105133	DSR 1 Spy-Normal	5	30	84	0.35	100	180
 994	105136	DSR 1 Spy-Deluxe	8	48	84	0.35	100	180
 995	105002	HK-PSG1	5	40	81	0.6	100	180
 996	105024	HK-PSG1 Gold	8	64	81	0.6	100	180
@@ -6077,11 +5725,9 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 1031	105145	PGM-Hecate2	7	42	97	0.35	100	200
 1032	105146	PGM-Hecate2 Gold	10	60	97	0.35	100	200
 1033	105021	RangeMaster338	5	30	86	0.34	100	200
-1034	105128	RngMaster 338 Camo-Soldier	7	42	86	0.34	100	200
 1035	105060	RangeMaster338	5	30	86	0.34	100	200
 1036	105022	RangeMaster762	10	30	80	0.32	100	180
 1037	105023	RangeMaster762Stby	10	30	77	0.3	100	180
-1038	105062	RngMaster 762 Stby Reload	10	30	80	0.3	100	180
 1039	105061	RngMaster 762 Reload	10	30	82	0.32	100	180
 1040	105003	SSG69	5	30	76	0.3	100	180
 1041	105004	SSG69 Camo	8	48	76	0.3	100	180
@@ -6109,8 +5755,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 1063	105116	SVU PBTC2015	15	60	76	0.47	100	120
 1064	105054	SVU SE	15	60	76	0.47	100	120
 1065	105123	Tactilite T2	5	30	97	0.33	100	200
-1066	105132	Taclite-T2 Gold	7	42	97	0.33	100	200
-1067	105139	Taclite-T2 Xmas2015	7	42	97	0.33	100	200
 1068	105029	VSK94	10	40	45	0.3	100	120
 1069	105048	VSK94	10	40	45	0.3	100	120
 1070	105078	VSK94 Elite	15	60	50	0.29	100	130
@@ -6148,7 +5792,6 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 1102	407018	M14 Mine	1	1	35	1	0	30
 1103	407023	M18 A1 Claymore	1	1	65	1	94	30
 1104	407011	Maamoul Grenade	1	1	90	1	94	30
-1105	407026	Meat-Bomb	1	1	500	1	94	20
 1106	407022	Bomb SepaktakrawBall	1	1	90	1	94	30
 1107	407021	bomb Shuttlecock	2	2	40	1	94	30
 1108	407049	Snowman Grenade	1	1	90	1	94	30
@@ -6167,42 +5810,22 @@ COPY public.system_item_statistics (seq, item_id, name, bullet_loaded, bullet_to
 1121	528010	MedicalKit PBNC6	1	1	40	1	94	30
 1122	528011	Medical Kit Pigeon	1	1	40	1	94	30
 1123	508001	SmokeGrenade	1	1	0	1	94	30
-1124	508003	Smoke Plus	1	1	0	1	94	30
-1125	527001	SmokeGrenade WP	1	1	1	1	94	30
-1126	527003	WP Smoke Plus	1	1	2	1	94	30
-1127	527005	WP Smoke Plus	1	1	2	1	94	30
-1128	527002	SmokeGrenade WP	1	1	1	1	94	30
-1129	527004	SmokeGrenade WP	1	1	1	1	94	30
 1130	412003	BombTrigger	1	1	90	1	95	30
 1131	412002	BombTrigger	1	1	90	1	95	30
-1132	103313	Cane Gun	45	225	30	0.07	85	105
-1133	103313	Cane Shotgun	12	48	100	0.07	85	65
 1134	103279	AUG A3 Alien	45	225	26	0.07	85	100
 1135	104297	P90 Ext Alien	75	300	24	0.07	85	65
-1136	104298	Kriss SV Alien	60	60	21	0.06	80	60
 1137	105173	Cheytac M200 Alien	7	42	95	0.35	100	200
-1138	105174	Magnum L115A1 Alien	10	48	85	0.35	100	200
 1139	202091	MK23 Alien	24	72	19	0.3	58	40
 1140	301149	Fang Blade Alien	0	0	88	0.55	56	2.2
-1141	407056	K-413 Alien	2	2	40	1	94	30
-1142	103324	AUG A3 Beyond	45	225	26	0.07	85	100
-1143	104357	Kriss SV Beyond	60	60	21	0.06	80	60
-1144	104359	OA-93 Beyond	60	60	22	0.06	80	60
-1145	104361	P90 Ext Beyond	75	300	24	0.07	85	65
-1146	105199	Cheytac M200 Beyond	7	42	95	0.35	100	200
-1147	105200	AS-50 Beyond	7	42	95	0.35	100	200
-1148	106090	M1887 Beyond	12	48	23	1.1	30	65
-1149	315016	Dual Bone Knife Beyond	0	0	49	1.2	43	1.5
 1150	301147	Karambit	0	0	60	1	46	1.7
 1151	407050	Water Bomb	2	2	40	1	94	30
 1152	103254	Water Gun 2016	45	225	30	0.08	85	105
-1153	407113	M18 A1 Claymore Champion	1	1	65	1	94	30
 \.
 
 
 --
--- TOC entry 6331 (class 0 OID 31079)
--- Dependencies: 318
+-- TOC entry 6332 (class 0 OID 57966)
+-- Dependencies: 319
 -- Data for Name: system_map_matches; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -6238,18 +5861,6 @@ COPY public.system_map_matches (seq, mode_id, mode_name, map_id, map_limit, tag,
 28	1	Death Match	65	16	0	Water Complex
 29	1	Death Match	67	16	3	Pumpkin Hollow
 30	1	Death Match	69	16	0	Battle Ship
-31	1	Death Match	105	8	1	Junk Yard
-32	1	Death Match	106	8	1	New Crackdown
-33	1	Death Match	107	16	1	Octagonal Pavilion
-34	1	Death Match	118	16	1	Ruined Village
-35	1	Death Match	119	16	1	Water Park
-36	1	Death Match	134	16	1	SC-Octagon
-37	1	Death Match	136	16	1	Tower 11
-38	1	Death Match	123	16	1	Fish Market
-39	1	Death Match	139	16	1	TinyTown
-40	2	Bomb Mission	131	16	1	Rampart Town(Valentine)
-41	2	Bomb Mission	138	16	1	Villa
-42	2	Bomb Mission	135	16	1	Secret Mansion
 45	2	Bomb Mission	12	16	0	Down Town
 46	2	Bomb Mission	13	16	0	Luxville
 47	2	Bomb Mission	14	16	0	Blow City
@@ -6263,14 +5874,8 @@ COPY public.system_map_matches (seq, mode_id, mode_name, map_id, map_limit, tag,
 55	2	Bomb Mission	46	16	0	Cargo Ship
 56	2	Bomb Mission	47	16	0	Air Port
 57	2	Bomb Mission	48	16	0	Safe House
-58	2	Bomb Mission	89	10	0	Bank Hall
-59	2	Bomb Mission	109	16	1	Cemetery
-60	2	Bomb Mission	111	16	2	New Midtown
-61	2	Bomb Mission	112	16	1	Mansion
-62	2	Bomb Mission	117	16	1	Gustav
 63	3	Destroy	17	16	0	Breakdown
 64	3	Destroy	51	16	0	Helispot
-65	3	Destroy	130	16	1	X-Mas Library
 66	4	Eliminate	1	16	0	Port Acaba
 67	4	Eliminate	2	16	0	Red Rock
 68	4	Eliminate	4	16	0	M. Station
@@ -6284,8 +5889,6 @@ COPY public.system_map_matches (seq, mode_id, mode_name, map_id, map_limit, tag,
 76	4	Eliminate	42	16	0	House Museum
 77	4	Eliminate	65	16	0	Water Complex
 78	5	Defense	52	16	0	Black Panther
-79	6	FreeForAll	100	16	0	Uptown (FFA)
-80	6	FreeForAll	103	16	0	Khaosarn Road
 81	7	Dino Escape	53	16	0	Port Akaba
 82	7	Dino Escape	54	16	0	Red Rock
 83	7	Dino Escape	55	16	0	M. Station
@@ -6300,8 +5903,6 @@ COPY public.system_map_matches (seq, mode_id, mode_name, map_id, map_limit, tag,
 92	8	Head Hunter	29	16	0	Two Towers
 93	8	Head Hunter	67	16	0	Pumpkin Hollow
 94	10	Tutorial	57	1	0	Tutorial
-95	27	Glass	126	16	1	Glass-Lab
-96	27	Glass	132	16	1	Glass-Updown
 97	12	Cross Counter	1	16	0	Port Akaba
 100	15	Chaos	1	16	0	Portacaba
 101	15	Chaos	2	16	0	
@@ -6315,35 +5916,30 @@ COPY public.system_map_matches (seq, mode_id, mode_name, map_id, map_limit, tag,
 109	15	Chaos	67	16	0	Pumpkin Hollow
 110	16	Challenge (AI.C)	1	16	0	Port Acaba
 111	16	Challenge (AI.C)	9	8	0	Crack Down
-112	16	Challenge (AI.C)	138	16	1	Villa
-113	16	Challenge (AI.C)	139	16	1	TinyTown
 114	16	Challenge (AI.C)	7	16	1	BurningHall
 115	16	Challenge (AI.C)	3	16	1	Library
 116	17	Die Hard (AI.D)	1	16	0	Port Akaba
 117	17	Die Hard (AI.D)	9	16	0	Crack Down
-118	17	Die Hard (AI.D)	126	16	1	Glass-Lab
-119	17	Die Hard (AI.D)	132	16	1	Glass-Updown
-120	17	Die Hard (AI.D)	138	16	1	Villa
-121	17	Die Hard (AI.D)	136	16	1	Tower 11
 122	18	Zombie Survival (AI.M)	78	16	0	Sewerage
-123	18	Zombie Survival (AI.M)	92	16	0	M Bridge
-124	18	Zombie Survival (AI.M)	101	16	0	Infection Airport
-125	60	Seize	124	16	1	Relic
-126	60	Seize	133	16	1	Lost Valley
-127	60	Seize	107	16	1	Octagonal Pavilion
-128	45	Space Mode	94	16	0	Dessert Canyon
-130	45	Space Mode	104	16	1	Space Port
-131	55	Ace	108	16	1	Drain Tunnel
 132	58	Step-Up	7	16	0	Burning Hall
-133	133	Shooting Range	140	1	1	Shooting Range
-134	59	Battle Royale	114	16	1	Wildernes
-135	59	Battle Royale	120	16	1	Historic Site
+133	1	Death Match	8	16	0	DSquad
+134	1	Death Match	38	16	0	CargoPort
+135	1	Death Match	56	16	0	DinoLab
+136	1	Death Match	66	16	0	HotelCamouflage
+137	1	Death Match	70	16	0	RampartTown
+138	1	Death Match	71	16	0	Ballistic
+139	1	Death Match	76	16	0	FalluCity
+140	1	Death Match	77	16	0	Hindrance
+141	1	Death Match	79	16	0	SlumArea
+142	1	Death Match	80	16	0	New_Library
+143	1	Death Match	83	16	0	FatalZone
+144	1	Death Match	84	16	0	MarineWave
 \.
 
 
 --
--- TOC entry 6332 (class 0 OID 31093)
--- Dependencies: 319
+-- TOC entry 6333 (class 0 OID 57980)
+-- Dependencies: 320
 -- Data for Name: system_map_rules; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -6407,8 +6003,8 @@ COPY public.system_map_rules (seq, mode_id, rule, stage_options, conditions, nam
 
 
 --
--- TOC entry 6333 (class 0 OID 31106)
--- Dependencies: 320
+-- TOC entry 6334 (class 0 OID 57993)
+-- Dependencies: 321
 -- Data for Name: system_mission_awards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -6432,8 +6028,8 @@ COPY public.system_mission_awards (id, master_medal, exp, gold) FROM stdin;
 
 
 --
--- TOC entry 6334 (class 0 OID 31116)
--- Dependencies: 321
+-- TOC entry 6335 (class 0 OID 58003)
+-- Dependencies: 322
 -- Data for Name: system_mission_stores; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -6458,8 +6054,8 @@ COPY public.system_mission_stores (id, item_id, enabled) FROM stdin;
 
 
 --
--- TOC entry 6335 (class 0 OID 31124)
--- Dependencies: 322
+-- TOC entry 6336 (class 0 OID 58011)
+-- Dependencies: 323
 -- Data for Name: system_mission_stream_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -6644,8 +6240,8 @@ COPY public.system_mission_stream_rewards (mission_id, record_idx, price, point,
 
 
 --
--- TOC entry 6336 (class 0 OID 31155)
--- Dependencies: 323
+-- TOC entry 6337 (class 0 OID 58042)
+-- Dependencies: 324
 -- Data for Name: system_mission_stream_tasks; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7294,8 +6890,8 @@ COPY public.system_mission_stream_tasks (mission_id, card_idx, task_idx, req_typ
 
 
 --
--- TOC entry 6337 (class 0 OID 31179)
--- Dependencies: 324
+-- TOC entry 6338 (class 0 OID 58066)
+-- Dependencies: 325
 -- Data for Name: system_mission_streams; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7320,8 +6916,8 @@ COPY public.system_mission_streams (mission_id, name, description, enabled) FROM
 
 
 --
--- TOC entry 6338 (class 0 OID 31188)
--- Dependencies: 325
+-- TOC entry 6339 (class 0 OID 58075)
+-- Dependencies: 326
 -- Data for Name: system_pc_cafe_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7337,29 +6933,16 @@ Silver	7	1600175	Bonus Penetration Item
 Silver	8	1600176	Bonus Damage Item
 Silver	9	1600177	Bonus Defense Item
 Silver	10	1600178	Bonus Reduction Item
-Gold	0	103722	Pindad SS2 V5 SciFI Basic
-Gold	1	105492	PGM Hecate2 SciFI Basic
-Gold	2	136065	OA-93 SciFI Basic
-Gold	3	202228	C. Python SciFi Basic
-Gold	4	301356	Karambit SciFi
 Gold	5	301098	Hair Dryer
 Gold	6	323010	Zombie Tooth Knuckle
 Gold	7	2700013	PBTN Beret
-Gold	8	701106	Super Headgear
 Gold	9	528005	Medical Kit Opor Ayam
-Gold	10	103677	Penguin Gun
-Gold	11	105447	AWP Vermilion Bird
-Gold	12	106115	SF Shotgun
-Gold	13	106232	Saiga Black Tortoise
-Gold	14	136010	P90 Ext. Bike
-Gold	15	103643	M4 Azure Dragon
-Gold	16	104990	Pink Dragon SMG
 \.
 
 
 --
--- TOC entry 6339 (class 0 OID 31196)
--- Dependencies: 326
+-- TOC entry 6340 (class 0 OID 58083)
+-- Dependencies: 327
 -- Data for Name: system_pc_cafes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7370,8 +6953,8 @@ Gold	500	5000
 
 
 --
--- TOC entry 6340 (class 0 OID 31204)
--- Dependencies: 327
+-- TOC entry 6341 (class 0 OID 58091)
+-- Dependencies: 328
 -- Data for Name: system_permissions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7387,8 +6970,8 @@ COPY public.system_permissions (key, name, description) FROM stdin;
 
 
 --
--- TOC entry 6341 (class 0 OID 31211)
--- Dependencies: 328
+-- TOC entry 6342 (class 0 OID 58098)
+-- Dependencies: 329
 -- Data for Name: system_player_rank_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7396,88 +6979,57 @@ COPY public.system_player_rank_rewards (rank_id, ordinal, good_id) FROM stdin;
 0	0	103193
 0	1	202017
 0	2	301149
-0	3	407056
 1	1	214004
 1	2	301011
-1	3	407056
 2	0	105087
 2	2	301066
-2	3	407056
 3	0	106017
 3	1	202022
 3	2	301012
-3	3	407056
 4	0	103121
 4	1	301147
-4	2	407056
 5	0	104075
 5	1	301024
-5	2	407056
 6	0	105015
 6	1	301021
-6	2	407056
 7	0	106018
 7	1	301041
-7	2	407056
 8	0	103114
 8	1	301017
-8	2	407056
 9	0	104136
 9	1	301017
-9	2	407056
 10	0	105017
-10	1	407056
 11	1	301047
 12	0	202052
 13	1	601037
-16	1	703001
 17	0	202026
 21	0	301017
-21	1	803015
 22	0	301017
-22	1	800323
 23	0	301017
 23	1	800216
 24	0	301004
-24	1	703018
 25	0	301049
-25	1	703010
 26	0	301009
-26	1	703009
 27	0	301018
-27	1	703001
 28	0	103063
 28	1	301009
 29	1	301012
 30	1	301066
 31	0	301057
-31	1	703010
 32	0	104011
 32	1	301011
 33	0	2000500
-33	1	1701027
 34	0	2000500
-34	1	1710047
 35	0	2000500
-35	1	1701030
 36	0	2000500
-36	1	1701026
 37	0	2000500
-37	1	1701032
 38	0	2000500
-38	1	1701017
 39	0	2000500
-39	1	1710047
 40	0	2000500
-40	1	1701162
 41	0	2000500
-41	1	1701080
 42	0	2000500
-42	1	1701031
 43	0	2000500
-43	1	1701034
 44	0	2000500
-44	1	1711047
 46	0	2001000
 46	1	800216
 47	0	2001000
@@ -7490,16 +7042,6 @@ COPY public.system_player_rank_rewards (rank_id, ordinal, good_id) FROM stdin;
 50	1	800216
 51	0	2001000
 51	1	800216
-52	0	2001001
-52	1	800218
-53	0	2001002
-53	1	800219
-54	0	2001003
-54	1	800220
-55	0	2001004
-55	1	800221
-56	0	2001005
-56	1	800222
 1	0	104005
 2	1	202022
 12	2	602019
@@ -7521,8 +7063,8 @@ COPY public.system_player_rank_rewards (rank_id, ordinal, good_id) FROM stdin;
 
 
 --
--- TOC entry 6342 (class 0 OID 31217)
--- Dependencies: 329
+-- TOC entry 6343 (class 0 OID 58104)
+-- Dependencies: 330
 -- Data for Name: system_player_ranks; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7588,145 +7130,18 @@ COPY public.system_player_ranks (id, title, on_next_level, on_gold_up, on_all_ex
 
 
 --
--- TOC entry 6343 (class 0 OID 31231)
--- Dependencies: 330
+-- TOC entry 6344 (class 0 OID 58118)
+-- Dependencies: 331
 -- Data for Name: system_random_box_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_random_box_rewards (box_id, seq, idx, good_id, percent, is_special) FROM stdin;
-1800120	0	0	200000551	100	f
-1800120	1	1	200001051	100	f
-1800120	2	2	200003051	100	f
-1800120	3	3	200005051	50	f
-1800120	4	4	200010051	50	f
-1800120	5	5	200030001	50	f
-1800120	6	6	200050051	40	f
-1800120	7	7	200100001	30	f
-1800120	8	8	200200001	20	f
-1800121	0	0	200001051	100	f
-1800121	1	1	200003051	100	f
-1800121	2	2	200005051	100	f
-1800121	3	3	200010051	50	f
-1800121	4	4	200020051	50	f
-1800121	5	5	200030001	50	f
-1800121	6	6	200050051	40	f
-1800121	7	7	200100001	30	f
-1800121	8	8	200500051	20	f
-1800121	9	9	201000051	10	t
-1800131	0	0	170000301	30	f
-1800131	1	1	170011901	40	f
-1800131	2	2	170100201	60	f
-1800131	3	3	170100301	40	f
-1800131	4	4	170100401	60	f
-1800131	5	5	170100701	60	f
-1800131	6	6	170100801	60	f
-1800131	7	7	170100901	60	f
-1800131	8	8	170101101	60	f
-1800131	9	9	50800261	60	f
-1800131	10	10	200005051	100	f
-1800131	11	11	200050051	100	f
-1800131	12	12	200100001	10	f
-1800131	13	13	200030001	20	f
-1800708	0	0	10321912	10	f
-1800708	1	0	80029912	10	f
-1800708	2	1	10421612	10	f
-1800708	3	1	80029912	10	f
-1800708	4	2	10421812	10	f
-1800708	5	2	80029912	10	f
-1800708	6	3	10605812	10	f
-1800708	7	3	80029912	10	f
-1800708	8	4	10512012	10	f
-1800708	9	4	80029912	10	f
-1800708	10	5	30110412	10	f
-1800708	11	5	80029912	10	f
-1800708	12	6	20207012	10	f
-1800708	13	6	80029912	10	f
-1800708	14	7	10321908	45	f
-1800708	15	8	10421608	45	f
-1800708	16	9	10421808	45	f
-1800708	17	10	10605808	45	f
-1800708	18	11	10512008	45	f
-1800708	19	12	30110408	45	f
-1800708	20	13	20207008	45	f
-1800708	21	14	80029908	45	f
-1800708	22	15	10321906	70	f
-1800708	23	16	10421606	70	f
-1800708	24	17	10421806	70	f
-1800708	25	18	10605806	70	f
-1800708	26	19	10512006	70	f
-1800708	27	20	30110406	70	f
-1800708	28	21	20207006	70	f
-1800708	29	22	80029906	70	f
-1800708	30	23	10321904	90	f
-1800708	31	24	10421606	90	f
-1800708	32	25	10421804	90	f
-1800708	33	26	10605804	90	f
-1800708	34	27	10512004	90	f
-1800708	35	28	30110404	100	f
-1800708	36	29	20207004	100	f
-1800708	37	30	80029906	100	f
-1800914	0	0	10327412	30	f
-1800914	1	1	10327412	45	f
-1800914	2	2	10327408	70	f
-1800914	3	3	10327406	100	f
-1800914	4	4	10516712	30	f
-1800914	5	5	10516708	45	f
-1800914	6	6	10516708	70	f
-1800914	7	7	10516706	100	f
-1800914	8	8	10428812	30	f
-1800914	9	9	10428808	45	f
-1800914	10	10	10428806	70	f
-1800914	11	11	10428806	100	f
-1800914	12	12	10428612	30	f
-1800914	13	13	10428608	45	f
-1800914	14	14	10428606	70	f
-1800914	15	15	10428606	100	f
-1801809	0	0	10352704	100	f
-1801809	1	1	10352706	70	f
-1801809	2	2	10352708	45	f
-1801809	3	3	10352712	30	t
-1801809	4	4	10352804	100	f
-1801809	5	5	10352806	70	f
-1801809	6	6	10352808	45	f
-1801809	7	7	10352812	30	t
-1801809	8	8	10472804	100	f
-1801809	9	9	10472806	70	f
-1801809	10	10	10472808	45	f
-1801809	11	11	10472812	30	t
-1801809	12	12	10473004	100	f
-1801809	13	13	10473006	70	f
-1801809	14	14	10473008	45	f
-1801809	15	15	10473012	30	t
-1801809	16	16	10536104	100	f
-1801809	17	17	10536106	70	f
-1801809	18	18	10536108	45	f
-1801809	19	19	10536112	30	t
-1801809	20	20	10536204	100	f
-1801809	21	21	10536206	70	f
-1801809	22	22	10536208	45	f
-1801809	23	23	10536212	30	t
-1801809	24	24	10617104	100	f
-1801809	25	25	10617106	70	f
-1801809	26	26	10617108	45	f
-1801809	27	27	10617112	30	t
-1801809	28	28	20216704	100	f
-1801809	29	29	20216706	70	f
-1801809	30	30	20216708	45	f
-1801809	31	31	20216712	30	t
-1801809	32	32	30127004	100	f
-1801809	33	33	30127006	70	f
-1801809	34	34	30127008	45	f
-1801809	35	35	30127012	30	t
-1801809	36	36	80043604	100	f
-1801809	37	37	80043604	70	f
-1801809	38	38	80043608	45	f
-1801809	39	39	80043612	30	t
 \.
 
 
 --
--- TOC entry 6344 (class 0 OID 31241)
--- Dependencies: 331
+-- TOC entry 6345 (class 0 OID 58128)
+-- Dependencies: 332
 -- Data for Name: system_random_boxes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7741,57 +7156,18 @@ COPY public.system_random_boxes (box_id, items_count, description) FROM stdin;
 
 
 --
--- TOC entry 6345 (class 0 OID 31249)
--- Dependencies: 332
+-- TOC entry 6346 (class 0 OID 58136)
+-- Dependencies: 333
 -- Data for Name: system_redeem_code_rewards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_redeem_code_rewards (token, type, ordinal, good_id) FROM stdin;
-HAZEPBIC20192837	COUPON	0	10359803
-HAZEPBIC20192837	COUPON	1	10359903
-HAZEPBIC20192837	COUPON	2	10360003
-HAZEPBIC20192837	COUPON	3	10485803
-HAZEPBIC20192837	COUPON	4	10486003
-HAZEPBIC20192837	COUPON	5	10541303
-HAZEPBIC20192837	COUPON	6	10541403
-HAZEPBIC20192837	COUPON	7	10619703
-HAZEPBIC20192837	COUPON	8	20219203
-HAZEPBIC20192837	COUPON	9	30130803
-HAZERIVALYXJAUDSH	COUPON	0	10358003
-HAZERIVALYXJAUDSH	COUPON	1	30138003
-HAZERIVALYXJAUDSH	COUPON	2	20224703
-HAZERIVALYXJAUDSH	COUPON	3	13615503
-HAZERIVALYXJAUDSH	COUPON	4	13615303
-HAZERIVALYXJAUDSH	COUPON	5	10552303
-HAZERIVALYXJAUDSH	COUPON	6	10376903
-HAZERIVALYXJAUDSH	COUPON	7	10376803
-HAZEREDSTARGAHSD	COUPON	0	10358003
-HAZEREDSTARGAHSD	COUPON	1	10358103
-HAZEREDSTARGAHSD	COUPON	2	10376703
-HAZEREDSTARGAHSD	COUPON	3	10482803
-HAZEREDSTARGAHSD	COUPON	4	10483003
-HAZEREDSTARGAHSD	COUPON	5	10540103
-HAZEREDSTARGAHSD	COUPON	6	10540203
-HAZEREDSTARGAHSD	COUPON	7	10619003
-HAZEREDSTARGAHSD	COUPON	8	10619103
-HAZEREDSTARGAHSD	COUPON	9	13614803
-HAZEREDSTARGAHSD	COUPON	10	13615003
-HAZEREDSTARGAHSD	COUPON	11	13615203
-HAZEREDSTARGAHSD	COUPON	12	20224603
-HAZEREDSTARGAHSD	COUPON	13	30129903
-HAZEREDSTARGAHSD	COUPON	14	30130003
-HAZEPROMOCOMENT	COUPON	0	10386304
-HAZEPROMOCOMENT	COUPON	1	13629304
-HAZEPROMOCOMENT	COUPON	2	20226904
-HAZEPROMOCOMENT	COUPON	3	30141504
-HAZEPROMOCOMENT	COUPON	4	60283204
-HAZEPROMOCOMENT	COUPON	5	60183104
 \.
 
 
 --
--- TOC entry 6346 (class 0 OID 31258)
--- Dependencies: 333
+-- TOC entry 6347 (class 0 OID 58145)
+-- Dependencies: 334
 -- Data for Name: system_redeem_codes; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -7816,15 +7192,14 @@ HAZEPROMOCOMENT	COUPON	30	1	0	0	0
 
 
 --
--- TOC entry 6347 (class 0 OID 31275)
--- Dependencies: 334
+-- TOC entry 6348 (class 0 OID 58162)
+-- Dependencies: 335
 -- Data for Name: system_rules_room; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchillera, evento1, evento2, evento3) FROM stdin;
 103015	AK SOPMOD	f	f	f	f	t	t	f
 103075	AUG A3 EV	f	f	f	f	t	f	f
-103311	AUG A3 Blood Scar	f	f	f	f	t	f	f
 103077	F2000 Sl. EV	f	f	f	f	t	t	f
 103197	AUG A3 4game	f	f	f	f	t	f	f
 103021	M4A1 Sl.	f	f	f	f	t	t	f
@@ -7836,7 +7211,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103103	M4A1 D-Hunter	f	f	f	f	t	t	f
 103105	FAMAS G2 Commando Galaxy	f	f	f	f	t	t	f
 103096	SCAR-L F.C	f	f	f	f	t	t	f
-103277	AUG A3 Blue Diamond	f	f	f	f	t	f	f
 103121	M4A1 PBIC2013	f	f	f	f	t	t	f
 103175	SCAR-L Carbine D	f	f	f	f	t	t	f
 103146	G36C Elite	f	f	f	f	t	t	f
@@ -7856,7 +7230,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103042	M4 SR-16 Lv1	f	f	f	f	t	t	f
 103228	AUG A3 Camo Soldier	f	f	f	f	t	f	f
 103145	FG 42 G.	f	f	f	f	t	t	f
-103275	AUG A3 Dolphin	f	f	f	f	t	f	f
 103101	AK SOPMOD PBNC	f	f	f	f	t	t	f
 103037	AUG A3 G	f	f	f	f	t	f	f
 103097	AUG A3 GRS	f	f	f	f	t	f	f
@@ -7867,11 +7240,9 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103165	AUG A3 Toy	f	f	f	f	t	f	f
 103250	AUG A3 Cupid	f	f	f	f	t	f	f
 103180	AUG A3 CNY 2015	f	f	f	f	t	f	f
-103157	AUG A3 Champion	f	f	f	f	t	f	f
 103117	SG-550 Reload	f	f	f	f	t	t	f
 103114	M4A1 Elite	f	f	f	f	t	t	f
 103112	AUG A3 Turkey	f	f	f	f	t	f	f
-103014	SG 550 S.	f	f	f	f	t	t	f
 103122	AK-47 PBIC2013	f	f	f	f	t	t	f
 103081	M4A1 Sl. EV	f	f	f	f	t	t	f
 103051	FAMAS G2 Sniper	f	f	f	f	t	t	f
@@ -7888,7 +7259,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103171	AUG A3 Latin4	f	f	f	f	t	f	f
 103152	AK SOPMOD BR Camo 2014	f	f	f	f	t	t	f
 103153	SC-2010	f	f	f	f	t	t	f
-103035	SG 550 S D.	f	f	f	f	t	t	f
 103018	SG 550 Mb.	f	f	f	f	t	t	f
 103043	M4 SR-16 Lv2	f	f	f	f	t	t	f
 103104	AUG A3 Galaxy	f	f	f	f	t	f	f
@@ -7918,7 +7288,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103074	AK SOPMOD EV	f	f	f	f	t	t	f
 103098	M4A1 GRS	f	f	f	f	t	t	f
 103279	AUG A3 Alien	f	f	f	f	t	f	f
-103317	AUG A3 CNY 2017	f	f	f	f	t	f	f
 103100	Famas G2 GRS	f	f	f	f	t	t	f
 103099	AK SOPMOD GRS	f	f	f	f	t	t	f
 103128	AUG A3 Azerbaijan	f	f	f	f	t	f	f
@@ -7932,18 +7301,14 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103026	SG 550 Mb.+10%	f	f	f	f	t	t	f
 103083	M4 SR-16 Lv2 EV	f	f	f	f	t	t	f
 103040	AUG A3 D	f	f	f	f	t	f	f
-103265	AUG A3 Dragon	f	f	f	f	t	f	f
 103240	AUG A3 DFN	f	f	f	f	t	f	f
-103274	AUG A3 Demon Eye	f	f	f	f	t	f	f
 103142	AUG A3 1st Anniversary	f	f	f	f	t	f	f
 103225	AK SOPMOD Medical	f	f	f	f	t	t	f
 103160	AUG A3 Dimension	f	f	f	f	t	f	f
 103200	AUG A3 Bolivia	f	f	f	f	t	f	f
 103001	SG 550 Ext.	f	f	f	f	t	t	f
-103256	AUG A3 Beast	f	f	f	f	t	f	f
 103107	AUG A3 Black	f	f	f	f	t	f	f
 103202	AUG A3 Columbia	f	f	f	f	t	f	f
-103324	AUG A3 Beyond	f	f	f	f	t	f	f
 103005	F2000 Ext.	f	f	f	f	t	t	f
 103252	AK SOPMOD Sakura	f	f	f	f	t	t	f
 103173	AUG A3 Cangaceiro	f	f	f	f	t	f	f
@@ -7955,427 +7320,49 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103009	AK-47 G.	f	f	f	f	t	t	f
 103029	G36C Sl.	f	f	f	f	t	t	f
 103207	AUG A3 Snake	f	f	f	f	t	f	f
-103352	AUG A3 CNPB T5	f	f	f	f	t	f	f
-103308	G11 Silver	f	f	f	f	t	t	f
-103487	AUG A3 Oni	f	f	f	f	t	f	f
-103326	FAMAS G2 Commando Fire	f	f	f	f	t	t	f
-103283	AUG A3 Puzzle	f	f	f	f	t	f	f
-103272	AUG A3 PH Strike	f	f	f	f	t	f	f
-103291	AUG A3 PBIC 2016	f	f	f	f	t	f	f
 103231	AUG A3 Steam	f	f	f	f	t	f	f
-103285	Groza Gold	f	f	f	f	t	t	f
 103187	AUG A3 PBNC6	f	f	f	f	t	f	f
 103222	AUG A3 VeraCruz	f	f	f	f	t	f	f
-103294	AUG A3 Wooden Myth	f	f	f	f	t	f	f
-103333	M4A1 Talos	f	f	f	f	t	t	f
 103208	M4A1 GRS EV	f	f	f	f	t	t	f
-103323	AUG A3 Pirates	f	f	f	f	t	f	f
 103192	AUG A3 Rose	f	f	f	f	t	f	f
-103337	AUG A3 Renegade	f	f	f	f	t	f	f
 103239	M14 EBR G.	f	f	f	f	t	t	f
-103451	AUG A3 M1LGR4U	f	f	f	f	t	f	f
-103255	AUG A3 Evolution	f	f	f	f	t	f	f
-103481	AUG A3 Ghost House	f	f	f	f	t	f	f
 103226	SC-2010 Medical	f	f	f	f	t	t	f
-103297	Pindad SS2 V5 PBNC 2016	f	f	f	f	t	t	f
-103304	Pindad SS2 V5 Mystic	f	f	f	f	t	t	f
 103251	AUG A3 Sakura	f	f	f	f	t	f	f
-103261	AUG A3 SoS	f	f	f	f	t	f	f
-103233	AUG A3 Yang	f	f	f	f	t	f	f
-103375	AUG A3 Kemerde	f	f	f	f	t	f	f
 103241	AUG A3 X-Mas 2015	f	f	f	f	t	f	f
 103184	AUG A3 Newborn 2015	f	f	f	f	t	f	f
-103287	SC-2010 Dracula	f	f	f	f	t	t	f
 103211	AUG A3 Jordan	f	f	f	f	t	f	f
-103365	AUG A3 Bolt	f	f	f	f	t	f	f
-103386	AUG A3 Military	f	f	f	f	t	f	f
-103329	AUG A3 PBGC 2017 Deluxe	f	f	f	f	t	f	f
-103339	MSBS Silver	f	f	f	f	t	t	f
 103213	AUG A3 UAE	f	f	f	f	t	f	f
-103355	AUG A3 Fiber	f	f	f	f	t	f	f
-103344	AUG A3 Naga	f	f	f	f	t	f	f
 103203	AUG A3 Venezuela	f	f	f	f	t	f	f
 103206	AUG A3 Peru	f	f	f	f	t	f	f
-103262	AUG A3 Skull	f	f	f	f	t	f	f
 103236	K2C	f	f	f	f	t	t	f
 103191	SC-2010 Rose	f	f	f	f	t	t	f
-103307	G11 Gold	f	f	f	f	t	t	f
-103264	Famas G2 M203 Ethereal	f	f	f	f	t	t	f
 103221	AK Sopmod G	f	f	f	f	t	t	f
 103209	Vz.52 BlackPearl	f	f	f	f	t	t	f
 103186	AUG A3 Super Star	f	f	f	f	t	f	f
-103441	AUG A3 Graduation	f	f	f	f	t	f	f
-103286	Groza Silver	f	f	f	f	t	t	f
 103249	AUG A3 Silence	f	f	f	f	t	f	f
-103290	AUG A3 Liberty	f	f	f	f	t	f	f
 103237	K2C G.	f	f	f	f	t	t	f
-103319	Pindad SS2 V5 Lightning	f	f	f	f	t	t	f
-103253	AUG A3 Serpent	f	f	f	f	t	f	f
-103270	Pindad SS2 V5 Silver	f	f	f	f	t	t	f
-103309	SIG-Sauer MCX G.	f	f	f	f	t	t	f
-103313	Cane Gun	f	f	f	f	t	t	f
 103194	AUG A3 Independence	f	f	f	f	t	f	f
 103188	AUG A3 Ongame	f	f	f	f	t	f	f
-103289	Groza Russian Deluxe	f	f	f	f	t	t	f
 103193	AUG A3 LionFlame	f	f	f	f	t	f	f
-103280	AUG A3 Woody	f	f	f	f	t	f	f
-103296	AUG A3 PBNC 2016	f	f	f	f	t	f	f
-103271	AUG A3 Xmas 2016	f	f	f	f	t	f	f
 103242	SC-2010 X-Mas 2015	f	f	f	f	t	t	f
-103259	AUG A3 Tiger Normal	f	f	f	f	t	f	f
-103334	AUG A3 Salvation	f	f	f	f	t	f	f
-103325	AUG A3 MechHero	f	f	f	f	t	f	f
-103338	MSBS	f	f	f	f	t	t	f
-103357	AUG A3 Nagi-Basic	f	f	f	f	t	f	f
-103379	AUG A3 Darkness	f	f	f	f	t	f	f
-103273	SC-2010 PH Strike	f	f	f	f	t	t	f
 103199	AUG A3 Mexico	f	f	f	f	t	f	f
 103219	AUG A3 PBIC 2015	f	f	f	f	t	f	f
-103310	SIG-Sauer MCX Silver	f	f	f	f	t	t	f
-103305	G11	f	f	f	f	t	t	f
-103276	SC-2010 Dolphin	f	f	f	f	t	t	f
-103284	Groza	f	f	f	f	t	t	f
-103293	K2C PBIC 2016	f	f	f	f	t	t	f
-103400	AUG A3 Latin7	f	f	f	f	t	f	f
 103189	AUG A3 Redemption	f	f	f	f	t	f	f
-103266	AUG A3 PBWC2016	f	f	f	f	t	f	f
 103254	Watergun 2016	t	t	t	f	t	t	f
 103223	M14 EBR	f	f	f	f	t	t	f
-103316	Pindad SS2 V5 Ice	f	f	f	f	t	t	f
-103315	AUG A3 Ice	f	f	f	f	t	f	f
-103345	AUG A3 Comic	f	f	f	f	t	f	f
 103196	AUG A3 PBST	f	f	f	f	t	f	f
 103218	SCAR-L F.C PBNC2015	f	f	f	f	t	t	f
 103238	AUG A3 Spy Deluxe	f	f	f	f	t	f	f
 103229	G36C Camo Soldier	f	f	f	f	t	t	f
-103302	AUG A3 Golden	f	f	f	f	t	f	f
-103453	AUG A3 Maze	f	f	f	f	t	f	f
-103278	AUG A3 Lebaran2016	f	f	f	f	t	f	f
-103374	AUG A3 Ottoman	f	f	f	f	t	f	f
-103399	AUG A3 Fire Dragon	f	f	f	f	t	f	f
-103401	AUG A3 Desert Hound 	f	f	f	f	t	f	f
-103447	AUG A3 Holi	f	f	f	f	t	f	f
-103358	AUG A3 Nagi-Deluxe	f	f	f	f	t	f	f
-103378	AUG A3 Brightness	f	f	f	f	t	f	f
-103428	AUG A3 Nevasca 	f	f	f	f	t	f	f
-103477	AUG A3 Football Deluxe	f	f	f	f	t	f	f
-103437	AUG A3 GRS V	f	f	f	f	t	f	f
-103257	AUG A3 PBGC	f	f	f	f	t	f	f
-103382	AUG A3 Aguila	f	f	f	f	t	f	f
-103467	AUG A3 3Star	f	f	f	f	t	f	f
-103457	AUG A3 Forge	f	f	f	f	t	f	f
-103394	AUG A3 Halloween 2017	f	f	f	f	t	f	f
-103335	AUG A3 Future Star	f	f	f	f	t	f	f
 103216	AUG A3 Mech	f	f	f	f	t	f	f
-103331	AUG A3 NevO	f	f	f	f	t	f	f
-103267	AUG A3 Mummy	f	f	f	f	t	f	f
-103458	AUG A3 MNB IV	f	f	f	f	t	f	f
 103182	TAR-21 Sheep	f	f	f	f	t	t	f
 103183	AUG A3 GRS2	f	f	f	f	t	f	f
-103436	AUG A3 Acrylic	f	f	f	f	t	f	f
-103343	AUG A3 Beach	f	f	f	f	t	f	f
-103263	AUG A3 Ethereal	f	f	f	f	t	f	f
 103234	AUG A3 LATIN5	f	f	f	f	t	f	f
-103478	AUG A3 Latin Championship 2nd	f	f	f	f	t	f	f
-103341	AUG A3 Chicano	f	f	f	f	t	f	f
-103470	AUG A3 Arcade	f	f	f	f	t	f	f
-103318	AUG A3 Hybridman	f	f	f	f	t	f	f
 103235	AUG A3 Obsidian	f	f	f	f	t	f	f
-103269	Pindad SS2 V5 G	f	f	f	f	t	t	f
-103299	AUG A3 SUPREME 	f	f	f	f	t	f	f
-103518	AK SOPMOD Zepetto	t	t	t	f	t	t	f
-103406	AUG HBAR	t	t	t	f	t	t	f
-103377	SC-2010 Kemerde	f	f	f	f	t	t	f
-103499	M4A1 White RB	t	t	t	f	t	t	f
-103490	SC-2010 Viper	f	f	f	f	t	t	f
-103461	M4A1 Elite MX	t	t	t	f	t	t	f
-103482	SC-2010 Bhinneka	f	f	f	f	t	t	f
-103427	AUG A3 Puppy	f	f	f	f	t	f	f
-103371	Pindad SS2 V5 PBNC2017	f	f	f	f	t	t	f
-103435	G11 Acrylic	f	f	f	f	t	t	f
-103468	MSBS 3Star	t	t	t	f	t	t	f
-103403	M4A1 Freedom	f	f	f	f	t	t	f
-103485	AUG HBAR PBTC2018	t	t	t	f	t	t	f
-103452	SC-2010 M1LGR4U	f	f	f	f	t	t	f
-103474	AUG A3 PBWC Brazuca	f	f	f	f	t	f	f
-103644	AUG A3 Russian Spleen Basic	f	f	f	f	t	f	f
-103353	SC-2010 CNPB T5	f	f	f	f	t	t	f
-103541	AUG A3 SignaturePB	f	f	f	f	t	f	f
-103376	Pindad SS2 V5 Kemerde	f	f	f	f	t	t	f
-103493	Pindad SS2 V5 Wool	f	f	f	f	t	t	f
-103614	AUG A3 RASCAL	f	f	f	f	t	f	f
-103464	SC-2010 Lebaran2018 Silencer	f	f	f	f	t	t	f
-103495	MSBS PBST-18	t	t	t	f	t	t	f
-103412	Pindad SS2 V5 Black	f	f	f	f	t	t	f
-103413	SC-2010 Black	f	f	f	f	t	t	f
-103442	Groza Graduation	f	f	f	f	t	t	f
-103405	AUG A3 X-MAS2017	f	f	f	f	t	f	f
-103488	SC-2010 Oni	f	f	f	f	t	t	f
-103414	Tar-21 Black	f	f	f	f	t	t	f
-103366	SC-2010 Bolt	f	f	f	f	t	t	f
-103398	AUG A3 PBIWC2017	f	f	f	f	t	f	f
-103552	AUG A3 Shark	f	f	f	f	t	f	f
-103556	AUG A3 PBIWC2019	f	f	f	f	t	f	f
-103443	Lion	t	t	t	f	t	t	f
-103582	AUG A3 PBBR IX	f	f	f	f	t	f	f
-103448	SC-2010 Holi	f	f	f	f	t	t	f
-103450	AK-47 Digital	t	t	t	f	t	t	f
-103466	SC-2010 Silencer	f	f	f	f	t	t	f
-103407	AUG HBAR Sl.	t	t	t	f	t	t	f
-103621	AUG A3 Cyberpunk Basic	f	f	f	f	t	f	f
-103585	AUG A3 Halloween2019	f	f	f	f	t	f	f
-103350	AUG A3 PBWC2017	f	f	f	f	t	f	f
-103347	AUG A3 Triumph	f	f	f	f	t	f	f
-103480	AUG HBAR Renegade2	t	t	t	f	t	t	f
-103500	M4A1 Gold RB	t	t	t	f	t	t	f
-103496	FAMAS G2 Commando RB	t	t	t	f	t	t	f
-103636	AUG A3 Ramadan20 Basic	f	f	f	f	t	f	f
-103385	SC-2010 PBST-ES	f	f	f	f	t	t	f
-103393	SC-2010 Rebel	f	f	f	f	t	t	f
-103381	SC-2010 7th Anniversary	f	f	f	f	t	t	f
-103498	Famas G2 Commando Red RB	t	t	t	f	t	t	f
-103475	SC-2010 PBWC Brazuca	f	f	f	f	t	t	f
-103367	AUG A3 Vacance	f	f	f	f	t	f	f
-103391	FAMAS G2 Commando TSE	f	f	f	f	t	t	f
-103456	AUG A3 Vittoria	f	f	f	f	t	f	f
-103429	SC-2010 Nevasca	f	f	f	f	t	t	f
-103373	TAR-21 Newborn 2017	f	f	f	f	t	t	f
-103489	AUG A3 Viper	f	f	f	f	t	f	f
-103590	AUG A3 PBNC2019	f	f	f	f	t	f	f
-103356	SC-2010 Fiber	f	f	f	f	t	t	f
-103446	AUG A3 Space Deluxe	f	f	f	f	t	f	f
-103459	AUG A3 WhiteRabbit	f	f	f	f	t	f	f
-103388	Pindad SS2 V5 PBIC2017	f	f	f	f	t	t	f
-103469	SC-2010 3star	f	f	f	f	t	t	f
-103460	SC-2010 WhiteRabbit	f	f	f	f	t	t	f
-103438	SC-2010 GRS V	f	f	f	f	t	t	f
-103471	AUG A3 Surfing	f	f	f	f	t	f	f
-103492	MSBS Wool	t	t	t	f	t	t	f
-103479	AUG A3 Renegade2	f	f	f	f	t	f	f
-103454	AUG A3 PBWC 2018	f	f	f	f	t	f	f
-103404	SCAR-L F.C Freedom	f	f	f	f	t	t	f
-103440	SC-2010 Nusantara	f	f	f	f	t	t	f
-103473	MSBS Milkyway	t	t	t	f	t	t	f
-103484	AUG A3 PBTC2018	f	f	f	f	t	f	f
-103465	MSBS Lebaran2018	t	t	t	f	t	t	f
-103411	Groza Black	f	f	f	f	t	t	f
-103430	SC-2010 RRQ Endeavour	f	f	f	f	t	t	f
-103383	SC-2010 Aguila	f	f	f	f	t	t	f
-103491	AUG A3 Wool	f	f	f	f	t	f	f
-103351	FAMAS G2 Commando PBWC2017	f	f	f	f	t	t	f
-103539	AUG A3 Snack	f	f	f	f	t	f	f
-103568	AUG A3 Lantern	f	f	f	f	t	f	f
-103431	AUG HBAR Pandora	t	t	t	f	t	t	f
-103494	AUG A3 PBST-18	f	f	f	f	t	f	f
-103346	AK-47 Ext Comic	f	f	f	f	t	t	f
-103445	AUG A3 Space Basic	f	f	f	f	t	f	f
-103635	AUG A3 Noblesse	f	f	f	f	t	f	f
-103637	AUG A3 Ramadan20 Deluxe	f	f	f	f	t	f	f
-103462	AUG A3 Ramazan2018	f	f	f	f	t	f	f
-103543	AUG A3 EvosGalaxy	f	f	f	f	t	f	f
-103587	AUG A3 Dayak	f	f	f	f	t	f	f
-103396	AUG A3 Shatter Z1	f	f	f	f	t	f	f
-103623	AUG A3 Cyberpunk Deluxe	f	f	f	f	t	f	f
-103639	AUG A3 Arabian Night	f	f	f	f	t	f	f
-103610	AUG A3 E-Sports Agon	f	f	f	f	t	f	f
-103608	AUG A3 Executor	f	f	f	f	t	f	f
-103573	AUG A3 Aquarium	f	f	f	f	t	f	f
-103560	AUG A3 Garuda	f	f	f	f	t	f	f
-103392	AUG A3 Rebel	f	f	f	f	t	f	f
-103527	AUG A3 GunZeeD	f	f	f	f	t	f	f
-103361	AUG A3 PH Graffiti	f	f	f	f	t	f	f
-103559	AUG A3 Independence2	f	f	f	f	t	f	f
-103370	AUG A3 PBNC2017	f	f	f	f	t	f	f
-103594	AUG A3 PBLC2019	f	f	f	f	t	f	f
-103546	AUG A3 Komodo	f	f	f	f	t	f	f
-103650	AUG A3 10th year	f	f	f	f	t	f	f
-103565	AUG A3 P.A Deluxe	f	f	f	f	t	f	f
-103512	AUG A3 Bastet	f	f	f	f	t	f	f
-103502	AUG A3 PBIC2018	f	f	f	f	t	f	f
-103633	AUG A3 PBNC 2020	f	f	f	f	t	f	f
-103619	AUG A3 Mouse	f	f	f	f	t	f	f
-103547	AUG A3 Lycan	f	f	f	f	t	f	f
-103505	AUG A3 Rust Iron	f	f	f	f	t	f	f
-103532	AUG A3 Albina	f	f	f	f	t	f	f
-103390	AUG A3 TSE	f	f	f	f	t	f	f
-103426	AUG A3 Pandora	f	f	f	f	t	f	f
-103348	SC-2010 Green	f	f	f	f	t	t	f
-103553	AUG A3 PBWC2019	f	f	f	f	t	f	f
-103509	AUG A3 Halloween2018	f	f	f	f	t	f	f
-103548	AUG A3 Machu Picchu	f	f	f	f	t	f	f
-103638	AUG A3 Mermaid	f	f	f	f	t	f	f
-103571	AUG A3 Greek Gods	f	f	f	f	t	f	f
-103515	STG44 Silver	t	t	t	f	t	t	f
-103634	SC-2010 PBNC 2020	f	f	f	f	t	t	f
-103580	SC-2010 RedStar Basic	f	f	f	f	t	t	f
-103544	SC-2010 EvosGalaxy	f	f	f	f	t	t	f
-103566	AUG A3 Tapestry	f	f	f	f	t	f	f
-103536	SC-2010 Vaquinha	f	f	f	f	t	t	f
-103540	SC-2010 Snack	f	f	f	f	t	t	f
-103519	FAMAS G2 Zepetto	t	t	t	f	t	t	f
-103581	SC-2010 RedStar Deluxe	f	f	f	f	t	t	f
-103593	STG44 PBNC2019	t	t	t	f	t	t	f
-103615	M4A1 RASCAL	t	t	t	f	t	t	f
-103678	AUG A3 Team Epic	f	f	f	f	t	f	f
-103562	SC-2010 Garuda	f	f	f	f	t	t	f
-103755	AUG A3 Wolf Basic	f	f	f	f	t	f	f
-103523	Pindad SS2 V5 Zepetto	f	f	f	f	t	t	f
-103542	SC-2010 SignaturePB	f	f	f	f	t	t	f
-103531	AUG HBAR B.O.G Deluxe	t	t	t	f	t	t	f
-103620	SC-2010 Mouse	f	f	f	f	t	t	f
-103525	Pindad SS2 V5 Frozen Future	f	f	f	f	t	t	f
-103557	AUG HBAR PBIWC2019	t	t	t	f	t	t	f
-103561	Pindad SS2 V5 Garuda	f	f	f	f	t	t	f
-103558	SC-2010 PBIWC2019	f	f	f	f	t	t	f
-103630	SC-2010 Hexagon	f	f	f	f	t	t	f
-103516	STG44 Gold	t	t	t	f	t	t	f
-103528	SC-2010 GunZeeD	f	f	f	f	t	t	f
-103747	AUG A3 X-MAS2021	f	f	f	f	t	f	f
-103530	AUG HBAR B.O.G	t	t	t	f	t	t	f
-103572	SC-2010 Greek Gods	f	f	f	f	t	t	f
-103622	MSBS Cyberpunk Basic	t	t	t	f	t	t	f
-103591	SC-2010 PBNC2019	f	f	f	f	t	t	f
-103616	Pindad SS2 V5 Indihome	f	f	f	f	t	t	f
-103618	SC-2010 X-MAS2019	f	f	f	f	t	t	f
-103529	SC-2010 Bastet	f	f	f	f	t	t	f
-103648	SC-2010 Pejuang	f	f	f	f	t	t	f
-103656	AUG A3 Witch	f	f	f	f	t	f	f
-103627	SC-2010 Unipin	f	f	f	f	t	t	f
-103554	AUG HBAR PBWC2019	t	t	t	f	t	t	f
-103629	SC-2010 Flower Songkran	f	f	f	f	t	t	f
-103641	AK SOPMOD Hygiene	t	t	t	f	t	t	f
-103578	SC-2010 Independence817	f	f	f	f	t	t	f
-103583	Pindad SS2 V5 PBBR IX	f	f	f	f	t	t	f
-103533	M4A1 Albina	t	t	t	f	t	t	f
-103640	SC-2010 Arabian Night	f	f	f	f	t	t	f
-103642	SC-2010 Hygiene	f	f	f	f	t	t	f
-103643	AzureDragon	t	t	t	f	t	t	f
-103655	F2000 Lion G	t	t	t	f	t	t	f
-103584	AUG HBAR PBBR IX	t	t	t	f	t	t	f
-103654	FAMAS G2 Glass	t	t	t	f	t	t	f
-103513	AUG HBAR Bastet	t	t	t	f	t	t	f
-103626	AUG A3 Sweet Valentine	f	f	f	f	t	f	f
-103570	AUG HBAR Lantern	t	t	t	f	t	t	f
-103660	F2000 Lion S.	t	t	t	f	t	t	f
-103661	F2000 Lion	t	t	t	f	t	t	f
-103741	AUG A3 El Dorado	f	f	f	f	t	f	f
-103720	AUG A3 Dark Crystal	f	f	f	f	t	f	f
-103586	SC-2010 Halloween2019	f	f	f	f	t	t	f
-103588	SC-2010 Dayak	f	f	f	f	t	t	f
-103514	STG44	t	t	t	f	t	t	f
-103551	MPT-76 G.	t	t	t	f	t	t	f
-103550	MPT-76 S.	t	t	t	f	t	t	f
-103667	AUG A3 Valhala Deluxe	f	f	f	f	t	f	f
-103549	MPT-76	t	t	t	f	t	t	f
-103534	AUG A3 Vaquinha	f	f	f	f	t	f	f
-103526	M4A1 Frozen Future	t	t	t	f	t	t	f
-103520	M4A1 Zepetto	t	t	t	f	t	t	f
-103522	MSBS Zepetto	t	t	t	f	t	t	f
-103617	AUG A3 X-MAS2019	f	f	f	f	t	f	f
-103670	AS Val	t	t	t	f	t	t	f
-103521	SC-2010 Zepetto	f	f	f	f	t	t	f
-103664	AUG A3 Crow	f	f	f	f	t	f	f
-103795	K2C EBR Sl.	t	t	t	f	t	t	f
-103701	AUG A3 Gamer	f	f	f	f	t	f	f
-103729	AUG A3 Halloween2021	f	f	f	f	t	f	f
-103711	AUG A3 Golden Phoenix	f	f	f	f	t	f	f
-103705	AUG HBAR Kalayaan	t	t	t	f	t	t	f
-103694	AUG A3 Aztec Deluxe	f	f	f	f	t	f	f
-103666	AUG A3 Valhala	f	f	f	f	t	f	f
-103685	AUG A3 Tulip 2021	f	f	f	f	t	f	f
-103730	G36C Ext.	t	t	t	f	t	t	f
-103673	AUG A3 Bull	f	f	f	f	t	f	f
-103684	AUG A3 Flower 2021	f	f	f	f	t	f	f
-103827	HK416 TBA	t	t	t	f	t	t	f
-103794	K2C EBR	t	t	t	f	t	t	f
-103752	AUG A3 Erawan	f	f	f	f	t	f	f
-103680	AUG A3 Barong	f	f	f	f	t	f	f
-103718	AUG HBAR TAM Store	t	t	t	f	t	t	f
-103663	AUG A3 Devil	f	f	f	f	t	f	f
-103738	AUG A3 Phaya Nak	f	f	f	f	t	f	f
-103726	AUG A3 Republic	f	f	f	f	t	f	f
-103702	AUG A3 Gamer Deluxe	f	f	f	f	t	f	f
-103762	AUG HBAR RMD22	t	t	t	f	t	t	f
-103737	Groza Recamo	t	t	t	f	t	t	f
-103727	AUG A3 PBTC2021	f	f	f	f	t	f	f
-103732	FAMAS G2	t	t	t	f	t	t	f
-103750	AUG A3 NewYear2022	f	f	f	f	t	f	f
-103693	AUG A3 Aztec	f	f	f	f	t	f	f
-103507	AUG A3 Splash	f	f	f	f	t	f	f
-103688	AUG A3 KESGAB	f	f	f	f	t	f	f
-103817	AUG A3 Element of Light	f	f	f	f	t	f	f
-103766	AN-94 Recamo	t	t	t	f	t	t	f
-103768	AUG HBAR Rivality	t	t	t	f	t	t	f
-103749	G11 Recamo	t	t	t	f	t	t	f
-103756	AUG A3 Wolf Deluxe	f	f	f	f	t	f	f
-103668	AUG A3 X-MAS 2020	f	f	f	f	t	f	f
-103763	AUG A3 Element of Water	f	f	f	f	t	f	f
-103785	FAMAS G2 M203 D-Hunter	t	t	t	f	t	t	f
-103823	HK416	t	t	t	f	t	t	f
-103824	HK416 Sl.	t	t	t	f	t	t	f
-103825	HK416 G.	t	t	t	f	t	t	f
-103828	HK416 TBA Sl.	t	t	t	f	t	t	f
-103829	HK416 TBA G.	t	t	t	f	t	t	f
-103859	Pindad SS3	t	f	t	f	t	t	f
-103697	AUG A3 Assassin	f	f	f	f	t	f	f
-103504	SC-2010 PBIC2018	f	f	f	f	t	t	f
-103506	SC-2010 Rust Iron	f	f	f	f	t	t	f
-103657	AUG A3 Sweet Bee	f	f	f	f	t	f	f
-103508	MSBS Splash	t	t	t	f	t	t	f
-103609	SC-2010 Executor	f	f	f	f	t	t	f
 104013	Kriss S.V	f	f	t	f	t	t	f
-103689	SC-2010 KESGAB	f	f	f	f	t	t	f
-103695	SC-2010 Eid Festival	f	f	f	f	t	t	f
-103778	SC-2010 TBA	f	f	f	f	t	t	f
-103773	SC-2010 SciFi Basic	f	f	f	f	t	t	f
-103754	Pindad SS2 V5 DashHeart	f	f	f	f	t	t	f
-103723	Pindad SS2 V5 SciFi Deluxe	f	f	f	f	t	t	f
-103665	SC-2010 Crow	f	f	f	f	t	t	f
-103715	Pindad SS2 V5 Fruit	f	f	f	f	t	t	f
-103781	SC-2010 Emerald	f	f	f	f	t	t	f
-103733	SIG-Sauer MCX	t	t	t	f	t	t	f
-103740	SC-2010 Police	f	f	f	f	t	t	f
-103669	SC-2010 X-MAS 2020	f	f	f	f	t	t	f
-103706	SC-2010 Kalayaan	f	f	f	f	t	t	f
 104005	Kriss S.V Cupid	f	f	t	f	t	t	f
-103677	Penguin Gun	t	t	t	f	t	t	f
-103722	Pindad SS2 V5 SciFi Basic	f	f	f	f	t	t	f
-103707	SC-2010 Racing	f	f	f	f	t	t	f
-103713	SC-2010 Bowl	f	f	f	f	t	t	f
-103719	SC-2010 TAM Store	f	f	f	f	t	t	f
-103686	SC-2010 Tulip 2021	f	f	f	f	t	t	f
-103692	SC-2010 Youth	f	f	f	f	t	t	f
-103682	SC-2010 Champion	f	f	f	f	t	t	f
-103767	Pindad SS2 V5 RedStar Basic	f	f	f	f	t	t	f
-103704	SC-2010 Summer 2021	f	f	f	f	t	t	f
-103861	Pindad SS3 G.	t	f	t	f	t	t	f
-103780	SC-2010 TBA G.	f	f	f	f	t	t	f
-103860	Pindad SS3 Sl.	t	f	t	f	t	t	f
-103725	SC-2010 PBNC2021	f	f	f	f	t	t	f
-103662	SC-2010 Angel	f	f	f	f	t	t	f
-103708	AK47 F.C	t	t	t	f	t	t	f
-103717	SC-2010 Gatot Kaca	f	f	f	f	t	t	f
-103710	Pindad SS2 V5 PBTW2021	f	f	f	f	t	t	f
-103698	SC-2010 Assassin	f	f	f	f	t	t	f
-103674	SC-2010 Bull	f	f	f	f	t	t	f
-103742	Pindad SS2 V5 El Dorado	f	f	f	f	t	t	f
 104001	MP5K Ext.	t	t	t	f	t	t	f
-103745	SC-2010 Theerathon Five	f	f	f	f	t	t	f
-103714	AK-47 Recamo	t	t	t	f	t	t	f
-103753	SC-2010 DashHeart	f	f	f	f	t	t	f
-103712	SC-2010 Golden Phoenix	f	f	f	f	t	t	f
-103788	SC-2010 Element of Fire	f	f	f	f	t	t	f
-103709	SC-2010 PBTW2021	f	f	f	f	t	t	f
-103728	SC-2010 PBTC2021	f	f	f	f	t	t	f
-103791	SC-2010 PBNC2022	f	f	f	f	t	t	f
-103799	SCAR-L Recon Recamo	t	t	t	f	t	t	f
-103761	Pindad SS2 V5 Cupid2	f	f	f	f	t	t	f
-103696	Pindad SS2 V5 Team Epic	f	f	f	f	t	t	f
-103683	Pindad SS2 V5 Champion	f	f	f	f	t	t	f
-103764	SC-2010 Element of Water	f	f	f	f	t	t	f
-103703	SC-2010 Goat	f	f	f	f	t	t	f
 104002	Spectre Ext.	t	t	t	f	t	t	f
-103748	SC-2010 X-MAS2021	f	f	f	f	t	t	f
 104008	UMP45 Ext.	t	t	t	f	t	t	f
 104022	MP7 Sl.	t	t	t	f	t	t	f
 104014	MP5K Sl.	t	t	t	f	t	t	f
@@ -8410,14 +7397,12 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104221	Kriss S.V Sheep	f	f	t	f	t	t	f
 104157	Kriss S.V Toy	f	f	t	f	t	t	f
 104196	Kriss S.V Tiger	f	f	t	f	t	t	f
-103653	Pindad SS2 V5 Glass	f	f	f	f	t	t	f
 104216	Kriss S.V PBIC 2015	f	f	t	f	t	t	f
 104090	Kriss S.V Black	f	f	t	f	t	t	f
 104159	OA-93 D	f	f	t	f	t	t	f
 104136	OA-93 G.	f	f	t	f	t	t	f
 104198	OA-93 Independence	f	f	t	f	t	t	f
 104134	OA-93	f	f	t	f	t	t	f
-103658	Pindad SS2 V5 Sweet Bee	f	f	f	f	t	t	f
 104201	Kriss S.V Flame	f	f	t	f	t	t	f
 104205	Kriss S.V Devotion	f	f	t	f	t	t	f
 104172	Kriss S.V CNY 2015	f	f	t	f	t	t	f
@@ -8439,7 +7424,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104054	KrissSuperV Vector	t	t	t	f	t	t	f
 104072	M4 CQB-R Lv3 EV	t	t	t	f	t	t	f
 104105	MP7 GRS	t	t	t	f	t	t	f
-104123	Kriss S.V R	f	f	t	f	t	t	f
 104067	MP5K Sl. EV	t	t	t	f	t	t	f
 104034	M4 CQB-R Lv1	t	t	t	f	t	t	f
 104126	Kriss S.V Inferno	f	f	t	f	t	t	f
@@ -8450,7 +7434,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104211	Kriss S.V Mech	f	f	t	f	t	t	f
 104021	K-1 Sl.	f	f	f	f	f	f	f
 104191	Kriss S.V Summer	f	f	t	f	t	t	f
-103659	SC-2010 PBIQ2020	f	f	f	f	t	t	f
 104163	P90 Ext Latin4	f	f	f	f	t	t	f
 104162	PP-19 Bizon G.	t	t	t	f	t	t	f
 104190	P90 Ext Redemption	f	f	f	f	t	t	f
@@ -8460,7 +7443,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104219	P90 M.C. G.	f	f	f	f	t	t	f
 104025	Spectre W D.	t	t	t	f	t	t	f
 104029	P90 Ext. D	f	f	f	f	t	t	f
-104049	SS1-R5 Carbine G	t	t	t	f	t	t	f
 104218	P90 Ext PBIC 2015	f	f	f	f	t	t	f
 104085	P90 Newborn	f	f	f	f	t	t	f
 104103	Kriss S V PBIC2013	f	f	t	f	t	t	f
@@ -8473,7 +7455,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104231	MP9 D	t	t	t	f	t	t	f
 104092	UMP45 Black	t	t	t	f	t	t	f
 104129	P90 Ext Desert	f	f	f	f	t	t	f
-104043	SS1-R5 Carbine	t	t	t	f	t	t	f
 104078	P90 PBTN	f	f	f	f	t	t	f
 104200	P90 M.C. Brazil	f	f	f	f	t	t	f
 104128	P90 Inferno	f	f	f	f	t	t	f
@@ -8497,356 +7478,23 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104106	PP-19 Bizon	t	t	t	f	t	t	f
 104114	P90 BR Camo	f	f	f	f	t	t	f
 104112	P90 MC Bloody	f	f	f	f	t	t	f
-104403	Kriss S.V Midnight Blue III	f	f	t	f	t	t	f
-104267	Kriss S.V Skull	f	f	t	f	t	t	f
-104366	Kriss S.V Cursed Valentine	f	f	t	f	t	t	f
-104446	Kriss S.V Phantom	f	f	t	f	t	t	f
-104263	Kriss S.V Plasma	f	f	t	f	t	t	f
-104353	MX4 Silver	t	t	t	f	t	t	f
-104379	OA-93 Salvation	f	f	t	f	t	t	f
-104330	Kriss S.V Golden	f	f	t	f	t	t	f
-104302	OA-93 Newborn 2016	f	f	t	f	t	t	f
 104253	Kriss S.V CNY 2016	f	f	t	f	t	t	f
-104304	Kriss S.V Puzzle	f	f	t	f	t	t	f
-104283	Kriss S.V PH Strike	f	f	t	f	t	t	f
-104265	Kriss S.V SoS	f	f	t	f	t	t	f
-104437	Kriss S.V Bolt	f	f	t	f	t	t	f
-104345	Kriss S.V CNY 2017 	f	f	t	f	t	t	f
-104354	MX4 Gold	t	t	t	f	t	t	f
-104352	MX4	t	t	t	f	t	t	f
-104351	P90 Ext Lightning	f	f	f	f	t	t	f
-104309	OA-93 Liberty	f	f	t	f	t	t	f
-104415	P90 Ext Mech	f	f	f	f	t	t	f
-104289	Kriss S.V Dolphin	f	f	t	f	t	t	f
-104408	Kriss S.V PBWC2017	f	f	t	f	t	t	f
 104251	OA-93 X-Mas 2015 	f	f	t	f	t	t	f
-104270	Kriss S.V Ethereal	f	f	t	f	t	t	f
 104141	P90 Ext 5th Anniversary	f	f	f	f	t	t	f
-104385	Kriss S.V Samurai	f	f	t	f	t	t	f
-104323	Kriss S.V PBST2016	f	f	t	f	t	t	f
-104332	OA-93 Golden	f	f	t	f	t	t	f
-104339	Kriss S.V Latin6 	f	f	t	f	t	t	f
 104009	Spectre W.	t	t	t	f	t	t	f
-104416	Kriss S.V Fiber	f	f	t	f	t	t	f
-104441	Kriss S.V Vacance	f	f	t	f	t	t	f
-104300	OA-93 Woody	f	f	t	f	t	t	f
-104458	Kriss S.V Ottoman	f	f	t	f	t	t	f
-104364	OA-93 Fire	f	f	t	f	t	t	f
-104273	OA-93 PBWC2016	f	f	t	f	t	t	f
-104318	Kriss S.V DarkSteel	f	f	t	f	t	t	f
-104400	Kriss S.V Triumph	f	f	t	f	t	t	f
-104398	OA-93 Dragon	f	f	t	f	t	t	f
-104280	Kriss S.V Xmas 2016	f	f	t	f	t	t	f
-104278	Kriss S.V Mummy	f	f	t	f	t	t	f
 104247	OA-93 DFN	f	f	t	f	t	t	f
-104413	OA-93 MechHero	f	f	t	f	t	t	f
-104450	Kriss S.V PBTC2017	f	f	t	f	t	t	f
-104258	Kriss S.V Beast	f	f	t	f	t	t	f
-104295	Kriss S.V Lebaran2016	f	f	t	f	t	t	f
-104439	OA-93 Bolt	f	f	t	f	t	t	f
 104242	Kriss S.V Obsidian	f	f	t	f	t	t	f
-104357	Kriss S.V Beyond	f	f	t	f	t	t	f
-104362	OA-93 MechHero	f	f	t	f	t	t	f
-104359	OA-93 Beyond	f	f	t	f	t	t	f
 104232	OA-93 Cobra	f	f	t	f	t	t	f
-104368	OA-93 Cursed Valentine	f	f	t	f	t	t	f
-104448	OA-93 Phantom	f	f	t	f	t	t	f
 104245	Kriss S.V DFN	f	f	t	f	t	t	f
-104383	OA-93 Future Star	f	f	t	f	t	t	f
-104256	Kriss S.V Evolution	f	f	t	f	t	t	f
-104410	OA-93 PBWC2017	f	f	t	f	t	t	f
-104373	OA-93 PBGC 2017	f	f	t	f	t	t	f
-104393	Kriss S.V Naga	f	f	t	f	t	t	f
-104347	Kriss S.V Hybridman	f	f	t	f	t	t	f
-104342	Kriss S.V Ice 	f	f	t	f	t	t	f
-104443	OA-93 Vacance	f	f	t	f	t	t	f
-104321	Kriss S.V PBNC 2016	f	f	t	f	t	t	f
-104371	Kriss S.V PBGC 2017	f	f	t	f	t	t	f
-104426	Kriss S.V PH Graffiti	f	f	t	f	t	t	f
-104314	OA-93 PBIC 2016	f	f	t	f	t	t	f
-104387	Kriss S.V Renegade	f	f	t	f	t	t	f
-104328	OA-93 Halloween 2016	f	f	t	f	t	t	f
 104010	P90 M.C.	f	f	f	f	t	t	f
-104286	Kriss S.V Demon Eye	f	f	t	f	t	t	f
-104421	OA-93 Anniversary PB2	f	f	t	f	t	t	f
-104391	Kriss S.V Beach	f	f	t	f	t	t	f
-104455	OA-93 PBNC2017	f	f	t	f	t	t	f
-104312	Kriss S.V PBIC 2016	f	f	t	f	t	t	f
-104260	Kriss S.V PBGC	f	f	t	f	t	t	f
 104235	Kriss S.V Steam	f	f	t	f	t	t	f
 104249	Kriss S.V X-Mas 2015	f	f	t	f	t	t	f
-104355	Kriss S.V Pirates	f	f	t	f	t	t	f
-104431	OA-93 Kareem	f	f	t	f	t	t	f
 104239	P90 Ext Halloween	f	f	f	f	t	t	f
 104016	Spectre Wh.	t	t	t	f	t	t	f
 104011	P90 Ext.	f	f	f	f	t	t	f
-104288	P90 Ext. Demon Eye	f	f	f	f	t	t	f
-104327	P90 Ext. SUPREME	f	f	f	f	t	t	f
-104402	P90 Ext. Green	f	f	f	f	t	t	f
-104445	P90 Ext. Phantom	f	f	f	f	t	t	f
-104430	P90 Ext. Brazuca2	f	f	f	f	t	t	f
-104298	Kriss S.V Alien	f	f	t	f	t	t	f
-104306	P90 Ext. Puzzle	f	f	f	f	t	t	f
-104291	P90 Ext. Dolphin	f	f	f	f	t	t	f
-104433	P90 M.C. Kareem	f	f	f	f	t	t	f
-104419	P90 M.C. Nagi-Basic	f	f	f	f	t	t	f
-104407	P90 Ext. Midnight Blue III	f	f	f	f	t	t	f
-104311	P90 Ext. Liberty	f	f	f	f	t	t	f
-104376	P90 M.C. Talos	f	f	f	f	t	t	f
-104420	P90 M.C. Nagi-Deluxe	f	f	f	f	t	t	f
-104418	P90 Ext. Fiber	f	f	f	f	t	t	f
-104468	Kriss S.V Darkness	f	f	t	f	t	t	f
-104465	Kriss S.V Brightness	f	f	t	f	t	t	f
 104297	P90 Ext. Alien	f	f	f	f	t	t	f
-104464	MX4 Kemerde	t	t	t	f	t	t	f
-104344	P90 Ext. Ice	f	f	f	f	t	t	f
-104395	P90 Ext. Naga	f	f	f	f	t	t	f
-104269	P90 Ext Skull	f	f	f	f	t	t	f
-104277	P90 MC PBWC2016	f	f	f	f	t	t	f
-104272	P90 Ext. Dragon	f	f	f	f	t	t	f
-104454	P90 Ext. PBNC2017	f	f	f	f	t	t	f
-104434	APC9	t	t	t	f	t	t	f
-104435	APC9 Sl.	t	t	t	f	t	t	f
-104412	P90 Ext. CNPB T5	f	f	f	f	t	t	f
-104294	P90 Ext. Lebaran2016	f	f	f	f	t	t	f
-104338	P90 Ext. Blood Scar	f	f	f	f	t	t	f
-104460	P90 Ext. Ottoman	f	f	f	f	t	t	f
-104461	OA-93 Kemerde	f	f	t	f	t	t	f
-104476	OA-93 PBST-ES	f	f	t	f	t	t	f
-104711	OA-93 Demon Hunter	f	f	t	f	t	t	f
-104702	APC9 Splash	t	t	t	f	t	t	f
-104647	Kriss S.V Milkyway	f	f	t	f	t	t	f
-104483	Kriss S.V Military	f	f	t	f	t	t	f
-104489	Kriss S.V PBIC2017	f	f	t	f	t	t	f
-104717	Kriss S.V Silencer Zepetto	f	f	t	f	t	t	f
-104534	OA-93 X-MAS2017	f	f	t	f	t	t	f
-104609	Kriss S.V PBWC 2018	f	f	t	f	t	t	f
-104529	OA-93 Desert Hound 	f	f	t	f	t	t	f
-104541	MP9 Ext Black	t	t	t	f	t	t	f
-104671	Kriss S.V PBTC2018	f	f	t	f	t	t	f
-104596	OA-93 Holi	f	f	t	f	t	t	f
-104583	Kriss S.V Graduation	f	f	t	f	t	t	f
-104626	Kriss S.V Paladin	f	f	t	f	t	t	f
-104664	OA-93 Ghost House	f	f	t	f	t	t	f
-104615	Kriss S.V GW2018	f	f	t	f	t	t	f
-104617	OA-93 GW2018	f	f	t	f	t	t	f
-104495	Kriss S.V Rebel	f	f	t	f	t	t	f
-104657	OA-93 Renegade2	f	f	t	f	t	t	f
-104632	OA-93 Lebaran2018	f	f	t	f	t	t	f
-104590	OA-93 Space	f	f	t	f	t	t	f
-104689	Kriss S.V Wool	f	f	t	f	t	t	f
-104639	Kriss S.V Arcade	f	f	t	f	t	t	f
-104568	Kriss S.V Sweet Heart	f	f	t	f	t	t	f
-104498	OA-93 Halloween 2017	f	f	t	f	t	t	f
-104521	P90 Ext Fire Dragon	f	f	f	f	t	t	f
-104680	Kriss S.V Oni	f	f	t	f	t	t	f
-104624	Kriss S.V Ramazan2018	f	f	t	f	t	t	f
-104637	OA-93 3Star	f	f	t	f	t	t	f
-104505	OA-93 Shatter Z1	f	f	t	f	t	t	f
-104586	OA-93 Graduation	f	f	t	f	t	t	f
-104513	T77	t	f	t	f	t	t	f
-104511	OA-93 PBIWC2017	f	f	t	f	t	t	f
-104670	P90 Ext Bhinneka	f	f	f	f	t	t	f
-104240	P90 M.C Yang	f	f	f	f	t	t	f
-104652	M1928 Thompson	t	t	t	f	t	t	f
-104578	Kriss S.V Nusantara	f	f	t	f	t	t	f
-104501	Kriss S.V Shatter Z1	f	f	t	f	t	t	f
-104691	MX4 Wool	t	t	t	f	t	t	f
-104699	OA-93 Rust Iron	f	f	t	f	t	t	f
-104576	Kriss S.V Red	f	f	t	f	t	t	f
-104645	OA-93 Surfing	f	f	t	f	t	t	f
-104662	Kriss S.V Ghost House	f	f	t	f	t	t	f
-104686	OA-93 Viper	f	f	t	f	t	t	f
-104684	Kriss S.V Viper	f	f	t	f	t	t	f
-104564	Kriss S.V Zepetto	f	f	t	f	t	t	f
-104478	MX4 PBST-ES	t	t	t	f	t	t	f
-104493	OA-93 Rebel	f	f	t	f	t	t	f
-104703	OA-93 Splash	f	f	t	f	t	t	f
-104649	OA-93 Milkyway	f	f	t	f	t	t	f
 104234	P90 M.C Camo Soldier	f	f	f	f	t	t	f
-104676	M1928 Thompson Silver	t	t	t	f	t	t	f
-104554	OA-93 Pandora	f	f	t	f	t	t	f
-104719	OA-93 Silencer Zepetto	f	f	t	f	t	t	f
-104538	OA-93 Black	f	f	t	f	t	t	f
-104673	OA-93 PBTC2018	f	f	t	f	t	t	f
-104598	Kriss S.V Digital	f	f	t	f	t	t	f
-104580	OA-93 Nusantara	f	f	t	f	t	t	f
-104628	OA-93 Paladin	f	f	t	f	t	t	f
-104509	Kriss S.V PBIWC2017	f	f	t	f	t	t	f
-104715	OA-93 Bastet	f	f	t	f	t	t	f
-104605	OA-93 Maze	f	f	t	f	t	t	f
-104491	Kriss S.V TSE	f	f	t	f	t	t	f
-104532	Kriss S.V Freedom	f	f	t	f	t	t	f
-104643	Kriss S.V Surfing	f	f	t	f	t	t	f
-104619	Kriss S.V MNB IV	f	f	t	f	t	t	f
-104659	Kriss S.V Silencer Renegade2	f	f	t	f	t	t	f
-104592	OA-93 Space Deluxe	f	f	t	f	t	t	f
-104690	APC9 Wool	t	t	t	f	t	t	f
-104641	OA-93 Arcade	f	f	t	f	t	t	f
-104572	OA-93 GRS V	f	f	t	f	t	t	f
-104524	OA-93 Latin7	f	f	t	f	t	t	f
-104707	OA-93 Halloween2018	f	f	t	f	t	t	f
-104503	Kriss S.V Shatter Ultimate	f	f	t	f	t	t	f
-104682	OA-93 Oni	f	f	t	f	t	t	f
-104519	Kriss S.V Fire Dragon	f	f	t	f	t	t	f
-104668	OA-93 Bhinneka	f	f	t	f	t	t	f
-104574	Kriss S.V GRS V	f	f	t	f	t	t	f
-104709	Kriss S.V Demon Hunter	f	f	t	f	t	t	f
-104527	Kriss S.V Desert Hound	f	f	t	f	t	t	f
-104600	Kriss S.V M1LGR4U	f	f	t	f	t	t	f
-104285	P90 Ext. PH Strike	f	f	f	f	t	t	f
-104603	Kriss S.V Maze	f	f	t	f	t	t	f
-104713	Kriss S.V Bastet	f	f	t	f	t	t	f
-104655	Kriss S.V Latin Championship 2nd	f	f	t	f	t	t	f
-104693	OA-93 PBST-18	f	f	t	f	t	t	f
-104552	Kriss S.V Pandora	f	f	t	f	t	t	f
-104531	P90 Ext Desert Hound 	f	f	f	f	t	t	f
-104678	M1928 Thompson Gold	t	t	t	f	t	t	f
-104562	OA-93 RRQ Endeavour	f	f	t	f	t	t	f
-104540	P90 Ext Black	f	f	f	f	t	t	f
-104262	P90 Ext PBGC	f	f	f	f	t	t	f
 104244	P90 M.C Spy Deluxe	f	f	f	f	t	t	f
-104623	P90 Ext. WhiteRabbit	f	f	f	f	t	t	f
-104488	P90 Ext. PBIC2017	f	f	f	f	t	t	f
-104635	Kriss S.V 3Star	f	f	t	f	t	t	f
-104558	P90 Ext. Nevasca	f	f	f	f	t	t	f
-104485	P90 Ext. Military	f	f	f	f	t	t	f
-104515	T77 Sl.	t	f	t	f	t	t	f
-104582	P90 Ext. Nusantara	f	f	f	f	t	t	f
-104651	APC9 Milkyway	t	t	t	f	t	t	f
-104517	T77 G.	t	f	t	f	t	t	f
-104500	P90 Ext. Halloween 2017	f	f	f	f	t	t	f
-104726	OA-93 Frozen Future	f	f	t	f	t	t	f
-104526	P90 M.C Latin7	f	f	f	f	t	t	f
-104730	OA-93 GunZeeD	f	f	t	f	t	t	f
-104692	APC9 PBST-18	t	t	t	f	t	t	f
-104732	MX4 B.O.G	t	t	t	f	t	t	f
-104675	P90 Ext. PBTC2018	f	f	f	f	t	t	f
-104571	P90 Ext. GRS V	f	f	f	f	t	t	f
-104497	P90 Ext. Rebel	f	f	f	f	t	t	f
-104570	P90 Ext. Acrylic	f	f	f	f	t	t	f
-104721	P90 Ext. Zepetto	f	f	f	f	t	t	f
-104561	P90 Ext RRQ	f	f	f	f	t	t	f
-104728	Kriss S.V GunZeeD	f	f	t	f	t	t	f
-104701	P90 Ext. Rust Iron	f	f	f	f	t	t	f
-104742	Kriss S.V Lovely Valentine	f	f	t	f	t	t	f
-104975	Kriss S.V Valhala Deluxe	f	f	t	f	t	t	f
-104815	OA-93 PinkyPig	f	f	t	f	t	t	f
-104885	OA-93 Ocean Sport	f	f	t	f	t	t	f
-104958	Kriss S.V Witch	f	f	t	f	t	t	f
-104979	OA-93 X-MAS 2020	f	f	t	f	t	t	f
-104915	OA-93 Sweet Valentine	f	f	t	f	t	t	f
-104911	OA-93 PBOC2020	f	f	t	f	t	t	f
-104828	OA-93 RedStar Basic	f	f	t	f	t	t	f
-104849	M1928 Thompson PBNC2019	t	t	t	f	t	t	f
-104762	OA-93 Komodo	f	f	t	f	t	t	f
-104887	Kriss S.V RASCAL	f	f	t	f	t	t	f
-104931	OA-93 PBNC 2020	f	f	t	f	t	t	f
-104800	Kriss S.V Greek Gods	f	f	t	f	t	t	f
-104811	OA-93 9th Anniversary	f	f	t	f	t	t	f
-104734	OA-93 Albina	f	f	t	f	t	t	f
-104844	Kriss S.V PBNC2019	f	f	t	f	t	t	f
-104880	OA-93 E-Sports Agon	f	f	t	f	t	t	f
-104935	Kriss S.V Ramadan20 Basic	f	f	t	f	t	t	f
-104903	Kriss S.V Mouse	f	f	t	f	t	t	f
-104768	OA-93 Machu Picchu	f	f	t	f	t	t	f
-104753	Kriss S.V EvosGalaxy	f	f	t	f	t	t	f
-104470	P90 Ext. Darkness	f	f	f	f	t	t	f
-104774	Kriss S.V PBWC2019	f	f	t	f	t	t	f
-104956	OA-93 10th year	f	f	t	f	t	t	f
-104917	Kriss S.V Unipin	f	f	t	f	t	t	f
-104891	Kriss S.V Indihome	f	f	t	f	t	t	f
-104866	Kriss S.V Hangul2019	f	f	t	f	t	t	f
-104971	OA-93 Crow	f	f	t	f	t	t	f
-104787	OA-93 Garuda	f	f	t	f	t	t	f
-104929	Kriss S.V PBNC 2020	f	f	t	f	t	t	f
-104862	Kriss S.V Tokopedia	f	f	t	f	t	t	f
-104939	Kriss S.V Ramadan20 Deluxe	f	f	t	f	t	t	f
-104858	Kriss S.V PBIC2019	f	f	t	f	t	t	f
-104785	Kriss S.V Garuda	f	f	t	f	t	t	f
-104961	Kriss S.V PBIQ2020	f	f	t	f	t	t	f
-104824	Kriss S.V Spider	f	f	t	f	t	t	f
-104946	Kriss S.V CRB Arabian Night	f	f	t	f	t	t	f
-104954	OA-93 Pejuang	f	f	t	f	t	t	f
-104899	Kriss S.V CRB Sl.	f	f	t	f	t	t	f
-104760	Kriss S.V Komodo	f	f	t	f	t	t	f
-104807	OA-93 Aquarium	f	f	t	f	t	t	f
-104755	OA-93 EvosGalaxy	f	f	t	f	t	t	f
-104835	Kriss S.V Halloween2019	f	f	t	f	t	t	f
-104870	Kriss S.V BloodMoon	f	f	t	f	t	t	f
-104925	Kriss S.V Hexagon	f	f	t	f	t	t	f
-104983	OA-93 Bull	f	f	t	f	t	t	f
-104969	Kriss S.V CRB Crow	f	f	t	f	t	t	f
-104985	Kriss S.V Luxury Valentine	f	f	t	f	t	t	f
-104905	OA-93 Mouse	f	f	t	f	t	t	f
-104967	OA-93 Devil	f	f	t	f	t	t	f
-104860	OA-93 PBIC2019	f	f	t	f	t	t	f
-104805	Kriss S.V Aquarium	f	f	t	f	t	t	f
-104745	Kriss S.V Snack	f	f	t	f	t	t	f
-104751	Kriss S.V SignaturePB	f	f	t	f	t	t	f
-104747	OA-93 Snack	f	f	t	f	t	t	f
-104738	MP40	t	t	t	f	t	t	f
-104739	MP40 Silver	t	t	t	f	t	t	f
-104819	OA-93 Crimson	f	f	t	f	t	t	f
-104740	MP40 Gold	t	t	t	f	t	t	f
-104817	Kriss S.V Crimson	f	f	t	f	t	t	f
-104463	P90 Ext. Kemerde	f	f	f	f	t	t	f
-104830	OA-93 RedStar Deluxe	f	f	t	f	t	t	f
-104981	Kriss S.V Bull	f	f	t	f	t	t	f
-104851	Kriss S.V PBLC2019	f	f	t	f	t	t	f
-104977	Kriss S.V X-MAS 2020	f	f	t	f	t	t	f
-104889	OA-93 RASCAL	f	f	t	f	t	t	f
-104764	Kriss S.V Lycan	f	f	t	f	t	t	f
-104733	MX4 B.O.G Deluxe	t	t	t	f	t	t	f
-104802	OA-93 Greek Gods	f	f	t	f	t	t	f
-104813	Kriss S.V PinkyPig	f	f	t	f	t	t	f
-104736	Kriss S.V Albina	f	f	t	f	t	t	f
-104937	OA-93 Ramadan20 Basic	f	f	t	f	t	t	f
-104792	Kriss S.V Silence G.	f	f	t	f	t	t	f
-104772	OA-93 Shark	f	f	t	f	t	t	f
-104883	Kriss S.V Ocean Sport	f	f	t	f	t	t	f
-104778	Kriss S.V PBIWC2019	f	f	t	f	t	t	f
-104585	P90 Graduation	f	f	f	f	t	t	f
-104780	OA-93 PBIWC2019	f	f	t	f	t	t	f
-104919	OA-93 Unipin	f	f	t	f	t	t	f
-104893	Kriss S.V X-MAS2019	f	f	t	f	t	t	f
-104868	OA-93 Latin9	f	f	t	f	t	t	f
-104790	M1928 Tompson Garuda	t	t	t	f	t	t	f
-104864	OA-93 Tokopedia	f	f	t	f	t	t	f
-104943	Kriss S.V Mermaid	f	f	t	f	t	t	f
-104921	Kriss S.V PBJOC2020	f	f	t	f	t	t	f
-104965	Kriss S.V Angel	f	f	t	f	t	t	f
-104826	OA-93 Spider	f	f	t	f	t	t	f
-104952	Kriss S.V Pejuang	f	f	t	f	t	t	f
-104901	Kriss S.V CRB G.	f	f	t	f	t	t	f
-104841	OA-93 Dayak	f	f	t	f	t	t	f
-104843	P90 Ext. Dayak	f	f	f	f	t	t	f
-104782	OA-93 Independence2	f	f	t	f	t	t	f
-104757	OA-93 Technicolor	f	f	t	f	t	t	f
-104839	Kriss S.V Dayak	f	f	t	f	t	t	f
-104923	Kriss S.V Flower Songkran	f	f	t	f	t	t	f
-104766	OA-93 Lycan	f	f	t	f	t	t	f
-104874	Kriss S.V Executor	f	f	t	f	t	t	f
-104927	OA-93 Hexagon	f	f	t	f	t	t	f
-104987	OA-93 Luxury Valentine	f	f	t	f	t	t	f
-104853	OA-93 PBLC2019	f	f	t	f	t	t	f
-104482	P90 Ext. PBST-ES	f	f	f	f	t	t	f
-104481	P90 M.C. PBST-ES	f	f	f	f	t	t	f
-104759	P90 Ext. Technicolor	f	f	f	f	t	t	f
-104789	P90 Ext. Garuda	f	f	f	f	t	t	f
-104799	APC9 Lantern	t	t	t	f	t	t	f
-104945	APC9 Mermaid	t	t	t	f	t	t	f
-104798	P90 M.C. Lantern	f	f	f	f	t	t	f
-104990	Pink Dragon SMG	t	t	t	f	t	t	f
-104993	OA-93 Team Epic	f	f	t	f	t	t	f
-104809	Kriss S.V 9th Anniversary	f	f	t	f	t	t	f
-104823	P90 Ext. Independence817	f	f	f	f	t	t	f
-104795	P90 Ext. Tapestry	f	f	f	f	t	t	f
-104794	P90 Ext. Silence G.	f	f	f	f	t	t	f
-104999	OA-93 Champion	f	f	t	f	t	t	f
-104834	P90 Ext. PBBR IX	f	f	f	f	t	t	f
-104908	P90 M.C Cyberpunk Deluxe	f	f	f	f	t	t	f
-104848	P90 Ext. PBNC2019	f	f	f	f	t	t	f
 105001	Dragunov	t	t	t	f	t	t	f
 105105	Cheytac M200 Redemption	f	f	f	f	t	t	f
 105078	VSK94 Elite	t	t	t	f	t	t	f
@@ -8868,7 +7516,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105065	L115A1 BR Camo	t	t	t	f	t	t	f
 105107	Dragunov Rose	t	t	t	f	t	t	f
 105100	Cheytac M200 GRS2	f	f	f	f	t	t	f
-105139	Tactilite T2 X-Mas 2015	f	f	f	f	t	t	f
 105112	Cheytac M200 4game	f	f	f	f	t	t	f
 105134	Cheytac M200 LATIN5	f	f	f	f	t	t	f
 105094	SVU G.	t	t	t	f	t	t	f
@@ -8881,9 +7528,7 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105080	Cheytac M200 Desert	f	f	f	f	t	t	f
 105110	Cheytac M200 Brazil	f	f	f	f	t	t	f
 105137	Cheytac M200 DFN	f	f	f	f	t	t	f
-105073	Cheytac M200 R	f	f	f	f	t	t	f
 105130	Cheytac M200 Steam	f	f	f	f	t	t	f
-214024	Scorpion Vz.61 7th Anniversary	t	t	t	f	t	t	f
 105091	Cheytac M200 G E-Sport	f	f	f	f	t	t	f
 105142	Cheytac M200 Arena Deluxe	f	f	f	f	t	t	f
 105005	L115A1	t	t	t	f	t	t	f
@@ -8901,7 +7546,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105104	Cheytac M200 Ongame	f	f	f	f	t	t	f
 105099	Cheytac M200  Couple Breaker	f	f	f	f	t	t	f
 105138	Cheytac M200 X-Mas 2015 	f	f	f	f	t	t	f
-2700016	Beret Title Sniper	t	t	f	f	t	f	f
 105004	SSG-69 S.	t	t	t	f	t	t	f
 105010	Dragunov Sl.	t	t	t	f	t	t	f
 105063	Cheytac M200 Turkey	f	f	f	f	t	t	f
@@ -8912,7 +7556,6 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105038	PSG1 S. EV	t	t	t	f	t	t	f
 105045	M4 SPR Lv2 EV	t	t	t	f	t	t	f
 105019	M4 SPR Lv2	t	t	t	f	t	t	f
-105075	PSG1 Elite	t	t	t	f	t	t	f
 105122	Cheytac M200 VeraCruz	f	f	f	f	t	t	f
 105092	L115A1 Toy	t	t	t	f	t	t	f
 105057	Cheytac M200 Bloody	f	f	f	f	t	t	f
@@ -8940,9 +7583,7 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105071	Cheytac M200 1st Anniversary	f	f	f	f	t	t	f
 105027	SSG-69 Sl. D	t	t	t	f	t	t	f
 105028	Dragunov D	t	t	t	f	t	t	f
-2700017	Beret Title Submachine	t	t	f	f	t	f	f
 105008	SSG-69 Sl.	t	t	t	f	t	t	f
-104741	P90 Ext. Vaquinha	f	f	f	f	t	t	f
 105009	PSG1 Sl.	t	t	t	f	t	t	f
 105012	Dragunov CG.	t	t	t	f	t	t	f
 105032	M82A1	t	t	t	f	t	t	f
@@ -8951,281 +7592,31 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105098	DSR-1 D	t	t	t	f	t	t	f
 105121	Cheytac M200 G.	f	f	f	f	t	t	f
 105058	Cheytac M200 GRS EV	f	f	f	f	t	t	f
-105133	DSR-1 Yang	t	t	t	f	t	t	f
 105143	Cheytac M200 VeraCruz 2016	f	f	f	f	t	t	f
 105034	DSR-1	t	t	t	f	t	t	f
 105054	SVU S	t	t	t	f	t	t	f
 105086	Cheytac M200 W.O.E	f	f	f	f	t	t	f
 105097	Cheytac M200 Cangaceiro	f	f	f	f	t	t	f
 105035	SVU	t	t	t	f	t	t	f
-2700018	Beret Title Shotgun	t	t	f	f	t	f	f
-104784	P90 Ext. Kalayaan	f	f	f	f	t	t	f
 105148	Cheytac M200 Sakura	f	f	f	f	t	t	f
 105147	Cheytac M200 Cupid	f	f	f	f	t	t	f
 105146	PGM Hecate2 Gold	t	t	t	f	t	t	f
-105281	Tactilite T2 Pandora	f	f	f	f	t	t	f
-105169	L115A1 Dolphin	t	t	t	f	t	t	f
-105213	PGM Hecate2 Beach	t	t	t	f	t	t	f
-105164	AS-50 D	t	t	t	f	t	t	f
-105249	Tactilite T2 PBST-ES	f	f	f	f	t	t	f
-105241	Tactilite T2 Kemerde	f	f	f	f	t	t	f
-105240	Cheytac M200 Ottoman	f	f	f	f	t	t	f
-105215	Cheytac M200 Comic	f	f	f	f	t	t	f
-105190	Cheytac M200 Azerbaijan	f	f	f	f	t	t	f
-105282	Cheytac M200 Pandora	f	f	f	f	t	t	f
-105230	Cheytac M200 Kareem	f	f	f	f	t	t	f
-105254	SSG-69 TSE	t	t	t	f	t	t	f
-105177	Tactilite T2 Puzzle	f	f	f	f	t	t	f
-105195	Cheytac M200 CNY 2017	f	f	f	f	t	t	f
-105155	Cheytac M200 Tiger Normal	f	f	f	f	t	t	f
-105285	Cheytac M200 Nevasca 	f	f	f	f	t	t	f
-105174	L115A1 Alien	t	t	t	f	t	t	f
-105235	AS-50 Phantom	t	t	t	f	t	t	f
-105216	Tactilite T2 Green	f	f	f	f	t	t	f
-105224	Cheytac M200 Nagi-Deluxe	f	f	f	f	t	t	f
-105200	AS-50 Beyond	t	t	t	f	t	t	f
-105220	Cheytac M200 CNPB T5	f	f	f	f	t	t	f
-105151	Cheytac M200 Beast	f	f	f	f	t	t	f
-105209	AS-50 Future Star	t	t	t	f	t	t	f
-105251	Cheytac M200 PBIC2017	f	f	f	f	t	t	f
-105192	Tactilite T2 Blood Scar	f	f	f	f	t	t	f
-105172	Cheytac M200 Lebaran2016	f	f	f	f	t	t	f
-105261	Tactilite T2 Fire Dragon	f	f	f	f	t	t	f
-105201	Tactilite T2 MechHero	f	f	f	f	t	t	f
-105198	Cheytac M200 Pirates	f	f	f	f	t	t	f
-105236	AS-50 PBTC2017	t	t	t	f	t	t	f
-105197	L115A1 Lightning	t	t	t	f	t	t	f
-105266	Tactilite T2 X-MAS2017	f	f	f	f	t	t	f
-105176	Tactilite T2 Newborn 2016	f	f	f	f	t	t	f
-105219	Tactilite T2 PBWC2017	f	f	f	f	t	t	f
-105227	Tactilite T2 PH Graffiti	f	f	f	f	t	t	f
-105229	Cheytac M200 Brazuca2	f	f	f	f	t	t	f
-105366	Cheytac M200 Albina	f	f	f	f	t	t	f
-105244	Cheytac M200 Darkness	f	f	f	f	t	t	f
-105245	L115A1 7th Anniversary	t	t	t	f	t	t	f
-105354	AS-50 Zepetto	t	t	t	f	t	t	f
-105156	Cheytac M200 Tiger Deluxe	f	f	f	f	t	t	f
-105256	Cheytac M200 Halloween 2017	f	f	f	f	t	t	f
-105263	Tactilite T2 Desert Hound	f	f	f	f	t	t	f
-105193	Cheytac M200 Latin6	f	f	f	f	t	t	f
-105242	AS-50 Kemerde	t	t	t	f	t	t	f
-105168	Cheytac M200 Dolphin	f	f	f	f	t	t	f
-105222	Tactilite T2 Fiber	f	f	f	f	t	t	f
-105171	Tactilite T2 Blue Diamond	f	f	f	f	t	t	f
-105203	Cheytac M200 Cursed Valentine	f	f	f	f	t	t	f
-105158	Cheytac M200 SoS	f	f	f	f	t	t	f
-105152	Cheytac M200 PBGC	f	f	f	f	t	t	f
-105153	Cheytac M200 Plasma	f	f	f	f	t	t	f
-105262	Cheytac M200 Latin7	f	f	f	f	t	t	f
-105163	Cheytac M200 PBWC2016	f	f	f	f	t	t	f
-105194	Cheytac M200 Ice	f	f	f	f	t	t	f
-105162	Tactilite T2 Dragon	f	f	f	f	t	t	f
-105161	Tactilite T2 Ethereal	f	f	f	f	t	t	f
-105257	Cheytac M200 Shatter Z1	f	f	f	f	t	t	f
-105239	Cheytac M200 Newborn 2017	f	f	f	f	t	t	f
-105179	Dragunov Russian Deluxe	t	t	t	f	t	t	f
-105269	Cheytac M200 Black	f	f	f	f	t	t	f
-105170	Cheytac M200 Blue Diamond	f	f	f	f	t	t	f
-105185	Cheytac M200 DarkSteel	f	f	f	f	t	t	f
-105184	AS-50 Wooden Myth	t	t	t	f	t	t	f
-105253	Cheytac M200 TSE	f	f	f	f	t	t	f
-105178	Dragunov Russian Normal	t	t	t	f	t	t	f
 105173	Cheytac M200 Alien	f	f	f	f	t	t	f
-105202	Tactilite T2 Fire	f	f	f	f	t	t	f
-105260	Tactilite T2 PBIWC2017	f	f	f	f	t	t	f
-105211	AS-50 Renegade	t	t	t	f	t	t	f
-2700015	Beret Title Handgun	t	t	f	f	t	f	f
-528017	Medical Kit KESGAB	t	t	t	t	t	t	f
-104995	Kriss S.V Barong	f	f	t	f	t	t	f
-105149	Cheytac M200 Serpent	f	f	f	f	t	t	f
-105218	Cheytac M200 PBWC2017	f	f	f	f	t	t	f
-105150	Tactilite T2 Evolution	f	f	f	f	t	t	f
-105259	Cheytac M200 PBIWC2017	f	f	f	f	t	t	f
-105232	Barrett M82A1 Premium	t	t	t	f	t	t	f
-105286	Tactilite T2 RRQ Endeavour	f	f	f	f	t	t	f
-105196	Cheytac M200 Hybridman	f	f	f	f	t	t	f
-105175	Cheytac M200 Woody	f	f	f	f	t	t	f
-105267	AS-50 Black	t	t	t	f	t	t	f
-105166	Cheytac M200 PH Strike	f	f	f	f	t	t	f
-105165	Cheytac M200 Xmas 2016	f	f	f	f	t	t	f
-105154	Tactilite T2 Plasma	f	f	f	f	t	t	f
-105226	Tactilite T2 Anniversary PB2	f	f	f	f	t	t	f
-105208	Tactilite T2 Salvation	f	f	f	f	t	t	f
-105265	Cheytac M200 X-MAS2017	f	f	f	f	t	t	f
-105268	Barrett M821A1 Black	t	t	t	f	t	t	f
-105221	Tactilite T2 MechHero	f	f	f	f	t	t	f
-105248	Cheytac M200 Aguila	f	f	f	f	t	t	f
-105186	Cheytac M200 PBNC 2016	f	f	f	f	t	t	f
-105225	AS-50 Anniversary PB2	t	t	t	f	t	t	f
-105180	Tactilite T2 Liberty	f	f	f	f	t	t	f
-105207	L115A1 Talos	t	t	t	f	t	t	f
-105292	Barrett M82A1 Nusantara	t	t	t	f	t	t	f
-105210	Tactilite T2 Samurai	f	f	f	f	t	t	f
-105188	Cheytac M200 SUPREME 	f	f	f	f	t	t	f
-105264	Tactilite T2 Freedom	f	f	f	f	t	t	f
-105255	L115A1 Rebel	t	t	t	f	t	t	f
-105223	Cheytac M200 Nagi-Basic	f	f	f	f	t	t	f
-105233	Cheytac M200 Vacance	f	f	f	f	t	t	f
-105159	AS-50 G.	t	t	t	f	t	t	f
-105182	Tactilite T2 PBIC 2016	f	f	f	f	t	t	f
-105376	BORA-12 Silver	f	f	f	f	t	t	f
-105212	Cheytac M200 Chicano	f	f	f	f	t	t	f
-105214	Cheytac M200 Naga	f	f	f	f	t	t	f
-105270	Tactilite T2 Black	f	f	f	f	t	t	f
-105237	Cheytac M200 PBNC2017	f	f	f	f	t	t	f
-105206	Tactilite T2 PBGC 2017	f	f	f	f	t	t	f
-105377	BORA-12 Gold	f	f	f	f	t	t	f
 528004	Lotus medical kit	t	t	t	t	t	t	f
 105145	PGM Hecate2	t	t	t	f	t	t	f
 528001	Medical Kit	t	t	t	t	t	t	f
 105068	XM2010	t	t	t	f	t	t	f
 105119	XM-2010 Prime	t	t	t	f	t	t	f
-105422	Tactilite T2 Indihome	f	f	f	f	t	t	f
-105403	Barrett M82A1 PBBR IX	t	t	t	f	t	t	f
-105487	Barrett M82A1 Fruit	t	t	t	f	t	t	f
-105337	SKS Gold	t	t	t	f	t	t	f
-105368	Cheytac M200 Vaquinha	f	f	f	f	t	t	f
-105299	Cheytac M200 Holi	f	f	f	f	t	t	f
-105397	Cheytac M200 PinkyPig	f	f	f	f	t	t	f
-105296	Cheytac M200 Space Deluxe	f	f	f	f	t	t	f
-105370	Cheytac M200 Snack	f	f	f	f	t	t	f
-105312	DragonSniper	t	t	t	f	t	t	f
-105304	Cheytac M200 PBWC 2018	f	f	f	f	t	t	f
-105301	Tactilite T2 M1LGR4U	f	f	f	f	t	t	f
-105421	Tactilite T2 RASCAL	f	f	f	f	t	t	f
-105373	Tactilite T2 EvosGalaxy	f	f	f	f	t	t	f
-105383	Tactilite T2 PBWC2019	f	f	f	f	t	t	f
-105308	Cheytac M200 GW2018	f	f	f	f	t	t	f
-105385	Tactilite T2 PBIWC2019	f	f	f	f	t	t	f
-105309	CheyTac M200 MNB IV	f	f	f	f	t	t	f
-105313	Cheytac M200 Ramazan2018	f	f	f	f	t	t	f
-105395	Tactilite T2 Aquarium	f	f	f	f	t	t	f
-105319	PGM Hecate2 3Star	t	t	t	f	t	t	f
-105409	Tactilite T2 PBNC2019	f	f	f	f	t	t	f
-105355	Cheytac M200 Zepetto	f	f	f	f	t	t	f
-105417	Cheytac M200 Latin9	f	f	f	f	t	t	f
-105339	Kar98k ZF39 Silver	t	f	t	f	t	t	f
-105310	Cheytac M200 WhiteRabbit	f	f	f	f	t	t	f
-105388	Kar98k ZF39 Garuda	t	f	t	f	t	t	f
-105402	Tactilite T2 RedStar Deluxe	f	f	f	f	t	t	f
-105317	SKS 	t	t	t	f	t	t	f
-105357	Tactilite T2 Zepetto	f	f	f	f	t	t	f
-105374	Tactilite T2 Technicolor	f	f	f	f	t	t	f
-105302	Cheytac M200 M1LGR4U	f	f	f	f	t	t	f
-105303	Cheytac M200 Maze	f	f	f	f	t	t	f
-105328	Cheytac M200 Football Normal	f	f	f	f	t	t	f
-105372	Tactilite T2 SignaturePB	f	f	f	f	t	t	f
-105314	Tactilite T2 Ramazan2018	f	f	f	f	t	t	f
-105361	Cheytac M200 GunZeeD	f	f	f	f	t	t	f
-105316	Tactilite T2 Lebaran2018	f	f	f	f	t	t	f
-105342	PGM Hecate2 Wool	t	t	t	f	t	t	f
-105416	Kar98K ZF39 Hangul2019	t	f	t	f	t	t	f
-105414	Tactilite T2 PBIC2019	f	f	f	f	t	t	f
-105343	AS-50 Wool	t	t	t	f	t	t	f
-105381	Tactilite T2 Shark	f	f	f	f	t	t	f
-105408	Tactilite T2 Dayak	f	f	f	f	t	t	f
-105315	Cheytac M200 Paladin	f	f	f	f	t	t	f
-105347	Cheytac M200 PBIC2018	f	f	f	f	t	t	f
-105325	Tactilite T2 Milkyway	f	f	f	f	t	t	f
-105346	Tactilite T2 Gold RB	f	f	f	f	t	t	f
-105410	Kar98K ZF39 PBNC2019	t	f	t	f	t	t	f
-105323	Cheytac M200 Surfing	f	f	f	f	t	t	f
-105341	Tactilite T2 Viper	f	f	f	f	t	t	f
-105324	Tactilite T2 Surfing	f	f	f	f	t	t	f
-105400	Tactilite T2 Spider	f	f	f	f	t	t	f
-105293	Cheytac M200 Graduation	f	f	f	f	t	t	f
-105399	Tactilite T2 Independence817	f	f	f	f	t	t	f
-105327	Tactilite T2 PBWC Brazuca	f	f	f	f	t	t	f
-105338	Kar98k ZF39 Gold	t	f	t	f	t	t	f
-105413	Cheytac M200 PBIC2019	f	f	f	f	t	t	f
-105379	Cheytac M200 Lycan	f	f	f	f	t	t	f
-105496	BORA-12 Republic	f	f	f	f	t	t	f
-105369	Cheytac M200 Lovely Valentine	f	f	f	f	t	t	f
-105392	Cheytac M200 Greek Gods	f	f	f	f	t	t	f
-105353	Cheytac M200 Bastet	f	f	f	f	t	t	f
-105398	Cheytac M200 Crimson	f	f	f	f	t	t	f
-105295	Cheytac M200 Space Basic	f	f	f	f	t	t	f
-105371	Tactilite T2 Snack	f	f	f	f	t	t	f
-105311	L115A1 WhiteRabbit	t	t	t	f	t	t	f
-105411	Tactilite T2 PBLC2019	f	f	f	f	t	t	f
-105419	Cheytac M200 Executor	f	f	f	f	t	t	f
-105307	Tactilite T2 GW2018	f	f	f	f	t	t	f
-105404	Cheytac M200 PBBR IX	f	f	f	f	t	t	f
-105504	AS-50	t	t	t	f	t	t	f
-105382	Cheytac M200 PBWC2019	f	f	f	f	t	t	f
-105396	Tactilite T2 9th Anniversary	f	f	f	f	t	t	f
-105321	Tactilite T2 Arcade	f	f	f	f	t	t	f
-105318	Tactilite T2 3Star	f	f	f	f	t	t	f
-105334	Cheytac M200 PBTC2018	f	f	f	f	t	t	f
-105298	Tactilite T2 Holi	f	f	f	f	t	t	f
-105344	Tactilite T2 PBST-18	f	f	f	f	t	t	f
-105418	Cheytac M200 BloodMoon	f	f	f	f	t	t	f
-105391	Tactilite T2 Lantern	f	f	f	f	t	t	f
-105415	Tactilite T2 Hangul2019	f	f	f	f	t	t	f
-105420	Tactilite T2 Executor	f	f	f	f	t	t	f
-105349	Cheytac M200 Rust Iron	f	f	f	f	t	t	f
-105335	Tactilite T2 Royal	f	f	f	f	t	t	f
-105389	Cheytac M200 P.A Basic	f	f	f	f	t	t	f
-105333	Tactilite T2 Bhinneka	f	f	f	f	t	t	f
-105497	BORA-12 PBTC2021	f	f	f	f	t	t	f
-105350	Tactilite T2 Splash	f	f	f	f	t	t	f
-105407	Tactilite T2 Halloween2019	f	f	f	f	t	t	f
-105340	Tactilite T2 Oni	f	f	f	f	t	t	f
-105387	Tactilite T2 Garuda	f	f	f	f	t	t	f
-105378	Tactilite T2 Komodo	f	f	f	f	t	t	f
-105375	BORA-12	f	f	f	f	t	t	f
-105405	Rangemaster .338 PBBR IX	t	t	t	f	t	t	f
-105359	Cheytac M200 Frozen Future	f	f	f	f	t	t	f
-105345	Tactilite T2 RB	f	f	f	f	t	t	f
-105291	Tactilite T2 Nusantara	f	f	f	f	t	t	f
-105380	Cheytac M200 Machu Picchu	f	f	f	f	t	t	f
-105362	Tactilite T2 GunZeeD	f	f	f	f	t	t	f
-105393	Tactilite T2 Greek Gods	f	f	f	f	t	t	f
-105505	Cheytac M200	f	f	f	f	t	t	f
-105512	BORA-12 NewYear2022	f	f	f	f	t	t	f
-105288	Tactilite T2 Acrylic	f	f	f	f	t	t	f
-105534	Barrett M82A1 Element of Fire	t	t	t	f	t	t	f
-105360	Tactilite T2 Frozen Future	f	f	f	f	t	t	f
 106002	C.J.Kang Shotgun	t	t	t	f	t	t	f
-105589	Bora 12 TSR Sl.	f	f	f	f	t	t	f
 106004	870MCS W.	t	t	t	f	t	t	f
-105520	Barrett M82A1 Element of Water	t	t	t	f	t	t	f
-105588	Bora 12 TSR	f	f	f	f	t	t	f
-105287	Tactilite T2 Sweet Heart	f	f	f	f	t	t	f
-105539	Barrett M82A1 EV	t	t	t	f	t	t	f
 106008	870MCS Sl.	t	t	t	f	t	t	f
 106014	870MCS Sl.	t	t	t	f	t	t	f
 106023	870MCS W. EV	t	t	t	f	t	t	f
-105289	Tactilite T2 GRS V	f	f	f	f	t	t	f
-105290	Cheytac M200 GRS V	f	f	f	f	t	t	f
-105412	Kar98K ZF39 PBLC2019	t	f	t	f	t	t	f
-105492	PGM Hecate2 SciFi Basic	t	t	t	f	t	t	f
-105503	SKS 	t	t	t	f	t	t	f
-105446	Kar98K ZF39 Glass	t	f	t	f	t	t	f
-105433	Tactilite T2 Flower Songkran	f	f	f	f	t	t	f
-105444	L115A1 10th year	t	t	t	f	t	t	f
-105480	SVU	t	t	t	f	t	t	f
-105521	Kar98K ZF39 Kalayaan	t	f	t	f	t	t	f
-105523	Tactilite T2 Rivality	f	f	f	f	t	t	f
-105486	Tactilite T2 Bowl	f	f	f	f	t	t	f
-105450	Tactilite T2 PBIQ2020	f	f	f	f	t	t	f
-105507	Tactilite T2 Police	f	f	f	f	t	t	f
 106029	SPAS-15 PBSC2013	t	t	t	f	t	t	f
-105483	M82A1	t	t	t	f	t	t	f
-105451	Tactilite T2 Angel	f	f	f	f	t	t	f
-105482	Dragunov CS.	t	t	t	f	t	t	f
-105443	Tactilite T2 Pejuang	f	f	f	f	t	t	f
-105460	L115A1 Recamo	t	t	t	f	t	t	f
-105533	L115A1 D-Hunter	t	t	t	f	t	t	f
-105461	PSG1 Recamo	t	t	t	f	t	t	f
 106009	SPAS-15 Sl. +	t	t	t	f	t	t	f
-105481	VSK94	t	t	t	f	t	t	f
 106030	M1887 Bloody	t	t	t	f	t	t	f
 106063	M1887 Arena Normal	t	t	t	f	t	t	f
 106017	M1887 D	t	t	t	f	t	t	f
-105449	Tactilite T2 Sweet Bee	f	f	f	f	t	t	f
-105562	Kar98k TSR Sl.	t	f	t	f	t	t	f
-105465	Tactilite T2 Tulip 2021	f	f	f	f	t	t	f
 106011	870MCS W D	t	t	t	f	t	t	f
 106037	M1887 Brazuca	t	t	t	f	t	t	f
 106064	M1887 Arena Deluxe	t	t	t	f	t	t	f
@@ -9237,796 +7628,173 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 106034	M1887 R	t	t	t	f	t	t	f
 106016	SPAS-15 Sl. D	t	t	t	f	t	t	f
 106019	Jackhammer	t	t	t	f	t	t	f
-105489	Tactilite T2 Gatot kaca	f	f	f	f	t	t	f
-105499	DSR-1	t	t	t	f	t	t	f
-105500	Rangemaster .338	t	t	t	f	t	t	f
-105467	Tactilite T2 Youth	f	f	f	f	t	t	f
-105508	Tactilite T2 El Dorado	f	f	f	f	t	t	f
-105510	VSK94 Recamo	t	t	t	f	t	t	f
 106010	M1887 W.	t	t	t	f	t	t	f
 106018	SPAS-15 MSC	t	t	t	f	t	t	f
 106027	M1887 PBNC	t	t	t	f	t	t	f
 106036	Kel-Tec KSG 15 GSL2014	t	t	t	f	t	t	f
 106012	SPAS-15 D	t	t	t	f	t	t	f
-106013	M26 LSS	t	t	t	f	t	t	f
 106020	Kel-Tec KSG	t	t	t	f	t	t	f
-105484	Tactilite T2 PBTW2021	f	f	f	f	t	t	f
-105456	Kar98K ZF39 Valhala Deluxe	t	f	t	f	t	t	f
-105476	BORA-12 Kalayaan	f	f	f	f	t	t	f
-105469	Kar98K ZF39 Aztec Deluxe	t	f	t	f	t	t	f
-105493	PGM Hecate2 SciFi Deluxe	t	t	t	f	t	t	f
-105464	Tactilite T2 Flower 2021	f	f	f	f	t	t	f
-105458	Tactilite T2 Bull	f	f	f	f	t	t	f
-105527	Tactilite T2 SciFi Basic	f	f	f	f	t	t	f
-105475	Cheytac M200 Summer 2021	f	f	f	f	t	t	f
-105515	Cheytac M200 Wolf Basic	f	f	f	f	t	t	f
 106003	SPAS-15	t	t	t	f	t	t	f
 106005	M1887	t	t	t	f	t	t	f
-105555	Tactilite T2 Element of Nature	f	f	f	f	t	t	f
-105470	Tactilite T2 Eid Festival	f	f	f	f	t	t	f
-105442	Cheytac M200 Hygiene	f	f	f	f	t	t	f
-105477	Kar98K ZF39 Kalayaan	t	f	t	f	t	t	f
-105495	Tactilite T2 PBNC2021	f	f	f	f	t	t	f
-105479	DSR-1	t	t	t	f	t	t	f
-105471	Tactilite T2 Assassin	f	f	f	f	t	t	f
-105445	Dragunov Recamo	t	t	t	f	t	t	f
-105432	Tactilite T2 PBJOC2020	f	f	f	f	t	t	f
-105519	Tactilite T2 RMD22	f	f	f	f	t	t	f
-105455	Kar98K ZF39 Valhala	t	f	t	f	t	t	f
-105440	Tactilite T2 Mermaid	f	f	f	f	t	t	f
-105502	XM2010	t	t	t	f	t	t	f
-105563	Kar98k TSR G.	t	f	t	f	t	t	f
-105437	Kar98K ZF39 Noblesse	t	f	t	f	t	t	f
-105490	Tactilite T2 TAM Store	f	f	f	f	t	t	f
-105448	Tactilite T2 Witch	f	f	f	f	t	t	f
-105511	Tactilite T2 NewYear2022	f	f	f	f	t	t	f
-105536	Tactilite T2 PBNC2022	f	f	f	f	t	t	f
-105532	Tactilite T2 Emerald	f	f	f	f	t	t	f
-105554	Tactilite T2 Element of Light	f	f	f	f	t	t	f
-105453	Tactilite T2 Crow	f	f	f	f	t	t	f
-105438	Cheytac M200 Ramadan20 Basic	f	f	f	f	t	t	f
-105498	Cheytac M200 Halloween2021	f	f	f	f	t	t	f
-105472	Tactilite T2 Gamer	f	f	f	f	t	t	f
-105452	Cheytac M200 Devil	f	f	f	f	t	t	f
-105463	Tactilite T2 Barong	f	f	f	f	t	t	f
-105430	Tactilite T2 Sweet Valentine	f	f	f	f	t	t	f
-105516	Cheytac M200 Wolf Deluxe	f	f	f	f	t	t	f
-105474	Tactilite T2 Goat	f	f	f	f	t	t	f
-105485	Cheytac M200 Golden Phoenix	f	f	f	f	t	t	f
-105517	Tactilite T2 Cupid2	f	f	f	f	t	t	f
-105509	Tactilite T2 X-MAS2021	f	f	f	f	t	t	f
 106006	SPAS-15 Sl.	t	t	t	f	t	t	f
-106070	M1887 Dragon	t	t	t	f	t	t	f
-106099	M1887 Beach	t	t	t	f	t	t	f
-106186	M1887 Aquarium	t	t	t	f	t	t	f
-106072	M1887 Dolphin	t	t	t	f	t	t	f
-106151	M1887 3Star	t	t	t	f	t	t	f
-106152	M1887 Arcade	t	t	t	f	t	t	f
-106173	M1887 B.O.G	t	t	t	f	t	t	f
-105424	Tactilite T2 X-MAS2019	f	f	f	f	t	t	f
-106174	M1887 B.O.G Deluxe	t	t	t	f	t	t	f
-106080	M1887 DarkSteel	t	t	t	f	t	t	f
-106084	Cerberus Golden	t	t	t	f	t	t	f
-106194	M1887 Dayak	t	t	t	f	t	t	f
-106188	M1887 Crimson	t	t	t	f	t	t	f
-106127	M1887 Black	t	t	t	f	t	t	f
-106123	Cerberus X-MAS2017	t	t	t	f	t	t	f
-106154	Cerberus Milkyway	t	t	t	f	t	t	f
-106101	M1887 Comic	t	t	t	f	t	t	f
-106144	M1887 Digital	t	t	t	f	t	t	f
-105425	Tactilite T2 Mouse	f	f	f	f	t	t	f
-106086	M1887 Blood Scar	t	t	t	f	t	t	f
-106126	JackHammer Black	t	t	t	f	t	t	f
-106093	M1887 Cursed Valentine	t	t	t	f	t	t	f
-106172	M1887 Bastet	t	t	t	f	t	t	f
-105457	Tactilite T2 X-MAS 2020	f	f	f	f	t	t	f
-106090	M1887 Beyond	t	t	t	f	t	t	f
-105429	Tactilite T2 PBOC2020	f	f	f	f	t	t	f
-105428	Cheytac M200 PBOC2020	f	f	f	f	t	t	f
-106139	M1887 Zepetto	t	t	t	f	t	t	f
-106177	M1887 Lycan	t	t	t	f	t	t	f
-106103	M1887 PBWC2017	t	t	t	f	t	t	f
-106069	M1887 Skull	t	t	t	f	t	t	f
-106190	M1887 RedStar Basic	t	t	t	f	t	t	f
-106089	M1887 Lightning	t	t	t	f	t	t	f
-106106	M1887 Nagi-Basic	t	t	t	f	t	t	f
-106180	M1887 PBWC2019	t	t	t	f	t	t	f
-106157	Zombie Slayer Ghost House	t	t	t	f	t	t	f
-106122	M1887 Freedom	t	t	t	f	t	t	f
-106184	Zombie Slayer P.A Deluxe	t	t	t	f	t	t	f
-106153	M1887 Surfing	t	t	t	f	t	t	f
-110017	Gatling	t	t	t	f	t	t	f
-106078	M1887 PBIC 2016	t	t	t	f	t	t	f
-106083	M1887 Golden	t	t	t	f	t	t	f
-106100	M1887 Naga	t	t	t	f	t	t	f
 106049	M1887 Super Star	t	t	t	f	t	t	f
-106182	M1887 Garuda	t	t	t	f	t	t	f
-106187	M1887 PinkyPig	t	t	t	f	t	t	f
-106111	M1887 Vacance	t	t	t	f	t	t	f
 106062	M1887 Obsidian	t	t	t	f	t	t	f
-106092	SPAS-15 Fire	t	t	t	f	t	t	f
-106105	M1887 Fiber	t	t	t	f	t	t	f
-106113	M1887 PBNC2017	t	t	t	f	t	t	f
-106114	UTS-15 Newborn 2017	t	t	t	f	t	t	f
-106081	M1887 PBNC 2016	t	t	t	f	t	t	f
-106150	UTS-15 3Star	t	t	t	f	t	t	f
-106073	SPAS-15 Blue Diamond	t	t	t	f	t	t	f
-106121	Zombie Slayer Latin7	t	t	t	f	t	t	f
-106143	M1887 Latin Championship	t	t	t	f	t	t	f
-106197	M1887 PBIC2019	t	t	t	f	t	t	f
-106074	M1887 Lebaran2016	t	t	t	f	t	t	f
-106085	M1887 Mystic	t	t	t	f	t	t	f
-106128	SPAS-15 Black	t	t	t	f	t	t	f
-106169	Zombie Slayer Zepetto	t	t	t	f	t	t	f
-106251	JackHammer EV	t	t	t	f	t	t	f
-106229	Jackhammer	t	t	t	f	t	t	f
-106088	Zombie Slayer Ice	t	t	t	f	t	t	f
-106117	M1887 Kemerde	t	t	t	f	t	t	f
-106202	Cerberus Mouse	t	t	t	f	t	t	f
-106116	M1887 Ottoman	t	t	t	f	t	t	f
-106107	M1887 Nagi-Deluxe	t	t	t	f	t	t	f
-106189	M1887 Spider	t	t	t	f	t	t	f
-106192	M1887 PBBR IX	t	t	t	f	t	t	f
-106195	M1887 PBNC2019	t	t	t	f	t	t	f
-106196	M1887 PBLC2019	t	t	t	f	t	t	f
-106104	M1887 Mech	t	t	t	f	t	t	f
-106161	M1887 Viper	t	t	t	f	t	t	f
-106164	Zombie Slayer Halloween2018	t	t	t	f	t	t	f
-106075	M1887 Woody	t	t	t	f	t	t	f
-106193	Zombie Slayer Halloween2019	t	t	t	f	t	t	f
-106071	M1887 Xmas 2016	t	t	t	f	t	t	f
 106056	M1887 Mech	t	t	t	f	t	t	f
-106159	M1887 Royal	t	t	t	f	t	t	f
-106147	M1887 GW2018	t	t	t	f	t	t	f
-106115	SF-Shotgun	t	t	t	f	t	t	f
-106166	Zombie Slayer Demon Hunter	t	t	t	f	t	t	f
-106087	Cane ShotGun	t	t	t	f	t	t	f
-106079	M1887 Wooden Myth	t	t	t	f	t	t	f
-106168	UTS-15 Zepetto	t	t	t	f	t	t	f
-106076	M1887 Newborn 2016	t	t	t	f	t	t	f
-106145	Zombie Slayer Maze	t	t	t	f	t	t	f
-106141	M1887 Nusantara	t	t	t	f	t	t	f
 106050	SPAS-15 PBNC6	t	t	t	f	t	t	f
-106120	Cerberus Fire Dragon	t	t	t	f	t	t	f
-106163	M1887 PBIC2018	t	t	t	f	t	t	f
-106140	M1887 Sweet Heart	t	t	t	f	t	t	f
-106077	M1887 Liberty	t	t	t	f	t	t	f
 106061	M1887 Steam	t	t	t	f	t	t	f
-106102	M1887 Green	t	t	t	f	t	t	f
-106068	M1887 PBGC	t	t	t	f	t	t	f
 106057	SPAS-15 MSC Prime	t	t	t	f	t	t	f
 106048	UTS-15 G.	t	t	t	f	t	t	f
 106046	UTS-15 D	t	t	t	f	t	t	f
-106158	SPAS-15 Bhinneka	t	t	t	f	t	t	f
 106051	Water Gun	t	t	t	f	t	t	f
 106054	SPAS-15 Devotion	t	t	t	f	t	t	f
-106119	M1887 PBIC2017	t	t	t	f	t	t	f
-106175	M1887 Lovely Valentine	t	t	t	f	t	t	f
 106059	M1887 G.	t	t	t	f	t	t	f
-106171	M1887 GunZeeD	t	t	t	f	t	t	f
-106162	M1887 Wool	t	t	t	f	t	t	f
-106156	M1887 Renegade2	t	t	t	f	t	t	f
-106170	M1887 Frozen Future	t	t	t	f	t	t	f
-106198	M1887 Latin9	t	t	t	f	t	t	f
-106097	M1887 Renegade	t	t	t	f	t	t	f
-106138	M1887 Pandora	t	t	t	f	t	t	f
-106176	M1887 Komodo	t	t	t	f	t	t	f
-106191	M1887 RedStar Deluxe	t	t	t	f	t	t	f
-110019	Gatling G.	t	t	t	f	t	t	f
-106096	M1887 Future Star	t	t	t	f	t	t	f
-106129	Remington ETA Black	t	t	t	f	t	t	f
 106039	UTS-15	t	t	t	f	t	t	f
-136037	Kriss S.V CRB Kalayaan	f	f	t	f	t	t	f
-136040	Kriss S.V Racing	f	f	t	f	t	t	f
-136106	APC9 El Dorado	t	t	t	f	t	t	f
 106040	SPAS-15 PBSC	t	t	t	f	t	t	f
-136118	Kriss S.V Erawan	f	f	t	f	t	t	f
-136090	APC9 Halloween2021	t	t	t	f	t	t	f
-136051	Kriss S.V Bowl	f	f	t	f	t	t	f
 118004	Dual Uzi	t	t	t	f	t	t	f
-118128	Dual Mini Uzi Talos	t	t	t	f	t	t	f
-118403	Dual Uzi Recamo	t	t	t	f	t	t	f
-136011	Kriss S.V KESGAB	f	f	t	f	t	t	f
 118013	Dual Mini Uzi G	t	t	t	f	t	t	f
-136020	Kriss S.V Eid Festival	f	f	t	f	t	t	f
-136028	APC9 Gamer	t	t	t	f	t	t	f
-118011	Dual Micro Uzi Silencer SL	t	t	t	f	t	t	f
-136029	APC9 Gamer Deluxe	t	t	t	f	t	t	f
-136117	APC9 NewYear2022	t	t	t	f	t	t	f
 118006	Dual Micro Uzi	t	t	t	f	t	t	f
 118009	Dual Micro Uzi Silencer	t	t	t	f	t	t	f
 118005	Dual Mini Uzi	t	t	t	f	t	t	f
-136030	Kriss S.V Goat	f	f	t	f	t	t	f
-136084	Kriss S.V PBTC2021	f	f	t	f	t	t	f
-136057	Kriss S.V Gatot Kaca	f	f	t	f	t	t	f
-136036	APC9 Summer 2021	t	t	t	f	t	t	f
-136088	Kriss S.V Halloween2021	f	f	t	f	t	t	f
-106112	M1887 PBTC2017	t	t	t	f	t	t	f
-136044	Kriss S.V PBTW2021	f	f	t	f	t	t	f
-136102	Kriss S.V Police	f	f	t	f	t	t	f
-136081	APC9 Republic	t	t	t	f	t	t	f
-136101	APC9 Phaya Nak	t	t	t	f	t	t	f
-136082	Kriss S.V Republic	f	f	t	f	t	t	f
-136092	EVO 3	t	t	t	f	t	t	f
 106044	Remington ETA G.	t	t	t	f	t	t	f
 106041	M1887 LionHeart	t	t	t	f	t	t	f
-136127	White Tiger	t	t	t	f	t	t	f
-136025	Kriss S.V Assassin	f	f	t	f	t	t	f
-136093	PP-19 Bizon	t	t	t	f	t	t	f
 110009	MK.46	t	t	t	f	t	t	f
-110014	Ultimax 100 Mummy	t	t	t	f	t	t	f
-106247	UTS-15 Recamo	t	t	t	f	t	t	f
-106227	M1887 Racing	t	t	t	f	t	t	f
-106208	Zombie Slayer Flower Songkran	t	t	t	f	t	t	f
-106212	Zombie Slayer PBNC 2020	t	t	t	f	t	t	f
-106243	M1887 NewYear2022	t	t	t	f	t	t	f
-106226	M1887 Goat	t	t	t	f	t	t	f
-106262	Saiga-12 G.	t	t	t	f	t	t	f
 110001	MK.46 Ext.	t	t	t	f	t	t	f
 110002	MK.46 Sl.	t	t	t	f	t	t	f
-106259	M1887 Element of Nature	t	t	t	f	t	t	f
-106205	M1887 PBOC2020	t	t	t	f	t	t	f
-106242	SPAS-15 Recamo	t	t	t	f	t	t	f
-106233	M1887 Fruit	t	t	t	f	t	t	f
-106221	M1887 X-MAS 2020	t	t	t	f	t	t	f
-106231	Zombie Slayer Golden Phoenix	t	t	t	f	t	t	f
-106220	M1887 Crow	t	t	t	f	t	t	f
-106258	M1887 Element of Light	t	t	t	f	t	t	f
-106214	Zombie Slayer Ramadan20 Deluxe	t	t	t	f	t	t	f
-106213	Zombie Slayer Ramadan20 Basic	t	t	t	f	t	t	f
-106234	M1887 Dark Crystal	t	t	t	f	t	t	f
-106235	Zombie Slayer Halloween2021	t	t	t	f	t	t	f
-106228	M1887 SL	t	t	t	f	t	t	f
-106207	M1887 PBJOC2020	t	t	t	f	t	t	f
-136015	P90 Ext. PBIQ2020	f	f	f	f	t	t	f
 110013	Ultimax 100 Madness	t	t	t	f	t	t	f
 110006	RPD	t	t	t	f	t	t	f
-106204	M1887 Cyberpunk Deluxe	t	t	t	f	t	t	f
-136007	OA-93 Tulip 2021	f	f	t	f	t	t	f
 110007	RPD Sl	t	t	t	f	t	t	f
-136125	Kriss S.V Wolf Deluxe	f	f	t	f	t	t	f
-136136	APC9 RMD22	t	t	t	f	t	t	f
-136034	OA-93 Summer 2021	f	f	t	f	t	t	f
-136086	T77 PBTC2021	t	f	t	f	t	t	f
-136053	T77 Fruit	t	f	t	f	t	t	f
-136022	OA-93 Eid Festival	f	f	t	f	t	t	f
-136065	OA-93 SciFi Basic	f	f	t	f	t	t	f
-136115	T77 NewYear2022	t	f	t	f	t	t	f
-136063	OA-93 Dark Crystal	f	f	t	f	t	t	f
 202007	C. Python	f	f	f	f	t	t	f
-136098	APC9	t	t	t	f	t	t	f
-136099	OA-93 Phaya Nak	f	f	t	f	t	t	f
-136059	OA-93 Gatot Kaca	f	f	t	f	t	t	f
-136016	Kriss S.V Youth	f	f	t	f	t	t	f
-136032	OA-93 Goat	f	f	t	f	t	t	f
-136067	OA-93 SciFi Deluxe	f	f	t	f	t	t	f
-136018	OA-93 Youth	f	f	t	f	t	t	f
-136024	P90 Ext. Team Epic	f	f	f	f	t	t	f
-136042	OA-93 Racing	f	f	t	f	t	t	f
-136107	MP7 Recamo	t	t	t	f	t	t	f
 110008	RPD EV	t	t	t	f	t	t	f
 110010	L86 LSW XMAS	t	t	t	f	t	t	f
 110011	Ultimax 100	t	t	t	f	t	t	f
 110012	Ultimax 100 G.	t	t	t	f	t	t	f
-136013	OA-93 KESGAB	f	f	t	f	t	t	f
-136012	P90 Ext. Bike	f	f	f	f	t	t	f
 110003	RPD	t	t	t	f	t	t	f
 110004	L86 LSW	t	t	t	f	t	t	f
-106249	M1887 Element of Fire	t	t	t	f	t	t	f
-136132	OA-93 RMD22	f	f	t	f	t	t	f
-136120	OA-93 DashHeart	f	f	t	f	t	t	f
-110016	Ultimax 100 Acrylic	t	t	t	f	t	t	f
-136110	Kriss S.V X-MAS2021	f	f	t	f	t	t	f
-116007	MGL-32 MX	t	t	t	f	t	t	f
-110020	MK.46 Recamo	t	t	t	f	t	t	f
-116005	RPG7 Space	t	t	t	f	t	t	f
-116006	RPG7 MX	t	t	t	f	t	t	f
-106223	M1887 Luxury Valentine	t	t	t	f	t	t	f
-106260	Saiga-12	t	t	t	f	t	t	f
 202005	D-Eagle S.	f	f	f	f	t	t	f
-106215	M1887 Mermaid	t	t	t	f	t	t	f
-106240	M1887	t	t	t	f	t	t	f
-106244	M1887 Erawan	t	t	t	f	t	t	f
-106216	M1887 Hygiene	t	t	t	f	t	t	f
-106218	UTS-15 Angel	t	t	t	f	t	t	f
-106219	M1887 Devil	t	t	t	f	t	t	f
-136046	OA-93 PBTW2021	f	f	t	f	t	t	f
-136104	T77 Police	t	f	t	f	t	t	f
 202012	C. Python D	f	f	f	f	t	t	f
 202010	C. Python G.+	f	f	f	f	t	t	f
 202018	C. Python G D	f	f	f	f	t	t	f
-202083	C.Python Beast	f	f	f	f	t	t	f
 202022	Colt 45	f	f	f	f	t	t	f
 202040	C.Python Desert	f	f	f	f	t	t	f
 202049	C.Python Brazuca	f	f	f	f	t	t	f
 202020	C. Python(Period)	f	f	f	f	t	t	f
-202107	C.Python CNY 2017 	f	f	f	f	t	t	f
-202140	C. Python Zepetto	f	f	f	f	t	t	f
-202134	C.Python Fire Dragon	f	f	f	f	t	t	f
 202067	C.Python Devotion	f	f	f	f	t	t	f
-202138	C. Python Puppy	f	f	f	f	t	t	f
-106200	M1887 Executor	t	t	t	f	t	t	f
-202141	C. Python Sweet Heart	f	f	f	f	t	t	f
 202082	C.Python Sakura	f	f	f	f	t	t	f
 202060	C. Python Brazil	f	f	f	f	t	t	f
-136155	APC9 Rivality	t	t	t	f	t	t	f
-106201	M1887 X-MAS2019	t	t	t	f	t	t	f
 202052	C. Python Toy	f	f	f	f	t	t	f
-202087	C.Python PBWC2016	f	f	f	f	t	t	f
 202058	C. Python Summer	f	f	f	f	t	t	f
-202118	C.Python PBWC2017	f	f	f	f	t	t	f
-202108	C.Python Hybridman	f	f	f	f	t	t	f
 202057	D-Eagle Ongame	f	f	f	f	t	t	f
-202084	C.Python Plasma	f	f	f	f	t	t	f
-202120	C.Python Nagi-Deluxe	f	f	f	f	t	t	f
-202132	C. Python PBIC2017	f	f	f	f	t	t	f
-202085	D-Eagle Tiger Normal	f	f	f	f	t	t	f
-202117	D-Eagle Comic	f	f	f	f	t	t	f
-202122	C.Python Kareem	f	f	f	f	t	t	f
-202131	C. Python PBST-ES	f	f	f	f	t	t	f
-202105	C.Python Latin6 	f	f	f	f	t	t	f
-202100	C.Python SUPREME 	f	f	f	f	t	t	f
-202125	C. Python PBNC2017	f	f	f	f	t	t	f
-202092	C.Python Newborn 2016	f	f	f	f	t	t	f
-202086	D-Eagle Tiger Deluxe	f	f	f	f	t	t	f
-202116	C.Python Naga	f	f	f	f	t	t	f
-202133	C. Python Rebel	f	f	f	f	t	t	f
 202056	C. Python PBNC6	f	f	f	f	t	t	f
-202123	C.Python Vacance	f	f	f	f	t	t	f
 202076	C.Python LATIN5	f	f	f	f	t	t	f
 202017	C. Python G	f	f	f	f	t	t	f
-202098	C.Python DarkSteel	f	f	f	f	t	t	f
-202097	C. Python PBIC 2016	f	f	f	f	t	t	f
-106203	M1887 Cyberpunk Basic	t	t	t	f	t	t	f
 202061	Glock 18 PBST	f	f	f	f	t	t	f
-202075	MK.23 Yang	f	f	f	f	t	t	f
 202036	Desert Eagle Reload	f	f	f	f	t	t	f
 202016	R.B 454 SS8M+S	f	f	f	f	t	t	f
 202069	Kriss Vector SDP Dark Days	f	f	t	f	t	t	f
 202071	Glock 18 G.	f	f	f	f	t	t	f
 202027	MK.23 Sl.	f	f	f	f	t	t	f
-202089	MK.23 Blue Diamond	f	f	f	f	t	t	f
-202095	U22 Neos Silver	f	f	f	f	t	t	f
 202073	R.B 454 SS8M+S Cobra	f	f	f	f	t	t	f
-202128	R.B 454 SS8M+S Brightness	f	f	f	f	t	t	f
 202064	Desert Eagle Snake	f	f	f	f	t	t	f
 202030	Desert Eagle EV	f	f	f	f	t	t	f
 202028	M79	f	f	f	f	t	t	t
 202015	R.B 454 SS8M	f	f	f	f	t	t	f
-136260	T77 Element of Nature	t	f	t	f	t	t	f
-136168	T77 Emerald	t	f	t	f	t	t	f
-136199	M1928 Thompson Ext. G.	t	t	t	f	t	t	f
 202035	MK.23 Reload	f	f	f	f	t	t	f
-202088	Glock 18 Mummy	f	f	f	f	t	t	f
-202115	Glock 18 Samurai	f	f	f	f	t	t	f
-202114	Tec-9 Gold	f	f	f	f	t	t	f
-202102	Luger P08	f	f	f	f	t	t	f
-136262	P90 Ext. Element of Nature	f	f	f	f	t	t	f
-202129	R.B 454 SS8M+S Darkness	f	f	f	f	t	t	f
-202111	Kriss Vector SDP Fire	f	f	t	f	t	t	f
-202112	Tec-9	f	f	f	f	t	t	f
-136255	T77 Element of Light	t	f	t	f	t	t	f
-136258	OA-93 Element of Nature	f	f	t	f	t	t	f
 202034	R.B 454 SS8M+S PBSC2013	f	f	f	f	t	t	f
-202099	R.B 454 SS8M+S PBST2016	f	f	f	f	t	t	f
-202096	U22 Neos Gold	f	f	f	f	t	t	f
 202014	R.B 454 SS5M	f	f	f	f	t	t	f
 202026	HK 69	t	t	t	f	t	t	t
 202047	Glock 18 BR Camo 2014	f	f	f	f	t	t	f
-136144	P90 Ext. Tapestry	f	f	f	f	t	t	f
-202093	Kriss Vector SDP Puzzle	f	f	t	f	t	t	f
-136195	M1928 Thompson Ext.	t	t	t	f	t	t	f
-136152	APC9 RedStar Basic	t	t	t	f	t	t	f
-136253	OA-93 Element of Light	f	f	t	f	t	t	f
 202013	R.B 454 SS2M	f	f	f	f	t	t	f
-136153	OA-93 Rivality	f	f	t	f	t	t	f
 202019	MK.23 Ext. D	f	f	f	f	t	t	f
 202021	Glock 18 D	f	f	f	f	t	t	f
-202023	IMI Uzi 9mm	f	f	f	f	t	t	f
 202024	Kriss Vector SDP	f	f	t	f	t	t	f
-202145	D-Eagle Space Basic	f	f	f	f	t	t	f
 202091	MK.23 Alien	f	f	f	f	t	t	f
-202146	D-Eagle Space Deluxe	f	f	f	f	t	t	f
-202148	C.Python PBWC 2018	f	f	f	f	t	t	f
-202113	Tec-9 Silver	f	f	f	f	t	t	f
-202135	R.B 454 SS8M+S Desert Hound	f	f	f	f	t	t	f
 202039	Glock 18 Azerbaijan	f	f	f	f	t	t	f
-202110	Kriss Vector SDP MechHero	f	f	t	f	t	t	f
-202130	Tec-9 PBST-ES	f	f	f	f	t	t	f
-136160	Kriss S.V SciFi Basic	f	f	t	f	t	t	f
 202002	MK.23 Ext.	f	f	f	f	t	t	f
-136148	Kriss S.V RedStar Basic	f	f	t	f	t	t	f
-136205	Kriss S.V PBNC2022	f	f	t	f	t	t	f
-202121	Luger Brazuca2	f	f	f	f	t	t	f
-136192	T77 Element of Fire	t	f	t	f	t	t	f
-202126	R.B 454 SS8M+S PBNC2017	f	f	f	f	t	t	f
 202011	Glock 18	f	f	f	f	t	t	f
-202147	C. Python Holi	f	f	f	f	t	t	f
-202124	R.B 454 SS8M+S PBTC2017	f	f	f	f	t	t	f
-202109	R.B 454 SS8M+S Lightning	f	f	f	f	t	t	f
-202104	Luger P08 Gold	f	f	f	f	t	t	f
-202150	C.Python WhiteRabbit	f	f	f	f	t	t	f
-202175	Glock 18 Shark	f	f	f	f	t	t	f
-202176	C. Python PBWC2019	f	f	f	f	t	t	f
-202173	C. Python Technicolor	f	f	f	f	t	t	f
-214006	Dual D-Eagle D	f	f	f	f	t	t	f
-202154	C.Python Football  Normal	f	f	f	f	t	t	f
-202200	Glock 18 PBJOC2020	f	f	f	f	t	t	f
 214005	Dual Handgun D	f	f	f	f	t	t	f
-202192	C. Python PBIC2019	f	f	f	f	t	t	f
-202195	C.Python Executor 	f	f	f	f	t	t	f
-202215	C.Python Luxury Valentine 	f	f	f	f	t	t	f
-202169	C. Python B.O.G Deluxe	f	f	f	f	t	t	f
-202219	C.Python KESGAB	f	f	f	f	t	t	f
-202188	C. Python PBBR IX	f	f	f	f	t	t	f
-202186	C. Python Independence817	f	f	f	f	t	t	f
-202245	C. Python Cupid2	f	f	f	f	t	t	f
-202180	C. Python P.A Basic	f	f	f	f	t	t	f
-202221	Duck Pistol	f	f	f	f	t	t	f
-202162	C. Python PBIC2018	f	f	f	f	t	t	f
-202163	Glock 18 Splash	f	f	f	f	t	t	f
-202234	Glock 18	f	f	f	f	t	t	f
-202177	C. Python PBIWC2019	f	f	f	f	t	t	f
-202232	IMI Uzi 9mm	f	f	f	f	t	t	f
-202164	C. Python Bastet	f	f	f	f	t	t	f
-202155	C.Python Football Deluxe	f	f	f	f	t	t	f
-202161	Glock 18 PBST-18	f	f	f	f	t	t	f
-202159	C.Python Oni	f	f	f	f	t	t	f
-136142	OA-93 Space	f	f	t	f	t	t	f
-136147	Spectre Recamo	t	t	t	f	t	t	f
 202037	Glock 18 Turkey	f	f	f	f	t	t	f
-202151	C.Python Ramazan2018	f	f	f	f	t	t	f
-202168	C. Python B.O.G	f	f	f	f	t	t	f
 214008	Dual Handgun EV	f	f	f	f	t	t	f
-214027	Dual D-Eagle Nevasca	f	f	f	f	t	t	f
 214010	Dual D-Eagle G (Period)	f	f	f	f	t	t	f
-234001	Compound Bow	t	t	t	f	t	t	f
 214015	Dual D-Eagle BR Camo 2014	f	f	f	f	t	t	f
 214016	Dual D-Eagle G E-Sport	f	f	f	f	t	t	f
-214029	Dual D-Eagle Zepetto	f	f	f	f	t	t	f
-214019	Dual Desert Eagle Lebaran2016	f	f	f	f	t	t	f
-234003	Compound Bow Gold	t	t	t	f	t	t	f
 202003	K-5	f	f	f	f	f	f	f
-234004	Compound Bow Blue	t	t	t	f	t	t	f
-214030	Dual D-Eagle Tapestry	f	f	f	f	t	t	f
 214007	Hk45 Dual	f	f	f	f	t	t	f
-214009	Dual D-Eagle EV	f	f	f	f	t	t	f
 214012	HK45 Pumpkin Dual	f	f	f	f	t	t	f
-202241	C. Python NewYear2022	f	f	f	f	t	t	f
-214002	Dual D-Eagle	f	f	f	f	t	t	f
-202228	C. Python SciFi Basic	f	f	f	f	t	t	f
-202171	C.Python Lovely Valentine	f	f	f	f	t	t	f
-202181	C. Python P.A Deluxe	f	f	f	f	t	t	f
 214001	Dual Handgun	f	f	f	f	t	t	f
 214011	Dual D-Eagle GRS	f	f	f	f	t	t	f
-214026	Dual D-Eagle Desert Hound	f	f	f	f	t	t	f
 202029	GL-06	t	t	t	f	t	t	t
-136139	T77 Element of Water	t	f	t	f	t	t	f
-301222	Chocostick	f	f	f	t	t	f	f
-301139	Amok Kukri Mummy	f	f	f	f	t	f	f
-301146	Death Scythe Demon Eye	f	f	f	t	t	f	f
-301182	Fang Blade Green	f	f	f	f	t	f	f
 301103	Bamboo Spear	f	f	f	t	t	f	f
-301204	Butterfly Knife 7th Anniversary	f	f	f	t	t	f	f
 301101	Fang Blade Devotion	f	f	f	f	t	f	f
-301136	Fang Blade Dragon	f	f	f	f	t	f	f
 301051	Fang Blade GSL2014	f	f	f	f	t	f	f
-301190	Ballistic Knife Brazuca2	f	f	f	t	t	f	f
-301194	Fang Blade Kareem	f	f	f	f	t	f	f
-301155	Combat Machete PBIC 2016	f	f	f	f	t	f	f
-301160	Arabian Sword PBNC 2016	f	f	f	t	t	f	f
-301143	Amok Kukri Poison	f	f	f	f	t	f	f
 301149	Fang Blade Alien	f	f	f	f	t	f	f
-301225	Diploma	f	f	f	t	t	f	f
 301096	Combat Machete 4game Special	f	f	f	f	t	f	f
 301114	Ballistitc Knife Spy Deluxe	f	f	f	t	t	f	f
-301153	Ballistic Knife Russian Deluxe	f	f	f	t	t	f	f
 301066	Death Scythe	f	f	f	t	t	f	f
-301166	C. Machete Latin6	f	f	f	t	t	f	f
 301106	Combat Machete VeraCruz	f	f	f	f	t	f	f
-301138	Combat Machete PBWC2016	f	f	f	f	t	f	f
-301187	Combat Machete Nagi-Deluxe	f	f	f	f	t	f	f
 301064	Badminton Racket	f	f	f	t	t	f	f
-301176	Amok Kukri Talos	f	f	f	f	t	f	f
-301197	Arabian Sword PBTC2017	f	f	f	t	t	f	f
-202153	R.B 454 SS8M+S Milkyway	f	f	f	f	t	t	f
-202157	R.B 454 SS8M+S Bhinneka	f	f	f	f	t	t	f
-202235	R.B 454 SS8M	f	f	f	f	t	t	f
 214018	Scorpion Vz.61 G.	t	t	t	f	t	t	f
-202189	R.B 454 SS8M+S Dayak	f	f	f	f	t	t	f
-214021	Scorpion Vz.61 Golden	t	t	t	f	t	t	f
-214020	Scorpion Vz.61 Woody	t	t	t	f	t	t	f
-214023	Scorpion Vz.61 Kemerde	t	t	t	f	t	t	f
-202230	R.B 454 SS8M+S PBNC2021	f	f	f	f	t	t	f
-202247	R.B 454 SS8M+S Rivality	f	f	f	f	t	t	f
-202225	R.B 454 SS8M+S Gatot Kaca	f	f	f	f	t	t	f
-202167	R.B 454 SS8M+S GunZeeD	f	f	f	f	t	t	f
-202220	Pirate Gun	f	f	f	f	t	t	f
-202227	R.B 454 SS8M+S Dark Crystal	f	f	f	f	t	t	f
-202217	R.B 454 SS8M+S Barong	f	f	f	f	t	t	f
-202242	R.B 454 SS8M+S DashHeart	f	f	f	f	t	t	f
-202253	R.B 454 SS8M+S PBNC2022	f	f	f	f	t	t	f
-202194	R.B 454 SS8M+S Latin9	f	f	f	f	t	t	f
 213002	P99&HAK Sl.	f	f	f	f	t	t	f
 213004	P99&HAK Sl. D	f	f	f	f	t	t	f
-202237	Tec-9	f	f	f	f	t	t	f
-202214	R.B 454 SS8M+S Bull	f	f	f	f	t	t	f
-202190	R.B 454 SS8M+S PBNC2019	f	f	f	f	t	t	f
-202158	R.B 454 SS8M+S Royal	f	f	f	f	t	t	f
-202182	MK.23 Tapestry	f	f	f	f	t	t	f
-202203	R.B 454 SS8M+S PBNC 2020	f	f	f	f	t	t	f
-202187	R.B 454 SS8M+S PBBR IX	f	f	f	f	t	t	f
-202204	R.B 454 SS8M+S Noblesse	f	f	f	f	t	t	f
-202166	R.B 454 SS8M+S Zepetto	f	f	f	f	t	t	f
-202213	R.B 454 SS8M+S X-MAS 2020	f	f	f	f	t	t	f
-202160	R.B 454 SS8M+S Wool	f	f	f	f	t	t	f
-202193	R.B 454 SS8M+S Hangul2019	f	f	f	f	t	t	f
-202197	U22 Neos Cyberpunk Basic	f	f	f	f	t	t	f
-202212	R.B 454 SS8M+S Crow	f	f	f	f	t	t	f
-202196	R.B 454 SS8M+S X-MAS2019	f	f	f	f	t	t	f
-202246	R.B 454 SS8M+S RedStar Basic	f	f	f	f	t	t	f
 213003	P99&HAK D	f	f	f	f	t	t	f
-202255	R.B 454 SS8M+S EV	f	f	f	f	t	t	f
 213001	P99&HAK	f	f	f	f	t	t	f
-202170	C. Python Albina	f	f	f	f	t	t	f
-202185	C. Python Aquarium	f	f	f	f	t	t	f
-202222	IMI Uzi 9mm	f	f	f	f	t	t	f
-202216	R.B 454 SS8M+S Team Epic	f	f	f	f	t	t	f
-202172	R.B 454 SS8M+S SignaturePB	f	f	f	f	t	t	f
-202218	R.B 454 SS8M+S Champion	f	f	f	f	t	t	f
-202209	R.B 454 SS8M+S Glass	f	f	f	f	t	t	f
-202174	R.B 454 SS8M+S Komodo	f	f	f	f	t	t	f
-214025	Scorpion Vz.61 Latin7	t	t	t	f	t	t	f
-214031	Scorpion Vz61 Lantern	t	t	t	f	t	t	f
-230001	SuperShorty870	t	t	t	f	t	t	f
-234005	Compound Bow Black	t	t	t	f	t	t	f
-214028	Scorpion Vz61 Arcade	t	t	t	f	t	t	f
 301018	Ballistic Knife	f	f	f	t	t	f	f
 301024	Candy Cane	f	f	f	t	t	f	f
-202251	R.B 454 SS8M+S Emerald	f	f	f	f	t	t	f
-202184	R.B 454 SS8M+S Greek Gods	f	f	f	f	t	t	f
-202210	R.B 454 SS8M+S Witch	f	f	f	f	t	t	f
-202191	R.B 454 SS8M+S PBLC2019	f	f	f	f	t	t	f
 301041	Arabian Sword	f	f	f	f	t	f	f
-301185	Combat Machete Lebaran2017	f	f	f	f	t	f	f
 301093	Combat Machete Brazil	f	f	f	f	t	f	f
-301167	Fang Blade Ice	f	f	f	f	t	f	f
-301205	C. Machete Aguila	f	f	f	t	t	f	f
 301052	Fang Blade Brazuca	f	f	f	f	t	f	f
 301073	Chinese Cleaver CNY 2015	f	f	f	t	t	f	f
 301043	Combat Machete G	f	f	f	f	t	f	f
-301195	Combat Machete Bolt	f	f	f	f	t	f	f
-301159	Fang Blade DarkSteel	f	f	f	f	t	f	f
 301119	Combat Machete DEFINITE	f	f	f	f	t	f	f
 301122	Butterfly Knife	f	f	f	t	t	f	f
-301110	Ballistic Knife Yang	f	f	f	t	t	f	f
-301137	Amok Kukri PBWC2016	f	f	f	f	t	f	f
-301208	Amok Kukri PBIC2017	f	f	f	f	t	f	f
-301209	Combat Machete Rebel	f	f	f	f	t	f	f
-301168	Chicken Hammer	f	f	f	t	t	f	f
 301049	Arabian Sword2	f	f	f	t	t	f	f
-301180	Arabian Sword Beach	f	f	f	t	t	f	f
 301084	Combat Machete Rose	f	f	f	f	t	f	f
-202143	R.B 454 SS8M+S GRS V	f	f	f	f	t	t	f
 301082	Arabian Sword Midnight	f	f	f	t	t	f	f
-301145	Combat Machete PH Strike	f	f	f	f	t	f	f
-301150	Combat Machete Newborn 2016	f	f	f	f	t	f	f
-202144	R.B 454 SS8M+S Nusantara	f	f	f	f	t	t	f
-202149	Tec-9 GW2018	f	f	f	f	t	t	f
 301047	Keris XMAS	f	f	f	t	t	f	f
 301023	Keris SE	f	f	f	t	t	f	f
-301281	Combat Machete Technicolor	f	f	f	f	t	f	f
-301300	Butterfly Knife RedStar Deluxe	f	f	f	t	t	f	f
-301280	Combat Machete SignaturePB	f	f	f	f	t	f	f
-301235	Butterfly Knife Vittoria	f	f	f	t	t	f	f
-301352	FangBlade Fruit	f	f	f	f	t	f	f
-301285	FangBlade Machu Picchu	f	f	f	f	t	f	f
-301298	Combat Machete Crimson	f	f	f	f	t	f	f
-301299	Butterfly Knife RedStar Basic	f	f	f	t	t	f	f
-301304	C. Machete PBNC2019	f	f	f	t	t	f	f
-301324	FangBlade Flower Songkran	f	f	f	f	t	f	f
-301257	Fang Blade Wool	f	f	f	f	t	f	f
-301283	Combat Machete Komodo	f	f	f	f	t	f	f
-301284	Arabian Sword Lycan	f	f	f	t	t	f	f
-301341	FangBlade Luxury Valentine	f	f	f	f	t	f	f
-301390	C. Machete PBNC2022	f	f	f	t	t	f	f
 301069	Ice Fork	f	f	f	t	t	f	f
-301218	Puppy Hammer	f	f	f	t	t	f	f
-301171	Fang Blade Pirates	f	f	f	f	t	f	f
 301080	Royal Spetsnaz	f	f	f	t	t	f	f
-301083	Nunchaku	f	f	f	t	t	f	f
-301213	Fang Blade Latin7	f	f	f	f	t	f	f
 301108	FangBlade Cobra	f	f	f	f	t	f	f
-301174	Keris PBGC 2017	f	f	f	t	t	f	f
-301184	Karambit CNPB T5	f	f	f	t	t	f	f
-301402	C. Machete Element of Nature 	f	f	f	t	t	f	f
-301170	Keris Lightning	f	f	f	t	t	f	f
 301147	Karambit	f	f	f	t	t	f	f
-301264	Arabian Sword Zepetto	f	f	f	t	t	f	f
-301340	FangBlade Bull	f	f	f	f	t	f	f
-301333	FangBlade 10th year	f	f	f	f	t	f	f
 301127	FangBlade Sakura	f	f	f	f	t	f	f
-301345	Combat Machete KESGAB	f	f	f	f	t	f	f
 301120	Monkey Hammer	f	f	f	t	t	f	f
 301065	Keris G E-Sport	f	f	f	t	t	f	f
-301328	C. Machete Noblesse	f	f	f	t	t	f	f
-301365	Combat Machete	f	f	f	f	t	f	f
-301292	Combat Machete P.A Deluxe	f	f	f	f	t	f	f
-301317	Ballistic Knife Cyberpunk Basic	f	f	f	t	t	f	f
 301123	FangBlade Arena Normal	f	f	f	f	t	f	f
-301321	Combat Machete PBOC2020	f	f	f	f	t	f	f
-301348	Bamboo Spear Aztec Deluxe	f	f	f	t	t	f	f
-301291	Combat Machete P.A Basic	f	f	f	f	t	f	f
-301237	Butterfly Knife WhiteRabbit	f	f	f	t	t	f	f
-301258	FangBlade PBST-18	f	f	f	f	t	f	f
-301132	Fang Blade Tiger Normal	f	f	f	f	t	f	f
-301330	FangBlade Arabian Night	f	f	f	f	t	f	f
-301270	Combat Machete GunZeeD	f	f	f	f	t	f	f
-301254	FangBlade Oni	f	f	f	f	t	f	f
-301131	Keris Plasma	f	f	f	t	t	f	f
-301130	FangBlade PBGC	f	f	f	f	t	f	f
-301193	Karambit Kareem	f	f	f	t	t	f	f
 301050	FangBlade Desert	f	f	f	f	t	f	f
-301161	Fang Blade SUPREME	f	f	f	f	t	f	f
 301025	Field Shovel	f	f	f	t	t	f	f
 301007	Mini Axe	f	f	f	t	t	f	f
-301178	Fang Blade Renegade	f	f	f	f	t	f	f
 301067	Fang Blade Latin4	f	f	f	f	t	f	f
-301379	Fang Blade Element of Water	f	f	f	f	t	f	f
 301113	FangBlade LATIN5	f	f	f	f	t	f	f
-301214	Karambit Desert Hound	f	f	f	t	t	f	f
 301077	Fang Blade Newborn 2015	f	f	f	f	t	f	f
 301071	Sheep hammer	f	f	f	t	t	f	f
-301164	Fang Blade Mystic	f	f	f	f	t	f	f
-301198	Keris PBNC2017	f	f	f	t	t	f	f
-301220	Karambit Nevasca	f	f	f	t	t	f	f
-301229	Combat Machete Holi	f	f	f	f	t	f	f
-301201	Fang Blade Ottoman	f	f	f	f	t	f	f
-301228	Butterfly Knife Space Deluxe	f	f	f	t	t	f	f
 301046	Kukrii Turkey	f	f	f	f	t	f	f
-301068	Icicle	f	f	f	t	t	f	f
-301173	Fire Fork	f	f	f	t	t	f	f
-301181	Kukri Comic	f	f	f	f	t	f	f
-301210	Halloween Syringe	f	f	f	t	t	f	f
-301133	Fang Blade Tiger Deluxe	f	f	f	f	t	f	f
-301053	Frying Pan	f	f	f	t	t	f	f
 301079	Fang Blade Ongame	f	f	f	f	t	f	f
 301094	Fang Blade PBST	f	f	f	f	t	f	f
 301098	Hair Dryer	f	f	f	t	t	f	f
 301124	FangBlade Special Arena	f	f	f	f	t	f	f
-301223	Karambit GRS V	f	f	f	t	t	f	f
-301233	FangBlade Maze	f	f	f	f	t	f	f
-301238	Fangblade Ramazan2018	f	f	f	f	t	f	f
-301239	Combat Machete Ramazan2018	f	f	f	f	t	f	f
-301290	FangBlade Garuda	f	f	f	f	t	f	f
-301327	FangBlade PBNC 2020	f	f	f	f	t	f	f
-301272	Combat Machete B.O.G	f	f	f	f	t	f	f
-301380	Fang Blade Rivality	f	f	f	f	t	f	f
-301323	Arabian Sword PBJOC2020	f	f	f	t	t	f	f
-301362	Butterfly Knife PBTC2021	f	f	f	t	t	f	f
-315019	Bone Knife PBNC2017	f	f	f	t	t	f	f
-214040	Scorpion Vz61 RMD22	t	t	t	f	t	t	f
-301142	M-7	f	f	f	f	f	f	f
-315017	Bone Knife PBGC 2017	f	f	f	t	t	f	f
-315016	Bone Knife Beyond	f	f	f	t	t	f	f
-315013	Bone Knife Skull	f	f	f	t	t	f	f
 315010	BoneKnife Camo Soldier	f	f	f	t	t	f	f
-301366	Balisong	f	f	f	t	t	f	f
-301301	Combat Machete PBBR IX	f	f	f	f	t	f	f
-301303	C. Machete Dayak	f	f	f	t	t	f	f
-301338	Combat Machete X-MAS 2020	f	f	f	f	t	f	f
-301306	C. Machete PBLC2019	f	f	f	t	t	f	f
-301309	FangBlade Hangul2019	f	f	f	f	t	f	f
-301310	FangBlade Latin9	f	f	f	f	t	f	f
-301331	Butterfly Knife Russian Spleen Basic	f	f	f	t	t	f	f
 315009	BoneKnife Devotion	f	f	f	t	t	f	f
 315005	BoneKnife GRS	f	f	f	t	t	f	f
 301004	Amok Kukri	f	f	f	f	t	f	f
 301009	M-7 G.	f	f	f	f	t	f	f
 301012	Mini Axe D	f	f	f	t	t	f	f
 301021	Keris	f	f	f	t	t	f	f
-301232	Karambit M1LGR4U	f	f	f	t	t	f	f
-301381	Magic Rods Basic	f	f	f	t	t	f	f
-301305	Karambit PBNC2019	f	f	f	t	t	f	f
-301356	Karambit SciFi Basic	f	f	f	t	t	f	f
-301255	Karambit Viper	f	f	f	t	t	f	f
-301253	Keris PBTC2018	f	f	f	t	t	f	f
-301337	Karambit Crow	f	f	f	t	t	f	f
-301311	Arabian Sword BloodMoon	f	f	f	t	t	f	f
-301247	Karambit Football Normal	f	f	f	t	t	f	f
-301315	Mouse Hammer	f	f	f	t	t	f	f
-301248	Karambit Football Deluxe	f	f	f	t	t	f	f
-301363	Mercury Saber	f	f	f	t	t	f	f
-301369	Field Shovel	f	f	f	t	t	f	f
-301266	FangBlade Speed Zepetto	f	f	f	f	t	f	f
-301268	Keris Zepetto	f	f	f	t	t	f	f
-301256	Karambit Wool	f	f	f	t	t	f	f
-301382	Magic Rods Deluxe	f	f	f	t	t	f	f
-301274	Pig hammer	f	f	f	t	t	f	f
-315018	Muramasa	f	f	f	t	t	f	f
-315021	Bone Knife Military	f	f	f	t	t	f	f
-301295	Karambit Greek Gods	f	f	f	t	t	f	f
-301407	Ukulele	f	f	f	t	t	f	f
 315008	Kunai	f	f	f	t	t	f	f
-301370	Keris Phaya Nak	f	f	f	t	t	f	f
-301335	Angel Spear	f	f	f	t	t	f	f
-315022	Bone Knife Desert Hound	f	f	f	t	t	f	f
-301277	Hammer Vaquinha	f	f	f	t	t	f	f
-301357	Karambit SciFi Deluxe	f	f	f	t	t	f	f
-315012	Kunai Serpent	f	f	f	t	t	f	f
-301346	Shark Knife	f	f	f	t	t	f	f
-301334	Karambit Glass	f	f	f	t	t	f	f
-323011	Karambit Knuckle	f	f	f	t	t	f	f
-407070	K-400 M1LGR4U	f	f	f	t	t	f	f
-407097	Devil Grenade	t	t	t	t	t	t	t
-315037	Kunai Gamer	f	f	f	t	t	f	f
-315024	Bone Knife Nusantara	f	f	f	t	t	f	f
-315028	BoneKnife Lebaran2018	f	f	f	t	t	f	f
-315023	Bone Knife Zepetto	f	f	f	t	t	f	f
-315026	Bone Knife M1LGR4U	f	f	f	t	t	f	f
-315025	Dual M-9 Digital	f	f	f	t	t	f	f
-315029	Dual Knife 3Star	f	f	f	t	t	f	f
-315030	BoneKnife Milkyway	f	f	f	t	t	f	f
-315033	Bone Knife Demon Hunter	f	f	f	t	t	f	f
-315034	Dual Knife Zepetto	f	f	f	t	t	f	f
 323009	GarenaKnuckle	f	f	f	t	t	f	f
 508002	FlashBang	t	t	t	t	t	t	f
 407004	K-413 Dual	f	f	f	t	t	f	f
 407002	C-5	f	f	f	t	t	f	f
-407052	K-413 Tiger Deluxe	f	f	f	t	t	f	f
 407005	ChocolateGrenade	t	t	t	t	t	t	f
 407008	Ketupat Grenade	t	t	t	t	t	t	f
-407066	Beer Keg	t	t	t	t	t	t	t
-407071	K-413 Maze	f	f	f	t	t	f	f
-407082	K-400 Frozen Future	f	f	f	t	t	f	f
-407093	GasBomb Pinky	t	t	t	t	t	t	t
-407065	K400 Fire	f	f	f	t	t	f	f
-407075	K-413 Football Normal	f	f	f	t	t	f	f
-407055	K-413 Blue Diamond	f	f	f	t	t	f	f
-407083	K-400 B.O.G	f	f	f	t	t	f	f
 528007	Easter kit	t	t	t	t	t	t	f
 407007	K-413 G	f	f	f	t	t	f	f
 528003	Chocolate Kit	t	t	t	t	t	t	f
-301246	Karambit PBWC Brazuca	f	f	f	t	t	f	f
 528012	Medical Kit PBNC2015	t	t	t	t	t	t	f
-407105	GasBomb Melon	t	t	t	t	t	t	t
 407014	K-479	f	f	f	t	t	f	f
-407107	Dalgona Grenade	t	t	t	t	t	t	t
-315032	Boneknife PBTC2018	f	f	f	t	t	f	f
-315040	BoneKnife TAM Store	f	f	f	t	t	f	f
-315027	BoneKnife GW2018	f	f	f	t	t	f	f
-407069	C-5 PBIC2017	f	f	f	t	t	f	f
 528009	Date palm medical kit	t	t	t	t	t	t	f
 528005	OYAM MEDICAL KIT	t	t	t	t	t	t	f
-508011	Flash Bang Plus	f	f	f	t	t	f	f
-323014	Brass Knuckles	f	f	f	t	t	f	f
-407108	K-400 Erawan	t	t	t	t	t	t	f
-407102	K-413 Dual	f	f	f	t	t	f	f
-407098	K-400 Fruit	f	f	f	t	t	f	f
-407058	K-413 Russian Normal	f	f	f	t	t	f	f
-407088	C-5 PBIWC2019	f	f	f	t	t	f	f
-407092	GasBomb Melon	t	t	t	t	t	t	t
-508008	CS Gas	f	f	f	t	t	f	f
-407084	K-400 B.O.G Deluxe	f	f	f	t	t	f	f
-407103	Decoy Bomb	t	t	t	t	t	t	f
-407072	C-5 PBWC 2018	f	f	f	t	t	f	f
-407057	K-413 Puzzle	f	f	f	t	t	f	f
 407006	C-5 EV	f	f	f	t	t	f	f
-407104	M-14 Mine	t	t	t	t	t	t	f
-407081	C-5 Zepetto	f	f	f	t	t	f	f
-407051	K-413 Tiger Normal	f	f	f	t	t	f	f
-407078	C-5 PBIC2018	f	f	f	t	t	f	f
 407009	Lollipop Grenade	t	t	t	t	t	t	f
-407073	K-413 Ramazan2018	f	f	f	t	t	f	f
-407059	K-413 Russian Deluxe	f	f	f	t	t	f	f
-407076	K-413 Football Deluxe	f	f	f	t	t	f	f
-407064	C-5 Lightning	f	f	f	t	t	f	f
-407062	C-5 PBNC 2016	f	f	f	t	t	f	f
-407054	Mummy Grenade	t	t	t	t	t	t	f
-407053	C-5 PBWC2016	f	f	f	t	t	f	f
 407018	M-14 Mine D	t	t	t	t	t	t	f
-407067	Beer Mug	t	t	t	t	t	t	t
-323015	Karambit Knuckle	f	f	f	t	t	f	f
 407010	Lantern Bomb	t	t	t	t	t	t	f
 407003	C-5 D	f	f	f	t	t	f	f
 323001	Bare Fists	f	f	f	t	t	f	f
@@ -10034,292 +7802,27 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 407012	Decoy Bomb	t	t	t	t	t	t	f
 407015	Easter Day Egg	t	t	t	t	t	t	f
 407024	K-413 Dual	f	f	f	t	t	f	f
-407106	Bottle Grenade	t	t	t	t	t	t	t
 407044	C-5 CNY 2015	f	f	f	t	t	f	f
 528010	Medical Kit PBNC6	t	t	t	t	t	t	f
 601007	D-fox	f	f	f	f	t	f	f
-528013	Ice Cream Medical Kit	t	t	t	t	t	t	f
-407056	K-400 Alien	f	f	f	t	t	f	f
 528008	Medical Kit Lotus 2014	t	t	t	t	t	t	f
-301271	Kukri Bastet	f	f	f	f	t	f	f
 407023	M18A1 Claymore	t	t	t	t	t	t	f
-301276	M1918 TrenchKnife	f	f	f	t	t	f	f
-601010	Rica	f	f	f	f	t	f	f
 601015	Viper Red Point Boost	t	t	t	f	t	t	f
 601016	Reinforced Red Bulls	t	t	t	f	t	t	f
 601018	Reinforced Tarantula	t	t	t	f	t	t	f
 601020	Reinforced D-fox	t	t	t	f	t	t	f
 601028	Reinforced Viper Red Combo	t	t	t	f	t	t	f
-601069	Caiman Grey	f	f	f	f	t	f	f
-601071	Sheep Tarantula	t	t	t	f	t	t	f
-601073	Santa Soldier Tarantula	t	t	t	f	t	t	f
-601074	Indian Tarantula	t	t	t	f	t	t	f
-601075	Sea Adventurer Tarantula	t	t	t	f	t	t	f
-601077	B.K Jumpsuit Tarantula	t	t	t	f	t	t	f
-601078	Gangster Tarantula 	t	t	t	f	t	t	f
-601079	FireFight Tarantula	t	t	t	f	t	t	f
-601080	Ninja Tarantula	t	t	t	f	t	t	f
-601084	Chinese Dress Tarantula	t	t	t	f	t	t	f
-601085	Bunny Girl Tarantula	t	t	t	f	t	t	f
-601086	Army Chic Tarantula	t	t	t	f	t	t	f
-601087	Rider Tarantula	t	t	t	f	t	t	f
-601091	Santa Viper Red	t	t	t	f	t	t	f
-601092	Sheep Viper Red	t	t	t	f	t	t	f
-601094	Santa Soldier ViperRed	t	t	t	f	t	t	f
-601095	Indian Viper Red	t	t	t	f	t	t	f
-601097	Coast Guard Viper Red	t	t	t	f	t	t	f
-601098	B.K Jumpsuit ViperRed	t	t	t	f	t	t	f
-601099	Gangster ViperRed	t	t	t	f	t	t	f
-601100	Fire Fight Viper Red	t	t	t	f	t	t	f
-601101	Ninja Viper Red	t	t	t	f	t	t	f
-601104	Nurse Viper Red	t	t	t	f	t	t	f
-601105	Chinese Dress Viper Red	t	t	t	f	t	t	f
-601106	Bunny Girl Viper Red	t	t	t	f	t	t	f
-601107	Army Chic Viper Red	t	t	t	f	t	t	f
-601108	Rider Viper Red	t	t	t	f	t	t	f
-601111	Grim Reaper Rica	t	t	t	f	t	t	f
-601112	Santa Rica	t	t	t	f	t	t	f
-601113	Sheep Rica	t	t	t	f	t	t	f
-601114	Ms. Solo Rica	t	t	t	f	t	t	f
-601116	Indian Rica	t	t	t	f	t	t	f
-601117	Sea Adventurer Rica	t	t	t	f	t	t	f
-601118	Coast Guard Rica	t	t	t	f	t	t	f
-601119	B.K Jumpsuit Rica	t	t	t	f	t	t	f
-601120	Gangster Rica	t	t	t	f	t	t	f
-601121	Fire Fight Rica	t	t	t	f	t	t	f
-601122	Ninja Rica	t	t	t	f	t	t	f
-601123	Double Agent Rica	t	t	t	f	t	t	f
-601125	Nurse Rica	t	t	t	f	t	t	f
-601126	Chinese Dress Rica	t	t	t	f	t	t	f
-601127	Bunny Girl Rica	t	t	t	f	t	t	f
-601129	Rider Rica	t	t	t	f	t	t	f
-601134	Indian Red Bulls	t	t	t	f	t	t	f
-601136	Hitman Red bulls	t	t	t	f	t	t	f
-601138	BasketBal RedBulls	t	t	t	f	t	t	f
-601139	Ninja Red bulls	t	t	t	f	t	t	f
-601140	Chemical RedBulls	t	t	t	f	t	t	f
-601141	Snowboarder Red Bulls	t	t	t	f	t	t	f
-601146	Santa Soldier D-Fox	t	t	t	f	t	t	f
-601147	Indian D-Fox	t	t	t	f	t	t	f
-601149	Hitman D-fox	t	t	t	f	t	t	f
-601150	PMC D-Fox	t	t	t	f	t	t	f
-601152	Ninja D-fox	t	t	t	f	t	t	f
-601153	Chemical D-Fox	t	t	t	f	t	t	f
-601154	Snowboarder D-Fox	t	t	t	f	t	t	f
-601246	Ms. Sanata Tarantula	t	t	t	f	t	t	f
-601247	General Tarantula	t	t	t	f	t	t	f
-601248	General Viper Red	t	t	t	f	t	t	f
-601249	General Rica	t	t	t	f	t	t	f
-601254	Fanatic Tarantula	t	t	t	f	t	t	f
-601255	PB Quinn Viper Red	t	t	t	f	t	t	f
-601256	PB Quinn Rica	t	t	t	f	t	t	f
-601264	Robot Santa Rica	t	t	t	f	t	t	f
-601266	Santa Guard Tarantula	t	t	t	f	t	t	f
-528015	SignaturePB Medical Kit	t	t	t	t	t	t	f
-601267	Space Tarantula	t	t	t	f	t	t	f
-601269	Astrogirl Rica	t	t	t	f	t	t	f
-601279	Red Eye Tarantula	t	t	t	f	t	t	f
-601290	Pilot ViperRed	t	t	t	f	t	t	f
-601291	Pilot Tarantula	t	t	t	f	t	t	f
-601292	Pilot Rica	t	t	t	f	t	t	f
-601300	Spy Rica	t	t	t	f	t	t	f
-601303	Rogue Warrior Rica	t	t	t	f	t	t	f
-601309	Hitman Viper Red	t	t	t	f	t	t	f
-601317	P-1000 Viper Red	t	t	t	f	t	t	f
-601322	Rugby Rica	t	t	t	f	t	t	f
-601323	Rugby Viper Red	t	t	t	f	t	t	f
-601324	Rugby Tarantula	t	t	t	f	t	t	f
-601325	Invasion Rica	t	t	t	f	t	t	f
-601326	Invasion Viper Red	t	t	t	f	t	t	f
-601328	Highschool Rica	t	t	t	f	t	t	f
-601330	Highschool Tarantula	t	t	t	f	t	t	f
-601331	Steam Punk D-Fox	t	t	t	f	t	t	f
-601332	Steam Punk Red Bulls	t	t	t	f	t	t	f
-601333	Muaythai D-Fox	t	t	t	f	t	t	f
-601338	Priest Tarantula	t	t	t	f	t	t	f
-601339	Priest Viper Red	t	t	t	f	t	t	f
-601340	Priest Rica	t	t	t	f	t	t	f
-601342	Muaythai Viper Red	t	t	t	f	t	t	f
-601343	Muaythai Rica	t	t	t	f	t	t	f
-601347	Steam Punk Tarantula	t	t	t	f	t	t	f
-601349	Steam Punk Rica	t	t	t	f	t	t	f
-601358	Swimsuit 2017 Rica	t	t	t	f	t	t	f
 508001	Smoke	f	f	f	f	f	f	f
 601003	Tarantula	f	f	f	f	t	f	f
-527003	WP Smoke Plus	t	t	t	f	t	t	f
-527006	Perfume Grenade	t	t	t	t	t	t	f
-527007	WP Smoke Plus	t	t	t	f	t	t	f
-527001	WP Smoke	t	t	t	f	t	t	f
-508007	Yellow Smoke Grenade	f	f	f	f	t	f	f
 407050	Water Bomb	t	t	t	t	t	t	t
 528011	Pigeon Medical Kit	t	t	t	t	t	t	f
-528018	Medical Kit Bowl	t	t	t	t	t	t	f
 601001	Red bulls	f	f	f	f	f	f	f
-528020	Dalgona Medical Kit	t	t	t	t	t	t	f
-323012	Zepetto Knuckle	f	f	f	t	t	f	f
 323004	Silver Knuckles	f	f	f	t	t	f	f
-407068	Volleyball Bomb	t	t	t	t	t	t	t
-407091	SnowBall X-MAS2019	t	t	t	t	t	t	t
-407060	Soccer Bomb	t	t	t	t	t	t	t
-407095	Witch Grenade	t	t	t	t	t	t	t
-407079	Pumpkin Bomb	t	t	t	t	t	t	t
 323007	Ballock Knuckle	f	f	f	t	t	f	f
 407016	Soccerball Grenade	t	t	t	t	t	t	t
 407045	PB Chocolate	t	t	t	t	t	t	f
-323013	Assassin Knuckle	f	f	f	t	t	f	f
-508005	Pink Smoke Grenade	f	f	f	f	t	f	f
 407049	Snowman Grenade	t	t	t	t	t	t	t
-601110	Swimsuit Rica	t	t	t	f	t	t	f
-601128	Army Chic Rica	t	t	t	f	t	t	f
-601130	Swimsuit Red bulls	t	t	t	f	t	t	f
-601143	Vacance D-Fox	t	t	t	f	t	t	f
-601244	Swimsuit Tarantula	t	t	t	f	t	t	f
-601262	WWII D-Fox	t	t	t	f	t	t	f
-601263	WWII Red Bulls	t	t	t	f	t	t	f
-601284	UK Rebel Viper Red	t	t	t	f	t	t	f
-601285	UK Rebel Tarantula	t	t	t	f	t	t	f
-601286	UK SAS Rica	t	t	t	f	t	t	f
-601298	WWII Red Bulls	t	t	t	f	t	t	f
-601299	WWII D-Fox	t	t	t	f	t	t	f
-601304	Virgo Viper Red	t	t	t	f	t	t	f
-601313	Valentine Witch Rica	t	t	t	f	t	t	f
-601316	Android Tarantula	t	t	t	f	t	t	f
-601356	Swimsuit 2017 Tarantula	t	t	t	f	t	t	f
-601359	Medic Rica	t	t	t	f	t	t	f
-601365	Rider Tarantula	t	t	t	f	t	t	f
-601366	Rider Rica	t	t	t	f	t	t	f
-601369	Gangsta Tarantula	t	t	t	f	t	t	f
-601370	Camocoat Rica	t	t	t	f	t	t	f
-601371	Camocoat Viper Red	t	t	t	f	t	t	f
-601375	Double Agent Red Bulls	t	t	t	f	t	t	f
-601376	Hawaian Gang D-Fox	t	t	t	f	t	t	f
-601381	Army-Afghan Red Bulls	t	t	t	f	t	t	f
-601382	Army-Afghan D-Fox	t	t	t	f	t	t	f
-601383	Disco Jockey Red Bulls	t	t	t	f	t	t	f
-601384	Disco Jockey D-Fox	t	t	t	f	t	t	f
-601387	Paramedic Red Bulls	t	t	t	f	t	t	f
-601388	Paramedic D-Fox	t	t	t	f	t	t	f
-601392	Ranger Viper Red	t	t	t	f	t	t	f
-601393	Ranger Rica	t	t	t	f	t	t	f
-601397	Psycho Nurse Tarantula	t	t	t	f	t	t	f
-601399	Psycho Nurse Rica	t	t	t	f	t	t	f
-601406	Rangda Rica	t	t	t	f	t	t	f
-601407	Rangda Tarantula	t	t	t	f	t	t	f
-601412	Racer Rica	t	t	t	f	t	t	f
-601413	Racer Tarantula	t	t	t	f	t	t	f
-601414	Racer Viper Red	t	t	t	f	t	t	f
-601419	Pharaoh Tarantula	t	t	t	f	t	t	f
-601420	Pharaoh Viper Red	t	t	t	f	t	t	f
-601421	Rudolph Viper Red	t	t	t	f	t	t	f
-601422	Rudolph Tarantula	t	t	t	f	t	t	f
-601423	Rudolph Rica	t	t	t	f	t	t	f
-601430	Bomb Squad Rica	t	t	t	f	t	t	f
-601431	Bomb Squad Tarantula	t	t	t	f	t	t	f
-601432	Bomb Squad Viper Red	t	t	t	f	t	t	f
-601433	Puppy Viper Red	t	t	t	f	t	t	f
-601434	Puppy Tarantula	t	t	t	f	t	t	f
-601435	Puppy Rica	t	t	t	f	t	t	f
-601443	Vampire Hunter Tarantula	t	t	t	f	t	t	f
-601444	Vampire Hunter ViperRed	t	t	t	f	t	t	f
-601449	Sweet Heart Rica	t	t	t	f	t	t	f
-601451	Sweet Heart Viper Red	t	t	t	f	t	t	f
-601456	Shopholic Viper Red	t	t	t	f	t	t	f
-601457	Shopholic Tarantula	t	t	t	f	t	t	f
-601458	Shopholic Rica	t	t	t	f	t	t	f
-601464	Secret Agent Viper Red	t	t	t	f	t	t	f
-601469	Archaeologist Red Bulls	t	t	t	f	t	t	f
-601470	Archaeologist D-Fox	t	t	t	f	t	t	f
-601474	Diver Rica	t	t	t	f	t	t	f
-601475	Diver Tarantula	t	t	t	f	t	t	f
-601476	Diver Viper Red	t	t	t	f	t	t	f
-601486	Shopholic Rica (Normal)	t	t	t	f	t	t	f
-601488	Reinforced Tarantula	t	t	t	f	t	t	f
-601490	Reinforced Red Bulls	t	t	t	f	t	t	f
-601491	Diver Viper Red (Normal)	t	t	t	f	t	t	f
-601495	Wrestler Rica	t	t	t	f	t	t	f
-601528	Rica the Death in Black	t	t	t	f	t	t	f
-601531	Vacance ViperRed (Normal)	t	t	t	f	t	t	f
-601533	Redeye Viper Red (Normal)	t	t	t	f	t	t	f
-601537	Rash guard Rica	t	t	t	f	t	t	f
-601541	Bat Girl Viper Red	t	t	t	f	t	t	f
-601543	Bat Girl Tarantula (Normal)	t	t	t	f	t	t	f
-601546	Airforce Tarantula	t	t	t	f	t	t	f
-601550	ARB-101 D-Fox	t	t	t	f	t	t	f
-601552	ARB-101 Red Bulls (Normal)	t	t	t	f	t	t	f
-601556	Paskibra Tarantula	t	t	t	f	t	t	f
-601558	Eskimo RedBulls	t	t	t	f	t	t	f
-601562	Redbulls Badminton	t	t	t	f	t	t	f
-601568	Badminton D-Fox (Normal)	t	t	t	f	t	t	f
-601570	Spacesuit Viper Red (Normal)	t	t	t	f	t	t	f
-601574	SteamPunk D-Fox (Normal)	t	t	t	f	t	t	f
-601576	Tarantula Ninja (Normal)	t	t	t	f	t	t	f
-601578	Virgo ViperRed (Normal)	t	t	t	f	t	t	f
-601580	Fusion Hanbok Viper Red	t	t	t	f	t	t	f
-601582	Fusion Hanbok Rica (Normal)	t	t	t	f	t	t	f
-601584	Pumpkin Viper Red	t	t	t	f	t	t	f
-601586	Pumpkin Tarantula (Normal)	t	t	t	f	t	t	f
-601588	Sekhmet Viper Red (Normal)	t	t	t	f	t	t	f
-601594	Office D-Fox	t	t	t	f	t	t	f
-601604	WW2 Nurse Tarantula (Normal)	t	t	t	f	t	t	f
-601609	Pig Masked Red Bulls	t	t	t	f	t	t	f
-601624	Skull Warrior ViperRed	t	t	t	f	t	t	f
-601628	Stewardess Tarantula	t	t	t	f	t	t	f
-601630	Stewardess ViperRed	t	t	t	f	t	t	f
-601632	Persian Warrior Tarantula	t	t	t	f	t	t	f
-601634	Persian Warrior Rica (Normal)	t	t	t	f	t	t	f
-601638	Valentine Girl Viper Red	t	t	t	f	t	t	f
-601639	Valentine Gir Tarantula(Normal)	t	t	t	f	t	t	f
-601641	Cat Rica	t	t	t	f	t	t	f
-601645	Terroris D-Fox	t	t	t	f	t	t	f
-601647	Terrorist RedBulls	t	t	t	f	t	t	f
-601651	Millitary police Tarantula (Normal)	t	t	t	f	t	t	f
-601653	Vampire Rica	t	t	t	f	t	t	f
-601662	Santa ViperRed	t	t	t	f	t	t	f
-601664	Santa Rica(Normal)	t	t	t	f	t	t	f
-601666	Natasha	t	t	t	f	t	t	f
-601668	Reinforced Natasha	t	t	t	f	t	t	f
-601670	Valentine suit ViperRed	t	t	t	f	t	t	f
-601672	Valentine suit Tarantula(Normal)	t	t	t	f	t	t	f
-601674	Mermaid Rica	t	t	t	f	t	t	f
-601676	Mermaid Tarantula (Nor)	t	t	t	f	t	t	f
-601682	Halloween Witch Rica	t	t	t	f	t	t	f
-601687	Santa Hood Tarantula	t	t	t	f	t	t	f
-601689	Santa Hood ViperRed	t	t	t	f	t	t	f
-601692	Viking Tarantula	t	t	t	f	t	t	f
 601068	Viper Red Kopasus	t	t	t	f	t	t	f
-601082	Zombie Tarantula	t	t	t	f	t	t	f
-601089	Swimsuit Viper Red	t	t	t	f	t	t	f
-601690	Viking Rica	t	t	t	f	t	t	f
-601602	WWII Nurse Rica	t	t	t	f	t	t	f
-601606	WWII Soldier Red Bulls	t	t	t	f	t	t	f
-601616	Zombiekiller Tarantula	t	t	t	f	t	t	f
-601618	Zombie Killer Viper Red (Normal)	t	t	t	f	t	t	f
-601620	Afreeca Hunter Viper Red	t	t	t	f	t	t	f
-601694	Valentine Prom Queen Tarantula	t	t	t	f	t	t	f
-601696	Valentine Prom Queen ViperRed	t	t	t	f	t	t	f
-601698	Spider Natasha	t	t	t	f	t	t	f
-601703	Camouflage uniform D-Fox	t	t	t	f	t	t	f
-601706	KESGAB ViperRed	t	t	t	f	t	t	f
-601708	KESGAB ViperRed (Normal)	t	t	t	f	t	t	f
-601711	New Kopassus Tarantula	t	t	t	f	t	t	f
-601713	New Kopassus ViperRed (Normal)	t	t	t	f	t	t	f
-601715	Assassin Caiman Grey	t	t	t	f	t	t	f
-601719	Coast Guard D-Fox	t	t	t	f	t	t	f
-601721	Coast Guard Red Bulls	t	t	t	f	t	t	f
-601723	Pirate Captain ViperRed	t	t	t	f	t	t	f
-601727	Biker Tarantula	t	t	t	f	t	t	f
-601729	Biker ViperRed (Normal)	t	t	t	f	t	t	f
-601731	Spy Black Rica	t	t	t	f	t	t	f
-601735	Skull Bride ViperRed	t	t	t	f	t	t	f
-601741	Christmas 2021 ViperRed (Normal)	t	t	t	f	t	t	f
-601743	Tracksuit Rica	t	t	t	f	t	t	f
-601749	FunkyGirl Viper Red(Normal)	t	t	t	f	t	t	f
-601754	Military D-Fox (Normal)	t	t	t	f	t	t	f
-601756	BulletProof Rica	t	t	t	f	t	t	f
-601758	BulletProof Tarantula(Normal)	t	t	t	f	t	t	f
-601760	Mafia Black Tarantula	t	t	t	f	t	t	f
-601762	Mafia Black Rica (Normal)	t	t	t	f	t	t	f
-601778	Reinforced D-fox EV	t	t	t	f	t	t	f
 602004	Keen Eyes	f	f	f	f	t	f	f
 602008	Leopard	f	f	f	f	t	f	f
 602009	Hide	f	f	f	f	t	f	f
@@ -10335,341 +7838,16 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 602063	Keeneyes Madness	t	t	t	f	t	t	f
 602064	Hide Madness	t	t	t	f	t	t	f
 602067	Hide Strike	t	t	t	f	t	t	f
-602070	Wolf	f	f	f	f	t	f	f
-602156	Swimsuit Keen Eyes	t	t	t	f	t	t	f
-602157	Grim Reaper Keen Eyes	t	t	t	f	t	t	f
-602158	Ms. Santa Keen Eyes	t	t	t	f	t	t	f
-602159	Sheep KeenEyes	t	t	t	f	t	t	f
-602161	Santa Soldier KeenEyes	t	t	t	f	t	t	f
-602162	Western Keen Eyes	t	t	t	f	t	t	f
-602164	Coast Guard Keen Eyes	t	t	t	f	t	t	f
-602165	B.K Jumpsuit KeenEyes	t	t	t	f	t	t	f
-602166	Gangster KeenEyes	t	t	t	f	t	t	f
-602167	FireFight KeenEyes	t	t	t	f	t	t	f
-602168	Ninja Keen Eyes	t	t	t	f	t	t	f
-602170	Zombie KeenEyes	t	t	t	f	t	t	f
-602171	Nurse Keen Eyes	t	t	t	f	t	t	f
-602173	Bunny Girl Keen Eyes 	t	t	t	f	t	t	f
-602174	Army Agent Keen Eyes	t	t	t	f	t	t	f
-602175	Rider Keen Eyes	t	t	t	f	t	t	f
-602177	Swimsuit Hide	t	t	t	f	t	t	f
-602178	Grim Reaper Hide	t	t	t	f	t	t	f
-602179	Ms. Santa Hide	t	t	t	f	t	t	f
-602180	Sheep Hide	t	t	t	f	t	t	f
-602184	Sea Adventurer Hide	t	t	t	f	t	t	f
-602185	Coast Guard Hide	t	t	t	f	t	t	f
-602186	B.K Jumpsuit Hide	t	t	t	f	t	t	f
-602187	Gangster Hide	t	t	t	f	t	t	f
-602189	Ninja Hide	t	t	t	f	t	t	f
-602190	SWAT-Sniper Hide	t	t	t	f	t	t	f
-602192	Nurse Hide	t	t	t	f	t	t	f
-602194	Bunny Girl Hide	t	t	t	f	t	t	f
-602196	Police Squad Hide	t	t	t	f	t	t	f
-602198	Swimsuit Chou	t	t	t	f	t	t	f
-602199	Grim Reaper Chou	t	t	t	f	t	t	f
-602200	Santa Chou 	t	t	t	f	t	t	f
-602201	Sheep Chou	t	t	t	f	t	t	f
-602202	Ms. Solo Chou	t	t	t	f	t	t	f
-602203	Santa Soldier Chou	t	t	t	f	t	t	f
-602204	Western Chou	t	t	t	f	t	t	f
-602205	Sea Adventurer Chou	t	t	t	f	t	t	f
-602206	Coast Guard Chou	t	t	t	f	t	t	f
-602208	Gangster Chou	t	t	t	f	t	t	f
-602210	Ninja Chou	t	t	t	f	t	t	f
-602211	SWAT-Sniper Chou	t	t	t	f	t	t	f
-602213	Nurse Chou	t	t	t	f	t	t	f
-602214	Chinese Dress Chou	t	t	t	f	t	t	f
-602215	Bunny Girl Chou 	t	t	t	f	t	t	f
-602216	Army Agent Chou	t	t	t	f	t	t	f
-602218	Swimsuit Acid Pol	t	t	t	f	t	t	f
-602219	Mr. Santa Acid Pol	t	t	t	f	t	t	f
-602220	Valentine16 AcidPol	t	t	t	f	t	t	f
-602222	Western Leopard	t	t	t	f	t	t	f
-602224	Hitman Acid Pol	t	t	t	f	t	t	f
-602226	BasketBall AcidPol	t	t	t	f	t	t	f
-602227	Ninja Acid Pol	t	t	t	f	t	t	f
-602228	Chemical AcidPol	t	t	t	f	t	t	f
-602229	Snowboarder Acid Pol	t	t	t	f	t	t	f
-602231	Vacance Leopard	t	t	t	f	t	t	f
-602232	Santa Leopard 	t	t	t	f	t	t	f
-602235	Western Acid Pol	t	t	t	f	t	t	f
-602236	Sea Adventurer Acid Pol	t	t	t	f	t	t	f
-602238	PMC Leopard	t	t	t	f	t	t	f
-602240	Ninja Leopard	t	t	t	f	t	t	f
-602241	Chemical Leopard	t	t	t	f	t	t	f
-602242	Snowboarder Leopard	t	t	t	f	t	t	f
-602250	General Keen Eyes	t	t	t	f	t	t	f
-602251	General Hide	t	t	t	f	t	t	f
-602252	General Chou	t	t	t	f	t	t	f
-602257	Fanatic Keen Eyes	t	t	t	f	t	t	f
-602258	Fanatic Hide	t	t	t	f	t	t	f
-602259	PB Quinn Chou	t	t	t	f	t	t	f
-602271	Astrogirl Hide	t	t	t	f	t	t	f
-602272	Astrogirl Chou	t	t	t	f	t	t	f
-602273	WWII Acid Pol	t	t	t	f	t	t	f
-602274	WWII Leopard	t	t	t	f	t	t	f
-601544	ZombieButcher D-Fox (Normal)	t	t	t	f	t	t	f
-601592	WWII Officer Rica (Normal)	t	t	t	f	t	t	f
-601548	Air Force Rica (Normal)	t	t	t	f	t	t	f
-601598	X-Mas Tree Dress Rica	t	t	t	f	t	t	f
-602195	Army Agent Hide	t	t	t	f	t	t	f
-602276	Santa Guard Hide	t	t	t	f	t	t	f
-602281	Red Eye KeenEyes	t	t	t	f	t	t	f
-602282	Red Eye Hide	t	t	t	f	t	t	f
-800013	G PB V2 Steel Mask  	t	t	t	f	t	t	f
-602283	Red Eye Chou	t	t	t	f	t	t	f
-602287	UK SAS Keen Eyes	t	t	t	f	t	t	f
-602288	UK SAS Hide	t	t	t	f	t	t	f
-602293	Pilot KeenEyes	t	t	t	f	t	t	f
-602294	Pilot Hide	t	t	t	f	t	t	f
-602295	Pilot Chou	t	t	t	f	t	t	f
-602296	WWII Acid Pol	t	t	t	f	t	t	f
-602297	WWII Leopard	t	t	t	f	t	t	f
-602301	FBI Chou	t	t	t	f	t	t	f
-602305	Rogue Agent Keen Eyes	t	t	t	f	t	t	f
-602306	Rogue Agent Hide	t	t	t	f	t	t	f
-602308	French Special Force Hide	t	t	t	f	t	t	f
-602310	Valentine Witch Chou	t	t	t	f	t	t	f
-602311	Valentine Witch Hide	t	t	t	f	t	t	f
-602312	Valentine Witch Keen Eyes	t	t	t	f	t	t	f
-602319	Android Keen Eyes	t	t	t	f	t	t	f
-602320	P-1000 Hide	t	t	t	f	t	t	f
-602321	Android Chou	t	t	t	f	t	t	f
-602322	Rugby Chou	t	t	t	f	t	t	f
-602323	Rugby Hide	t	t	t	f	t	t	f
-602324	Rugby Keen Eyes	t	t	t	f	t	t	f
-602325	Invasion Chou	t	t	t	f	t	t	f
-602326	Invasion Hide	t	t	t	f	t	t	f
-602329	Highschool Hide	t	t	t	f	t	t	f
-602330	Highschool Keen Eyes	t	t	t	f	t	t	f
-602331	Steam Punk Leopard	t	t	t	f	t	t	f
-602332	Steam Punk Acid Pol	t	t	t	f	t	t	f
-602333	Muaythai Leopard	t	t	t	f	t	t	f
-602334	Muaythai Acid Pol	t	t	t	f	t	t	f
-602335	Priest Keen Eyes	t	t	t	f	t	t	f
-602336	Priest Hide	t	t	t	f	t	t	f
-602337	Priest Chou	t	t	t	f	t	t	f
-602346	Muaythai Chou	t	t	t	f	t	t	f
-602350	Steam Punk Keen Eyes	t	t	t	f	t	t	f
-602351	Steam Punk Hide	t	t	t	f	t	t	f
-602352	Steam Punk Chou	t	t	t	f	t	t	f
-602353	Swimsuit 2017 Keen Eyes	t	t	t	f	t	t	f
-602354	Swimsuit 2017 Hide	t	t	t	f	t	t	f
-602355	Swimsuit 2017 Chou	t	t	t	f	t	t	f
-602364	Medic KeenEyes	t	t	t	f	t	t	f
-602368	Rider Chou	t	t	t	f	t	t	f
-602373	Camocoat Hide	t	t	t	f	t	t	f
-602374	Camocoat Chou	t	t	t	f	t	t	f
-602377	Double Agent Acid Pol	t	t	t	f	t	t	f
-602378	FBI-MA Leopard	t	t	t	f	t	t	f
-602379	OPS Trainer Acid Pol	t	t	t	f	t	t	f
-602380	OPS Trainer Leopard	t	t	t	f	t	t	f
-602385	Disco Jockey Acid Pol	t	t	t	f	t	t	f
-602386	Disco Jockey Leopard	t	t	t	f	t	t	f
-602389	Paramedic Acid Pol	t	t	t	f	t	t	f
-602390	Paramedic Leopard	t	t	t	f	t	t	f
-602394	Ranger KeenEyes	t	t	t	f	t	t	f
-602395	Ranger Hide	t	t	t	f	t	t	f
-602396	Ranger Chou	t	t	t	f	t	t	f
-602402	Psycho Nurse Chou	t	t	t	f	t	t	f
-602403	Pocong Chou	t	t	t	f	t	t	f
-602409	Racer Chou	t	t	t	f	t	t	f
-602410	Racer Keen Eyes	t	t	t	f	t	t	f
-602415	Pharaoh Chou	t	t	t	f	t	t	f
-602416	Pharaoh Keen Eyes	t	t	t	f	t	t	f
-602417	Pharaoh Hide	t	t	t	f	t	t	f
-602424	Rudolph Hide	t	t	t	f	t	t	f
-602425	Rudolph Keen Eyes	t	t	t	f	t	t	f
-602426	Rudolph Chou	t	t	t	f	t	t	f
-602427	Bomb Squad Chou	t	t	t	f	t	t	f
-602428	Bomb Squad Keen Eyes	t	t	t	f	t	t	f
-602429	Bomb Squad Hide	t	t	t	f	t	t	f
-602436	Puppy Hide	t	t	t	f	t	t	f
-602437	Puppy Keen Eyes	t	t	t	f	t	t	f
-602438	Puppy Chou	t	t	t	f	t	t	f
-602440	Vampire Hunter KeenEyes	t	t	t	f	t	t	f
-602441	Vampire Hunter Hide	t	t	t	f	t	t	f
-602447	Sweet Heart Keen Eyes	t	t	t	f	t	t	f
-602448	Sweet Heart Hide	t	t	t	f	t	t	f
-602452	Sweet Heart Chou	t	t	t	f	t	t	f
-602453	Shopholic Keen Eyes	t	t	t	f	t	t	f
-602454	Shopholic Hide	t	t	t	f	t	t	f
-602460	Secret Agent Keen Eyes	t	t	t	f	t	t	f
-602461	Secret Agent Hide	t	t	t	f	t	t	f
-602467	Archaeologist Acid Pol	t	t	t	f	t	t	f
-602468	Archaeologist Leopard	t	t	t	f	t	t	f
-602471	Diver Chou	t	t	t	f	t	t	f
-602472	Diver Keen Eyes	t	t	t	f	t	t	f
-602473	Diver Hide	t	t	t	f	t	t	f
-602485	Shopholic Chou (Normal)	t	t	t	f	t	t	f
-602487	Reinforced Keen Eyes	t	t	t	f	t	t	f
-602492	Diver Hide (Normal)	t	t	t	f	t	t	f
-602493	Wrestler Chou	t	t	t	f	t	t	f
-602497	Frankenstein Acidpol	t	t	t	f	t	t	f
-602527	Hide the Death in White	t	t	t	f	t	t	f
-602532	Redeye Hide (Normal)	t	t	t	f	t	t	f
-602534	Coast Guard Hide (Normal)	t	t	t	f	t	t	f
-602536	Rash guard Chou	t	t	t	f	t	t	f
-602538	Rash guard Hide	t	t	t	f	t	t	f
-602540	Bat Girl Hide	t	t	t	f	t	t	f
-602542	Bat Girl Keen Eyes (Normal)	t	t	t	f	t	t	f
-602545	Airforce KeenEyes	t	t	t	f	t	t	f
-602549	ASSC Leopard	t	t	t	f	t	t	f
-602551	ASSC Acidpol (Normal)	t	t	t	f	t	t	f
-602555	Revolusi Hide	t	t	t	f	t	t	f
-602557	Eskimo Acidpol	t	t	t	f	t	t	f
-602569	Spacesuit Hide (Normal)	t	t	t	f	t	t	f
-602571	Medic Hide (Normal)	t	t	t	f	t	t	f
-602575	Keeneyes Ninja (Normal)	t	t	t	f	t	t	f
-602577	Libra KeenEyes (Normal)	t	t	t	f	t	t	f
-602581	Fusion Hanbok Chou (Normal)	t	t	t	f	t	t	f
-602583	Pumpkin Hide	t	t	t	f	t	t	f
-602585	Pumpkin KeenEyes (Normal)	t	t	t	f	t	t	f
-602587	Pharaoh Hide (Normal)	t	t	t	f	t	t	f
-602589	WWII Officer Hide	t	t	t	f	t	t	f
-602591	WWII Officer Keen Eyes (Normal)	t	t	t	f	t	t	f
-602593	Office Leopard	t	t	t	f	t	t	f
-602595	WWII Officer Acid pol (Normal)	t	t	t	f	t	t	f
-602619	Afreeca Hunter Hide	t	t	t	f	t	t	f
-800006	Sports Sunglasses  	t	t	t	f	t	t	f
-800007	Skull Warmer  	t	t	t	f	t	t	f
-800010	PB 6200 mask  	t	t	t	f	t	t	f
-800008	Gold PB V2 Mask  	t	t	t	f	t	t	f
-602275	Santa Guard Chou	t	t	t	f	t	t	f
 800022	Black Mask  	t	t	t	f	t	t	f
-800024	Green Jungle Mask  	t	t	t	f	t	t	f
 800027	Jester Bw Mask  	t	t	t	f	t	t	f
-800118	Brazil Mask  	t	t	t	f	t	t	f
-800120	France Mask  	t	t	t	f	t	t	f
 800132	Kazahstan Mask  	t	t	t	f	t	t	f
 800139	Latin Bahamas  	t	t	t	f	t	t	f
-800167	USA Mask  	t	t	t	f	t	t	f
 800191	Trojan Mask  	t	t	t	f	t	t	f
-800201	Yellow Desert Mask  	t	t	t	f	t	t	f
-800303	Mask Halloween  	t	t	t	f	t	t	f
-800312	Special Arena Mask  	t	t	t	f	t	t	f
-800317	Mask Plasma  	t	t	t	f	t	t	f
-800362	Samurai Mask  	t	t	t	f	t	t	f
-800370	PBWC2017 Mask Premium  	t	t	t	f	t	t	f
 800380	Phantom Mask  	t	t	t	f	t	t	f
-800385	PBST-ES Mask  	t	t	t	f	t	t	f
-800406	Maze Mask  	t	t	t	f	t	t	f
-602597	X-Mas Tree Dress Chou	t	t	t	f	t	t	f
-602601	WWII Nurse Keen Eyes	t	t	t	f	t	t	f
-602603	WW2 Nurse Hide (Normal)	t	t	t	f	t	t	f
-602605	WWII Soldier Acid pol	t	t	t	f	t	t	f
-702279	Red Orange Spronk hair	t	t	t	t	t	t	f
-602611	Pig Masked Acid Pol	t	t	t	f	t	t	f
-602613	Keeneyes Madness2	t	t	t	f	t	t	f
-602614	Hide Madness2	t	t	t	f	t	t	f
-602617	Zombie Killer Hide (Normal)	t	t	t	f	t	t	f
-602623	Skull Warrior KeenEyes	t	t	t	f	t	t	f
-602625	Skull Warrior Hide(Normal)	t	t	t	f	t	t	f
-602627	Stewardess Hide	t	t	t	f	t	t	f
-602629	Stewardess KeenEyes	t	t	t	f	t	t	f
-602631	Persian Warrior KeenEyes	t	t	t	f	t	t	f
-602633	Persian Warrior Hide (Normal)	t	t	t	f	t	t	f
-602635	Valentine Girl Hide	t	t	t	f	t	t	f
-602636	Valentine Gir Keen Eyes(Normal)	t	t	t	f	t	t	f
-602640	Cat Chou	t	t	t	f	t	t	f
-602644	Terrorist Leopard	t	t	t	f	t	t	f
-602648	Millitary police Hide	t	t	t	f	t	t	f
-602652	Vampire Chou	t	t	t	f	t	t	f
-602654	Vampire Hide (Normal)	t	t	t	f	t	t	f
-602663	Santa Chou	t	t	t	f	t	t	f
-602665	Santa Hide(Normal)	t	t	t	f	t	t	f
-602667	Queen	t	t	t	f	t	t	f
-602669	Reinforced Queen	t	t	t	f	t	t	f
-602675	Mermaid Chou	t	t	t	f	t	t	f
-602677	Mermaid Hide (Nor)	t	t	t	f	t	t	f
-602683	Halloween Witch Hide	t	t	t	f	t	t	f
-602685	Halloween Witch Chou (Normal)	t	t	t	f	t	t	f
-602686	Santa Hood Chou	t	t	t	f	t	t	f
-602688	Santa Hood Hide	t	t	t	f	t	t	f
-602691	Viking Chou	t	t	t	f	t	t	f
-602693	Viking Hide	t	t	t	f	t	t	f
-602695	Valentine Prom Queen Chou	t	t	t	f	t	t	f
-602697	Valentine Prom Queen Hide	t	t	t	f	t	t	f
-602699	Leopard Queen	t	t	t	f	t	t	f
-602701	Leopard Queen (normal)	t	t	t	f	t	t	f
-602704	Camouflage uniform Acid Pol	t	t	t	f	t	t	f
-602707	KESGAB KeenEyes	t	t	t	f	t	t	f
-602709	KESGAB KeenEyes (Normal)	t	t	t	f	t	t	f
-602710	New Kopassus Hide	t	t	t	f	t	t	f
-602712	New Kopassus KeenEyes (Normal)	t	t	t	f	t	t	f
-602714	Assassin Wolf	t	t	t	f	t	t	f
-602718	Coast Guard Leopard	t	t	t	f	t	t	f
-602720	Coast Guard Acid Pol	t	t	t	f	t	t	f
-602722	Pirate Captain Hide	t	t	t	f	t	t	f
-602724	Pirate Captain Chou	t	t	t	f	t	t	f
-602726	Biker Hide	t	t	t	f	t	t	f
-602730	Spy Black Chou	t	t	t	f	t	t	f
-602732	Spy Black Hide (Normal)	t	t	t	f	t	t	f
-602734	Skull Bride Hide	t	t	t	f	t	t	f
-602738	Christmas 2021 Hide	t	t	t	f	t	t	f
-602740	Christmas 2021 KeenEyes (Normal)	t	t	t	f	t	t	f
-602744	Tracksuit Hide (Normal)	t	t	t	f	t	t	f
-602746	Tracksuit Chou	t	t	t	f	t	t	f
-602750	Funky Girl Hide(Normal)	t	t	t	f	t	t	f
-602751	Military Acidpol	t	t	t	f	t	t	f
-602753	Military Leopard (Normal)	t	t	t	f	t	t	f
-602755	BulletProof Chou	t	t	t	f	t	t	f
-602759	Mafia Black Hide	t	t	t	f	t	t	f
-602777	Reinforced Leopard EV	t	t	t	f	t	t	f
-632656	Dajeong(Red)	t	t	t	t	t	t	f
-632658	Dasom(Red)	t	t	t	t	t	t	f
-701105	Reinforce Headgear Plus	t	t	t	f	t	t	f
-702254	Brown Updo hair	t	t	t	t	t	t	f
-800017	MEMES Troll Mask  	t	t	t	f	t	t	f
-701106	Super headgear	t	t	t	f	t	t	f
-702267	Short Red Ponytail hair	t	t	t	t	t	t	f
 800019	Death Mask  	t	t	t	f	t	t	f
-702269	Dark Brown Bun hair	t	t	t	t	t	t	f
-702270	Blue Bun hair	t	t	t	t	t	t	f
-702271	Blonde Pigtail hair	t	t	t	t	t	t	f
-702272	Ashpurple Pigtail hair	t	t	t	t	t	t	f
-702278	Ashpurple Spronk hair	t	t	t	t	t	t	f
-702284	Black Afro hair	t	t	t	t	t	t	f
-702289	Long Wavy Brown hair	t	t	t	t	t	t	f
-800014	Joker mask  	t	t	t	f	t	t	f
-702277	Yellow Spronk hair	t	t	t	t	t	t	f
-702274	Ash Bob hair	t	t	t	t	t	t	f
-702276	Wavy Orange Bob hair	t	t	t	t	t	t	f
-702306	Black Short Wave Wig	t	t	t	t	t	t	f
-702310	Middle Black Dango Flower Wig	t	t	t	t	t	t	f
-800009	Wiley P Sunglasses  	t	t	t	f	t	t	f
-702280	Blonde Spronk hair	t	t	t	t	t	t	f
-664661	Gowoon(Blue)	t	t	t	t	t	t	f
-664657	Dajeong(Blue)	t	t	t	t	t	t	f
-702283	Rainbow Afro hair	t	t	t	t	t	t	f
-700030	UDT Hat	t	t	t	f	t	t	f
-664659	Dasom(Blue)	t	t	t	t	t	t	f
-701103	Reinforce headgear	t	t	t	f	t	t	f
-702301	Red Middle Updo Wig	t	t	t	t	t	t	f
-702302	Brown Bob Short Wig	t	t	t	t	t	t	f
-800016	Confused Cartoon Mask  	t	t	t	f	t	t	f
-702287	Long Green Bang hair	t	t	t	t	t	t	f
-702309	Middle Brown Dango Flower Wig	t	t	t	t	t	t	f
-702285	Short Brown hair	t	t	t	t	t	t	f
-702305	Brown Short Wave Wig	t	t	t	t	t	t	f
-702286	Short Black hair	t	t	t	t	t	t	f
-702294	Redfin Brown Pigtail Wig	t	t	t	t	t	t	f
-702295	Bluefin Brown Pigtail Wig	t	t	t	t	t	t	f
-702255	Red Bob hair	t	t	t	t	t	t	f
-602599	X-Mas Tree Dress Hide (Normal)	t	t	t	f	t	t	f
 800032	Pumpkin Mask  	t	t	t	f	t	t	f
 800033	Red Cross Mask  	t	t	t	f	t	t	f
-800034	Rorschach Mask  	t	t	t	f	t	t	f
-800035	Golden smile Mask  	t	t	t	f	t	t	f
-800036	Target Mask  	t	t	t	f	t	t	f
-800037	Unk 800037  	t	t	t	f	t	t	f
 800113	Pierrot Mask  	t	t	t	f	t	t	f
-800117	Argentina Mask  	t	t	t	f	t	t	f
-800122	Italy Mask  	t	t	t	f	t	t	f
-800123	Japan Mask  	t	t	t	f	t	t	f
-800124	S. Africa Mask  	t	t	t	f	t	t	f
-800126	Spain Mask  	t	t	t	f	t	t	f
-800129	Rusia Mask  	t	t	t	f	t	t	f
 800130	Ukraine Mask  	t	t	t	f	t	t	f
 800131	Belorus Mask  	t	t	t	f	t	t	f
 800140	Latin Bolivia  	t	t	t	f	t	t	f
@@ -10686,592 +7864,111 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 800155	Latin Guyana  	t	t	t	f	t	t	f
 800156	Latin Haiti  	t	t	t	f	t	t	f
 800157	Latin Peru  	t	t	t	f	t	t	f
-800160	Latin Trinidad Jason Mask  	t	t	t	f	t	t	f
 800161	Latin Uruguay  	t	t	t	f	t	t	f
 800162	Latin Venezuela  	t	t	t	f	t	t	f
 800163	Latin Argentina  	t	t	t	f	t	t	f
-800166	England Mask  	t	t	t	f	t	t	f
 800169	PBTN Mask  	t	t	t	f	t	t	f
-800171	Enhanced Black Mask Set  	t	t	t	f	t	t	f
 800198	IC'12 Mask  	t	t	t	f	t	t	f
-800199	Blue Tiger Mask  	t	t	t	f	t	t	f
-800200	Green Jungle Mask  	t	t	t	f	t	t	f
-800205	Korean marine corps Mask  	t	t	t	f	t	t	f
-800206	France desert Mask  	t	t	t	f	t	t	f
 800207	PBSC Mask  	t	t	t	f	t	t	f
-800208	PBTN DIGITAL Mask  	t	t	t	f	t	t	f
-800214	Mask - Neon  	t	t	t	f	t	t	f
 800216	PBIC2013 MASK  	t	t	t	f	t	t	f
 800257	Midnight Mask  	t	t	t	f	t	t	f
-800258	Graffiti Mask  	t	t	t	f	t	t	f
-800259	Jason Sol Mask  	t	t	t	f	t	t	f
 800261	PBIC 2014 Mask  	t	t	t	f	t	t	f
-800272	Galaxy Mask  	t	t	t	f	t	t	f
-800288	Mech Mask  	t	t	t	f	t	t	f
 800296	Zombie Mask  	t	t	t	f	t	t	f
-800298	Mask Madness Premium  	t	t	t	f	t	t	f
-800299	Mask PBIC2015 Premium  	t	t	t	f	t	t	f
-800300	Mask PBIC2015 Basic  	t	t	t	f	t	t	f
 800302	Cobra Mask  	t	t	t	f	t	t	f
 800304	Spy Mask  	t	t	t	f	t	t	f
-800307	Mask Obsidian  	t	t	t	f	t	t	f
 800308	Spy Deluxe Mask  	t	t	t	f	t	t	f
 800309	DFN Mask  	t	t	t	f	t	t	f
-800313	Mask Cupid  	t	t	t	f	t	t	f
 800314	Serpent Mask  	t	t	t	f	t	t	f
-800315	Evolution Mask  	t	t	t	f	t	t	f
 800319	Skull Mask  	t	t	t	f	t	t	f
-800320	Mask Ethereal  	t	t	t	f	t	t	f
-800321	Mask Mummy  	t	t	t	f	t	t	f
-800325	Puzzle Mask  	t	t	t	f	t	t	f
-800329	PBIC 2016 Mask Basic  	t	t	t	f	t	t	f
-800330	PBIC 2016 Mask Premium  	t	t	t	f	t	t	f
 800338	Phantom Mask  	t	t	t	f	t	t	f
-800339	Halloween Mask 2016  	t	t	t	f	t	t	f
-800344	Mystic Platinum Mask  	t	t	t	f	t	t	f
-800351	Ice Mask  	t	t	t	f	t	t	f
-800353	Lightning Mask  	t	t	t	f	t	t	f
-800357	Beyond Mask  	t	t	t	f	t	t	f
-800363	Renegade Mask  	t	t	t	f	t	t	f
-800366	Naga Mask  	t	t	t	f	t	t	f
-800367	Comic Mask  	t	t	t	f	t	t	f
-800375	Mask Shatter  	t	t	t	f	t	t	f
-800376	PH Graffiti Mask  	t	t	t	f	t	t	f
-800378	Bolt Mask  	t	t	t	f	t	t	f
-800382	Fairy Half Mask  	t	t	t	f	t	t	f
-800387	PBIC 2017 Basic Mask  	t	t	t	f	t	t	f
-800395	Pandora Mask premium  	t	t	t	f	t	t	f
-800396	Nevasca Mask  	t	t	t	f	t	t	f
-800398	Acrylic Mask  	t	t	t	f	t	t	f
-800399	Venom Mask  	t	t	t	f	t	t	f
-800400	Nusantara Mask  	t	t	t	f	t	t	f
-800402	Space Basic Mask  	t	t	t	f	t	t	f
-800403	Space Deluxe Mask  	t	t	t	f	t	t	f
-800404	Mask Holi  	t	t	t	f	t	t	f
-800405	Digital Mask  	t	t	t	f	t	t	f
-800408	PBWC2018 Premium Mask  	t	t	t	f	t	t	f
-800409	Vittoria Mask  	t	t	t	f	t	t	f
-800423	Football Deluxe Mask  	t	t	t	f	t	t	f
-800429	Viper Mask  	t	t	t	f	t	t	f
-800436	GunZeeD Mask  	t	t	t	f	t	t	f
-800438	B.O.G Deluxe Mask  	t	t	t	f	t	t	f
-800439	SignaturePB Mask  	t	t	t	f	t	t	f
-800451	P.A Basic Mask  	t	t	t	f	t	t	f
-800455	PinkyPig Mask  	t	t	t	f	t	t	f
-800463	PBNC2019 Mask  	t	t	t	f	t	t	f
-800470	Executor Half Mask  	t	t	t	f	t	t	f
-800471	E-Sports Agon Mask  	t	t	t	f	t	t	f
-800473	Cyberpunk Basic Mask  	t	t	t	f	t	t	f
-800481	Mermaid Mask  	t	t	t	f	t	t	f
-800487	Cyber Black Mask  	t	t	t	f	t	t	f
-800490	Devil Mask  	t	t	t	f	t	t	f
-800491	Crow Mask  	t	t	t	f	t	t	f
-800492	Valhala Mask  	t	t	t	f	t	t	f
-800495	Barong Mask  	t	t	t	f	t	t	f
-800496	Flower 2021 Mask  	t	t	t	f	t	t	f
-800497	Tulip 2021 Mask  	t	t	t	f	t	t	f
-800500	Aztec Mask Deluxe  	t	t	t	f	t	t	f
-800502	Assassin Mask  	t	t	t	f	t	t	f
-800503	Gamer Mask  	t	t	t	f	t	t	f
-800505	Goat Mask  	t	t	t	f	t	t	f
-800506	Racing Mask  	t	t	t	f	t	t	f
-800508	Dark Crystal Mask  	t	t	t	f	t	t	f
-800511	Halloween Bone Mask  	t	t	t	f	t	t	f
-2700005	Cross Star Beret	t	t	t	f	t	t	f
-800018	Face Magic Mask  	t	t	t	f	t	t	f
 800026	Flame Mask  	t	t	t	f	t	t	f
-800028	Jewelry Mask  	t	t	t	f	t	t	f
 800030	Jason Mask  	t	t	t	f	t	t	f
-800025	Yellow Desert Mask  	t	t	t	f	t	t	f
-800381	Fairy Mask  	t	t	t	f	t	t	f
-800410	Forge Mask  	t	t	t	f	t	t	f
-800413	C.Moon Mask  	t	t	t	f	t	t	f
-800414	Star Mask  	t	t	t	f	t	t	f
-800415	Mask Paladin  	t	t	t	f	t	t	f
-800420	Mask Arcade  	t	t	t	f	t	t	f
-800422	Football Normal Mask  	t	t	t	f	t	t	f
-800425	Renegade2 Mask  	t	t	t	f	t	t	f
-800426	Hanuman Mask  	t	t	t	f	t	t	f
-800428	Black Oni Mask  	t	t	t	f	t	t	f
-800431	PBIC2018 Premium Mask  	t	t	t	f	t	t	f
-800432	PBIC2018 Mask  	t	t	t	f	t	t	f
-800433	RustIron Mask  	t	t	t	f	t	t	f
-800434	Splash Mask  	t	t	t	f	t	t	f
-800437	B.O.G Mask  	t	t	t	f	t	t	f
-800441	Technicolor Mask  	t	t	t	f	t	t	f
-800442	Komodo Mask  	t	t	t	f	t	t	f
-800443	Lycan Half Mask  	t	t	t	f	t	t	f
-800445	Shark Mask  	t	t	t	f	t	t	f
-800446	PBWC2019 Mask  	t	t	t	f	t	t	f
-800448	PBIWC2019 Mask  	t	t	t	f	t	t	f
-800450	Garuda Mask  	t	t	t	f	t	t	f
-800452	P.A Deluxe Mask  	t	t	t	f	t	t	f
-800453	Greek God Mask  	t	t	t	f	t	t	f
-800459	RedStar Basic Mask  	t	t	t	f	t	t	f
-800460	RedStar Deluxe Mask  	t	t	t	f	t	t	f
-800461	Halloween2019 Mask  	t	t	t	f	t	t	f
-800462	Dayak Mask  	t	t	t	f	t	t	f
-800464	PBLC2019 Mask  	t	t	t	f	t	t	f
-800465	PBIC2019 Mask  	t	t	t	f	t	t	f
-800466	PBIC2019 Premium mask  	t	t	t	f	t	t	f
-800467	Hangul2019 Mask  	t	t	t	f	t	t	f
-800468	Latin9 Mask  	t	t	t	f	t	t	f
-800480	Black face mask  	t	t	t	f	t	t	f
-800482	Arabian Night Mask  	t	t	t	f	t	t	f
-800484	Russian Spleen Deluxe Mask  	t	t	t	f	t	t	f
-800485	10th year Mask  	t	t	t	f	t	t	f
-800486	Cyber Mask  	t	t	t	f	t	t	f
-800489	Angel Mask  	t	t	t	f	t	t	f
-800493	Valhala Deluxe Mask  	t	t	t	f	t	t	f
-800494	Bull Mask  	t	t	t	f	t	t	f
-800499	Aztec Mask  	t	t	t	f	t	t	f
-800507	Gatot Kaca Facegear  	t	t	t	f	t	t	f
-803015	Alien Mask  	t	t	t	f	t	t	f
-2700003	Black PB Beret	t	t	t	f	t	t	f
-2700004	Bope Beret	t	t	t	f	t	t	f
-2700006	Kopassus Beret	t	t	t	f	t	t	f
-601622	Afreeca Hunter Tarantula (Normal) 	t	t	t	f	t	t	f
-601643	Cat ViperRed(Normal)	t	t	t	f	t	t	f
-103359	AUG A3 Anniversary PB2	f	f	f	f	t	f	f
 602062	Acidpol Madness	t	t	t	f	t	t	f
-602207	B.K Jumusuit Chou	t	t	t	f	t	t	f
-602547	Air Force Chou (Normal)	t	t	t	f	t	t	f
-602561	Acidpol Badminton	t	t	t	f	t	t	f
-602716	Assassin Wolf (Normal)	t	t	t	f	t	t	f
-800125	Republic of Korea Mask  	t	t	t	f	t	t	f
 800165	Canada Mask  	t	t	t	f	t	t	f
 800283	4Game Mask  	t	t	t	f	t	t	f
-2700007	Red Star Beret	t	t	t	f	t	t	f
-2700009	Super Beret	t	t	t	f	t	t	f
-2700045	Skull Red Beret	t	t	t	f	t	t	f
 103025	AK-47 Sl.+	f	f	f	f	t	t	f
 103059	AK-47	f	f	f	f	t	t	f
-601318	Android Rica	t	t	t	f	t	t	f
-136027	APC9 Assassin	t	t	t	f	t	t	f
 103119	AK-47 Elite	f	f	f	f	t	t	f
-103327	AUG A3 Cursed Valentine	f	f	f	f	t	f	f
 103178	AUG A3 Couple Breaker	f	f	f	f	t	f	f
-103246	AK-12	f	f	f	f	t	t	f
-103247	AK-12 G.	f	f	f	f	t	t	f
-136194	APC9 Element of Fire	t	t	t	f	t	t	f
 202072	C. Python VeraCruz	f	f	f	f	t	t	f
 103106	AUG A3 ITALIA	f	f	f	f	t	f	f
-103384	AUG A3 PBST-ES	f	f	f	f	t	f	f
 104076	AKS74U (Count)	t	t	t	f	t	t	f
 103110	AUG A3 TW1st 	f	f	f	f	t	f	f
-103769	AUG A3 Rivality	f	f	f	f	t	f	f
-104989	APC9 Luxury Valentine	t	t	t	f	t	t	f
-103511	AUG A3 Demon Hunter	f	f	f	f	t	f	f
 105079	Cheytac M200 Inferno	f	f	f	f	t	t	f
-103537	AUG A3 Lovely Valentine	f	f	f	f	t	f	f
-202137	C. Python Freedom	f	f	f	f	t	t	f
-105157	AS-50	t	t	t	f	t	t	f
-202208	C.Python 10th year 	f	f	f	f	t	t	f
 105083	Cheytac M200 Brazuca	f	f	f	f	t	t	f
-105189	Cheytac M200 Halloween 2016	f	f	f	f	t	t	f
-202101	C.Python Mystic 	f	f	f	f	t	t	f
-407080	BundleGrenade	t	t	t	t	t	t	t
-105364	AS-50 B.O.G	t	t	t	f	t	t	f
 106001	870MCS	t	t	t	f	t	t	f
-103503	AUG HBAR PBIC2018	t	t	t	f	t	t	f
-103260	AUG A3 Tiger Deluxe	f	f	f	f	t	f	f
-103298	AUG A3 PBST2016	f	f	f	f	t	f	f
-103336	AUG A3 Samurai	f	f	f	f	t	f	f
-103646	AK-12 Russian Spleen Basic	t	t	t	f	t	t	f
-103303	AUG A3 Mystic	f	f	f	f	t	f	f
 103245	AUG A3 Arena Deluxe	f	f	f	f	t	f	f
-103784	AK-47 F.C D-Hunter	t	t	t	f	t	t	f
-103300	AUG A3 Halloween 2016	f	f	f	f	t	f	f
-103408	AUG HBAR G.	t	t	t	f	t	t	f
-103476	AUG A3 Football Normal	f	f	f	f	t	f	f
-103349	AUG A3 Midnight Blue III	f	f	f	f	t	f	f
-104882	APC9 E-Sports Agon	t	t	t	f	t	t	f
-103651	AUG HBAR Glass	t	t	t	f	t	t	f
-104436	APC9 G.	t	t	t	f	t	t	f
-105199	Cheytac M200 Beyond	f	f	f	f	t	t	f
-105351	Cheytac M200 Halloween2018	f	f	f	f	t	t	f
-105394	Cheytac M200 Aquarium	f	f	f	f	t	t	f
-105454	Cheytac M200 Crow	f	f	f	f	t	t	f
-136009	APC9 Tulip 2021	t	t	t	f	t	t	f
-105518	Barrett M82A1 Cupid2	t	t	t	f	t	t	f
-601268	Astrogirl Viper Red	t	t	t	f	t	t	f
-407087	C-5 PBWC2019	f	f	f	t	t	f	f
-508006	Blue Smoke Grenade	f	f	f	f	t	f	f
 602002	Acid Pol	f	f	f	f	f	f	f
-800374	Nagi-Deluxe Mask  	t	t	t	f	t	t	f
-301227	Butterfly Knife Space Basic	f	f	f	t	t	f	f
-202231	C. Python Halloween2021	f	f	f	f	t	t	f
-301196	Arabian Sword Phantom	f	f	f	t	t	f	f
 213008	C. Python & Cutlass BlackPearl	f	f	f	f	t	t	f
 106015	870MCS D	t	t	t	f	t	t	f
-106095	870MCS Talos	t	t	t	f	t	t	f
-800369	PBWC2017 Mask Basic  	t	t	t	f	t	t	f
-407096	Angel Grenade	t	t	t	t	t	t	t
-301186	Combat Machete Nagi-Basic	f	f	f	f	t	f	f
-301249	Karambit Renegade2	f	f	f	t	t	f	f
 315011	Dual Knife VeraCruz 2016	f	f	f	t	t	f	f
 407011	Ma’amoul Grenade	t	t	t	t	t	t	f
-301314	FangBlade X-MAS2019	f	f	f	f	t	f	f
-601083	Nurse Tarantula	t	t	t	f	t	t	f
-601135	Sea Adventurer Red Bulls	t	t	t	f	t	t	f
-601144	Santa D-Fox	t	t	t	f	t	t	f
-601245	Grim Reaper Tarantula	t	t	t	f	t	t	f
-601280	Red Eye Rica	t	t	t	f	t	t	f
-601462	Secret Agent Rica	t	t	t	f	t	t	f
-601539	Rash guard Viper Red	t	t	t	f	t	t	f
-601610	Pig Mask Play D-Fox (Normal)	t	t	t	f	t	t	f
-601725	Pirate Captain Rica	t	t	t	f	t	t	f
-601747	FunkyGirl Tarantula	t	t	t	f	t	t	f
-601752	Military RedBulls	t	t	t	f	t	t	f
-602172	Chinese Dress Keen Eyes	t	t	t	f	t	t	f
-602221	Santa Soldier Acid Pol	t	t	t	f	t	t	f
-602237	Hitman Leopard	t	t	t	f	t	t	f
-602344	Muaythai Keen Eyes	t	t	t	f	t	t	f
-602404	Pocong KeenEyes	t	t	t	f	t	t	f
-602411	Racer Hide	t	t	t	f	t	t	f
-602498	Frankenstein Leopard (Normal)	t	t	t	f	t	t	f
-602526	Chou the Death in White	t	t	t	f	t	t	f
-602748	FunkyGirl KeenEyes	t	t	t	f	t	t	f
-702275	Wavy Black Bob hair	t	t	t	t	t	t	f
-702288	Long Purple Ponytail hair	t	t	t	t	t	t	f
 103003	M4A1 Ext.	f	f	f	f	t	t	f
 800158	Latin Puertorico  	t	t	t	f	t	t	f
 2700008	Beret_General	t	t	f	f	t	f	f
-105538	DSR-1 Recamo	t	t	t	f	t	t	f
 106043	Remington ETA	t	t	t	f	t	t	f
-105423	Cheytac M200 X-MAS2019	f	f	f	f	t	t	f
 106052	M1887 Summer	t	t	t	f	t	t	f
-301144	Keris Xmas 2016	f	f	f	t	t	f	f
-601076	Coast Guard Tarantula	t	t	t	f	t	t	f
-301216	Rudolph Hammer	f	f	f	t	t	f	f
-105205	Cheytac M200 PBGC 2017	f	f	f	f	t	t	f
-106067	M1887 Beast	t	t	t	f	t	t	f
 407020	K-413 Dual PC Cafe	f	f	f	t	t	f	f
-136197	M1928 Thompson Ext. Sl.	t	t	t	f	t	t	f
-103340	MSBS Gold	f	f	f	f	t	t	f
-103486	Pindad SS2-V5 PBTC2018	f	f	f	f	t	t	f
-202244	R.B 454 SS8M+S Cupid2	f	f	f	f	t	t	f
 601026	Reinforced Combo D-fox	t	t	t	f	t	t	f
 528002	Halloween Medical Kit	t	t	t	t	t	t	f
-103786	M4 SR-16 F.C D-Hunter	t	t	t	f	t	t	f
 528006	Desert Medical Kit	t	t	t	t	t	t	f
-301293	FangBlade Lantern	f	f	f	f	t	f	f
-301189	FangBlade Anniversary PB2	f	f	f	f	t	f	f
-104479	Kriss S.V PBST-ES	f	f	t	f	t	t	f
 202063	Glock 18 4game Special	f	f	f	f	t	t	f
 105006	Dragunov G.	t	t	t	f	t	t	f
-104325	Kriss S.V SUPREME 	f	f	t	f	t	t	f
-136257	P90 Ext. Element of Light	f	f	f	f	t	t	f
-104370	P90 Ext. Cursed Valentine	f	f	f	f	t	t	f
-104855	P90 Ext. PBLC2019	f	f	f	f	t	t	f
-104588	OA-93 Latin Championship	f	f	t	f	t	t	f
-104997	OA-93 Barong	f	f	t	f	t	t	f
-104621	OA-93 Cyber Blue	f	f	t	f	t	t	f
-104452	Kriss S.V PBNC2017	f	f	t	f	t	t	f
 105101	L115A1 Newborn 2015	t	t	t	f	t	t	f
 104237	Kriss S.V Halloween	f	f	t	f	t	t	f
 105021	Rangemaster .338	t	t	t	f	t	t	f
-104837	OA-93 Halloween2019	f	f	t	f	t	t	f
-105561	Kar98k TSR	t	f	t	f	t	t	f
-105384	Cheytac M200 PBIWC2019	f	f	f	f	t	t	f
-106178	M1887 Machu Picchu	t	t	t	f	t	t	f
-136178	Kriss S.V CRB Berserker ( Durability ) 	f	f	t	f	t	t	f
-106222	M1887 Bull	t	t	t	f	t	t	f
-136048	Kriss S.V Golden Phoenix	f	f	t	f	t	t	f
-106206	M1887 Sweet Valentine	t	t	t	f	t	t	f
 118007	Dual Uzi Silencer	t	t	t	f	t	t	f
-106146	M1887 PBWC 2018	t	t	t	f	t	t	f
-136050	P90 Ext. Golden Phoenix	f	f	f	f	t	t	f
 202081	R.B 454 SS8M+S VeraCruz 2016	f	f	f	f	t	t	f
 104037	MP7 Sl.(Period)	t	t	t	f	t	t	f
-103282	FAMAS G2 Commando Newborn 2016	f	f	f	f	t	t	f
 407046	K413 Redemption	f	f	f	t	t	f	f
 104213	Kriss S.V Dark Days	f	f	t	f	t	t	f
 104110	Kriss S.V Turkey	f	f	t	f	t	t	f
-103606	SC-2010 BloodMoon	f	f	f	f	t	t	f
 103168	HK-417 G.	f	f	f	f	t	t	f
 213007	P99&HAK Reload	f	f	f	f	t	t	f
-103389	K2C PBIC2017	f	f	f	f	t	t	f
 105124	Cheytac M200 Sheep	f	f	f	f	t	t	f
 104060	PBIC 2012 Kriss S.V	f	f	f	f	t	t	f
-103820	Pindad SS2 V5 Element of Nature	f	f	f	f	t	t	f
-106094	M1887 PBGC 2017	t	t	t	f	t	t	f
-104405	OA-93 Midnight Blue III	f	f	t	f	t	t	f
-104846	OA-93 PBNC2019	f	f	t	f	t	t	f
-104933	Kriss S.V CRB Noblesse	f	f	t	f	t	t	f
-104749	OA-93 SignaturePB	f	f	t	f	t	t	f
-104556	OA-93 Puppy	f	f	t	f	t	t	f
-104973	Kriss S.V Valhala	f	f	t	f	t	t	f
-104705	Kriss S.V Halloween2018	f	f	t	f	t	t	f
-104909	Kriss S.V PBOC2020	f	f	t	f	t	t	f
-202152	R.B 454 SS8M+S Lebaran2018	f	f	f	f	t	t	f
-104292	OA-93 Blue Diamond	f	f	t	f	t	t	f
-104611	Kriss S.V Vittoria	f	f	t	f	t	t	f
-104467	P90 Ext. Brightness	f	f	f	f	t	t	f
-202142	U22 Neos Acrylic	f	f	f	f	t	t	f
-136354	T77 Carnival	t	f	t	f	t	t	f
-104991	Kriss S.V Team Epic	f	f	t	f	t	t	f
-104282	P90 Ext. Xmas 2016	f	f	f	f	t	t	f
-104389	Kriss S.V Chicano	f	f	t	f	t	t	f
 104138	P90 Brazuca	f	f	f	f	t	t	f
 301057	Fang Blade Inferno	f	f	f	f	t	f	f
-104118	P90 Ext. Serpent	f	f	f	f	t	t	f
-103897	Pindad SS2 V5 DarkCupid	f	f	f	f	t	t	f
 104095	P90 M.C. GRS EV	f	f	f	f	t	t	f
 104100	MP5K Reload	t	t	t	f	t	t	f
-234012	Compound Bow Valhala	t	t	t	f	t	t	f
-234002	Compound Bow Silver	t	t	t	f	t	t	f
-103397	AUG A3 Shatter Ultimate	f	f	f	f	t	f	f
-202249	R.B 454 SS8M+S SciFi Basic	f	f	f	f	t	t	f
-105284	L115A1 Nevasca	t	t	t	f	t	t	f
-106110	M1887 Kareem	t	t	t	f	t	t	f
-301286	Kukri Shark	f	f	f	f	t	f	f
-103918	Pindad SS3 Carnival	t	f	t	f	t	t	f
 103062	FAMAS G2 Commando E-Sport	f	f	f	f	t	t	f
 103166	SC-2010 D	f	f	f	f	t	t	f
 104058	UMP45 Black	t	t	t	f	t	t	f
-136314	Honey_Badger	t	t	t	f	t	t	f
-136361	T77_AttackAllAround2023	t	f	t	f	t	t	f
-202283	Taurus_454SS_Scope_GGC	f	f	f	f	t	t	f
-214032	Dual D-Eagle Russian Spleen Basic	f	f	f	f	t	t	f
-103907	HK417_R_GGC	t	t	t	f	t	t	f
-103908	Pindad_SS3_GGC	t	f	t	f	t	t	f
-106245	Zombie Slayer Cupid2	t	t	t	f	t	t	f
-136291	T77_PAP	t	f	t	f	t	t	f
-136344	T77_GGC	t	f	t	f	t	t	f
 103030	SG 550 Mb. +20%	f	f	f	f	t	t	f
-136430	KrissSuperV_CRB_Hwarang	f	f	t	f	t	t	f
-601348	Steam Punk Viper Red	t	t	t	f	t	t	f
-301332	Butterfly Knife Russian Spleen Deluxe	f	f	f	t	t	f	f
-601450	Sweet Heart Tarantula	t	t	t	f	t	t	f
-601600	X-Mas Tree Dress Tarantula (Normal)	t	t	t	f	t	t	f
-601655	Vampire Tarantula (Normal)	t	t	t	f	t	t	f
-601717	Assassin Caiman Grey (Normal)	t	t	t	f	t	t	f
-601737	Skull Bride Tarantula (Normal)	t	t	t	f	t	t	f
-601745	Tracksuit Tarantula (Normal)	t	t	t	f	t	t	f
-602277	Santa Guard Keen Eyes	t	t	t	f	t	t	f
-602573	SteamPunk Leopard (Normal)	t	t	t	f	t	t	f
-602612	Pig Mask Play Leopard (Normal)	t	t	t	f	t	t	f
-602646	Terrorist AcidPol	t	t	t	f	t	t	f
-702281	Short Purple Bob hair	t	t	t	t	t	t	f
 800311	Arena Normal Mask  	t	t	t	f	t	t	f
 103002	AK-47 Ext.	f	f	f	f	t	t	f
-2700011	Yellow Star Beret	t	t	t	f	t	t	f
 103057	Vz. 52	t	t	t	f	t	t	f
 103066	SG550	f	f	f	f	t	t	f
-103601	SC-2010 Tokopedia	f	f	f	f	t	t	f
-103676	SC-2010 Luxury Valentine	f	f	f	f	t	t	f
-103882	HK417_R_Night_Vision	t	t	t	f	t	t	f
-103864	AUG_A3_RedbackSpider	f	f	f	f	t	f	f
-103647	AK-12 Russian Spleen Deluxe	t	t	t	f	t	t	f
-103883	K2C_EBR_Night_Vision	t	t	t	f	t	t	f
-103679	SC-2010 Team Epic	f	f	f	f	t	t	f
-103924	HK417_R_AttackAllAround2023	t	t	t	f	t	t	f
-106179	SPAS-15 Shark	t	t	t	f	t	t	f
-103444	AUG A3 Latin Championship	f	f	f	f	t	f	f
 103150	TAR-21 Mid-night	f	f	f	f	t	t	f
-105466	Tactilite T2 KESGAB	f	f	f	f	t	t	f
-103292	SC-2010 PBIC 2016	f	f	f	f	t	t	f
-110033	MK46_R_Hwarang	t	t	t	f	t	t	f
-106268	M1887_RedbackSpider	t	t	t	f	t	t	f
 105074	Walther Wa-2000 Gold	t	t	t	f	t	t	f
 103118	SS2-V4 Para Sniper Reload	f	f	f	f	t	t	f
 103162	TAR-21 NonLogo Mid-night	f	f	f	f	t	t	f
-105330	Tactilite T2 Latin Championship 2nd	f	f	f	f	t	t	f
-136389	T77_Silence_Gold	t	f	t	f	t	t	f
-103958	Pindad_SS3_A.C.E	t	f	t	f	t	t	f
-105336	SKS Silver	t	t	t	f	t	t	f
-105478	Tactilite T2 Racing	f	f	f	f	t	t	f
-105595	Barrett M281 Carnival	t	t	t	f	t	t	f
-105441	Tactilite T2 Arabian Night	f	f	f	f	t	t	f
-105352	Tactilite T2 Demon Hunter	f	f	f	f	t	t	f
-105596	KAR98 Carnival	t	f	t	f	t	t	f
 103169	TAR-21 G.	f	f	f	f	t	t	f
 103174	XM8	f	f	f	f	t	t	f
-103281	XM8 Woody	f	f	f	f	t	t	f
-103172	Snow Blaster	f	f	f	f	t	t	f
 103177	XM8 GOLD	f	f	f	f	t	t	f
-214038	Scorpion Vz.61 Wolf Basic	t	t	t	f	t	t	f
-105584	Kar98K TSR DarkCupid	t	f	t	f	t	t	f
-104425	P90 Ext Anniversary PB2	f	f	f	f	t	t	f
-104099	SS1-R5 Carbine Reload	t	t	t	f	t	t	f
-104948	OA-93 Arabian Night	f	f	t	f	t	t	f
-104068	UMP45 Sl. EV	t	t	t	f	t	t	f
-104821	Kriss S.V Independence817	f	f	t	f	t	t	f
 103123	TAR-21	f	f	f	f	t	t	f
-105329	Cheytac M200 Football Deluxe	f	f	f	f	t	t	f
 103151	Tar-21 BR Camo 2014	f	f	f	f	t	t	f
-103301	AK-12 Golden	f	f	f	f	t	t	f
-103380	A3 7th Anniversary	f	f	f	f	t	t	f
-103402	SC-2010 Desert Hound	f	f	f	f	t	t	f
-106248	SPAS-15 MSC D-Hunter	t	t	t	f	t	t	f
-106276	Saiga-12_CQB_Night_Vision	t	t	t	f	t	t	f
-105283	Tactilite T2 Puppy	f	f	f	f	t	t	f
-105570	Tactilite_T2_RedbackSpider	f	f	f	f	t	t	f
-103538	SC-2010 Lovely Valentine	f	f	f	f	t	t	f
-103455	SC-2010 PBWC 2018	f	f	f	f	t	t	f
-103624	MSBS Cyberpunk Deluxe	t	t	t	f	t	t	f
 104097	UMP45 Reload	t	t	t	f	t	t	f
-103917	HK-417 Carnival	t	t	t	f	t	t	f
-106108	Zombie Slayer Anniversary PB2	t	t	t	f	t	t	f
-105599	DSR-1_Taiwan2024	t	t	t	f	t	t	f
 104046	UMP45 Ext. D	t	t	t	f	t	t	f
-230003	SuperShorty870_A.C.E_PERIOD	f	f	f	f	t	t	f
-230002	SuperShorty870_A.C.E_Durability	f	f	f	f	t	t	f
-103972	SC_2010_TBA_Hwarang	f	f	t	f	t	t	f
-136316	Honey_Badger_Gold	t	t	t	f	t	t	f
-105231	Tactilite T2 Bolt	f	f	f	f	t	t	f
-136342	OA93_GGC	f	f	t	f	t	t	f
-136407	T77_A.C.E	t	f	t	f	t	t	f
-202280	Tec-9 DarkCupid	f	f	f	f	t	t	f
-136428	T77_Silence_Hwarang	t	f	t	f	t	t	f
-136418	Honey_Badger_CQB_Silver	t	t	t	f	t	t	f
-136333	T77 DarkCupid	t	f	t	f	t	t	f
 104033	AKS74U Ext.	t	t	t	f	t	t	f
-103957	HK417_R_A.C.E	t	t	t	f	t	t	f
-105624	Kar98k_TSR_A.C.E	t	f	t	f	t	t	f
-106246	M1887 Element of Water	t	t	t	f	t	t	f
-103862	SC-2010_PAP	f	f	f	f	t	t	f
 103108	AUG A3 GRS EV	f	f	f	f	t	f	f
-103896	SC 2010 DarkCupid	f	f	f	f	t	t	f
 601005	Viper Red	f	f	f	f	t	f	f
-601314	Valentine Witch Tarantula	t	t	t	f	t	t	f
-105431	Kar98K ZF39 Sweet Valentine	t	f	t	f	t	t	f
-103895	AUG A3 DarkCupid	f	f	f	f	t	f	f
-104023	UMP45 Sl.	t	t	t	f	t	t	f
-103971	XM7_Hwarang	t	t	t	f	t	t	f
-103954	XM7_ACE	t	t	t	f	t	t	f
-301414	Butterfly_PAP	f	f	f	t	t	f	f
-106295	Saiga-12_CQB_ACE	t	t	t	f	t	t	f
-136190	Kriss S.V Element of Fire	f	f	t	f	t	t	f
 105077	SVU Elite	t	t	t	f	t	t	f
-136295	KrissSuperV_RedbackSpider	f	f	t	f	t	t	f
-202286	Taurus_454SS_Scope_AttackAllAround2023	f	f	f	f	t	t	f
 301026	Amok Kukri EV	f	f	f	f	t	f	f
-301203	Karambit 7th Anniversary	f	f	f	t	t	f	f
 103053	SS2-V4  Para Sniper	f	f	f	f	t	t	f
-602372	Gangsta Keen Eyes	t	t	t	f	t	t	f
-301243	Combat Machete Arcade	f	f	f	f	t	f	f
-301234	Amok Kukri PBWC 2018	f	f	f	f	t	f	f
-105656	Cheytac_M200_Deadly_Hydra	f	f	f	f	t	t	f
-136387	T77_Silence_Silver	t	f	t	f	t	t	f
-136439	T77_Hilal	t	f	t	f	t	t	f
-202275	Taurus_454SS_Scope_Night_Vision	f	f	f	f	t	t	f
-136448	T77_Easter2025	t	f	t	f	t	t	f
-136459	T77_Deadly_Hydra	t	f	t	f	t	t	f
-103990	AUG_A3_Easter2025	f	f	f	f	t	f	f
-301435	FangBlade_AttackAllAround2023	f	f	f	f	t	f	f
-301461	FangBlade_Hilal	f	f	f	f	t	f	f
 601022	Reinforced Viper Red	t	t	t	f	t	t	f
-800002	Meta Gas Mask	t	t	t	f	t	t	f
-301422	GH5007_Night_Vision	f	f	f	t	t	f	f
-301240	FangBlade Paladin	f	f	f	f	t	f	f
-528030	Medical_Kit_Hilal	t	t	t	t	t	t	f
-800005	M15 Gas mask	t	t	t	f	t	t	f
-105636	Tactilite_T2_Hwarang	f	f	f	f	t	t	f
-136385	T77_Silence	t	f	t	f	t	t	f
-601081	Pirate Tarantula 	t	t	t	f	t	t	f
 301001	M-7	f	f	f	f	f	f	f
-601096	Sea Adventurer Viper Red	t	t	t	f	t	t	f
-527002	WP Smoke D	t	t	t	f	t	t	f
-136315	Honey_Badger_Silver	t	t	t	f	t	t	f
 301014	Combat Machete	f	f	f	f	t	f	f
 601037	Worldcup Tarantula	t	t	t	f	t	t	f
-602401	Psycho Nurse Hide	t	t	t	f	t	t	f
-202297	TEC-9_Easter2025	f	f	f	f	t	t	f
-202300	Taurus_454SS_Scope_Deadly_Hydra	f	f	f	f	t	t	f
-106309	M1887_Deadly_Hydra	t	t	t	f	t	t	f
-106303	Zombie_Slayer_Hilal	t	t	t	f	t	t	f
-105639	Kar98k_TSR_Hilal	t	f	t	f	t	t	f
-136317	T77_Night_Vision	t	f	t	f	t	t	f
-601115	Santa Soldier Rica	t	t	t	f	t	t	f
-800015	Impassive Cartoon Mask  	t	t	t	f	t	t	f
 800020	Frail Skull Mask  	t	t	t	f	t	t	f
-800029	Two-toned Mask  	t	t	t	f	t	t	f
-800121	Germany Mask  	t	t	t	f	t	t	f
 800138	Frail Skull Mask  	t	t	t	f	t	t	f
 800151	Latin Dominican  	t	t	t	f	t	t	f
 800164	Raptr Mask  	t	t	t	f	t	t	f
-800295	Red Bulls' Face Gear  	t	t	t	f	t	t	f
-800318	SoS Mask  	t	t	t	f	t	t	f
-800324	Mask Blue Diamond  	t	t	t	f	t	t	f
-800386	PBIC 2017 Premium Mask  	t	t	t	f	t	t	f
-800411	Mask Cyber Blue  	t	t	t	f	t	t	f
-800412	White Rabbit Mask  	t	t	t	f	t	t	f
-800435	Demon Hunter Mask  	t	t	t	f	t	t	f
-800458	Spider Mask  	t	t	t	f	t	t	f
-800469	BloodMoon Half Mask  	t	t	t	f	t	t	f
-800479	White face mask  	t	t	t	f	t	t	f
-800504	Gamer Deluxe Mask  	t	t	t	f	t	t	f
-103877	HK417_R_Deadly_Hydra	t	t	t	f	t	t	f
-103900	Pindad_SS3_Silence_Deadly_Hydra	t	f	t	f	t	t	f
-528022	Medical_Kit_Taiwan2024	t	f	t	t	t	t	f
 301059	Combat Machete PBSC	f	f	f	f	t	f	f
-602327	Invasion Keen Eyes	t	t	t	f	t	t	f
-602345	Muaythai Hide	t	t	t	f	t	t	f
-105651	Kar98k_TSR_Easter2025	t	f	t	f	t	t	f
 301095	Combat Machete 4game	f	f	f	f	t	f	f
-301265	FangBlade Zepetto	f	f	f	f	t	f	f
-136417	Honey_Badger_CQB	t	t	t	f	t	t	f
-301212	Fang Blade Fire Dragon	f	f	f	f	t	f	f
-301361	Fang Blade Republic	f	f	f	f	t	f	f
-301260	FangBlade Rust Iron	f	f	f	f	t	f	f
-301434	AITOROSONEGRO_Taiwan2024	f	f	f	t	t	f	f
-301297	Combat Machete PinkyPig	f	f	f	f	t	f	f
-301302	Combat Machete Halloween2019	f	f	f	f	t	f	f
-301471	Deadly_Hydra_Lance_Durability	f	f	f	t	t	f	f
-508003	Smoke Plus	f	f	f	f	t	f	f
-601131	Mr. Santa Red Bulls	t	t	t	f	t	t	f
-105638	Barrett_Hilal	t	t	t	f	t	t	f
-136358	APC9_Taiwan2024	t	t	t	f	t	t	f
-136010	P90 Ext. Bike	t	t	t	f	t	t	f
-602439	Vampire Hunter Chou	t	t	t	f	t	t	f
-602459	Secret Agent Chou	t	t	t	f	t	t	f
-602489	Reinforced Acid Pol	t	t	t	f	t	t	f
-601145	Valentine16 D-Fox	t	t	t	f	t	t	f
-601148	Sea Adventurer D-Fox	t	t	t	f	t	t	f
-601302	Rogue Warrior Tarantula	t	t	t	f	t	t	f
-601327	Invasion Tarantula	t	t	t	f	t	t	f
-601329	Highschool Viper Red	t	t	t	f	t	t	f
-601341	Muaythai Tarantula	t	t	t	f	t	t	f
-601357	Swimsuit 2017 Viper Red	t	t	t	f	t	t	f
-601391	Ranger Tarantula	t	t	t	f	t	t	f
-601418	Pharaoh Rica	t	t	t	f	t	t	f
-601442	Vampire Hunter Rica	t	t	t	f	t	t	f
-601466	VampireHunter Rica (Normal)	t	t	t	f	t	t	f
-601529	ViperRed the Death in Black	t	t	t	f	t	t	f
-601572	Medic Viper Red (Normal)	t	t	t	f	t	t	f
-601596	WWII Officer Red Bulls (Normal)	t	t	t	f	t	t	f
-601608	WW2 Soldier D-Fox (Normal)	t	t	t	f	t	t	f
-601649	Millitary police viperred	t	t	t	f	t	t	f
-601705	Camouflage uniform RedBulls	t	t	t	f	t	t	f
-601739	Christmas 2021 Tarantula	t	t	t	f	t	t	f
 602017	Reinforced Acid Pol	t	t	t	f	t	t	f
 602065	Leopard Madness	t	t	t	f	t	t	f
-602163	Sea Adventurer Keen Eyes	t	t	t	f	t	t	f
-602182	Santa Soldier Hide	t	t	t	f	t	t	f
-602193	Chinese Dress Hide	t	t	t	f	t	t	f
-602217	Police Squad Chou	t	t	t	f	t	t	f
-602234	Santa Soldier Leopard	t	t	t	f	t	t	f
-602289	UK SAS Chou	t	t	t	f	t	t	f
-602307	Rogue Agent Chou	t	t	t	f	t	t	f
-602530	Vacance KeenEyes (Normal)	t	t	t	f	t	t	f
-602579	Fusion Hanbok Hide	t	t	t	f	t	t	f
-602642	Cat Hide(Normal)	t	t	t	f	t	t	f
-602650	Millitary police KeenEyes (Normal)	t	t	t	f	t	t	f
-602671	Valentine suit Keen Eyes	t	t	t	f	t	t	f
-602702	Camouflage uniform Leopard	t	t	t	f	t	t	f
-602736	Skull Bride KeenEyes (Normal)	t	t	t	f	t	t	f
-602757	BulletProof Hide(Normal)	t	t	t	f	t	t	f
-602761	Mafia Black Chou (Normal)	t	t	t	f	t	t	f
-700343	A_H_Deadly_Hydra_Helmet	t	t	t	f	t	t	f
-800001	 Boeing Sunglasses	t	t	t	f	t	t	f
-800011	Skull Faceguard  	t	t	t	f	t	t	f
-800204	Russian blue tiger Mask  	t	t	t	f	t	t	f
-103974	Pindad_SS3_Hilal	t	f	t	f	t	t	f
 301017	Fang Blade	f	f	f	f	t	f	f
-2700014	Beret Title Assault	t	t	f	f	t	f	f
-2700044	Skull Black Beret	t	t	t	f	t	t	f
 104003	K-1 Ext.	f	f	f	f	f	f	f
 104036	M4 CQB-R Lv3	t	t	t	f	t	t	f
 103032	F2000 Sl.	f	f	f	f	t	t	f
@@ -11283,92 +7980,27 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 103082	M4 SR-16 Lv1 EV	f	f	f	f	t	t	f
 103124	AK-47 G. (Period)	f	f	f	f	t	t	f
 103127	M4A1 S. (Period)	f	f	f	f	t	t	f
-103362	AUG A3 Brazuca2	f	f	f	f	t	f	f
-103312	AUG A3 Latin6	f	f	f	f	t	f	f
-103449	AUG A3 Digital	f	f	f	f	t	f	f
 103154	SC-2010 G.	f	f	f	f	t	t	f
-103368	AUG A3 Phantom	f	f	f	f	t	f	f
 103232	AUG A3 Halloween	f	f	f	f	t	f	f
 103176	SCAR-L Recon D	f	f	f	f	t	t	f
 103185	SC 2010 Newborn 2015	f	f	f	f	t	t	f
-103434	AUG A3 Sweet Heart	f	f	f	f	t	f	f
 103210	AUG A3 Egypt	f	f	f	f	t	f	f
-103819	AUG A3 Element of Nature	f	f	f	f	t	f	f
-103579	AUG A3 Spider	f	f	f	f	t	f	f
-103369	AUG A3 PBTC2017	f	f	f	f	t	f	f
-103577	AUG A3 Independence817	f	f	f	f	t	f	f
-103439	AUG A3 Nusantara	f	f	f	f	t	f	f
 103129	AUG A3 Bloody	f	f	f	f	t	f	f
-103691	AUG A3 Youth	f	f	f	f	t	f	f
-103645	AUG A3 Russian Spleen Deluxe	f	f	f	f	t	f	f
-103268	Pindad SS2 V5	f	f	f	f	t	t	f
-103288	Groza Russian Normal	f	f	f	f	t	t	f
 103148	AUG A3 Desert	f	f	f	f	t	f	f
-103675	AUG A3 Luxury Valentine	f	f	f	f	t	f	f
-103387	AUG A3 PBIC2017	f	f	f	f	t	f	f
-103332	FAMAS G2 Commando Talos	f	f	f	f	t	t	f
-103342	AK-47 Ext. Chicano	f	f	f	f	t	t	f
 103243	AUG A3 Monkey	f	f	f	f	t	f	f
-103360	Pindad SS2 V5 Shatter	f	f	f	f	t	t	f
-103576	AUG A3 Crimson	f	f	f	f	t	f	f
-103363	SC-2010 Brazuca2	f	f	f	f	t	t	f
 103131	AUG A3 LATIN3	f	f	f	f	t	f	f
-103575	AUG A3 PinkyPig	f	f	f	f	t	f	f
 103163	AUG A3 PC Café	f	f	f	f	t	f	f
-103372	SC-2010 PBNC2017	f	f	f	f	t	t	f
-103628	AUG A3 PBJOC2020	f	f	f	f	t	f	f
-103395	SC-2010 Halloween 2017	f	f	f	f	t	t	f
-103545	AUG A3 Technicolor	f	f	f	f	t	f	f
-103564	AUG A3 P.A Basic	f	f	f	f	t	f	f
 103201	AUG A3 Ecuador	f	f	f	f	t	f	f
-103472	SC-2010 Silencer Milkyway	f	f	f	f	t	t	f
-103483	Pindad SS2 V5 Bhinneka	f	f	f	f	t	t	f
-103497	FAMAS G2 Commando Gold RB	t	t	t	f	t	t	f
-103501	M4A1 Freedom RB	t	t	t	f	t	t	f
-103510	SC-2010 Halloween2018	f	f	f	f	t	t	f
 103164	AUG A3 G E-Sport	f	f	f	f	t	f	f
-103535	FAMAS G2 Commando Vaquinha	t	t	t	f	t	t	f
-103744	AUG A3 Theerathon Five	f	f	f	f	t	f	f
-103555	SC-2010 PBWC2019	f	f	f	f	t	t	f
-103563	STG44 Garuda	t	t	t	f	t	t	f
-103328	AUG A3 PBGC 2017	f	f	f	f	t	f	f
-103567	SC-2010 Tapestry	f	f	f	f	t	t	f
-103258	AUG A3 Plasma	f	f	f	f	t	f	f
-103759	AUG A3 Cupid2	f	f	f	f	t	f	f
-103364	AUG A3 Kareem	f	f	f	f	t	f	f
 103190	AUG A3 Summer	f	f	f	f	t	f	f
-103589	Pindad SS2 V5 Dayak	f	f	f	f	t	t	f
-103611	AUG HBAR E-Sports Agon	t	t	t	f	t	t	f
-103612	SC-2010 E-Sports Agon	f	f	f	f	t	t	f
-103613	SC-2010 Ocean Sport	f	f	f	f	t	t	f
 103215	AUG A3 PBTC2015	f	f	f	f	t	f	f
 103212	AUG A3 Saudi	f	f	f	f	t	f	f
-103649	Pindad SS2 V5 Pejuang	f	f	f	f	t	t	f
-103671	AS Val Silver	t	t	t	f	t	t	f
-103354	AUG A3 Mech	f	f	f	f	t	f	f
-103681	Pindad SS2 V5 Barong	f	f	f	f	t	t	f
-103687	F2000 Tulip 2021	t	t	t	f	t	t	f
-103690	Pindad SS2 V5 PBIQ2020	f	f	f	f	t	t	f
-103433	AUG A3 Zepetto	f	f	f	f	t	f	f
-103700	HK-417 Recamo	t	t	t	f	t	t	f
-103736	STG44	t	t	t	f	t	t	f
 103248	AUG A3 VeraCruz 2016	f	f	f	f	t	f	f
-103746	Pindad SS2 V5 Theerathon Five	f	f	f	f	t	t	f
-103751	SC-2010 NewYear2022	f	f	f	f	t	t	f
-103757	SC-2010 Equanimity	f	f	f	f	t	t	f
-103295	AUG A3 DarkSteel	f	f	f	f	t	f	f
-103760	SC-2010 Cupid2	f	f	f	f	t	t	f
-103765	M14 EBR Recamo	t	t	t	f	t	t	f
-103779	SC-2010 TBA Sl.	f	f	f	f	t	t	f
-103796	K2C EBR G.	t	t	t	f	t	t	f
-103524	AUG A3 Frozen Future	f	f	f	f	t	f	f
 103036	AUG A3	f	f	f	f	t	f	f
 104015	MP5K Wh.	t	t	t	f	t	t	f
 103031	G36C Sl. +20%	f	f	f	f	t	t	f
 104038	MP7 S.	t	t	t	f	t	t	f
 104093	Kriss S.V GRS EV	f	f	t	f	t	t	f
-104116	Kriss S.V Serpent	f	f	t	f	t	t	f
-104121	Kriss S.V 1st Anniversary	f	f	t	f	t	t	f
 104147	P90 PBSC	f	f	f	f	t	t	f
 104164	MP9 Ext X-MAS	t	t	t	f	t	t	f
 104165	OA-93 X-MAS	f	f	t	f	t	t	f
@@ -11380,62 +8012,14 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 104195	P90 M.C. Rose	f	f	f	f	t	t	f
 104212	Kriss S.V Dark Days	f	f	t	f	t	t	f
 104228	OA-93 Medical	f	f	t	f	t	t	f
-104275	Kriss S.V PBWC2016	f	f	t	f	t	t	f
-104316	Kriss S.V Wooden Myth	f	f	t	f	t	t	f
-104334	Kriss S.V Mystic 	f	f	t	f	t	t	f
-104336	OA-93 Blood Scar	f	f	t	f	t	t	f
-104349	OA-93 Hybridman	f	f	t	f	t	t	f
-104377	Kriss S.V Salvation	f	f	t	f	t	t	f
-104381	Kriss S.V Future Star	f	f	t	f	t	t	f
-104396	Kriss S.V Comic	f	f	t	f	t	t	f
-104423	Kriss S.V Anniversary PB2	f	f	t	f	t	t	f
-104428	OA-93 PH Graffiti	f	f	t	f	t	t	f
 103004	K-2	f	f	f	f	f	f	f
-800271	Mask NonLogo Mid-night  	t	t	t	f	t	t	f
-800345	Mystic Pink Mask  	t	t	t	f	t	t	f
 103023	M4A1 G.	f	f	f	f	t	t	f
 2700013	PBTN Beret	t	t	t	f	t	t	f
-104375	P90 Ext. PBGC 2017	f	f	f	f	t	t	f
-104457	P90 Ext Newborn 2017	f	f	f	f	t	t	f
-104473	P90 Ext. 7th Anniversary	f	f	f	f	t	t	f
-104474	OA-93 Aguila	f	f	t	f	t	t	f
-104486	OA-93 Military	f	f	t	f	t	t	f
-104507	OA-93 Shatter Ultimate	f	f	t	f	t	t	f
-104522	OA-93 Fire Dragon	f	f	t	f	t	t	f
-104536	Kriss S.V X-MAS2017	f	f	t	f	t	t	f
-104566	OA-93 Zepetto	f	f	t	f	t	t	f
-104602	P90 Ext. M1LGR4U	f	f	f	f	t	t	f
-104607	OA-93 PBWC 2018	f	f	t	f	t	t	f
-104630	Kriss S.V Lebaran2018	f	f	t	f	t	t	f
-104654	P90 Ext PBWC Brazuca	f	f	f	f	t	t	f
-104661	P90 Ext. Renegade2	f	f	f	f	t	t	f
-104666	Kriss S.V Bhinneka	f	f	t	f	t	t	f
-104695	Kriss S.V PBIC2018	f	f	t	f	t	t	f
-104697	OA-93 PBIC2018	f	f	t	f	t	t	f
-104723	P90 M.C. Zepetto	f	f	f	f	t	t	f
-104724	Kriss S.V Frozen Future	f	f	t	f	t	t	f
-104770	Kriss S.V Shark	f	f	t	f	t	t	f
-104776	OA-93 PBWC2019	f	f	t	f	t	t	f
-104796	Kriss S.V Lantern	f	f	t	f	t	t	f
-104804	P90 Ext. Greek Gods	f	f	f	f	t	t	f
-104832	Kriss S.V PBBR IX	f	f	t	f	t	t	f
-104872	OA-93 BloodMoon	f	f	t	f	t	t	f
-104876	OA-93 Executor	f	f	t	f	t	t	f
-104878	Kriss S.V E-Sports Agon	f	f	t	f	t	t	f
-104895	OA-93 X-MAS2019	f	f	t	f	t	t	f
-104897	Kriss S.V CRB	f	f	t	f	t	t	f
-104907	P90 M.C Cyberpunk Basic	f	f	f	f	t	t	f
-104913	Kriss S.V Sweet Valentine	f	f	t	f	t	t	f
-104941	OA-93 Ramadan20 Deluxe	f	f	t	f	t	t	f
-104950	OA-93 Hygiene	f	f	t	f	t	t	f
-104960	APC9 Sweet Bee 	t	t	t	f	t	t	f
-104963	OA-93 PBIQ2020	f	f	t	f	t	t	f
 105040	Dragunov Sl. EV	t	t	t	f	t	t	f
 105046	M4 SPR Lv3 EV	t	t	t	f	t	t	f
 105049	Dragunov CG. (Period)	t	t	t	f	t	t	f
 105059	PSG1 Reload	t	t	t	f	t	t	f
 105072	Walther Wa-2000	t	t	t	f	t	t	f
-105082	Barrett M82A1	t	t	t	f	t	t	f
 105087	Cheytac M200 PBIC2014	f	f	f	f	t	t	f
 105102	Cheytac M200 Super Star	f	f	f	f	t	t	f
 105106	L115A1 Summer	t	t	t	f	t	t	f
@@ -11443,49 +8027,7 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 105114	Cheytac M200 Devotion	f	f	f	f	t	t	f
 105125	L115A1 Basketball	t	t	t	f	t	t	f
 105131	Cheytac M200 Halloween	f	f	f	f	t	t	f
-105132	Tactilite T2 Gold	f	f	f	f	t	t	f
 105136	DSR-1 Spy Deluxe	t	t	t	f	t	t	f
-105160	Cheytac M200 Skull	f	f	f	f	t	t	f
-105181	Cheytac M200 PBIC 2016	f	f	f	f	t	t	f
-105183	Cheytac M200 Wooden Myth	f	f	f	f	t	t	f
-105187	Cheytac M200 PBST2016	f	f	f	f	t	t	f
-105191	Cheytac M200 Mystic	f	f	f	f	t	t	f
-105204	Tactilite T2 Cursed Valentine	f	f	f	f	t	t	f
-105228	L115A1 Brazuca2	t	t	t	f	t	t	f
-105234	Tactilite T2 Vacance	f	f	f	f	t	t	f
-105238	Tactilite T2 PBNC2017	f	f	f	f	t	t	f
-105243	Cheytac M200 Brightness	f	f	f	f	t	t	f
-105246	Cheytac M200 7th Anniversary	f	f	f	f	t	t	f
-105247	PGM Hecate2 7th Anniversary	t	t	t	f	t	t	f
-105250	Tactilite T2 Military	f	f	f	f	t	t	f
-105252	AS-50 PBIC2017	t	t	t	f	t	t	f
-105300	Cheytac M200 Digital	f	f	f	f	t	t	f
-105305	Tactilite T2 PBWC 2018	f	f	f	f	t	t	f
-105306	Tactilite T2 Vittoria	f	f	f	f	t	t	f
-105320	Cheytac M200 Arcade	f	f	f	f	t	t	f
-105331	Tactilite T2 Renegade2	f	f	f	f	t	t	f
-105332	Tactilite T2 Ghost House	f	f	f	f	t	t	f
-105348	Tactilite T2 PBIC2018	f	f	f	f	t	t	f
-105356	Cheytac M200 Silencer Zepetto	f	f	f	f	t	t	f
-105358	PGM Hecate2 Zepetto	t	t	t	f	t	t	f
-105363	Tactilite T2 Bastet	f	f	f	f	t	t	f
-105365	AS-50 B.O.G Deluxe	t	t	t	f	t	t	f
-105367	L115A1 Vaquinha	t	t	t	f	t	t	f
-105386	Tactilite T2 Kalayaan	f	f	f	f	t	t	f
-105390	Cheytac M200 P.A Deluxe	f	f	f	f	t	t	f
-105406	Cheytac M200 Halloween2019	f	f	f	f	t	t	f
-105426	Barrett M82A1 Cyberpunk Basic	t	t	t	f	t	t	f
-105427	Barrett M82A1 Cyberpunk Deluxe	t	t	t	f	t	t	f
-105436	Tactilite T2 PBNC 2020	f	f	f	f	t	t	f
-105447	Vermilion Bird AWP	t	t	t	f	t	t	f
-105462	Tactilite T2 Team Epic	f	f	f	f	t	t	f
-105468	Kar98K ZF39 Aztec	t	f	t	f	t	t	f
-105473	Tactilite T2 Gamer Deluxe	f	f	f	f	t	t	f
-105491	Tactilite T2 Dark Crystal	f	f	f	f	t	t	f
-105506	Tactilite T2 Phaya Nak	f	f	f	f	t	t	f
-105513	PGM Hecate2 Erawan	t	t	t	f	t	t	f
-105514	Cheytac M200 DashHeart	f	f	f	f	t	t	f
-105590	Bora 12 TSR G.	f	f	f	f	t	t	f
 106024	SPAS-15 Sl. EV	t	t	t	f	t	t	f
 106026	M1887 W GRS	t	t	t	f	t	t	f
 106032	SPAS-15 Elite	t	t	t	f	t	t	f
@@ -11495,44 +8037,9 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 106055	M1887 PBTC2015	t	t	t	f	t	t	f
 106058	M1887 PBIC 2015	t	t	t	f	t	t	f
 106060	M1887 Medical	t	t	t	f	t	t	f
-106066	M1887 Evolution	t	t	t	f	t	t	f
-106082	M1887 SUPREME 	t	t	t	f	t	t	f
-106098	M1887 Chicano	t	t	t	f	t	t	f
-106109	M1887 Anniversary PB2	t	t	t	f	t	t	f
-106118	Cerberus Kemerde	t	t	t	f	t	t	f
-106124	M1887 X-MAS2017	t	t	t	f	t	t	f
-106148	M1887 Ramazan2018	t	t	t	f	t	t	f
-106155	M1887 Latin Championship 2nd	t	t	t	f	t	t	f
-106160	M1887 Oni	t	t	t	f	t	t	f
-106167	SPAS-15 Zepetto	t	t	t	f	t	t	f
-106181	M1887 PBIWC2019	t	t	t	f	t	t	f
-106183	Zombie Slayer P.A Basic	t	t	t	f	t	t	f
-106185	M1887 Greek Gods	t	t	t	f	t	t	f
-136039	APC9 Kalayaan	t	t	t	f	t	t	f
-214034	Scorpion Vz61 TAM Store	t	t	t	f	t	t	f
-104307	PP-19 Bizon Russian Normal	t	t	t	f	t	t	f
-104320	P90 Ext. DarkSteel	f	f	f	f	t	t	f
-104341	P90 Ext. Latin6	f	f	f	f	t	t	f
-104361	P90 Ext Beyond	f	f	f	f	t	t	f
-800012	Standard Faceguard  	t	t	t	f	t	t	f
 800021	Frail-Skull Gold Mask  	t	t	t	f	t	t	f
-106224	M1887 Flower 2021	t	t	t	f	t	t	f
-106225	M1887 Eid Festival	t	t	t	f	t	t	f
-106232	Black Tortoise Saiga Gun	t	t	t	f	t	t	f
-106261	Saiga-12 Sl.	t	t	t	f	t	t	f
-110015	L86 LSW Beach	t	t	t	f	t	t	f
-110018	Gatling Sl.	t	t	t	f	t	t	f
 116002	RPG7	t	t	t	f	t	t	f
-116004	MGL-32	t	t	t	f	t	t	f
 118008	Dual Mini Uzi Silencer	t	t	t	f	t	t	f
-136061	Kriss S.V Dark Crystal	f	f	t	f	t	t	f
-136077	Kriss S.V PBNC2021	f	f	t	f	t	t	f
-136108	OA-93 Theerathon Five	f	f	t	f	t	t	f
-136112	MP7 Gold	t	t	t	f	t	t	f
-136113	OA-93 NewYear2022	f	f	t	f	t	t	f
-136122	APC9 DashHeart	t	t	t	f	t	t	f
-136137	Kriss S.V Element of Water	f	f	t	f	t	t	f
-136180	Kriss S.V Emerald	f	f	t	f	t	t	f
 202001	Desert Eagle	f	f	f	f	t	t	f
 202033	Glock 18 PBNC	f	f	f	f	t	t	f
 202050	R.B 454 SS8M PBSC	f	f	f	f	t	t	f
@@ -11542,267 +8049,57 @@ COPY public.system_rules_room (item_id, item_name, latam, torneo, ic, ligacuchil
 202070	R.B 454 SS8M+S PBIC 2015	f	f	f	f	t	t	f
 202077	MK.23 Spy Deluxe	f	f	f	f	t	t	f
 202079	C.Python Arena Normal	f	f	f	f	t	t	f
-202094	U22 Neos	f	f	f	f	t	t	f
-202103	Luger P08 Silver	f	f	f	f	t	t	f
-202106	C.Python Ice 	f	f	f	f	t	t	f
-202119	C.Python Nagi-Basic	f	f	f	f	t	t	f
-202127	C. Python Ottoman	f	f	f	f	t	t	f
-202156	C.python Latin Championship 2nd	f	f	f	f	t	t	f
-202178	C. Python Independence2	f	f	f	f	t	t	f
-202179	R.B 454 SS8M+S Garuda	f	f	f	f	t	t	f
-202198	U22 Neos Cyberpunk Deluxe	f	f	f	f	t	t	f
-202199	Glock 18 PBOC2020	f	f	f	f	t	t	f
-202205	R.B 454 SS8M+S Mermaid	f	f	f	f	t	t	f
-202211	R.B 454 SS8M+S PBIQ2020	f	f	f	f	t	t	f
-202223	R.B 454 SS8M+S Bowl	f	f	f	f	t	t	f
-202229	C. Python SciFi Deluxe	f	f	f	f	t	t	f
-202239	R.B 454 SS8M+S Police	f	f	f	f	t	t	f
-202240	R.B 454 SS8M+S X-MAS2021	f	f	f	f	t	t	f
 213006	P99&HAK D (GW)	f	f	f	f	t	t	f
 214004	Dual D-Eagle G	f	f	f	f	t	t	f
-214033	Dual D-Eagle Russian Spleen Deluxe	f	f	f	f	t	t	f
-214039	Scorpion Vz.61 Wolf Deluxe	t	t	t	f	t	t	f
-234008	Compound Bow PBWC 2018	t	t	t	f	t	t	f
 301058	Chinese Kitchen Knife	f	f	f	t	t	f	f
 301070	Combat Machete Cangaceiro	f	f	f	f	t	f	f
-508010	CS Gas Title	f	f	f	t	t	f	f
-106217	Zombie Slayer Sweet Bee	t	t	t	f	t	t	f
-301226	FangBlade Latin Championship	f	f	f	f	t	f	f
-301183	Balisong PBWC2017	f	f	f	t	t	f	f
 301104	Keris PBIC 2015	f	f	f	t	t	f	f
-301129	Keris Beast	f	f	f	t	t	f	f
-301188	Karambit Anniversary PB2	f	f	f	t	t	f	f
-301250	ButterFly Knife Ghost House	f	f	f	t	t	f	f
-301151	Ballistic Knife Russian Normal	f	f	f	t	t	f	f
-301140	Mini Axe Poison	f	f	f	t	t	f	f
-301162	Halloween Hammer	f	f	f	t	t	f	f
-301358	Keris Zepetto (Durability)	f	f	f	t	t	f	f
-301267	Karambit Zepetto	f	f	f	t	t	f	f
-315035	Bone Knife Greek Gods	f	f	f	t	t	f	f
-301282	FangBlade Technicolor	f	f	f	f	t	f	f
-315020	Dual BoneKnife PBST-ES	f	f	f	t	t	f	f
-301262	Combat Machete Halloween2018	f	f	f	f	t	f	f
-301374	Tiger Hammer	f	f	f	t	t	f	f
-301355	Karambit Dark Crystal	f	f	f	t	t	f	f
-301307	Karambit PBLC2019	f	f	f	t	t	f	f
-301391	Fang Blade_EV	f	f	f	f	t	f	f
-315014	Dual Bone Knife Ethereal	f	f	f	t	t	f	f
 323005	Pumpkin Knuckle	f	f	f	t	t	f	f
 323002	Black Knuckles	f	f	f	t	t	f	f
 323006	Spiked Knuckle	f	f	f	t	t	f	f
-407077	C-5 Wool	f	f	f	t	t	f	f
 508004	Flash Bang Plus	t	t	t	t	t	t	f
 601038	Viper Red Shadow	t	t	t	f	t	t	f
-315038	Kunai Gamer Deluxe	f	f	f	t	t	f	f
-528016	Medical Kit Hangul2019	t	t	t	t	t	t	f
-301347	Bamboo Spear Aztec Basic	f	f	f	t	t	f	f
-407063	K-413 Ice	f	f	f	t	t	f	f
-407086	Heart Bomb	t	t	t	t	t	t	t
 323003	Brass Knuckles	f	f	f	t	t	f	f
-601090	Grim Reaper Viper Red	t	t	t	f	t	t	f
 323010	Zombie Tooth Knuckle	f	f	f	t	t	f	f
 407047	K-413 4game	f	f	f	t	t	f	f
-407061	C-5 PBIC 2016	f	f	f	t	t	f	f
-601102	Double Agent Viper Red	t	t	t	f	t	t	f
-601278	Red Eye ViperRed	t	t	t	f	t	t	f
-601315	Valentine Witch Viper Red	t	t	t	f	t	t	f
-601334	Muaythai Red Bulls	t	t	t	f	t	t	f
-601463	Secret Agent Tarantula	t	t	t	f	t	t	f
-601398	Psycho Nurse Viper Red	t	t	t	f	t	t	f
-601496	Wrestler Tarantula (Normal)	t	t	t	f	t	t	f
-601590	WWII Officer Viper Red	t	t	t	f	t	t	f
-601626	Skull Warrior Tarantula(Normal)	t	t	t	f	t	t	f
-601700	Spider Natasha (normal)	t	t	t	f	t	t	f
-601733	Spy Black Tarantula (Normal)	t	t	t	f	t	t	f
 602035	Leopard Special Team	t	t	t	f	t	t	f
-602169	Double Agent Keen Eyes	t	t	t	f	t	t	f
-602188	Fire Fight Hide	t	t	t	f	t	t	f
-602223	Sea Adventurer Leopard	t	t	t	f	t	t	f
-602270	Space Keen Eyes	t	t	t	f	t	t	f
-602328	Highschool Chou	t	t	t	f	t	t	f
-602400	Psycho Nurse Keen Eyes	t	t	t	f	t	t	f
-602455	Shopholic Chou	t	t	t	f	t	t	f
-800384	Darkness Mask  	t	t	t	f	t	t	f
-602494	Wrestler KeenEyes (Normal)	t	t	t	f	t	t	f
-602567	Badminton Leopard (Normal)	t	t	t	f	t	t	f
-602607	WW2 Soldier Leopard (Normal)	t	t	t	f	t	t	f
-602621	Afreeca Hunter KeenEyes (Normal)	t	t	t	f	t	t	f
-632660	Gowoon(Red)	t	t	t	t	t	t	f
-702256	Blonde Wavy hair	t	t	t	t	t	t	f
-702268	Shot Blue Ponytail hair	t	t	t	t	t	t	f
-106199	Zombie Slayer BloodMoon	t	t	t	f	t	t	f
-106211	M1887 PBNC 2020	t	t	t	f	t	t	f
-702273	Ashpurple Bob hair	t	t	t	t	t	t	f
 104241	P90 MC LATIN5	f	f	f	f	t	t	f
-136297	T77_RedbackSpider	t	f	t	f	t	t	f
 103125	AK47 F.C (Period)	f	f	f	f	t	t	f
-103787	AUG A3 Element of Fire	f	f	f	f	t	f	f
-103330	Pindad SS2 V5 PBGC 2017	f	f	f	f	t	t	f
-103909	AUG A3 Summer2024	f	f	f	f	t	f	f
-103672	AS Val Gold	t	t	t	f	t	t	f
-103739	SC-2010 Phaya Nak	f	f	f	f	t	t	f
-103463	AUG A3 Paladin	f	f	f	f	t	f	f
-103818	Pindad SS2 V5 Element of Light	f	f	f	f	t	t	f
-103822	Pindad_SS2_V5_2023_U20_WC	f	f	f	f	t	t	f
-103910	HK417 R Summer2024	t	t	t	f	t	t	f
-103921	SC_2010_TBA_Taiwan2024	f	f	t	f	t	t	f
-103989	Pindad_SS3_Easter2025	t	f	t	f	t	t	f
-103991	Pindad_SS2_V5_Easter2025	f	f	f	f	t	t	f
-103574	AUG A3 9th Anniversary	f	f	f	f	t	f	f
 104062	Spectre W. EV	t	t	t	f	t	t	f
 103076	AK-47 Sl.+ EV	f	f	f	f	t	t	f
 104255	P90 M.C VeraCruz 2016	f	f	f	f	t	t	f
-104308	PP-19 Bizon Russian Deluxe	t	t	t	f	t	t	f
-104634	APC9 Lebaran2018	t	t	t	f	t	t	f
-104722	P90 Ext. Silencer Zepetto	f	f	f	f	t	t	f
 105081	L115A1 GSL2014	t	t	t	f	t	t	f
-105167	Cheytac M200 Demon Eye	f	f	f	f	t	t	f
-105217	AS-50 Midnight Blue III	t	t	t	f	t	t	f
-105439	Cheytac M200 Ramadan20 Deluxe	f	f	f	f	t	t	f
-105459	Tactilite T2 Luxury Valentine	f	f	f	f	t	t	f
-105592	Kar98k TSR Summer2024	f	f	t	f	t	t	f
 106028	M1887 W GRS EV	t	t	t	f	t	t	f
-106091	Remington ETA MechHero	t	t	t	f	t	t	f
-106142	Zombie Slayer Graduation	t	t	t	f	t	t	f
-106149	Cerberus Lebaran2018	t	t	t	f	t	t	f
-106165	M1887 Demon Hunter	t	t	t	f	t	t	f
-110028	MK46 R Summer2024	t	t	t	f	t	t	f
-136005	OA-93 Flower 2021	f	f	t	f	t	t	f
-136123	Kriss S.V Wolf Basic	f	f	t	f	t	t	f
-136141	APC9 Element of Water	t	t	t	f	t	t	f
-136263	T77_2023_U20_WC	t	f	t	f	t	t	f
-136346	T77 Summer2024	t	f	t	f	t	t	f
-136461	Honey_Badger_Deadly_Hydra	t	t	t	f	t	t	f
 202031	Colt 45 (Count)	f	f	f	f	t	t	f
 202080	C.Python Special Arena	f	f	f	f	t	t	f
-202262	Taurus_454SS_Scope_2023_U20_WC	f	f	f	f	t	t	f
-202268	Taurus_454SS_Scope_PAP	f	f	f	f	t	t	f
-202284	Taurus 454SS Scope Summer2024	f	f	f	f	t	t	f
 103011	K-201 Ext.	f	f	f	f	f	f	f
 301011	Amok Kukri D	f	f	f	f	t	f	f
-301211	AITOR OSO NEGRO	f	f	f	t	t	f	f
 800144	Latin Costarica  	t	t	t	f	t	t	f
 800154	Latin Guatemala  	t	t	t	f	t	t	f
-800284	4Game Spacial Mask  	t	t	t	f	t	t	f
-800373	Nagi-Basic Mask  	t	t	t	f	t	t	f
-800407	PBWC2018 Basic Mask  	t	t	t	f	t	t	f
-800427	Red Oni Mask  	t	t	t	f	t	t	f
-800447	PBWC2019 Premium Mask  	t	t	t	f	t	t	f
-2700046	Skull Gold Beret	t	t	t	f	t	t	f
-301261	FangBlade Splash	f	f	f	f	t	f	f
-301336	Devil Spear	f	f	f	t	t	f	f
-800323	Demon Eye Mask  	t	t	t	f	t	t	f
-800474	Cyberpunk Deluxe Mask  	t	t	t	f	t	t	f
-800483	Russian Spleen Basic Mask  	t	t	t	f	t	t	f
 104006	K-1	f	f	f	f	f	f	f
 104101	Kriss S V 4th Anniversary	f	f	t	f	t	t	f
-301373	Dalgona Stick	f	f	f	t	t	f	f
-601265	Santa Guard Viper Red	t	t	t	f	t	t	f
-701104	Target Tracking Headgear	t	t	t	f	t	t	f
-301403	Trophy_2023_U20_WC	f	f	f	t	t	f	f
-601499	ZombieButcher RedBulls	t	t	t	f	t	t	f
-602260	Reinforced Wolf	t	t	t	f	t	t	f
-602445	Ninja Wolf	t	t	t	f	t	t	f
-800031	Junk Jason Mask  	t	t	t	f	t	t	f
 800262	Unicorn Mask  	t	t	t	f	t	t	f
 800159	Latin Suriname  	t	t	t	f	t	t	f
-602465	VampireHunter Chou (Normal)	t	t	t	f	t	t	f
-601446	Ninja CaimanGrey	t	t	t	f	t	t	f
-602209	Fire Fight Chou	t	t	t	f	t	t	f
-602615	Zombiekiller KeenEyes	t	t	t	f	t	t	f
 315002	Dual Knife D	f	f	f	t	t	f	f
-103061	SS2-V4  Para Sniper G	f	f	f	f	t	t	f
-301430	Slipper Summer2024	f	f	f	t	t	f	f
 315001	Dual Knife	f	f	f	t	t	f	f
 104220	P90 M.C VeraCruz	f	f	f	f	t	t	f
 800142	Latin Chile  	t	t	t	f	t	t	f
-601261	Reinforced Caiman Grey	t	t	t	f	t	t	f
-103625	AUG A3 PBOC2020	f	f	f	f	t	f	f
 103195	AUG A3 Brazil	f	f	f	f	t	f	f
-103517	AUG A3 Silencer Zepetto	f	f	f	f	t	f	f
-103652	SC-2010 Glass	f	f	f	f	t	t	f
-103721	SC-2010 Dark Crystal	f	f	f	f	t	t	f
-103743	FAMAS G2 Commando El Dorado	t	t	t	f	t	t	f
-103821	SC_2010_2023_U20_WC	f	f	f	f	t	t	f
-104471	Kriss S.V 7th Anniversary	f	f	t	f	t	t	f
-104559	Kriss S.V RRQ Endeavour	f	f	t	f	t	t	f
-104613	OA-93 Vittoria	f	f	t	f	t	t	f
-104856	M1928 Thompson PBLC2019	t	t	t	f	t	t	f
-105294	Cheytac M200 Latin Championship	f	f	f	f	t	t	f
-105326	Cheytac M200 PBWC Brazuca	f	f	f	f	t	t	f
-105401	Tactilite T2 RedStar Basic	f	f	f	f	t	t	f
-105556	Tactilite_T2_2023_U20_WC	f	f	f	f	t	t	f
-105602	Kar98k_TSR_AttackAllAround2023	t	f	t	f	t	t	f
 106022	SPAS-15 EV	t	t	t	f	t	t	f
-106285	Saiga-12 CQB Summer2024	t	t	t	f	t	t	f
 110005	MK.46 Ext. EV	t	t	t	f	t	t	f
-136419	Honey_Badger_CQB_Gold	t	t	t	f	t	t	f
-214022	Scorpion Vz.61 Newborn2017	t	t	t	f	t	t	f
-528014	Zepetto Medical Kit	t	t	t	t	t	t	f
 104132	Kriss S.V Mid-night	f	f	t	f	t	t	f
-301244	Fangblade Surfing	f	f	f	f	t	f	f
-301273	Combat Machete B.O.G Deluxe	f	f	f	f	t	f	f
-301313	C. Machete RASCAL	f	f	f	t	t	f	f
-301319	Ballistic Knife Cyberpunk Deluxe	f	f	f	t	t	f	f
-301322	Chocolate Lollipop	f	f	f	t	t	f	f
-301339	Viking Spear	f	f	f	t	t	f	f
-301371	C. Machete Theerathon Five	f	f	f	t	t	f	f
-301388	FangBlade Element of Fire	f	f	f	f	t	f	f
-301399	WBC2023_BaseballBat	f	f	f	t	t	f	f
 315003	Dual Boneknife	f	f	f	t	t	f	f
-407110	WBC2023_Baseball_Grenade	t	t	t	t	t	t	t
-527005	WP Smoke Plus (Period)	t	t	t	f	t	t	f
-103607	Pindad SS2 V5 BloodMoon	f	f	f	f	t	t	f
-105128	Rangemaster .338 Camo Soldier	t	t	t	f	t	t	f
-105258	Cheytac M200 Shatter Ultimate	f	f	f	f	t	t	f
 202074	Kriss Vector SDP Camo Soldier	f	f	t	f	t	t	f
-234006	Compound Bow PBIWC2017	t	t	t	f	t	t	f
-234007	Compound Bow Graduation	t	t	t	f	t	t	f
-234009	Compound Bow Lovely Valentine	t	t	t	f	t	t	f
-234010	Compound Bow Angel	t	t	t	f	t	t	f
-234011	Compound Bow Devil	t	t	t	f	t	t	f
-234013	Compound Bow Valhala Deluxe	t	t	t	f	t	t	f
-234014	Compound Bow Aztec	t	t	t	f	t	t	f
-234015	Compound Bow Aztec Deluxe	t	t	t	f	t	t	f
 407001	K-400	f	f	f	f	f	f	f
-103605	AUG A3 BloodMoon	f	f	f	f	t	f	f
-103602	AUG A3 Hangul2019	f	f	f	f	t	f	f
-103604	AUG A3 Latin9	f	f	f	f	t	f	f
-103598	AUG A3 PBIC2019	f	f	f	f	t	f	f
-301259	Kukri PBIC 2018	f	f	f	f	t	f	f
-301287	Kukri PBWC2019	f	f	f	f	t	f	f
-301288	Kukri PBIWC2019	f	f	f	f	t	f	f
-301296	Kukri 9th Anniversary	f	f	f	f	t	f	f
-301308	Kukri PBIC2019	f	f	f	f	t	f	f
-301329	Kukri Mermaid	f	f	f	f	t	f	f
-301372	FangBlade X-MAS2021	f	f	f	f	t	f	f
-301401	C. Machete Element of Light 	f	f	f	t	t	f	f
 315004	Dual Knife EV	f	f	f	t	t	f	f
-407101	K-479	f	f	f	t	t	f	f
-601133	Santa Soldier Red Bulls	t	t	t	f	t	t	f
-601535	Coast Guard Viper Red (Normal)	t	t	t	f	t	t	f
-601684	Halloween Witch ViperRed (Normal)	t	t	t	f	t	t	f
-602183	Western Hide	t	t	t	f	t	t	f
-602367	Rider Keen Eyes	t	t	t	f	t	t	f
-602673	Valentine suit Chou(Normal)	t	t	t	f	t	t	f
-602728	Biker KeenEyes (Normal)	t	t	t	f	t	t	f
-702282	Short Ashgray Bob hair	t	t	t	t	t	t	f
 103091	FAMAS G2 Commando PBTN	f	f	f	f	t	t	f
 103116	F2000 Reload	f	f	f	f	t	t	f
-103306	SIG-Sauer MCX	f	f	f	f	t	t	f
-103592	Pindad SS2 V5 PBNC2019	f	f	f	f	t	t	f
-103595	SC-2010 PBLC2019	f	f	f	f	t	t	f
-103596	Pindad SS2 V5 PBLC2019	f	f	f	f	t	t	f
-103597	STG44 PBLC2019	t	t	t	f	t	t	f
-103599	AUG HBAR PBIC2019	t	t	t	f	t	t	f
-103600	SC-2010 PBIC2019	f	f	f	f	t	t	f
-103603	SC-2010 Hangul2019	f	f	f	f	t	t	f
 \.
 
 
 --
--- TOC entry 6348 (class 0 OID 31294)
--- Dependencies: 335
+-- TOC entry 6349 (class 0 OID 58181)
+-- Dependencies: 336
 -- Data for Name: system_servers; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -11815,8 +8112,8 @@ COPY public.system_servers (id, state, host, port, type, is_mobile, max_players,
 
 
 --
--- TOC entry 6349 (class 0 OID 31312)
--- Dependencies: 336
+-- TOC entry 6350 (class 0 OID 58205)
+-- Dependencies: 337
 -- Data for Name: system_shop; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -11854,9 +8151,7 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 2005000	Point Up 500,000	1	1	5000	0	0	0	f	0	0	0	0	2	
 2010000	Point Up 1,000,000	1	1	10000	0	0	0	f	0	0	0	0	2	
 3000187		2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-105268	Barrett M821A1 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	
 3000188		2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-105480	SVU	2	259200	0	2000	0	0	f	0	0	0	0	2	06
 106039	UTS-15	1	100	0	35000	0	0	t	0	0	0	0	2	01
 2000120	Point Up 12,000	1	1	120	0	0	0	f	0	0	0	0	2	
 3000189		2	2592000	2000	0	0	0	f	0	0	0	0	2	12
@@ -11879,13 +8174,7 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3500089	NameCard Deadly Hydra PER  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	
 3500090	NameCard Deadly Hydra Master PER  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	
 3000190		2	2592000	2000	0	0	0	f	0	0	0	0	2	12
-202053	MGL 32	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
-407026	Meat Bomb	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 3500099	NameCard_CartoonTarantula_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
-703010	Cangacerio Hat	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
-803015	Alien Mask	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
-136459	T77 Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105272	Barrett_Red	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009002	C4_ShuttleX	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009004	Dummy_Lv1	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009005	Dummy_Lv2	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
@@ -11893,11 +8182,10 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 5009016	CrownWatermelon	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009007	Dummy_Lv4	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009003	Dummy_Transparent	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
-214046	Hk45_Dual_Point	2	259200	0	1500	0	0	f	0	0	0	0	2	06
 3000191		2	2592000	2000	0	0	0	f	0	0	0	0	2	12
 3000192		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136096	KrissSuperV_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 5009009	SentryGun_Lv1	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
+118023	KrissSuperV_Dual_GRS_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 5009010	SentryGun_Lv2	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009011	SentryGun_Lv3	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009012	SentryGun_Lv4	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
@@ -11905,16 +8193,9 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 5009015	SkillShop	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009013	SupplyAmmo	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
 5009014	SupplyHP	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	f	0	0	0	0	2	
-136087	T77_PBTC2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136286	T77_WhoCares_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000193		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 105061	Rangemaster 762. Reload	1	100	0	34000	0	0	f	0	0	0	0	2	
-601560	D-Fox_Eskimo_Normal	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-110032	K-3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800186	A_F_Jason_Stella	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000194		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100050	O_G_Chou_FBI	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900074	M_U_Bope	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3500071	NameCard_A3_PBL_Winner_Deluxe_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3500051	NameCard_A3_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3500086	NameCard_ACE_Master_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
@@ -11955,6 +8236,7 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3500038	NameCard_Military_Tactical_Star3_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3500039	NameCard_Military_Tactical_Star4_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3500040	NameCard_Military_Tactical_Star5_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
+118048	KrissSuperV_Dual_GRS2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3500070	NameCard_Night_Vision_Master_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3500069	NameCard_Night_Vision_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3500073	NameCard_Ninja_Master_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
@@ -11986,52 +8268,7 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3500055	NameCard_Wiwake_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	0	t	0	0	0	0	2	
 3200207	Trabzon	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3500092	NameCard_Astel_Master_PER	2	86400,259200,604800,2592000	100,270,500,2700	0,0,0,0	0	2	t	0	0	0	0	2	
-800489	Angel Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800448	PBIWC2019 Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800450	Garuda Mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800451	P.A Basic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800452	P.A Deluxe Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800455	PinkyPig Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800458	Spider Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800459	RedStar Basic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800460	RedStar Deluxe Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800461	Halloween2019 Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800462	Dayak Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800463	PBNC2019 Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800464	PBLC2019 Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800465	PBIC2019 Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800466	PBIC2019 Premium mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800467	Hangul2019 Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800468	Latin9 Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800469	BloodMoon Half Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800470	Executor Half Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800471	E-Sports Agon Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800473	Cyberpunk Basic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800479	White face mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800480	Black face mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800481	Mermaid Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800482	Arabian Night Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800483	Russian Spleen Basic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800484	Russian Spleen Deluxe Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800485	10th year Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800486	Cyber Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000060	PBJOC2020 Keychain	2	259200,604800,2592000	93,189,675	0,0,0	0	1	t	0	0	0	0	2	06,08,12
-800490	Devil Mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800491	Crow Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800492	Valhala Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800493	Valhala Deluxe Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800494	Bull Mask  	2	259200,864000,3456000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-800495	Barong Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800496	Flower 2021 Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800497	Tulip 2021 Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800499	Aztec Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800500	Aztec Mask Deluxe  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800502	Assassin Mask  	2	259200	0	76	0	0	f	0	0	0	0	2	01
-800505	Goat Mask  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800506	Racing Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800507	Gatot Kaca Facegear  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800508	Dark Crystal Mask  	2	259200	0	130	0	0	f	0	0	0	0	2	01
-800511	Halloween Bone Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000065	Pejuang Indonesia flag	2	259200,604800,2592000	200,300,1000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000066	Pejuang Key Chain	2	259200,604800,2592000	200,300,1000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000067	Pejuang soldier	2	259200,604800,2592000	200,300,1000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -12039,63 +8276,25 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000069	Ketaput Key Chain	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000070	Goat Key Chain	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000074	Skull Doll Key Chain	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800503	Gamer Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800504	Gamer Deluxe Mask  	2	259200	0	93	0	0	f	0	0	0	0	2	01
 800132	Kazahstan Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800204	Russian blue tiger Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800339	Halloween Mask 2016  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800399	Venom Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800428	Black Oni Mask  	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800447	PBWC2019 Premium Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800487	Cyber Black Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 2800004	BattleBox DragonSniper	1	1	85	0	0	0	f	0	0	0	0	2	01
 2800014	BattleBox PinguinGun	1	1	85	0	0	0	f	0	0	0	0	2	01
 2800017	BattleBox BlackTortoise	1	1	85	0	0	0	f	0	0	0	0	2	01
 800308	Spy Deluxe Mask  	1	100	0	30000	0	0	f	0	0	0	0	2	01
-800117	Argentina Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 2800002	BattleBox SF Shotgun	1	1	85	0	0	0	f	0	0	0	0	2	01
 2800001	Dragon BattleBox1	1	1	85	0	0	0	f	0	0	0	0	2	01
 2800012	BattleBox AzureDragon	1	1	85	0	0	0	f	0	0	0	0	2	01
 2800015	BattleBox PinkDragon	1	1	85	0	0	0	f	0	0	0	0	2	01
-103362	AUG A3 Brazuca2	2	86400,172800,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104430	P90 Ext. Brazuca2	2	86400,172800,604800,2592000	350,350,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-105228	L115A1 Brazuca2	2	86400,172800,604800,2592000	510,460,1530,5100	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-103474	AUG A3 PBWC Brazuca	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103195	AUG A3 Brazil	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105154	Tactilite T2 Plasma	2	86400	0	1	0	0	f	0	0	0	0	2	04
-105401	Tactilite T2 RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104654	P90 Ext PBWC Brazuca	2	86400,259200,604800,2592000	330,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103475	SC-2010 PBWC Brazuca	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202121	Luger Brazuca2	2	86400,259200,604800,2592000	300,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301246	Karambit PBWC Brazuca	2	86400,259200,604800,2592000	210,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103965	HK417 R Butterfly  	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800143	Latin Colombia  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800320	Mask Ethereal  	2	86400,259200,2592000,5184000	0,0,3000,5400	1,1,0,0	0	0	f	0	0	0	0	2	04,06,12,26
-105632	Kar98k TSR Butterfly  	2	259200,604800,2592000	1220,1830,6100	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105633	Tactilite T2 Butterfly  	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106300	Zombie Slayer Butterfly  	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800453	Greek God Mask  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136423	T77 Butterfly  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301452	Saber Mars  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301458	Hwando Hwarang  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136317	T77 Night Vision  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105326	Cheytac M200 PBWC Brazuca	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-2700016	Secret Assasinator Beret	2	259200	0	76	19	0	f	0	0	0	0	2	01
-2700017	Tricky Intruder Beret	2	259200	0	76	25	0	f	0	0	0	0	2	01
-2700018	Master Blaster Beret	2	259200	0	76	39	0	f	0	0	0	0	2	01
 3000001	Fighter Propeller	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000002	Fighter wing	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000003	Fighter plane model	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000004	Warship Stern	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000005	Warship Anchor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000006	Warship Model	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202102	Luger P08	1	100,500	0,0	7500,35000	0	0	f	0	0	0	0	2	61,63
 602036	Worldcup Hide	2	86400,259200,604800,2592000	380,650,1300,2850	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 104003	K-1 Ext.	2	86400	0	1	0	0	t	0	0	0	0	2	04
-2700003	Black PB Beret	2	86400,604800,2592000	170,510,1700	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700004	Bope Beret	2	86400,172800,259200	0,0,0	1,1,1	0	0	t	0	0	0	0	2	04,05,06
-136389	T77 Silence Gold  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-602260	Reinforced Wolf	2	86400,604800,2592000	0,0,0	70,330,1000	0	2	f	0	0	0	0	2	04,08,12
 3000010	Motorcycle Handle	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000011	Motorcycle Exhaust	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000012	Motorcycle Model	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
@@ -12124,16 +8323,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000041	Garuda Key Chain	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000042	Garuda Head	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000043	Cute tropical fish	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602579	Fusion Hanbok Hide	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601580	Fusion Hanbok Viper Red	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-2700006	Kopassus Beret	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-2700014	Ferocious Beast Beret	2	259200	0	76	13	0	f	0	0	0	0	2	01
-2700015	Excellent Sharpshooter Beret	2	259200	0	76	34	0	f	0	0	0	0	2	01
-2700009	Super Beret	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103263	AUG A3 Ethereal	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104270	Kriss S.V Ethereal	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-315014	Dual Bone Knife Ethereal	2	86400,259200,604800,2592000	125,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301456	GH5007 Butterfly  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000044	Fish key chain	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000045	Blowfish dolls	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3000046	Spider WEB	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
@@ -12231,66 +8420,23 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3602089	 Season Level	1	1	15	0	0	0	f	0	0	0	0	2	51
 3602090	 Season Level	1	1	15	0	0	0	f	0	0	0	0	2	51
 3602091	 Season Level	1	1	15	0	0	0	f	0	0	0	0	2	51
-103917	HK-417 Carnival	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103918	Pindad SS3 Carnival	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105595	Barrett M281 Carnival	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105596	KAR98 Carnival	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136354	T77 Carnival	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601698	Spider Natasha	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602669	Reinforced Queen	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702268	Shot Blue Ponytail hair	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400168	 Azure Dragon NameCard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103623	AUG A3 Cyberpunk Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103624	MSBS Cyberpunk Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104517	T77 G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104908	P90 M.C Cyberpunk Deluxe	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	90	0	0	0	2	06,08,12
-105427	Barrett M82A1 Cyberpunk Deluxe	2	2592000	0	900	0	0	f	90	0	0	0	2	12
-106204	M1887 Cyberpunk Deluxe	2	259200,604800,2592000	810,1215,4050	0,0,0	0	0	f	90	0	0	0	2	06,08,12
-800474	Cyberpunk Deluxe Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	90	0	0	0	2	06,08,12
-103678	AUG A3 Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103679	SC-2010 Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103696	Pindad SS2 V5 Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104991	Kriss S.V Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104993	OA-93 Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105462	Tactilite T2 Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136024	P90 Ext. Team Epic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000028	Elephant key chain	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000029	A sitting elephant	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3600088	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
 3000030	Elephant face	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103829	HK416 TBA G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103004	K-2	2	259200	0	76	0	0	f	0	0	0	0	2	01
 103010	M4A1 S.	2	7200,86400,604800,2592000	0,250,750,2500	1,0,0,0	0	0	f	0	0	0	0	2	02,04,08,12
 103011	K-201 Ext.	2	259200	0	76	0	0	f	0	0	0	0	2	01
-202198	U22 Neos Cyberpunk Deluxe	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	90	0	0	0	2	06,08,12
-202216	R.B 454 SS8M+S Team Epic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301319	Ballistic Knife Cyberpunk Deluxe	2	259200,604800,2592000	450,675,2250	0,0,0	0	0	f	90	0	0	0	2	06,08,12
-103924	HK417 R AttackAllAround2023  	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136428	T77 Silence Hwarang  	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105636	Tactilite T2 Hwarang  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105602	Kar98k TSR AttackAllAround2023  	2	259200,604800,2592000	1220,1830,6100	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301435	FangBlade AttackAllAround2023  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110033	MK46 R Hwarang  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136316	Honey Badger Gold  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136361	T77 AttackAllAround2023  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136430	KrissSuperV CRB Hwarang  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202286	Taurus 454SS Scope AttackAllAround2023  	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-664661	Gowoon(Blue)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103023	M4A1 G.	2	86400,172800,604800,2592000	270,0,810,2700	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
 103024	M4A1 G.+	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702273	Ashpurple Bob hair	2	2592000	7500	0	0	2	t	0	0	0	0	2	12
-702284	Black Afro hair	2	259200,604800,2592000	700,1050,3500	0,0,0	0	2	t	0	0	0	0	2	06,08,12
 3700010	 Season Exp UP 100	1	1	1500	0	0	2	t	0	0	0	0	2	51
 3700050	 Season Exp UP 500	1	1,2	5000,9000	0,0	0	2	t	0	0	0	0	2	51,64
 3700100	 Season Exp UP 1000	1	1	9000	0	0	2	t	0	0	0	0	2	51
-702283	Rainbow Afro hair	2	2592000	10000	0	0	2	t	0	0	0	0	2	12
 103005	F2000 Ext.	1	100,500	0,0	11250,52500	0	0	t	0	0	0	0	2	61,63
 3000049	Ocean Sport Soccer Ball	2	259200,604800,2592000	130,379,867	0,0,0	0	1	t	0	0	0	0	2	06,08,12
 3000050	Ocean Sport Badminton Key chain	2	259200,604800,2592000	130,379,867	0,0,0	0	1	t	0	0	0	0	2	06,08,12
 3000051	Ocean Sport Boxing Glove	2	259200,604800,2592000	130,379,867	0,0,0	0	1	t	0	0	0	0	2	06,08,12
-103338	MSBS	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103780	SC-2010 TBA G.	2	259200,604800,2592000	840,1260,4200	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-632660	Gowoon(Red)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	2	f	0	0	0	0	2	06,08,12
 103040	AUG A3 D	2	86400,259200,604800,2592000	300,0,900,3000	0,4500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103042	M4 SR-16 Lv1	2	7200,86400,604800,2592000	0,250,750,2500	1,0,0,0	0	0	f	0	0	0	0	2	02,04,08,12
 103043	M4 SR-16 Lv2	2	86400,259200,604800,2592000	300,0,900,3000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
@@ -12316,8 +8462,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 103103	M4A1 D-Hunter	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 103127	M4A1 S. (Period)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103145	FG 42 G.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103157	AUG A3 Champion	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103172	Snow Blaster	2	2592000	4000	0	0	0	f	0	0	0	0	2	12
 103187	AUG A3 PBNC6	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103190	AUG A3 Summer	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
 103193	AUG A3 LionFlame	2	86400,604800,2592000	380,1080,3400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
@@ -12341,7 +8485,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 103228	AUG A3 Camo Soldier	2	2592000	0	1	0	0	f	0	0	0	0	2	12
 103231	AUG A3 Steam	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103232	AUG A3 Halloween	2	86400,604800,2592000	380,1080,3400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103233	AUG A3 Yang	2	2592000,5184000	4000,7200	0,0	0	0	f	0	0	0	0	2	12,26
 103238	AUG A3 Spy Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103118	SS2-V4 Para Sniper Reload	1	100,500	0,0	15500,74250	0	0	f	0	0	0	0	2	61,63
 103240	AUG A3 DFN	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
@@ -12350,504 +8493,18 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 103243	AUG A3 Monkey	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103244	AUG A3 Arena Normal	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103245	AUG A3 Arena Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103246	AK-12	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103247	AK-12 G.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103248	AUG A3 VeraCruz 2016	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103253	AUG A3 Serpent	2	259200	0	1	0	0	f	0	0	0	0	2	06
 104075	P90 G	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103255	AUG A3 Evolution	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103256	AUG A3 Beast	2	259200,2592000,5184000	0,4000,7200	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-103257	AUG A3 PBGC	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103258	AUG A3 Plasma	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103259	AUG A3 Tiger Normal	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103260	AUG A3 Tiger Deluxe	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103261	AUG A3 SoS	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103251	AUG A3 Sakura	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103227	AUG A3 Cobra	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
 103191	SC-2010 Rose	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103262	AUG A3 Skull	2	2592000,5184000	4000,7200	0,0	0	0	f	0	0	0	0	2	12,26
-103265	AUG A3 Dragon	2	86400	0	1	0	0	f	0	0	0	0	2	04
-103266	AUG A3 PBWC2016	2	86400,259200,604800,2592000	380,0,1080,3200	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103267	AUG A3 Mummy	2	86400	0	1	0	0	f	0	0	0	0	2	04
-103271	AUG A3 Xmas 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103272	AUG A3 PH Strike	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103273	SC-2010 PH Strike	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103275	AUG A3 Dolphin	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103276	SC-2010 Dolphin	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103277	AUG A3 Blue Diamond	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103278	AUG A3 Lebaran2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103279	AUG A3 Alien	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103280	AUG A3 Woody	2	2592000,5184000	4000,7200	0,0	0	0	f	0	0	0	0	2	12,26
-103281	XM8 Woody	2	172800,1296000,2592000,5184000	0,2170,3100,5580	1,0,0,0	0	0	f	0	0	0	0	2	05,11,12,26
-103282	FAMAS G2 Commando Newborn 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103283	AUG A3 Puzzle	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-103286	Groza Silver	2	86400,259200,604800,2592000	390,0,1170,3900	0,2500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103287	SC-2010 Dracula	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103268	Pindad SS2 V5	1	100,500	0,0	21000,94500	0	0	f	0	0	0	0	2	61,63
 103202	AUG A3 Columbia	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
 103203	AUG A3 Venezuela	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
 103204	AUG A3 Argentina	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
 103206	AUG A3 Peru	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
 103249	AUG A3 Silence	2	86400,604800,2592000	380,1080,3400	0,0,0	0	2	t	0	0	0	0	2	04,08,12
-103288	Groza Russian Normal	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103289	Groza Russian Deluxe	2	86400,604800,2592000	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,08,12
-103290	AUG A3 Liberty	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103291	AUG A3 PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-103292	SC-2010 PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-103293	K2C PBIC 2016	2	86400,172800,259200,432000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,05,06,07
-103294	AUG A3 Wooden Myth	2	86400,604800,2592000,5184000	420,1260,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103295	AUG A3 DarkSteel	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-103296	AUG A3 PBNC 2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103297	Pindad SS2 V5 PBNC 2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103298	AUG A3 PBST2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103299	AUG A3 SUPREME 	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103300	AUG A3 Halloween 2016	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103301	AK-12 Golden	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103302	AUG A3 Golden	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103306	SIG-Sauer MCX	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103307	G11 Gold	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103308	G11 Silver	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103309	SIG-Sauer MCX G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103310	SIG-Sauer MCX Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103311	AUG A3 Blood Scar	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103312	AUG A3 Latin6	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103317	AUG A3 CNY 2017	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103318	AUG A3 Hybridman	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103319	Pindad SS2 V5 Lightning	2	86400,259200,604800,2592000	330,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103323	AUG A3 Pirates	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103324	AUG A3 Beyond	2	86400,604800,2592000,5184000	380,1080,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103325	AUG A3 MechHero	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103326	FAMAS G2 Commando Fire	2	86400,604800,1296000,2592000	380,1140,2800,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-103327	AUG A3 Cursed Valentine	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103328	AUG A3 PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103329	AUG A3 PBGC 2017 Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103330	Pindad SS2 V5 PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103331	AUG A3 NevO	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103332	FAMAS G2 Commando Talos	2	86400,604800,2592000	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,08,12
-103333	M4A1 Talos	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103334	AUG A3 Salvation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103335	AUG A3 Future Star	2	86400,172800,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-103336	AUG A3 Samurai	2	86400,259200,604800,2592000	400,0,1200,4000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103337	AUG A3 Renegade	2	86400,259200,604800,2592000	400,0,1200,4000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103339	MSBS Silver	2	86400,259200,604800,2592000	390,0,1170,3900	0,3000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103341	AUG A3 Chicano	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103315	AUG A3 Ice	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103316	Pindad SS2 V5 Ice	2	86400,259200,604800,2592000	370,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103304	Pindad SS2 V5 Mystic	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103303	AUG A3 Mystic	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103342	AK-47 Ext. Chicano	2	86400,172800,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,05,08,12
-103343	AUG A3 Beach	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103344	AUG A3 Naga	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103340	MSBS Gold	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103349	AUG A3 Midnight Blue III	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103350	AUG A3 PBWC2017	2	86400,604800,2592000,5184000	380,1080,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103351	FAMAS G2 Commando PBWC2017	2	86400,604800,2592000,5184000	380,1080,3800,6840	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103352	AUG A3 CNPB T5	2	86400,604800,2592000,5184000	380,1080,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103353	SC-2010 CNPB T5	2	86400,604800,2592000,5184000	380,1080,3400,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103354	AUG A3 Mech	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103355	AUG A3 Fiber	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103356	SC-2010 Fiber	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103357	AUG A3 Nagi-Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103358	AUG A3 Nagi-Deluxe	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103359	AUG A3 Anniversary PB2	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103360	Pindad SS2 V5 Shatter	2	86400,259200,604800,2592000	370,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103361	AUG A3 PH Graffiti	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103364	AUG A3 Kareem	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103365	AUG A3 Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103366	SC-2010 Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103367	AUG A3 Vacance	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103368	AUG A3 Phantom	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103369	AUG A3 PBTC2017	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103370	AUG A3 PBNC2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103371	Pindad SS2 V5 PBNC2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103372	SC-2010 PBNC2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103373	TAR-21 Newborn 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103374	AUG A3 Ottoman	2	86400,604800,2592000	380,1080,3400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103375	AUG A3 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103376	Pindad SS2 V5 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103377	SC-2010 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103378	AUG A3 Brightness	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103379	AUG A3 Darkness	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103380	A3 7th Anniversary	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103381	SC-2010 7th Anniversary	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103384	AUG A3 PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103385	SC-2010 PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103386	AUG A3 Military	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103387	AUG A3 PBIC2017	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103388	Pindad SS2 V5 PBIC2017	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103389	K2C PBIC2017	2	86400,259200,604800,2592000	300,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103390	AUG A3 TSE	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103391	FAMAS G2 Commando TSE	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103394	AUG A3 Halloween 2017	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103395	SC-2010 Halloween 2017	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103396	AUG A3 Shatter Z1	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103397	AUG A3 Shatter Ultimate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103398	AUG A3 PBIWC2017	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103399	AUG A3 Fire Dragon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103400	AUG A3 Latin7	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103401	AUG A3 Desert Hound 	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103402	SC-2010 Desert Hound	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103403	M4A1 Freedom	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103404	SCAR-L F.C Freedom	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103363	SC-2010 Brazuca2	2	86400,172800,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-103405	AUG A3 X-MAS2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103407	AUG HBAR Sl.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103411	Groza Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103412	Pindad SS2 V5 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103413	SC-2010 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103414	Tar-21 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103427	AUG A3 Puppy	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103430	SC-2010 RRQ Endeavour	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103428	AUG A3 Nevasca 	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103383	SC-2010 Aguila	2	86400,172800,864000,3456000	0,400,1200,4000	1,0,0,0	0	0	f	0	0	0	0	2	04,05,09,24
-103382	AUG A3 Aguila	2	86400,172800,864000,3456000	0,400,1200,4000	1,0,0,0	0	0	f	0	0	0	0	2	04,05,09,24
-103393	SC-2010 Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103392	AUG A3 Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103434	AUG A3 Sweet Heart	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103437	AUG A3 GRS V	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103438	SC-2010 GRS V	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103441	AUG A3 Graduation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103442	Groza Graduation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103444	AUG A3 Latin Championship	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103445	AUG A3 Space Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103446	AUG A3 Space Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103447	AUG A3 Holi	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103448	SC-2010 Holi	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103449	AUG A3 Digital	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103450	AK-47 Digital	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103451	AUG A3 M1LGR4U	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103452	SC-2010 M1LGR4U	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103454	AUG A3 PBWC 2018	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103455	SC-2010 PBWC 2018	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103457	AUG A3 Forge	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103458	AUG A3 MNB IV	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103461	M4A1 Elite MX	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103462	AUG A3 Ramazan2018	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103463	AUG A3 Paladin	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103464	SC-2010 Lebaran2018 Silencer	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103465	MSBS Lebaran2018	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103466	SC-2010 Silencer	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103467	AUG A3 3Star	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103468	MSBS 3Star	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103469	SC-2010 3star	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103470	AUG A3 Arcade	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103471	AUG A3 Surfing	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103472	SC-2010 Silencer Milkyway	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103473	MSBS Milkyway	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103476	AUG A3 Football Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103477	AUG A3 Football Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103478	AUG A3 Latin Championship 2nd	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103479	AUG A3 Renegade2	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103480	AUG HBAR Renegade2	2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103481	AUG A3 Ghost House	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103482	SC-2010 Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103483	Pindad SS2 V5 Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103484	AUG A3 PBTC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103485	AUG HBAR PBTC2018	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103486	Pindad SS2-V5 PBTC2018	2	86400,259200,604800,2592000	330,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103487	AUG A3 Oni	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103488	SC-2010 Oni	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103489	AUG A3 Viper	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103490	SC-2010 Viper	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103491	AUG A3 Wool	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103492	MSBS Wool	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103493	Pindad SS2 V5 Wool	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103494	AUG A3 PBST-18	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103495	MSBS PBST-18	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103496	FAMAS G2 Commando RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103497	FAMAS G2 Commando Gold RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103498	Famas G2 Commando Red RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103499	M4A1 White RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103500	M4A1 Gold RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103501	M4A1 Freedom RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103502	AUG A3 PBIC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103503	AUG HBAR PBIC2018	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103504	SC-2010 PBIC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103505	AUG A3 Rust Iron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103506	SC-2010 Rust Iron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103439	AUG A3 Nusantara	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103433	AUG A3 Zepetto	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103453	AUG A3 Maze	2	86400,604800,1296000,2592000	400,1200,2800,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-103460	SC-2010 WhiteRabbit	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103435	G11 Acrylic	2	172800,864000,3456000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	05,09,24
-103456	AUG A3 Vittoria	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103436	AUG A3 Acrylic	2	172800,864000,3456000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	05,09,24
-103440	SC-2010 Nusantara	2	86400,259200,604800,2592000	380,760,1020,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103507	AUG A3 Splash	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103508	MSBS Splash	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103509	AUG A3 Halloween2018	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103510	SC-2010 Halloween2018	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103511	AUG A3 Demon Hunter	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103512	AUG A3 Bastet	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103513	AUG HBAR Bastet	2	86400,259200,604800,2592000	450,840,1260,4200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103515	STG44 Silver	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103516	STG44 Gold	2	86400,259200,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103524	AUG A3 Frozen Future	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103525	Pindad SS2 V5 Frozen Future	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103526	M4A1 Frozen Future	2	86400,259200,604800,2592000	270,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103527	AUG A3 GunZeeD	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103528	SC-2010 GunZeeD	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103529	SC-2010 Bastet	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103530	AUG HBAR B.O.G	2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103531	AUG HBAR B.O.G Deluxe	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103532	AUG A3 Albina	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103533	M4A1 Albina	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103537	AUG A3 Lovely Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103538	SC-2010 Lovely Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103539	AUG A3 Snack	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103540	SC-2010 Snack	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103541	AUG A3 SignaturePB	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103542	SC-2010 SignaturePB	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103543	AUG A3 EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103544	SC-2010 EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103546	AUG A3 Komodo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103547	AUG A3 Lycan	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103548	AUG A3 Machu Picchu	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103549	MPT-76	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103550	MPT-76 S.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103551	MPT-76 G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103552	AUG A3 Shark	2	259200,604800,864000,2592000	800,1200,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-103553	AUG A3 PBWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103554	AUG HBAR PBWC2019	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103555	SC-2010 PBWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103556	AUG A3 PBIWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103557	AUG HBAR PBIWC2019	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103558	SC-2010 PBIWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103559	AUG A3 Independence2	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103560	AUG A3 Garuda	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103561	Pindad SS2 V5 Garuda	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103562	SC-2010 Garuda	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103563	STG44 Garuda	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103564	AUG A3 P.A Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103565	AUG A3 P.A Deluxe	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103566	AUG A3 Tapestry	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103567	SC-2010 Tapestry	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103568	AUG A3 Lantern	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-103570	AUG HBAR Lantern	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103573	AUG A3 Aquarium	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103574	AUG A3 9th Anniversary	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103576	AUG A3 Crimson	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103577	AUG A3 Independence817	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103578	SC-2010 Independence817	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103579	AUG A3 Spider	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103536	SC-2010 Vaquinha	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103522	MSBS Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103520	M4A1 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103575	AUG A3 PinkyPig	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103521	SC-2010 Zepetto	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103571	AUG A3 Greek Gods	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103517	AUG A3 Silencer Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103518	AK SOPMOD Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103519	FAMAS G2 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103535	FAMAS G2 Commando Vaquinha	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103523	Pindad SS2 V5 Zepetto	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103572	SC-2010 Greek Gods	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103545	AUG A3 Technicolor	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103580	SC-2010 RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103581	SC-2010 RedStar Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103585	AUG A3 Halloween2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103586	SC-2010 Halloween2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103587	AUG A3 Dayak	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103588	SC-2010 Dayak	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103589	Pindad SS2 V5 Dayak	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103590	AUG A3 PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103591	SC-2010 PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103592	Pindad SS2 V5 PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103593	STG44 PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103594	AUG A3 PBLC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103595	SC-2010 PBLC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103596	Pindad SS2 V5 PBLC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103597	STG44 PBLC2019	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103598	AUG A3 PBIC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103599	AUG HBAR PBIC2019	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103600	SC-2010 PBIC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103601	SC-2010 Tokopedia	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103602	AUG A3 Hangul2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103603	SC-2010 Hangul2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103604	AUG A3 Latin9	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103605	AUG A3 BloodMoon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103606	SC-2010 BloodMoon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103607	Pindad SS2 V5 BloodMoon	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103608	AUG A3 Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103609	SC-2010 Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103610	AUG A3 E-Sports Agon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103611	AUG HBAR E-Sports Agon	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103612	SC-2010 E-Sports Agon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103613	SC-2010 Ocean Sport	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103614	AUG A3 RASCAL	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103615	M4A1 RASCAL	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103616	Pindad SS2 V5 Indihome	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103617	AUG A3 X-MAS2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103618	SC-2010 X-MAS2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103619	AUG A3 Mouse	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103620	SC-2010 Mouse	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103621	AUG A3 Cyberpunk Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103622	MSBS Cyberpunk Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103625	AUG A3 PBOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103626	AUG A3 Sweet Valentine	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103627	SC-2010 Unipin	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103628	AUG A3 PBJOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103629	SC-2010 Flower Songkran	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103630	SC-2010 Hexagon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103633	AUG A3 PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103634	SC-2010 PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103635	AUG A3 Noblesse	2	86400,172800,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-103636	AUG A3 Ramadan20 Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103637	AUG A3 Ramadan20 Deluxe	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-103638	AUG A3 Mermaid	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103639	AUG A3 Arabian Night	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103640	SC-2010 Arabian Night	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103641	AK SOPMOD Hygiene	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103642	SC-2010 Hygiene	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103644	AUG A3 Russian Spleen Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103645	AUG A3 Russian Spleen Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103646	AK-12 Russian Spleen Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103647	AK-12 Russian Spleen Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103648	SC-2010 Pejuang	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103649	Pindad SS2 V5 Pejuang	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103650	AUG A3 10th year	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103651	AUG HBAR Glass	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103652	SC-2010 Glass	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103653	Pindad SS2 V5 Glass	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103654	FAMAS G2 Glass	2	86400,259200,604800,2592000	400,780,1170,3900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103655	F2000 Lion G	2	259200,604800,2592000	0,1200,4000	3000,0,0	0	0	f	0	0	0	0	2	06,08,12
-103656	AUG A3 Witch	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103657	AUG A3 Sweet Bee	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103658	Pindad SS2 V5 Sweet Bee	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103659	SC-2010 PBIQ2020	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103660	F2000 Lion S.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103661	F2000 Lion	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103663	AUG A3 Devil	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103664	AUG A3 Crow	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103665	SC-2010 Crow	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103666	AUG A3 Valhala	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103667	AUG A3 Valhala Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103668	AUG A3 X-MAS 2020	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103669	SC-2010 X-MAS 2020	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103673	AUG A3 Bull	2	259200,864000,3456000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-103674	SC-2010 Bull	2	259200,864000,3456000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-103675	AUG A3 Luxury Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103676	SC-2010 Luxury Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103677	Penguin Gun	2	2592000	4500	0	0	0	f	0	0	0	0	2	12
-103680	AUG A3 Barong	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103681	Pindad SS2 V5 Barong	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103682	SC-2010 Champion	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103683	Pindad SS2 V5 Champion	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103684	AUG A3 Flower 2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103685	AUG A3 Tulip 2021	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-103686	SC-2010 Tulip 2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103687	F2000 Tulip 2021	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103688	AUG A3 KESGAB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103689	SC-2010 KESGAB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103690	Pindad SS2 V5 PBIQ2020	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103691	AUG A3 Youth	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103692	SC-2010 Youth	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103693	AUG A3 Aztec	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103694	AUG A3 Aztec Deluxe	2	259200,864000,3024000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-103695	SC-2010 Eid Festival	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103697	AUG A3 Assassin	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103698	SC-2010 Assassin	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103700	HK-417 Recamo	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103703	SC-2010 Goat	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103705	AUG HBAR Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103706	SC-2010 Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103707	SC-2010 Racing	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103708	AK47 F.C	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103709	SC-2010 PBTW2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103710	Pindad SS2 V5 PBTW2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103711	AUG A3 Golden Phoenix	2	259200,604800,864000,2592000	800,1200,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-103712	SC-2010 Golden Phoenix	2	259200,604800,864000,2592000	800,1200,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-103714	AK-47 Recamo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103715	Pindad SS2 V5 Fruit	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103717	SC-2010 Gatot Kaca	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103718	AUG HBAR TAM Store	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103719	SC-2010 TAM Store	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103720	AUG A3 Dark Crystal	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103721	SC-2010 Dark Crystal	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103722	Pindad SS2 V5 SciFi Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103723	Pindad SS2 V5 SciFi Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103725	SC-2010 PBNC2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103727	AUG A3 PBTC2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103728	SC-2010 PBTC2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103729	AUG A3 Halloween2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103733	SIG-Sauer MCX	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103726	AUG A3 Republic	2	86400,259200,604800	76,159,475	0,0,0	0	0	f	0	0	0	0	2	04,06,08
-103702	AUG A3 Gamer Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103713	SC-2010 Bowl	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103704	SC-2010 Summer 2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103662	SC-2010 Angel	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103701	AUG A3 Gamer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103736	STG44	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103737	Groza Recamo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103738	AUG A3 Phaya Nak	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103739	SC-2010 Phaya Nak	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103741	AUG A3 El Dorado	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103742	Pindad SS2 V5 El Dorado	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103743	FAMAS G2 Commando El Dorado	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103744	AUG A3 Theerathon Five	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103745	SC-2010 Theerathon Five	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103746	Pindad SS2 V5 Theerathon Five	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103747	AUG A3 X-MAS2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103748	SC-2010 X-MAS2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103749	G11 Recamo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103750	AUG A3 NewYear2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103751	SC-2010 NewYear2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103752	AUG A3 Erawan	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103755	AUG A3 Wolf Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103756	AUG A3 Wolf Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103757	SC-2010 Equanimity	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103671	AS Val Silver	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-103759	AUG A3 Cupid2	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103760	SC-2010 Cupid2	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103761	Pindad SS2 V5 Cupid2	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103762	AUG HBAR RMD22	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103765	M14 EBR Recamo	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103766	AN-94 Recamo	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103767	Pindad SS2 V5 RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103773	SC-2010 SciFi Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103778	SC-2010 TBA	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103779	SC-2010 TBA Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103784	AK-47 F.C D-Hunter	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103785	FAMAS G2 M203 D-Hunter	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103786	M4 SR-16 F.C D-Hunter	2	259200,604800,2592000	780,1170,3900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103791	SC-2010 PBNC2022	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103794	K2C EBR	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103795	K2C EBR Sl.	2	259200	0	4000	0	0	f	0	0	0	0	2	06
-103796	K2C EBR G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103799	SCAR-L Recon Recamo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103817	AUG A3 Element of Light	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103818	Pindad SS2 V5 Element of Light	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103819	AUG A3 Element of Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103820	Pindad SS2 V5 Element of Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103823	HK416	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103824	HK416 Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103825	HK416 G.	2	259200,604800,2592000	780,1170,3900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103827	HK416 TBA	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103828	HK416 TBA Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103859	Pindad SS3	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103890	XM7	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103895	AUG A3 DarkCupid	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103896	SC 2010 DarkCupid	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103897	Pindad SS2 V5 DarkCupid	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103921	SC 2010 TBA Taiwan2024  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103882	HK417 R Night Vision  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103788	SC-2010 Element of Fire	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103753	SC-2010 DashHeart	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103862	SC-2010 PAP  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103883	K2C EBR Night Vision  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103740	SC-2010 Police	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103954	XM7 A.C.E  	2	259200,604800,2592000	122,389,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103957	HK417 R A.C.E  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103958	Pindad SS3 A.C.E  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103754	Pindad SS2 V5 DashHeart	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103763	AUG A3 Element of Water	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103769	AUG A3 Rivality	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103768	AUG HBAR Rivality	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103781	SC-2010 Emerald	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103764	SC-2010 Element of Water	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104006	K-1	2	259200	0	76	0	0	f	0	0	0	0	2	01
-103861	Pindad SS3 G.	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103860	Pindad SS3 Sl.	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 104020	Spectre Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104034	M4 CQB-R Lv1	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 104035	M4 CQB-R Lv2	2	86400,259200,604800,2592000	280,0,840,2800	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
@@ -12864,406 +8521,15 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 104026	Kriss S.V G.	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 104047	Kriss S.V Batik D	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104052	Kriss S.V Batik	1	100	0	200000	0	0	f	0	0	0	0	2	01
-104116	Kriss S.V Serpent	2	259200	0	1	0	0	f	0	0	0	0	2	06
-104118	P90 Ext. Serpent	2	259200	0	1	0	0	f	0	0	0	0	2	06
 104183	KrissSuperV PBNC6	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104043	SS1-R5 Carbine	1	100,500	0,0	9900,48000	0	0	f	0	0	0	0	2	61,63
 104045	MP7 Ext. D	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104194	EVO 3 G.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104201	Kriss S.V Flame	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104195	P90 M.C. Rose	2	259200,604800,1296000,2592000	700,1050,2340,3500	0,0,0,0	0	0	f	0	0	0	0	2	06,08,11,12
 104228	OA-93 Medical	2	259200,2592000,5184000	0,4000,7200	1,0,0	0	0	f	0	0	0	0	2	06,12,26
 104251	OA-93 X-Mas 2015 	2	86400,259200,604800,2592000	360,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104256	Kriss S.V Evolution	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104258	Kriss S.V Beast	2	259200,2592000,5184000	0,4000,7200	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-104260	Kriss S.V PBGC	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104262	P90 Ext PBGC	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104263	Kriss S.V Plasma	2	86400	0	1	0	0	f	0	0	0	0	2	04
-104265	Kriss S.V SoS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104267	Kriss S.V Skull	2	2592000,5184000	4000,7200	0,0	0	0	f	0	0	0	0	2	12,26
-104269	P90 Ext Skull	2	2592000,5184000	3500,6300	0,0	0	0	f	0	0	0	0	2	12,26
-104272	P90 Ext. Dragon	2	86400	0	1	0	0	f	0	0	0	0	2	04
-104273	OA-93 PBWC2016	2	86400,604800,2592000	380,1080,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104275	Kriss S.V PBWC2016	2	86400,259200,604800,2592000	380,0,1080,3200	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104277	P90 MC PBWC2016	2	86400,172800,604800,2592000	333,0,945,2800	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104278	Kriss S.V Mummy	2	86400	0	1	0	0	f	0	0	0	0	2	04
-104280	Kriss S.V Xmas 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104282	P90 Ext. Xmas 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104283	Kriss S.V PH Strike	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104285	P90 Ext. PH Strike	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104289	Kriss S.V Dolphin	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104291	P90 Ext. Dolphin	2	86400,259200,604800,2592000	335,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104292	OA-93 Blue Diamond	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104294	P90 Ext. Lebaran2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104295	Kriss S.V Lebaran2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104300	OA-93 Woody	2	259200,2592000,5184000	0,4000,7200	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-104302	OA-93 Newborn 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104304	Kriss S.V Puzzle	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-104306	P90 Ext. Puzzle	2	259200,604800,2592000,5184000	700,1050,3500,6300	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-104307	PP-19 Bizon Russian Normal	2	86400,172800,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,05,08,12
-104308	PP-19 Bizon Russian Deluxe	2	86400,604800,1296000,2592000	400,1200,2520,3600	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-104309	OA-93 Liberty	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104311	P90 Ext. Liberty	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104312	Kriss S.V PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-104314	OA-93 PBIC 2016	2	86400,172800,259200	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,06
-104316	Kriss S.V Wooden Myth	2	86400,172800,604800,2592000	0,0,0,4000	1,1,1,0	0	0	f	0	0	0	0	2	04,05,08,12
-104318	Kriss S.V DarkSteel	2	259200,604800,2592000,5184000	800,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-104320	P90 Ext. DarkSteel	2	259200,432000,604800,2592000	700,0,1050,3500	0,1,0,0	0	0	f	0	0	0	0	2	06,07,08,12
-104321	Kriss S.V PBNC 2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104323	Kriss S.V PBST2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104325	Kriss S.V SUPREME 	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104232	OA-93 Cobra	2	86400,259200,604800,2592000	400,0,1200,4000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104327	P90 Ext. SUPREME	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104328	OA-93 Halloween 2016	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104330	Kriss S.V Golden	2	86400,604800	400,1200	0,0	0	0	f	0	0	0	0	2	04,08
-104332	OA-93 Golden	2	86400,604800	400,1200	0,0	0	0	f	0	0	0	0	2	04,08
-104334	Kriss S.V Mystic 	2	86400,604800,1296000,2592000	400,1200,2400,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-104336	OA-93 Blood Scar	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104338	P90 Ext. Blood Scar	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104339	Kriss S.V Latin6 	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104341	P90 Ext. Latin6	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104342	Kriss S.V Ice 	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104345	Kriss S.V CNY 2017 	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104347	Kriss S.V Hybridman	2	86400,259200,604800,2592000	0,800,1200,4000	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104349	OA-93 Hybridman	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104351	P90 Ext Lightning	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104353	MX4 Silver	2	86400,259200,604800,2592000	380,0,1140,3800	0,2500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 110003	RPD	2	86400,604800,2592000	260,780,2600	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104354	MX4 Gold	2	86400,259200,604800,2592000	400,0,1200,4000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104355	Kriss S.V Pirates	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104362	OA-93 MechHero	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104364	OA-93 Fire	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104366	Kriss S.V Cursed Valentine	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104368	OA-93 Cursed Valentine	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104370	P90 Ext. Cursed Valentine	2	86400,259200,604800,2592000	330,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104371	Kriss S.V PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104373	OA-93 PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104375	P90 Ext. PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104376	P90 M.C. Talos	2	86400,172800,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,05,08,12
-104377	Kriss S.V Salvation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104379	OA-93 Salvation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104381	Kriss S.V Future Star	2	86400,172800,604800,2592000	360,400,1080,3600	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104383	OA-93 Future Star	2	86400,172800,604800,2592000	360,400,1080,3600	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104385	Kriss S.V Samurai	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104387	Kriss S.V Renegade	2	86400,172800,604800,2592000	400,0,1200,4000	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104389	Kriss S.V Chicano	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104391	Kriss S.V Beach	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104393	Kriss S.V Naga	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104395	P90 Ext. Naga	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104398	OA-93 Dragon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104400	Kriss S.V Triumph	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104403	Kriss S.V Midnight Blue III	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104407	P90 Ext. Midnight Blue III	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104408	Kriss S.V PBWC2017	2	86400,604800,2592000,5184000	380,1080,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104410	OA-93 PBWC2017	2	86400,604800,2592000,5184000	380,1080,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104412	P90 Ext. CNPB T5	2	86400,259200,604800,2592000	400,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104413	OA-93 MechHero	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104415	P90 Ext Mech	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104416	Kriss S.V Fiber	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104418	P90 Ext. Fiber	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104419	P90 M.C. Nagi-Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104420	P90 M.C. Nagi-Deluxe	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104421	OA-93 Anniversary PB2	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104423	Kriss S.V Anniversary PB2	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104425	P90 Ext Anniversary PB2	2	86400,259200,604800,2592000	330,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104426	Kriss S.V PH Graffiti	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104428	OA-93 PH Graffiti	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104431	OA-93 Kareem	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104433	P90 M.C. Kareem	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104434	APC9	2	86400,604800,2592000	360,1080,3600	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104435	APC9 Sl.	2	86400,259200,604800,2592000	380,0,1140,3800	0,4500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104437	Kriss S.V Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104439	OA-93 Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104441	Kriss S.V Vacance	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104443	OA-93 Vacance	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104445	P90 Ext. Phantom	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104446	Kriss S.V Phantom	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104448	OA-93 Phantom	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104344	P90 Ext. Ice	2	86400,259200,604800,2592000	335,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104450	Kriss S.V PBTC2017	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104452	Kriss S.V PBNC2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104454	P90 Ext. PBNC2017	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104455	OA-93 PBNC2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104457	P90 Ext Newborn 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104458	Kriss S.V Ottoman	2	86400,604800,2592000	360,1080,3600	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104460	P90 Ext. Ottoman	2	86400,604800,2592000	315,945,3150	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104461	OA-93 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104463	P90 Ext. Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104464	MX4 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104465	Kriss S.V Brightness	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104467	P90 Ext. Brightness	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104468	Kriss S.V Darkness	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104470	P90 Ext. Darkness	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104471	Kriss S.V 7th Anniversary	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104473	P90 Ext. 7th Anniversary	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104476	OA-93 PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104478	MX4 PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104479	Kriss S.V PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104481	P90 M.C. PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104482	P90 Ext. PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104483	Kriss S.V Military	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104485	P90 Ext. Military	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104486	OA-93 Military	2	86400,604800,2592000	360,1020,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104488	P90 Ext. PBIC2017	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104489	Kriss S.V PBIC2017	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104491	Kriss S.V TSE	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104498	OA-93 Halloween 2017	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104500	P90 Ext. Halloween 2017	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104501	Kriss S.V Shatter Z1	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104503	Kriss S.V Shatter Ultimate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104505	OA-93 Shatter Z1	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104507	OA-93 Shatter Ultimate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104509	Kriss S.V PBIWC2017	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104511	OA-93 PBIWC2017	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104513	T77	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104515	T77 Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104519	Kriss S.V Fire Dragon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104521	P90 Ext Fire Dragon	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104522	OA-93 Fire Dragon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104524	OA-93 Latin7	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104526	P90 M.C Latin7	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104527	Kriss S.V Desert Hound	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104529	OA-93 Desert Hound 	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104531	P90 Ext Desert Hound 	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104532	Kriss S.V Freedom	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104534	OA-93 X-MAS2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104536	Kriss S.V X-MAS2017	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104538	OA-93 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104540	P90 Ext Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104556	OA-93 Puppy	2	86400,172800,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104559	Kriss S.V RRQ Endeavour	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104561	P90 Ext RRQ	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104562	OA-93 RRQ Endeavour	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104568	Kriss S.V Sweet Heart	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104571	P90 Ext. GRS V	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104572	OA-93 GRS V	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104574	Kriss S.V GRS V	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104576	Kriss S.V Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104564	Kriss S.V Zepetto	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104580	OA-93 Nusantara	2	86400,259200,604800,2592000	400,760,1020,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104566	OA-93 Zepetto	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104474	OA-93 Aguila	2	86400,172800,864000,3456000	0,400,1200,4000	1,0,0,0	0	0	f	0	0	0	0	2	04,05,09,24
-104570	P90 Ext. Acrylic	2	172800,864000,3456000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	05,09,24
-104493	OA-93 Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104495	Kriss S.V Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104497	P90 Ext. Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104583	Kriss S.V Graduation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104585	P90 Graduation	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104586	OA-93 Graduation	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104588	OA-93 Latin Championship	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104590	OA-93 Space	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104592	OA-93 Space Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104596	OA-93 Holi	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104598	Kriss S.V Digital	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104600	Kriss S.V M1LGR4U	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104602	P90 Ext. M1LGR4U	2	86400,259200,604800,2592000	330,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104607	OA-93 PBWC 2018	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104609	Kriss S.V PBWC 2018	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104615	Kriss S.V GW2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104617	OA-93 GW2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104619	Kriss S.V MNB IV	2	86400,259200,604800,2592000	400,760,1020,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104624	Kriss S.V Ramazan2018	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104626	Kriss S.V Paladin	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104628	OA-93 Paladin	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104630	Kriss S.V Lebaran2018	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104632	OA-93 Lebaran2018	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104634	APC9 Lebaran2018	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104635	Kriss S.V 3Star	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104637	OA-93 3Star	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104639	Kriss S.V Arcade	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104641	OA-93 Arcade	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104643	Kriss S.V Surfing	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104645	OA-93 Surfing	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104647	Kriss S.V Milkyway	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104649	OA-93 Milkyway	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104651	APC9 Milkyway	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104655	Kriss S.V Latin Championship 2nd	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104657	OA-93 Renegade2	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104659	Kriss S.V Silencer Renegade2	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104661	P90 Ext. Renegade2	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104662	Kriss S.V Ghost House	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104664	OA-93 Ghost House	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104666	Kriss S.V Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104668	OA-93 Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104670	P90 Ext Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104671	Kriss S.V PBTC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104673	OA-93 PBTC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104675	P90 Ext. PBTC2018	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104676	M1928 Thompson Silver	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104678	M1928 Thompson Gold	2	86400,259200,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104680	Kriss S.V Oni	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104682	OA-93 Oni	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104684	Kriss S.V Viper	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104686	OA-93 Viper	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104689	Kriss S.V Wool	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104690	APC9 Wool	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104691	MX4 Wool	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104692	APC9 PBST-18	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104693	OA-93 PBST-18	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104695	Kriss S.V PBIC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104697	OA-93 PBIC2018	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104699	OA-93 Rust Iron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104701	P90 Ext. Rust Iron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104702	APC9 Splash	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104703	OA-93 Splash	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104705	Kriss S.V Halloween2018	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104707	OA-93 Halloween2018	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104709	Kriss S.V Demon Hunter	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104711	OA-93 Demon Hunter	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104713	Kriss S.V Bastet	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104603	Kriss S.V Maze	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104621	OA-93 MNB IV	2	86400,259200,604800,2592000	400,760,1020,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104605	OA-93 Maze	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104611	Kriss S.V Vittoria	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104582	P90 Ext. Nusantara	2	86400,259200,604800,2592000	350,665,895,2625	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104613	OA-93 Vittoria	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104715	OA-93 Bastet	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104724	Kriss S.V Frozen Future	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104726	OA-93 Frozen Future	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104728	Kriss S.V GunZeeD	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104730	OA-93 GunZeeD	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104732	MX4 B.O.G	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104733	MX4 B.O.G Deluxe	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104734	OA-93 Albina	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104736	Kriss S.V Albina	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104738	MP40	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104739	MP40 Silver	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104740	MP40 Gold	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104742	Kriss S.V Lovely Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104745	Kriss S.V Snack	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104747	OA-93 Snack	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104749	OA-93 SignaturePB	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104751	Kriss S.V SignaturePB	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104753	Kriss S.V EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104755	OA-93 EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104760	Kriss S.V Komodo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104762	OA-93 Komodo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104764	Kriss S.V Lycan	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104766	OA-93 Lycan	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104768	OA-93 Machu Picchu	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104770	Kriss S.V Shark	2	259200,864000,3024000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-104772	OA-93 Shark	2	259200,864000,3024000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-104774	Kriss S.V PBWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104776	OA-93 PBWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104778	Kriss S.V PBIWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104780	OA-93 PBIWC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104782	OA-93 Independence2	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104784	P90 Ext. Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104785	Kriss S.V Garuda	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104787	OA-93 Garuda	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104789	P90 Ext. Garuda	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104790	M1928 Tompson Garuda	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104795	P90 Ext. Tapestry	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104796	Kriss S.V Lantern	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104798	P90 M.C. Lantern	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104799	APC9 Lantern	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104805	Kriss S.V Aquarium	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104807	OA-93 Aquarium	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104809	Kriss S.V 9th Anniversary	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104811	OA-93 9th Anniversary	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104817	Kriss S.V Crimson	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104819	OA-93 Crimson	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104821	Kriss S.V Independence817	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104823	P90 Ext. Independence817	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104824	Kriss S.V Spider	2	86400,604800,2592000	380,1080,3400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104826	OA-93 Spider	2	86400,604800,2592000	380,1080,3400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104828	OA-93 RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104830	OA-93 RedStar Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104835	Kriss S.V Halloween2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104837	OA-93 Halloween2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104839	Kriss S.V Dayak	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104841	OA-93 Dayak	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104815	OA-93 PinkyPig	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104722	P90 Ext. Silencer Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104813	Kriss S.V PinkyPig	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104800	Kriss S.V Greek Gods	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104717	Kriss S.V Silencer Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104721	P90 Ext. Zepetto	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104719	OA-93 Silencer Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104804	P90 Ext. Greek Gods	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104759	P90 Ext. Technicolor	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104802	OA-93 Greek Gods	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104723	P90 M.C. Zepetto	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104757	OA-93 Technicolor	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104843	P90 Ext. Dayak	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104844	Kriss S.V PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104846	OA-93 PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104848	P90 Ext. PBNC2019	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104849	M1928 Thompson PBNC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104851	Kriss S.V PBLC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104853	OA-93 PBLC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104855	P90 Ext. PBLC2019	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104856	M1928 Thompson PBLC2019	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104858	Kriss S.V PBIC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104860	OA-93 PBIC2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104862	Kriss S.V Tokopedia	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104864	OA-93 Tokopedia	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104866	Kriss S.V Hangul2019	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104868	OA-93 Latin9	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104870	Kriss S.V BloodMoon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104872	OA-93 BloodMoon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104874	Kriss S.V Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104876	OA-93 Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104878	Kriss S.V E-Sports Agon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104880	OA-93 E-Sports Agon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104882	APC9 E-Sports Agon	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104883	Kriss S.V Ocean Sport	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104885	OA-93 Ocean Sport	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104887	Kriss S.V RASCAL	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104889	OA-93 RASCAL	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104891	Kriss S.V Indihome	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104893	Kriss S.V X-MAS2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104895	OA-93 X-MAS2019	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104897	Kriss S.V CRB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104899	Kriss S.V CRB Sl.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104901	Kriss S.V CRB G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104903	Kriss S.V Mouse	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104905	OA-93 Mouse	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104907	P90 M.C Cyberpunk Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104909	Kriss S.V PBOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104911	OA-93 PBOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104913	Kriss S.V Sweet Valentine	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104915	OA-93 Sweet Valentine	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104917	Kriss S.V Unipin	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104919	OA-93 Unipin	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104921	Kriss S.V PBJOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104923	Kriss S.V Flower Songkran	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104925	Kriss S.V Hexagon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104927	OA-93 Hexagon	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104929	Kriss S.V PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104931	OA-93 PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104933	Kriss S.V CRB Noblesse	2	86400,172800,604800,2592000	400,400,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-104935	Kriss S.V Ramadan20 Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104937	OA-93 Ramadan20 Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104939	Kriss S.V Ramadan20 Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104941	OA-93 Ramadan20 Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104943	Kriss S.V Mermaid	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104945	APC9 Mermaid	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104946	Kriss S.V CRB Arabian Night	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104948	OA-93 Arabian Night	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104950	OA-93 Hygiene	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104952	Kriss S.V Pejuang	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104954	OA-93 Pejuang	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104956	OA-93 10th year	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104958	Kriss S.V Witch	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104960	APC9 Sweet Bee 	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104961	Kriss S.V PBIQ2020	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104963	OA-93 PBIQ2020	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104967	OA-93 Devil	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104969	Kriss S.V CRB Crow	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104971	OA-93 Crow	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104973	Kriss S.V Valhala	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104975	Kriss S.V Valhala Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104977	Kriss S.V X-MAS 2020	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104979	OA-93 X-MAS 2020	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104981	Kriss S.V Bull	2	259200,864000,3456000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-104983	OA-93 Bull	2	259200,864000,3456000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-104985	Kriss S.V Luxury Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104987	OA-93 Luxury Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104989	APC9 Luxury Valentine	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104995	Kriss S.V Barong	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104997	OA-93 Barong	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104999	OA-93 Champion	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 105003	SSG-69	2	259200	0	76	0	0	f	0	0	0	0	2	01
 105016	PSG1 S. D.	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 105018	M4 SPR Lv1	2	7200,86400,604800,2592000	0,250,750,2500	1,0,0,0	0	0	f	0	0	0	0	2	02,04,08,12
@@ -13284,535 +8550,22 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 105055	Cheytac M200 Galaxy	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 105058	Cheytac M200 GRS EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 105074	Walther Wa-2000 Gold	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105075	PSG1 Elite	2	7200,86400,172800,259200	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	02,04,05,06
 105089	L115A1 PC Café	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 105032	M82A1	2	86400	0	1	0	0	t	0	0	0	0	2	04
 105004	SSG-69 S.	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 105116	SVU PBTC2015	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105128	Rangemaster .338 Camo Soldier	2	172800,259200,604800,2592000	0,1180,1770,5900	1,0,0,0	0	0	f	0	0	0	0	2	05,06,08,12
-105139	Tactilite T2 X-Mas 2015	2	86400,259200,604800,2592000	475,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105149	Cheytac M200 Serpent	2	259200	0	1	0	0	f	0	0	0	0	2	06
-105150	Tactilite T2 Evolution	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 105123	Tactilite T2	2	86400,604800,2592000	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,08,12
-105132	Tactilite T2 Gold	2	86400,259200,604800,2592000	630,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105082	Barrett M82A1	1	100	0	500000	0	2	f	0	0	0	0	2	01
-105151	Cheytac M200 Beast	2	259200,2592000,5184000	0,5300,9540	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-105152	Cheytac M200 PBGC	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105153	Cheytac M200 Plasma	2	86400	0	1	0	0	f	0	0	0	0	2	04
-105155	Cheytac M200 Tiger Normal	2	86400,604800,2592000	490,1470,4900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105156	Cheytac M200 Tiger Deluxe	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,06,08,12
-105158	Cheytac M200 SoS	2	86400,259200,604800,2592000	0,1300,1950,6500	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105159	AS-50 G.	2	86400,259200,604800,2592000	630,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105160	Cheytac M200 Skull	2	2592000,5184000	5300,9540	0,0	0	0	f	0	0	0	0	2	12,26
-105162	Tactilite T2 Dragon	2	86400,259200,604800	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,06,08
-105163	Cheytac M200 PBWC2016	2	86400,259200,604800,2592000	504,0,1431,4240	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105164	AS-50 D	2	86400,604800,2592000	510,1530,5100	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105165	Cheytac M200 Xmas 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105166	Cheytac M200 PH Strike	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105168	Cheytac M200 Dolphin	2	86400,259200,604800,2592000	505,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105169	L115A1 Dolphin	2	86400,259200,604800,2592000	435,920,1380,4600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105170	Cheytac M200 Blue Diamond	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105171	Tactilite T2 Blue Diamond	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105172	Cheytac M200 Lebaran2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105175	Cheytac M200 Woody	2	2592000,5184000	5300,9540	0,0	0	0	f	0	0	0	0	2	12,26
-105176	Tactilite T2 Newborn 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105177	Tactilite T2 Puzzle	2	259200,604800,2592000,5184000	1260,1890,6300,9540	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-105178	Dragunov Russian Normal	2	86400,172800,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,05,08,12
-105179	Dragunov Russian Deluxe	2	86400,604800,2592000	410,1230,4100	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105180	Tactilite T2 Liberty	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105181	Cheytac M200 PBIC 2016	2	86400,259200,432000	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,06,07
-105182	Tactilite T2 PBIC 2016	2	86400,172800,259200	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,06
-105183	Cheytac M200 Wooden Myth	2	86400,604800,2592000,5184000	550,1650,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105184	AS-50 Wooden Myth	2	86400,259200,604800,2592000	1000,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105185	Cheytac M200 DarkSteel	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105186	Cheytac M200 PBNC 2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105187	Cheytac M200 PBST2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105188	Cheytac M200 SUPREME 	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105189	Cheytac M200 Halloween 2016	2	86400,604800,2592000,5184000	530,1590,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105190	Cheytac M200 Azerbaijan	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105192	Tactilite T2 Blood Scar	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105193	Cheytac M200 Latin6	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105195	Cheytac M200 CNY 2017	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105196	Cheytac M200 Hybridman	2	86400,259200,604800,2592000	0,1260,1890,6300	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105197	L115A1 Lightning	2	86400,604800,2592000	510,1530,5100	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105198	Cheytac M200 Pirates	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105201	Tactilite T2 MechHero	2	86400,259200,604800,2592000	470,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105202	Tactilite T2 Fire	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105203	Cheytac M200 Cursed Valentine	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105204	Tactilite T2 Cursed Valentine	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105157	AS-50	1	100,500	0,0	23500,105750	0	0	f	0	0	0	0	2	61,63
-105205	Cheytac M200 PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105206	Tactilite T2 PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105207	L115A1 Talos	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105208	Tactilite T2 Salvation	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105209	AS-50 Future Star	2	86400,259200,604800,2592000	475,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105210	Tactilite T2 Samurai	2	86400,604800,2592000,5184000	530,1590,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105211	AS-50 Renegade	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105212	Cheytac M200 Chicano	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105213	PGM Hecate2 Beach	2	86400,604800,1296000,2592000	530,1590,3710,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-105214	Cheytac M200 Naga	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105217	AS-50 Midnight Blue III	2	86400,259200,604800,2592000	530,1300,1950,6500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105218	Cheytac M200 PBWC2017	2	86400,604800,2592000,5184000	504,1431,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105219	Tactilite T2 PBWC2017	2	86400,604800,2592000,5184000	504,1431,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105220	Cheytac M200 CNPB T5	2	86400,259200,604800,2592000	500,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105221	Tactilite T2 MechHero	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105222	Tactilite T2 Fiber	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105223	Cheytac M200 Nagi-Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105194	Cheytac M200 Ice	2	86400,259200,604800,2592000	505,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105191	Cheytac M200 Mystic	2	86400,604800,1296000,2592000	530,1590,3180,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-105224	Cheytac M200 Nagi-Deluxe	2	86400,604800,2592000	500,1430,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105225	AS-50 Anniversary PB2	2	86400,259200,604800,2592000	500,920,1380,4600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105226	Tactilite T2 Anniversary PB2	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105227	Tactilite T2 PH Graffiti	2	86400,604800,1296000,2592000	530,1590,3710,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-105230	Cheytac M200 Kareem	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105231	Tactilite T2 Bolt	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105233	Cheytac M200 Vacance	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105234	Tactilite T2 Vacance	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105235	AS-50 Phantom	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105236	AS-50 PBTC2017	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105237	Cheytac M200 PBNC2017	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105238	Tactilite T2 PBNC2017	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105239	Cheytac M200 Newborn 2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105240	Cheytac M200 Ottoman	2	86400,604800,2592000	475,1430,4750	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105241	Tactilite T2 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105242	AS-50 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105243	Cheytac M200 Brightness	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105244	Cheytac M200 Darkness	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105245	L115A1 7th Anniversary	2	86400,259200,604800,2592000	460,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105246	Cheytac M200 7th Anniversary	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105247	PGM Hecate2 7th Anniversary	2	86400,259200,604800,2592000	530,1160,1740,5800	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105249	Tactilite T2 PBST-ES	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105250	Tactilite T2 Military	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105251	Cheytac M200 PBIC2017	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105252	AS-50 PBIC2017	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105253	Cheytac M200 TSE	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105254	SSG-69 TSE	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105256	Cheytac M200 Halloween 2017	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105257	Cheytac M200 Shatter Z1	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105258	Cheytac M200 Shatter Ultimate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105259	Cheytac M200 PBIWC2017	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105260	Tactilite T2 PBIWC2017	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105261	Tactilite T2 Fire Dragon	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105262	Cheytac M200 Latin7	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105263	Tactilite T2 Desert Hound	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105264	Tactilite T2 Freedom	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105265	Cheytac M200 X-MAS2017	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105266	Tactilite T2 X-MAS2017	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105267	AS-50 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105229	Cheytac M200 Brazuca2	2	86400,172800,604800,2592000	530,530,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-105269	Cheytac M200 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105270	Tactilite T2 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105283	Tactilite T2 Puppy	2	86400,172800,604800,2592000	530,530,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-105286	Tactilite T2 RRQ Endeavour	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105287	Tactilite T2 Sweet Heart	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105289	Tactilite T2 GRS V	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105290	Cheytac M200 GRS V	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105293	Cheytac M200 Graduation	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105294	Cheytac M200 Latin Championship	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105295	Cheytac M200 Space Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105296	Cheytac M200 Space Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105298	Tactilite T2 Holi	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105299	Cheytac M200 Holi	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105300	Cheytac M200 Digital	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105301	Tactilite T2 M1LGR4U	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105302	Cheytac M200 M1LGR4U	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105304	Cheytac M200 PBWC 2018	2	86400,604800,2592000,5184000	530,1590,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105303	Cheytac M200 Maze	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105285	Cheytac M200 Nevasca 	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105248	Cheytac M200 Aguila	2	86400,172800,864000,3456000	0,530,1590,5300	1,0,0,0	0	0	f	0	0	0	0	2	04,05,09,24
-105288	Tactilite T2 Acrylic	2	172800,864000,3456000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	05,09,24
-105255	L115A1 Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105292	Barrett M82A1 Nusantara	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105284	L115A1 Nevasca	2	86400,259200,604800,2592000	460,920,1380,4600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105305	Tactilite T2 PBWC 2018	2	86400,604800,2592000,5184000	530,1590,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105307	Tactilite T2 GW2018	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105308	Cheytac M200 GW2018	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105309	CheyTac M200 MNB IV	2	86400,259200,604800,2592000	530,1300,1950,6500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105312	DragonSniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105313	Cheytac M200 Ramazan2018	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105314	Tactilite T2 Ramazan2018	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105315	Cheytac M200 Paladin	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105316	Tactilite T2 Lebaran2018	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105317	SKS 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105318	Tactilite T2 3Star	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105319	PGM Hecate2 3Star	2	86400,259200,604800,2592000	530,920,1380,4600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105320	Cheytac M200 Arcade	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105321	Tactilite T2 Arcade	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 3103010		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105323	Cheytac M200 Surfing	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105324	Tactilite T2 Surfing	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105325	Tactilite T2 Milkyway	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105328	Cheytac M200 Football Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105329	Cheytac M200 Football Deluxe	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105330	Tactilite T2 Latin Championship 2nd	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105332	Tactilite T2 Ghost House	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105333	Tactilite T2 Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105334	Cheytac M200 PBTC2018	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105336	SKS Silver	2	86400,259200,604800,2592000	510,0,1530,5100	0,2000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105337	SKS Gold	2	86400,259200,604800,2592000	530,530,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105338	Kar98k ZF39 Gold	2	86400,259200,604800,2592000	530,530,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105339	Kar98k ZF39 Silver	2	86400,259200,604800,2592000	510,0,1530,5100	0,4500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105340	Tactilite T2 Oni	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105341	Tactilite T2 Viper	2	86400,259200,604800,2592000	500,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105342	PGM Hecate2 Wool	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105343	AS-50 Wool	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105344	Tactilite T2 PBST-18	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105346	Tactilite T2 Gold RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105347	Cheytac M200 PBIC2018	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105348	Tactilite T2 PBIC2018	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105349	Cheytac M200 Rust Iron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105345	Tactilite T2 RB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105331	Tactilite T2 Renegade2	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105335	Tactilite T2 Royal	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105350	Tactilite T2 Splash	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105351	Cheytac M200 Halloween2018	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105352	Tactilite T2 Demon Hunter	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105353	Cheytac M200 Bastet	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105359	Cheytac M200 Frozen Future	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105360	Tactilite T2 Frozen Future	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105361	Cheytac M200 GunZeeD	2	86400,259200,604800,2592000	500,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105362	Tactilite T2 GunZeeD	2	86400,259200,604800,2592000	500,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105363	Tactilite T2 Bastet	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105364	AS-50 B.O.G	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105365	AS-50 B.O.G Deluxe	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105366	Cheytac M200 Albina	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105369	Cheytac M200 Lovely Valentine	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105370	Cheytac M200 Snack	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105371	Tactilite T2 Snack	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105372	Tactilite T2 SignaturePB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105373	Tactilite T2 EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105375	BORA-12	2	259200	0	4500	0	0	f	0	0	0	0	2	06
-105376	BORA-12 Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105377	BORA-12 Gold	2	86400,259200,604800,2592000	580,1160,1740,5800	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105368	Cheytac M200 Vaquinha	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105311	L115A1 WhiteRabbit	2	86400,259200,604800,2592000	500,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105356	Cheytac M200 Silencer Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105357	Tactilite T2 Zepetto	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105358	PGM Hecate2 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105354	AS-50 Zepetto	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3104008		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105355	Cheytac M200 Zepetto	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105306	Tactilite T2 Vittoria	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105367	L115A1 Vaquinha	2	86400,604800,2592000	460,1380,4600	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105378	Tactilite T2 Komodo	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105379	Cheytac M200 Lycan	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105380	Cheytac M200 Machu Picchu	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105381	Tactilite T2 Shark	2	259200,864000,3024000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-105382	Cheytac M200 PBWC2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105383	Tactilite T2 PBWC2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105384	Cheytac M200 PBIWC2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105385	Tactilite T2 PBIWC2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105386	Tactilite T2 Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105387	Tactilite T2 Garuda	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105388	Kar98k ZF39 Garuda	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105389	Cheytac M200 P.A Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105390	Cheytac M200 P.A Deluxe	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105391	Tactilite T2 Lantern	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105394	Cheytac M200 Aquarium	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105395	Tactilite T2 Aquarium	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105396	Tactilite T2 9th Anniversary	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105398	Cheytac M200 Crimson	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105399	Tactilite T2 Independence817	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105400	Tactilite T2 Spider	2	86400,259200,604800,2592000	500,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105406	Cheytac M200 Halloween2019	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105407	Tactilite T2 Halloween2019	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105408	Tactilite T2 Dayak	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105409	Tactilite T2 PBNC2019	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105410	Kar98K ZF39 PBNC2019	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105411	Tactilite T2 PBLC2019	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105412	Kar98K ZF39 PBLC2019	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105413	Cheytac M200 PBIC2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105414	Tactilite T2 PBIC2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105415	Tactilite T2 Hangul2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105416	Kar98K ZF39 Hangul2019	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105417	Cheytac M200 Latin9	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105418	Cheytac M200 BloodMoon	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105402	Tactilite T2 RedStar Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105419	Cheytac M200 Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105420	Tactilite T2 Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105421	Tactilite T2 RASCAL	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105422	Tactilite T2 Indihome	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105423	Cheytac M200 X-MAS2019	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105424	Tactilite T2 X-MAS2019	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105425	Tactilite T2 Mouse	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105426	Barrett M82A1 Cyberpunk Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105428	Cheytac M200 PBOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105429	Tactilite T2 PBOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105430	Tactilite T2 Sweet Valentine	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105431	Kar98K ZF39 Sweet Valentine	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105432	Tactilite T2 PBJOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105433	Tactilite T2 Flower Songkran	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105436	Tactilite T2 PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105437	Kar98K ZF39 Noblesse	2	86400,172800,604800,2592000	530,530,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-105438	Cheytac M200 Ramadan20 Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105439	Cheytac M200 Ramadan20 Deluxe	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105440	Tactilite T2 Mermaid	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105441	Tactilite T2 Arabian Night	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105442	Cheytac M200 Hygiene	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105443	Tactilite T2 Pejuang	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105444	L115A1 10th year	2	86400,259200,604800,2592000	460,920,1380,4600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105445	Dragunov Recamo	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105446	Kar98K ZF39 Glass	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105448	Tactilite T2 Witch	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105449	Tactilite T2 Sweet Bee	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105450	Tactilite T2 PBIQ2020	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105392	Cheytac M200 Greek Gods	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105393	Tactilite T2 Greek Gods	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105374	Tactilite T2 Technicolor	2	86400,604800,2592000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-105452	Cheytac M200 Devil	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105453	Tactilite T2 Crow	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105454	Cheytac M200 Crow	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105455	Kar98K ZF39 Valhala	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105456	Kar98K ZF39 Valhala Deluxe	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105457	Tactilite T2 X-MAS 2020	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105458	Tactilite T2 Bull	2	259200,864000,3456000	530,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-105459	Tactilite T2 Luxury Valentine	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105460	L115A1 Recamo	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105461	PSG1 Recamo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105463	Tactilite T2 Barong	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105464	Tactilite T2 Flower 2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105465	Tactilite T2 Tulip 2021	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105466	Tactilite T2 KESGAB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105467	Tactilite T2 Youth	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105468	Kar98K ZF39 Aztec	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105469	Kar98K ZF39 Aztec Deluxe	2	259200,864000,3024000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-105470	Tactilite T2 Eid Festival	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105471	Tactilite T2 Assassin	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105474	Tactilite T2 Goat	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105476	BORA-12 Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105477	Kar98K ZF39 Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105478	Tactilite T2 Racing	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105479	DSR-1	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105481	VSK94	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105482	Dragunov CS.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105483	M82A1	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105484	Tactilite T2 PBTW2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105485	Cheytac M200 Golden Phoenix	2	259200,604800,864000,2592000	630,1590,1260,5300	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-105487	Barrett M82A1 Fruit	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105489	Tactilite T2 Gatot kaca	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105490	Tactilite T2 TAM Store	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105491	Tactilite T2 Dark Crystal	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105492	PGM Hecate2 SciFi Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105493	PGM Hecate2 SciFi Deluxe	2	259200,604800,2592000	1160,1740,5800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105495	Tactilite T2 PBNC2021	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105497	BORA-12 PBTC2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105498	Cheytac M200 Halloween2021	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105499	DSR-1	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105500	Rangemaster .338	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105504	AS-50	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105506	Tactilite T2 Phaya Nak	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105508	Tactilite T2 El Dorado	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105509	Tactilite T2 X-MAS2021	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105510	VSK94 Recamo	2	259200,604800,2592000	920,1380,4600	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105511	Tactilite T2 NewYear2022	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105512	BORA-12 NewYear2022	2	259200,604800,2592000	1160,1740,5800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105513	PGM Hecate2 Erawan	2	259200,604800,2592000	820,1230,4100	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105515	Cheytac M200 Wolf Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105502	XM2010 MALO	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105516	Cheytac M200 Wolf Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105517	Tactilite T2 Cupid2	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105518	Barrett M82A1 Cupid2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105521	Kar98K ZF39 Kalayaan	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105527	Tactilite T2 SciFi Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105533	L115A1 D-Hunter	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105496	BORA-12 Republic	2	86400,259200,604800	76,159,475	0,0,0	0	0	f	0	0	0	0	2	04,06,08
-105514	Cheytac M200 DashHeart	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105520	Barrett M82A1 Element of Water	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105534	Barrett M82A1 Element of Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105473	Tactilite T2 Gamer Deluxe	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105507	Tactilite T2 Police	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105486	Tactilite T2 Bowl	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105475	Cheytac M200 Summer 2021	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105451	Tactilite T2 Angel	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105472	Tactilite T2 Gamer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105536	Tactilite T2 PBNC2022	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105538	DSR-1 Recamo	2	259200,604800,2592000	1200,1800,6000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105539	Barrett M82A1 EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105554	Tactilite T2 Element of Light	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105555	Tactilite T2 Element of Nature	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105561	Kar98k TSR	2	604800	1650	0	0	0	f	0	0	0	0	2	08
-105584	Kar98K TSR DarkCupid	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105588	Bora 12 TSR	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106002	C.J.Kang Shotgun	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106011	870MCS W D	2	86400,259200,604800,2592000	200,0,600,2000	0,4000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106013	M26 LSS	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105503	SKS 	1	100	0	15000	0	0	f	0	0	0	0	2	61
-105505	Cheytac M200	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105562	Kar98k TSR Sl.	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-105589	Bora 12 TSR Sl.	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 106019	Jackhammer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 106023	870MCS W. EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106026	M1887 W GRS	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106028	M1887 W GRS EV	2	259200	0	76	0	0	f	0	0	0	0	2	01
-105519	Tactilite T2 RMD22	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106042	Zombie Slayer	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106050	SPAS-15 PBNC6	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106066	M1887 Evolution	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105599	DSR-1 Taiwan2024  	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105624	Kar98k TSR A.C.E  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106067	M1887 Beast	2	259200,2592000,5184000	0,4500,8100	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-106068	M1887 PBGC	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106069	M1887 Skull	2	86400,604800,2592000,5184000	425,1215,3825,8100	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-106070	M1887 Dragon	2	86400	0	1	0	0	f	0	0	0	0	2	04
-106071	M1887 Xmas 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106072	M1887 Dolphin	2	86400,259200,604800,2592000	430,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106196	M1887 PBLC2019	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 106004	870MCS W.	1	100,500	0,0	7500,35000	0	0	f	0	0	0	0	2	61,63
-106073	SPAS-15 Blue Diamond	2	86400,259200,604800,2592000	390,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106074	M1887 Lebaran2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106075	M1887 Woody	2	2592000,5184000	4500,8100	0,0	0	0	f	0	0	0	0	2	12,26
-106076	M1887 Newborn 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106077	M1887 Liberty	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106078	M1887 PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-106079	M1887 Wooden Myth	2	86400,604800,2592000,5184000	450,1350,4500,8100	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-106080	M1887 DarkSteel	2	259200,604800,2592000,5184000	900,1350,4500,8100	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-106081	M1887 PBNC 2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106082	M1887 SUPREME 	2	259200	0	76	0	0	f	0	0	0	0	2	01
-106083	M1887 Golden	2	86400,604800	450,1350	0,0	0	0	f	0	0	0	0	2	04,08
-106084	Cerberus Golden	2	86400,172800,604800	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,08
-106086	M1887 Blood Scar	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106087	Cane ShotGun	2	86400,259200,604800,2592000	430,810,1080,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106089	M1887 Lightning	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106091	Remington ETA MechHero	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106092	SPAS-15 Fire	2	86400,604800,2592000	390,1170,3900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106093	M1887 Cursed Valentine	2	86400,259200,604800,2592000	425,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106094	M1887 PBGC 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106095	870MCS Talos	2	86400,604800,1296000,2592000	200,600,1400,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-106096	M1887 Future Star	2	86400,172800,604800,2592000	450,0,1350,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-106097	M1887 Renegade	2	86400,172800,604800,2592000	450,0,1350,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-106098	M1887 Chicano	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106099	M1887 Beach	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106100	M1887 Naga	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106103	M1887 PBWC2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106104	M1887 Mech	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106105	M1887 Fiber	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106106	M1887 Nagi-Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106107	M1887 Nagi-Deluxe	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106108	Zombie Slayer Anniversary PB2	2	86400,259200,604800,2592000	470,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106109	M1887 Anniversary PB2	2	86400,259200,604800,2592000	430,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106110	M1887 Kareem	2	86400,259200,604800,2592000	400,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106111	M1887 Vacance	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106112	M1887 PBTC2017	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106113	M1887 PBNC2017	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106114	UTS-15 Newborn 2017	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106115	SF-Shotgun	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106116	M1887 Ottoman	2	86400,604800,2592000	405,1215,4050	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106117	M1887 Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106118	Cerberus Kemerde	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106119	M1887 PBIC2017	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106120	Cerberus Fire Dragon	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106121	Zombie Slayer Latin7	2	86400,604800,2592000	490,1470,4900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106122	M1887 Freedom	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106123	Cerberus X-MAS2017	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106124	M1887 X-MAS2017	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106126	JackHammer Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106127	M1887 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106128	SPAS-15 Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106129	Remington ETA Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106140	M1887 Sweet Heart	2	86400,259200,604800,2592000	425,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106142	Zombie Slayer Graduation	2	86400,259200,604800,2592000	490,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106143	M1887 Latin Championship	2	86400,259200,604800,2592000	420,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106144	M1887 Digital	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106146	M1887 PBWC 2018	2	86400,604800,2592000,5184000	450,1350,4500,8100	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-106147	M1887 GW2018	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106148	M1887 Ramazan2018	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106149	Cerberus Lebaran2018	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106145	Zombie Slayer Maze	2	86400,259200,604800,2592000	490,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106088	Zombie Slayer Ice	2	86400,259200,604800,2592000	465,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106085	M1887 Mystic	2	86400,604800,1296000,2592000	450,1350,2700,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-106139	M1887 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106150	UTS-15 3Star	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106151	M1887 3Star	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106152	M1887 Arcade	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106153	M1887 Surfing	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106154	Cerberus Milkyway	2	86400,259200,604800,2592000	425,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106155	M1887 Latin Championship 2nd	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106156	M1887 Renegade2	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106157	Zombie Slayer Ghost House	2	86400,259200,604800,2592000	490,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106158	SPAS-15 Bhinneka	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106159	M1887 Royal	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106160	M1887 Oni	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106161	M1887 Viper	2	86400,259200,604800,2592000	425,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106162	M1887 Wool	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106163	M1887 PBIC2018	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106164	Zombie Slayer Halloween2018	2	86400,259200,604800,2592000	490,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106165	M1887 Demon Hunter	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106166	Zombie Slayer Demon Hunter	2	86400,604800,2592000,5184000	490,1470,4900,8800	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-106170	M1887 Frozen Future	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106171	M1887 GunZeeD	2	86400,259200,604800,2592000	425,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106172	M1887 Bastet	2	86400,259200,604800,2592000	530,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106173	M1887 B.O.G	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106174	M1887 B.O.G Deluxe	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106175	M1887 Lovely Valentine	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106176	M1887 Komodo	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106177	M1887 Lycan	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106178	M1887 Machu Picchu	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106179	SPAS-15 Shark	2	259200,864000,3024000	780,1170,3900	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-106180	M1887 PBWC2019	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106181	M1887 PBIWC2019	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106182	M1887 Garuda	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106183	Zombie Slayer P.A Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106184	Zombie Slayer P.A Deluxe	2	86400,604800,2592000	490,1470,4900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106186	M1887 Aquarium	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106188	M1887 Crimson	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106189	M1887 Spider	2	86400,604800,2592000	425,1215,3825	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106190	M1887 RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106191	M1887 RedStar Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106193	Zombie Slayer Halloween2019	2	86400,259200,604800,2592000	490,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106194	M1887 Dayak	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106195	M1887 PBNC2019	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106197	M1887 PBIC2019	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106198	M1887 Latin9	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106199	Zombie Slayer BloodMoon	2	86400,259200,604800,2592000	490,980,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106200	M1887 Executor	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106201	M1887 X-MAS2019	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106202	Cerberus Mouse	2	86400,604800,2592000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106203	M1887 Cyberpunk Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106205	M1887 PBOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106206	M1887 Sweet Valentine	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106207	M1887 PBJOC2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106208	Zombie Slayer Flower Songkran	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106211	M1887 PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106212	Zombie Slayer PBNC 2020	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106213	Zombie Slayer Ramadan20 Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106214	Zombie Slayer Ramadan20 Deluxe	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106215	M1887 Mermaid	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106216	M1887 Hygiene	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106217	Zombie Slayer Sweet Bee	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106219	M1887 Devil	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106220	M1887 Crow	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106221	M1887 X-MAS 2020	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106222	M1887 Bull	2	259200,864000,3456000	450,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-106223	M1887 Luxury Valentine	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106224	M1887 Flower 2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106168	UTS-15 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106167	SPAS-15 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106185	M1887 Greek Gods	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106218	UTS-15 Angel	2	259200,604800,2592000	855,1215,3825	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106225	M1887 Eid Festival	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106226	M1887 Goat	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106227	M1887 Racing	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106228	M1887 SL	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106229	Jackhammer	2	259200	0	9000	0	0	f	0	0	0	0	2	06
-106231	Zombie Slayer Golden Phoenix	2	259200,604800,864000,2592000	980,1470,1470,4900	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-106232	Black Tortoise Saiga Gun	2	604800,2592000	2000,5000	0,0	0	0	f	0	0	0	0	2	08,12
-106233	M1887 Fruit	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106234	M1887 Dark Crystal	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106235	Zombie Slayer Halloween2021	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106240	M1887	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106242	SPAS-15 Recamo	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106243	M1887 NewYear2022	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106244	M1887 Erawan	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106245	Zombie Slayer Cupid2	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106247	UTS-15 Recamo	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106248	SPAS-15 MSC D-Hunter	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106249	M1887 Element of Fire	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106251	JackHammer EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106258	M1887 Element of Light	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106259	M1887 Element of Nature	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106260	Saiga-12	2	259200	960	0	0	0	f	0	0	0	0	2	06
-106261	Saiga-12 Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106262	Saiga-12 G.	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 110004	L86 LSW	2	7200,86400,604800,2592000	0,280,840,2800	1,0,0,0	0	0	f	0	0	0	0	2	02,04,08,12
 110005	MK.46 Ext. EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 110006	RPD	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -13820,122 +8573,14 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 110008	RPD EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 110009	MK.46	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 110010	L86 LSW XMAS	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,06,08,12
-110014	Ultimax 100 Mummy	2	86400	0	1	0	0	f	0	0	0	0	2	04
-110015	L86 LSW Beach	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110017	Gatling	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110018	Gatling Sl.	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110019	Gatling G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110020	MK.46 Recamo	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-116004	MGL-32	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-116007	MGL-32 MX	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-118128	Dual Mini Uzi Talos	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,06,08,12
-118403	Dual Uzi Recamo	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136005	OA-93 Flower 2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136007	OA-93 Tulip 2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136009	APC9 Tulip 2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136011	Kriss S.V KESGAB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136013	OA-93 KESGAB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136015	P90 Ext. PBIQ2020	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136016	Kriss S.V Youth	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136018	OA-93 Youth	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136020	Kriss S.V Eid Festival	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106272	Saiga-12 CQB  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106295	Saiga-12 CQB A.C.E  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106246	M1887 Element of Water	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110016	Ultimax 100 Acrylic	2	172800,259200,604800,2592000	320,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	05,06,08,12
-106276	Saiga-12 CQB Night Vision  	2	86400,604800,2592000	117,402,729	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-136022	OA-93 Eid Festival	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136025	Kriss S.V Assassin	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136027	APC9 Assassin	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136030	Kriss S.V Goat	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136032	OA-93 Goat	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136037	Kriss S.V CRB Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136039	APC9 Kalayaan	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136040	Kriss S.V Racing	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136042	OA-93 Racing	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3106010		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118004	Dual Uzi	2	7200,86400,604800,2592000	0,250,750,2500	1,0,0,0	0	0	t	0	0	0	0	2	02,04,08,12
 118005	Dual Mini Uzi	2	86400,604800,2592000	225,675,2250	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 118006	Dual Micro Uzi	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-116006	RPG7 MX	2	2592000	10000	0	0	0	f	0	0	0	0	2	12
-116005	RPG7 Space	2	2592000	10000	0	0	0	f	0	0	0	0	2	12
 110001	MK.46 Ext.	1	100,500	0,0	11250,52500	0	0	f	0	0	0	0	2	61,63
-136044	Kriss S.V PBTW2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136046	OA-93 PBTW2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136048	Kriss S.V Golden Phoenix	2	259200,604800,864000,2592000	800,1200,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-136050	P90 Ext. Golden Phoenix	2	259200,604800,864000,2592000	700,1050,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-136053	T77 Fruit	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136057	Kriss S.V Gatot Kaca	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136059	OA-93 Gatot Kaca	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136061	Kriss S.V Dark Crystal	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136063	OA-93 Dark Crystal	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136065	OA-93 SciFi Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136067	OA-93 SciFi Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136077	Kriss S.V PBNC2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136084	Kriss S.V PBTC2021	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136086	T77 PBTC2021	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136088	Kriss S.V Halloween2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136090	APC9 Halloween2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136092	EVO 3	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136093	PP-19 Bizon	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136098	APC9	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136099	OA-93 Phaya Nak	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136101	APC9 Phaya Nak	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136106	APC9 El Dorado	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136107	MP7 Recamo	2	259200,604800,2592000	760,1080,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136108	OA-93 Theerathon Five	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136110	Kriss S.V X-MAS2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136112	MP7 Gold	2	259200	0	3000	0	0	f	0	0	0	0	2	06
-136113	OA-93 NewYear2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136115	T77 NewYear2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136117	APC9 NewYear2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136118	Kriss S.V Erawan	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136123	Kriss S.V Wolf Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136125	Kriss S.V Wolf Deluxe	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136132	OA-93 RMD22	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136136	APC9 RMD22	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136142	OA-93 Space	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136144	P90 Ext. Tapestry	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136147	Spectre Recamo	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136148	Kriss S.V RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136152	APC9 RedStar Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136160	Kriss S.V SciFi Basic	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136178	Kriss S.V CRB Berserker ( Durability ) 	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136190	Kriss S.V Element of Fire	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136192	T77 Element of Fire	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136194	APC9 Element of Fire	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136081	APC9 Republic	2	86400,259200,604800	76,159,475	0,0,0	0	0	f	0	0	0	0	2	04,06,08
-136122	APC9 DashHeart	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136082	Kriss S.V Republic	2	86400,259200,604800	76,159,475	0,0,0	0	0	f	0	0	0	0	2	04,06,08
-136155	APC9 Rivality	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136120	OA-93 DashHeart	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136137	Kriss S.V Element of Water	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136028	APC9 Gamer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136102	Kriss S.V Police	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136104	T77 Police	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136051	Kriss S.V Bowl	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3107001		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136139	T77 Element of Water	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136153	OA-93 Rivality	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136141	APC9 Element of Water	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136034	OA-93 Summer 2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136029	APC9 Gamer Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136036	APC9 Summer 2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136168	T77 Emerald	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136195	M1928 Thompson Ext.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136197	M1928 Thompson Ext. Sl.	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136199	M1928 Thompson Ext. G.	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136205	Kriss S.V PBNC2022	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136253	OA-93 Element of Light	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136255	T77 Element of Light	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136257	P90 Ext. Element of Light	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136258	OA-93 Element of Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136260	T77 Element of Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136262	P90 Ext. Element of Nature	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136333	T77 DarkCupid	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 202011	Glock 18	2	86400,259200,604800,2592000	300,0,1000,3500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 202021	Glock 18 D	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,06,08,12
-202023	IMI Uzi 9mm	2	86400	0	1	0	0	f	0	0	0	0	2	04
 202028	M79	2	86400,259200,604800,2592000	230,0,690,2300	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 202033	Glock 18 PBNC	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 202034	R.B 454 SS8M+S PBSC2013	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -13946,177 +8591,10 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 202063	Glock 18 4game Special	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 202003	K-5	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 202026	HK 69	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	t	0	0	0	0	2	04,08,12
-136358	APC9 Taiwan2024  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136314	Honey Badger  	2	259200,604800,2592000	117,402,729	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136297	T77 RedbackSpider  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136315	Honey Badger Silver  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136342	OA93 GGC  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136385	T77 Silence  	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136387	T77 Silence Silver  	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136407	T77 A.C.E  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136419	Honey Badger CQB Gold  	2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136291	T77 PAP  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 202071	Glock 18 G.	2	86400,259200,604800,2592000	320,0,1050,3700	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202083	C.Python Beast	2	2592000,5184000	3000,5400	0,0	0	0	f	0	0	0	0	2	12,26
-202084	C.Python Plasma	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202086	D-Eagle Tiger Deluxe	2	86400,172800,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,05,08,12
-202087	C.Python PBWC2016	2	86400,604800,2592000	285,810,2400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202088	Glock 18 Mummy	2	86400	0	1	0	0	f	0	0	0	0	2	04
-202089	MK.23 Blue Diamond	2	86400,259200,604800,2592000	180,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202092	C.Python Newborn 2016	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202093	Kriss Vector SDP Puzzle	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202095	U22 Neos Silver	2	259200	0	2000	0	0	f	0	0	0	0	2	06
-202096	U22 Neos Gold	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202097	C. Python PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-202098	C.Python DarkSteel	2	259200,604800,2592000,5184000	600,900,3000,5400	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-202099	R.B 454 SS8M+S PBST2016	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202100	C.Python SUPREME 	2	259200	0	57	0	0	f	0	0	0	0	2	01
-202101	C.Python Mystic 	2	86400,172800,604800,2592000	300,0,900,3000	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-202105	C.Python Latin6 	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202106	C.Python Ice 	2	86400,259200,604800,2592000	285,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202107	C.Python CNY 2017 	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202108	C.Python Hybridman	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202109	R.B 454 SS8M+S Lightning	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202111	Kriss Vector SDP Fire	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202112	Tec-9	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202085	D-Eagle Tiger Normal	1	100,500	0,0	12000,56000	0	0	f	0	0	0	0	2	61,63
-202094	U22 Neos	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202103	Luger P08 Silver	2	86400,259200,604800,2592000	250,0,750,2500	0,2000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202104	Luger P08 Gold	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202113	Tec-9 Silver	2	259200	0	2000	0	0	f	0	0	0	0	2	06
-202115	Glock 18 Samurai	2	86400,604800,2592000	240,720,2400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202116	C.Python Naga	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202118	C.Python PBWC2017	2	86400,604800,2592000,5184000	285,810,3000,5400	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-202119	C.Python Nagi-Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202120	C.Python Nagi-Deluxe	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202122	C.Python Kareem	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202123	C.Python Vacance	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202124	R.B 454 SS8M+S PBTC2017	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202125	C. Python PBNC2017	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202126	R.B 454 SS8M+S PBNC2017	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202127	C. Python Ottoman	2	86400,604800,2592000	270,810,2700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202128	R.B 454 SS8M+S Brightness	2	86400,259200,604800,2592000	300,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202129	R.B 454 SS8M+S Darkness	2	86400,604800,2592000	300,860,2700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202130	Tec-9 PBST-ES	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202131	C. Python PBST-ES	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202134	C.Python Fire Dragon	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202135	R.B 454 SS8M+S Desert Hound	2	86400,604800,2592000	305,860,2720	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202137	C. Python Freedom	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202138	C. Python Puppy	2	86400,172800,604800,2592000	300,300,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-202141	C. Python Sweet Heart	2	86400,259200,604800,2592000	285,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202143	R.B 454 SS8M+S GRS V	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202145	D-Eagle Space Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202146	D-Eagle Space Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202147	C. Python Holi	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202149	Tec-9 GW2018	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202151	C.Python Ramazan2018	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202140	C. Python Zepetto	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202142	U22 Neos Acrylic	2	172800,259200,604800,2592000	300,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	05,06,08,12
-202133	C. Python Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202144	R.B 454 SS8M+S Nusantara	2	86400,259200,604800,2592000	300,610,815,2400	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202152	R.B 454 SS8M+S Lebaran2018	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202153	R.B 454 SS8M+S Milkyway	2	86400,259200,604800,2592000	300,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202154	C.Python Football  Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202155	C.Python Football Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202156	C.python Latin Championship 2nd	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202157	R.B 454 SS8M+S Bhinneka	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202158	R.B 454 SS8M+S Royal	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202159	C.Python Oni	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202160	R.B 454 SS8M+S Wool	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202161	Glock 18 PBST-18	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202162	C. Python PBIC2018	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202163	Glock 18 Splash	2	86400,604800,2592000	240,720,2400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202164	C. Python Bastet	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202167	R.B 454 SS8M+S GunZeeD	2	86400,259200,604800,2592000	300,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202168	C. Python B.O.G	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202169	C. Python B.O.G Deluxe	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202170	C. Python Albina	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202171	C.Python Lovely Valentine	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3108001		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202114	Tec-9 Gold	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202117	D-Eagle Comic	2	86400,259200,604800,2592000	180,460,690,2300	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-202172	R.B 454 SS8M+S SignaturePB	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202174	R.B 454 SS8M+S Komodo	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202175	Glock 18 Shark	2	259200,864000,3024000	480,720,2400	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-202176	C. Python PBWC2019	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202178	C. Python Independence2	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202179	R.B 454 SS8M+S Garuda	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202180	C. Python P.A Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202181	C. Python P.A Deluxe	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202182	MK.23 Tapestry	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202185	C. Python Aquarium	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202186	C. Python Independence817	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202189	R.B 454 SS8M+S Dayak	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202190	R.B 454 SS8M+S PBNC2019	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202191	R.B 454 SS8M+S PBLC2019	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202192	C. Python PBIC2019	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202193	R.B 454 SS8M+S Hangul2019	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202194	R.B 454 SS8M+S Latin9	2	86400,604800,2592000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202195	C.Python Executor 	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202196	R.B 454 SS8M+S X-MAS2019	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202197	U22 Neos Cyberpunk Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202199	Glock 18 PBOC2020	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202200	Glock 18 PBJOC2020	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202203	R.B 454 SS8M+S PBNC 2020	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202204	R.B 454 SS8M+S Noblesse	2	86400,172800,604800,2592000	320,320,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-202205	R.B 454 SS8M+S Mermaid	2	86400,259200,604800,2592000	320,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202208	C.Python 10th year 	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202209	R.B 454 SS8M+S Glass	2	86400,259200,604800,2592000	320,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202211	R.B 454 SS8M+S PBIQ2020	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202212	R.B 454 SS8M+S Crow	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202213	R.B 454 SS8M+S X-MAS 2020	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202214	R.B 454 SS8M+S Bull	2	259200,864000,3456000	320,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-202217	R.B 454 SS8M+S Barong	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202218	R.B 454 SS8M+S Champion	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202219	C.Python KESGAB	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202220	Pirate Gun	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202221	Duck Pistol	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202222	IMI Uzi 9mm	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202225	R.B 454 SS8M+S Gatot Kaca	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202227	R.B 454 SS8M+S Dark Crystal	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202228	C. Python SciFi Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202229	C. Python SciFi Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202223	R.B 454 SS8M+S Bowl	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202184	R.B 454 SS8M+S Greek Gods	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202173	C. Python Technicolor	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202166	R.B 454 SS8M+S Zepetto	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202230	R.B 454 SS8M+S PBNC2021	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601715	Assassin Caiman Grey	2	259200	0	76	0	0	f	0	0	0	0	2	01
 214001	Dual Handgun	1	100,500	0,0	6000,28000	0	0	t	0	0	0	0	2	61,63
-202231	C. Python Halloween2021	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202232	IMI Uzi 9mm	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202234	Glock 18	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202235	R.B 454 SS8M	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202237	Tec-9	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202240	R.B 454 SS8M+S X-MAS2021	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202241	C. Python NewYear2022	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202244	R.B 454 SS8M+S Cupid2	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202245	C. Python Cupid2	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202246	R.B 454 SS8M+S RedStar Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202249	R.B 454 SS8M+S SciFi Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202253	R.B 454 SS8M+S PBNC2022	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202255	R.B 454 SS8M+S EV	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202280	Tec-9 DarkCupid	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 214015	Dual D-Eagle BR Camo 2014	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214019	Dual Desert Eagle Lebaran2016	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214020	Scorpion Vz.61 Woody	2	2592000,5184000	2500,4500	0,0	0	0	f	0	0	0	0	2	12,26
-214021	Scorpion Vz.61 Golden	2	86400,172800,604800	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,08
-214022	Scorpion Vz.61 Newborn2017	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214023	Scorpion Vz.61 Kemerde	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214024	Scorpion Vz.61 7th Anniversary	2	86400,259200,604800,2592000	300,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-214025	Scorpion Vz.61 Latin7	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-214026	Dual D-Eagle Desert Hound	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-214028	Scorpion Vz61 Arcade	2	86400,259200,604800,2592000	300,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-214030	Dual D-Eagle Tapestry	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234004	Compound Bow Blue	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234006	Compound Bow PBIWC2017	2	86400,259200,604800,2592000	285,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-234007	Compound Bow Graduation	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-234008	Compound Bow PBWC 2018	2	86400,259200,604800,2592000	300,610,865,2720	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-234009	Compound Bow Lovely Valentine	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234011	Compound Bow Devil	2	86400,259200,604800,2592000	270,540,810,2700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-234012	Compound Bow Valhala	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-234013	Compound Bow Valhala Deluxe	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234014	Compound Bow Aztec	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 213002	P99&HAK Sl.	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 213003	P99&HAK D	2	86400,172800,604800,2592000	150,0,450,1500	0,1,0,0	0	0	t	0	0	0	0	2	04,05,08,12
 213004	P99&HAK Sl. D	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
@@ -14124,224 +8602,9 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 214004	Dual D-Eagle G	2	86400,259200,604800,2592000	230,0,690,2300	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 214017	Scorpion Vz.61	2	86400,259200,604800,2592000	250,0,750,2500	0,2500,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 214018	Scorpion Vz.61 G.	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-234015	Compound Bow Aztec Deluxe	2	259200,864000,3024000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-214031	Scorpion Vz61 Lantern	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-214032	Dual D-Eagle Russian Spleen Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214033	Dual D-Eagle Russian Spleen Deluxe	2	259200,604800,2592000	460,690,2300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214034	Scorpion Vz61 TAM Store	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202242	R.B 454 SS8M+S DashHeart	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214029	Dual D-Eagle Zepetto	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214027	Dual D-Eagle Nevasca	2	86400,259200,604800,2592000	230,460,690,2300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202239	R.B 454 SS8M+S Police	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234010	Compound Bow Angel	2	259200,604800,2592000	665,945,2975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202247	R.B 454 SS8M+S Rivality	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202268	Taurus 454SS Scope PAP  	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214038	Scorpion Vz.61 Wolf Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214039	Scorpion Vz.61 Wolf Deluxe	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214040	Scorpion Vz61 RMD22	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-230001	SuperShorty870	2	259200	0	2000	0	0	f	0	0	0	0	2	06
 301047	Keris XMAS	2	86400,259200,604800,2592000	230,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301053	Frying Pan	2	259200	0	1500	0	0	f	0	0	0	0	2	06
-301068	Icicle	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301083	Nunchaku	2	86400,259200,604800,2592000	240,0,720,2400	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 3109001		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301129	Keris Beast	2	259200,2592000,5184000	0,2400,4320	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-301130	FangBlade PBGC	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301131	Keris Plasma	2	86400,604800,2592000,5184000	240,720,2400,4300	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-301132	Fang Blade Tiger Normal	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301133	Fang Blade Tiger Deluxe	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301136	Fang Blade Dragon	2	86400,2592000	0,0	1,1	0	0	f	0	0	0	0	2	04,12
-301137	Amok Kukri PBWC2016	2	86400,604800,2592000	238,675,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301138	Combat Machete PBWC2016	2	86400,172800,604800,2592000	190,0,540,1600	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-301139	Amok Kukri Mummy	2	86400,259200,604800,2592000	190,360,510,1600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301140	Mini Axe Poison	2	86400	0	1	0	0	f	0	0	0	0	2	04
-301142	M-7	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301182	Fang Blade Green	2	86400,259200,604800,2592000	285,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-230002	SuperShorty870 A.C.E  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-230003	SuperShorty870 A.C.E PERIOD  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301143	Amok Kukri Poison	2	86400	0	1	0	0	f	0	0	0	0	2	04
-301144	Keris Xmas 2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301150	Combat Machete Newborn 2016	2	86400	0	1	0	0	f	0	0	0	0	2	04
-301151	Ballistic Knife Russian Normal	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301153	Ballistic Knife Russian Deluxe	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301155	Combat Machete PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-301159	Fang Blade DarkSteel	2	259200,604800,2592000,5184000	600,900,3000,5400	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-301160	Arabian Sword PBNC 2016	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301161	Fang Blade SUPREME	2	86400	0	1	0	0	f	0	0	0	0	2	04
-301162	Halloween Hammer	2	86400,259200,604800,2592000	200,0,600,2000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301166	C. Machete Latin6	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301168	Chicken Hammer	2	86400,172800,604800,2592000	200,0,600,2000	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-301170	Keris Lightning	2	86400,259200,604800,2592000	240,480,720,2400	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301171	Fang Blade Pirates	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301173	Fire Fork	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301174	Keris PBGC 2017	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301176	Amok Kukri Talos	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301178	Fang Blade Renegade	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301180	Arabian Sword Beach	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301183	Balisong PBWC2017	2	86400,604800,2592000,5184000	190,540,2000,3600	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-301184	Karambit CNPB T5	2	86400,604800,2592000	190,540,1700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301185	Combat Machete Lebaran2017	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3110001		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301186	Combat Machete Nagi-Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301187	Combat Machete Nagi-Deluxe	2	86400,604800,2592000	220,660,2200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301193	Karambit Kareem	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301194	Fang Blade Kareem	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301195	Combat Machete Bolt	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301196	Arabian Sword Phantom	2	86400,604800,2592000,5184000	300,900,3000,5400	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-301197	Arabian Sword PBTC2017	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301198	Keris PBNC2017	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301201	Fang Blade Ottoman	2	86400,604800,2592000	270,810,2700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301203	Karambit 7th Anniversary	2	86400,259200,604800,2592000	200,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301204	Butterfly Knife 7th Anniversary	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301208	Amok Kukri PBIC2017	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301210	Halloween Syringe	2	86400,259200,604800,2592000	180,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301212	Fang Blade Fire Dragon	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301213	Fang Blade Latin7	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301214	Karambit Desert Hound	2	86400,604800,1296000,2592000	200,600,1400,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-301216	Rudolph Hammer	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301218	Puppy Hammer	2	86400,172800,604800,2592000	200,200,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-301222	Chocostick	2	86400,259200,604800,2592000	200,480,720,2400	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301223	Karambit GRS V	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301225	Diploma	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301226	FangBlade Latin Championship	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301227	Butterfly Knife Space Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301228	Butterfly Knife Space Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301229	Combat Machete Holi	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301232	Karambit M1LGR4U	2	86400,259200,604800,2592000	190,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301234	Amok Kukri PBWC 2018	2	86400,604800,2592000,5184000	250,750,2000,3600	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-301238	Fangblade Ramazan2018	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301243	Combat Machete Arcade	2	86400,259200,604800,2592000	210,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301244	Fangblade Surfing	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301247	Karambit Football Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301248	Karambit Football Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301249	Karambit Renegade2	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301250	ButterFly Knife Ghost House	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301233	FangBlade Maze	2	86400,604800,2592000	280,840,2800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301240	FangBlade Paladin	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301167	Fang Blade Ice	2	86400,259200,604800,2592000	285,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301235	Butterfly Knife Vittoria	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301189	FangBlade Anniversary PB2	2	86400,259200,604800,2592000	280,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301220	Karambit Nevasca	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301164	Fang Blade Mystic	2	86400,604800,1296000,2592000	300,900,1800,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,08,11,12
-301205	C. Machete Aguila	2	86400,172800,864000,3456000	0,210,630,2100	1,0,0,0	0	0	f	0	0	0	0	2	04,05,09,24
-301209	Combat Machete Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301253	Keris PBTC2018	2	86400,604800,2592000	240,720,2400	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301254	FangBlade Oni	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301255	Karambit Viper	2	86400,259200,604800,2592000	190,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301256	Karambit Wool	2	86400,259200,604800,2592000	200,360,510,1600	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301257	Fang Blade Wool	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301258	FangBlade PBST-18	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602172	Chinese Dress Keen Eyes	2	172800	0	1	0	0	f	0	0	0	0	2	05
-301259	Kukri PBIC 2018	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301260	FangBlade Rust Iron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301261	FangBlade Splash	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301262	Combat Machete Halloween2018	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301266	FangBlade Speed Zepetto	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301270	Combat Machete GunZeeD	2	86400,259200,604800,2592000	190,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301271	Kukri Bastet	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301272	Combat Machete B.O.G	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301273	Combat Machete B.O.G Deluxe	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301283	Combat Machete Komodo	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301284	Arabian Sword Lycan	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301285	FangBlade Machu Picchu	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301286	Kukri Shark	2	259200,864000,3024000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-301287	Kukri PBWC2019	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301288	Kukri PBIWC2019	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301290	FangBlade Garuda	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301291	Combat Machete P.A Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301292	Combat Machete P.A Deluxe	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301293	FangBlade Lantern	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301296	Kukri 9th Anniversary	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301298	Combat Machete Crimson	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301299	Butterfly Knife RedStar Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301302	Combat Machete Halloween2019	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301303	C. Machete Dayak	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301304	C. Machete PBNC2019	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301305	Karambit PBNC2019	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301306	C. Machete PBLC2019	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301307	Karambit PBLC2019	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301308	Kukri PBIC2019	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301309	FangBlade Hangul2019	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301310	FangBlade Latin9	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301311	Arabian Sword BloodMoon	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301313	C. Machete RASCAL	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301314	FangBlade X-MAS2019	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301315	Mouse Hammer	2	86400,259200,604800,2592000	200,0,600,2000	0,2000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301317	Ballistic Knife Cyberpunk Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301321	Combat Machete PBOC2020	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301322	Chocolate Lollipop	2	86400,259200,604800,2592000	240,480,720,2400	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301323	Arabian Sword PBJOC2020	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301327	FangBlade PBNC 2020	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301328	C. Machete Noblesse	2	86400,172800,604800,2592000	200,200,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-301329	Kukri Mermaid	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301330	FangBlade Arabian Night	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301331	Butterfly Knife Russian Spleen Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301332	Butterfly Knife Russian Spleen Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301333	FangBlade 10th year	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301334	Karambit Glass	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301336	Devil Spear	2	86400,259200,604800,2592000	300,0,900,3000	0,1500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301337	Karambit Crow	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301338	Combat Machete X-MAS 2020	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301267	Karambit Zepetto	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301297	Combat Machete PinkyPig	2	86400,259200,604800,2592000	200,400,600,2000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301268	Keris Zepetto	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301264	Arabian Sword Zepetto	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301335	Angel Spear	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301295	Karambit Greek Gods	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301281	Combat Machete Technicolor	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301282	FangBlade Technicolor	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301265	FangBlade Zepetto	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301339	Viking Spear	2	259200	0	1500	0	0	f	0	0	0	0	2	06
-301340	FangBlade Bull	2	259200,864000,3456000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,09,24
-301341	FangBlade Luxury Valentine	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301345	Combat Machete KESGAB	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301346	Shark Knife	2	259200,864000,3024000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-301347	Bamboo Spear Aztec Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301348	Bamboo Spear Aztec Deluxe	2	259200,864000,3024000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,09,23
-301352	FangBlade Fruit	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301355	Karambit Dark Crystal	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301356	Karambit SciFi Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301357	Karambit SciFi Deluxe	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301358	Keris Zepetto (Durability)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301362	Butterfly Knife PBTC2021	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301366	Balisong	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301369	Field Shovel	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301370	Keris Phaya Nak	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301372	FangBlade X-MAS2021	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301373	Dalgona Stick	2	259200,604800,2592000	300,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301374	Tiger Hammer	2	259200,604800,2592000	0,600,2000	1750,0,0	0	0	f	0	0	0	0	2	06,08,12
-301381	Magic Rods Basic	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301382	Magic Rods Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301390	C. Machete PBNC2022	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301401	C. Machete Element of Light 	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301402	C. Machete Element of Nature 	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301407	Ukulele	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301301	Combat Machete PBBR IX	2	86400,259200,604800,2592000	200,500,750,2500	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-301365	Combat Machete	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315012	Kunai Serpent	2	259200	0	1	0	0	f	0	0	0	0	2	06
-315013	Bone Knife Skull	2	259200,604800,2592000,5184000	600,900,3000,2430	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-301361	Fang Blade Republic	2	86400,259200,604800	57,126,375	0,0,0	0	0	f	0	0	0	0	2	04,06,08
-301391	Fang Blade EV  	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301379	Fang Blade Element of Water	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301434	AITOROSONEGRO Taiwan2024  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301437	Saber Mercury Pegasus  	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301388	FangBlade Element of Fire	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301380	Fang Blade Rivality	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301414	Butterfly PAP  	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315017	Bone Knife PBGC 2017	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315018	Muramasa	2	86400,259200,604800,2592000	180,0,540,1800	0,1750,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-315019	Bone Knife PBNC2017	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315020	Dual BoneKnife PBST-ES	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315021	Bone Knife Military	2	86400,604800,2592000	135,405,1350	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-315022	Bone Knife Desert Hound	2	86400,259200,604800,2592000	135,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-315025	Dual M-9 Digital	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-315026	Bone Knife M1LGR4U	2	86400,259200,604800,2592000	125,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-315027	BoneKnife GW2018	2	86400,604800,2592000	135,405,1350	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-315028	BoneKnife Lebaran2018	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315029	Dual Knife 3Star	2	86400,259200,604800,2592000	100,200,300,1000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-315032	Boneknife PBTC2018	2	86400,604800,2592000	135,405,1350	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-315033	Bone Knife Demon Hunter	2	86400,604800,2592000	135,405,1350	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-315040	BoneKnife TAM Store	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 323001	Bare Fists	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 323002	Black Knuckles	2	86400,259200,604800,2592000	120,0,360,1200	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 323003	Brass Knuckles	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
@@ -14350,93 +8613,16 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 323006	Spiked Knuckle	2	259200	0	57	0	0	f	0	0	0	0	2	01
 323007	Ballock Knuckle	2	86400	0	1	0	0	f	0	0	0	0	2	04
 323010	Zombie Tooth Knuckle	2	86400,259200	0,0	1,1500	0	0	t	0	0	0	0	2	04,06
-323014	Brass Knuckles	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-323015	Karambit Knuckle	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407052	K-413 Tiger Deluxe	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407053	C-5 PBWC2016	2	86400,259200,604800,2592000	95,0,270,800	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407051	K-413 Tiger Normal	1	100,500	0,0	3750,17500	0	0	f	0	0	0	0	2	61,63
-301363	Mercury Saber	2	259200,604800,2592000	700,1050,3500	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-323011	Karambit Knuckle	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-407054	Mummy Grenade	2	86400,172800,259200	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,06
-407055	K-413 Blue Diamond	2	86400	0	1	0	0	f	0	0	0	0	2	04
-407057	K-413 Puzzle	2	86400,2592000,5184000	0,1500,1800	1,0,0	0	0	f	0	0	0	0	2	04,12,26
-407058	K-413 Russian Normal	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407059	K-413 Russian Deluxe	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,06,08,12
-407060	Soccer Bomb	2	86400,259200,604800,2592000	0,700,1050,3500	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407061	C-5 PBIC 2016	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-407062	C-5 PBNC 2016	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407064	C-5 Lightning	2	86400,172800,604800,2592000	120,0,360,1200	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-407065	K400 Fire	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	f	0	0	0	0	2	04,06,08,12
-407068	Volleyball Bomb	2	86400,604800,2592000	100,300,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407069	C-5 PBIC2017	2	86400,604800,2592000	120,360,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407070	K-400 M1LGR4U	2	86400,259200,604800,2592000	85,300,450,1500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407072	C-5 PBWC 2018	2	86400,604800,2592000,5184000	100,300,1200,2160	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-407073	K-413 Ramazan2018	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407075	K-413 Football Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407076	K-413 Football Deluxe	2	259200,604800,2592000	200,300,1500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407077	C-5 Wool	2	86400,604800,2592000	120,360,1200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407078	C-5 PBIC2018	2	86400,604800,2592000	120,360,1200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407079	Pumpkin Bomb	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407080	BundleGrenade	2	86400,604800,2592000	110,330,1100	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407082	K-400 Frozen Future	2	86400,259200,604800,2592000	90,180,270,900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407083	K-400 B.O.G	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407084	K-400 B.O.G Deluxe	2	86400,604800,2592000	90,270,900	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407086	Heart Bomb	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407087	C-5 PBWC2019	2	86400,604800,2592000	120,360,1200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407088	C-5 PBIWC2019	2	86400,604800,2592000	120,360,1200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-407091	SnowBall X-MAS2019	2	86400,259200,604800,2592000	90,600,900,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407092	GasBomb Melon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407093	GasBomb Pinky	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407071	K-413 Maze	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-323012	Zepetto Knuckle	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-323013	Assassin Knuckle	2	259200,604800,2592000	0,540,1800	2000,0,0	0	0	f	0	0	0	0	2	06,08,12
-407063	K-413 Ice	2	86400,259200,604800,2592000	100,200,300,1700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407081	C-5 Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315038	Kunai Gamer Deluxe	2	259200,604800,2592000	560,840,2800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315035	Bone Knife Greek Gods	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315037	Kunai Gamer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315034	Dual Knife Zepetto	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407095	Witch Grenade	2	2592000	3500	0	0	0	f	0	0	0	0	2	12
-407097	Devil Grenade	2	86400,259200,604800,2592000	90,180,270,900	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407098	K-400 Fruit	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407101	K-479	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407102	K-413 Dual	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407103	Decoy Bomb	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407104	M-14 Mine	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407105	GasBomb Melon	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407106	Bottle Grenade	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407107	Dalgona Grenade	2	259200,604800,2592000	180,270,1700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407108	K-400 Erawan	2	259200,604800,2592000	200,300,1000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3110002		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 508001	Smoke	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-407066	Beer Keg	2	259200	0	1	0	0	f	0	0	0	0	2	06
-407067	Beer Mug	2	259200	0	1	0	0	f	0	0	0	0	2	06
-508010	CS Gas Title	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-508011	Flash Bang Plus	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-527007	WP Smoke Plus	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 528005	OYAM MEDICAL KIT	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 528010	Medical Kit PBNC6	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528015	SignaturePB Medical Kit	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528016	Medical Kit Hangul2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528017	Medical Kit KESGAB	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528020	Dalgona Medical Kit	2	259200,604800,2592000	300,600,1700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601071	Sheep Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601073	Santa Soldier Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601074	Indian Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601076	Coast Guard Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601077	B.K Jumpsuit Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601078	Gangster Tarantula 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601079	FireFight Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601080	Ninja Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601081	Pirate Tarantula 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528014	Zepetto Medical Kit	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 601001	Red bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 601015	Viper Red Point Boost	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 601016	Reinforced Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 601018	Reinforced Tarantula	2	86400,259200	0,0	1,1	0	0	t	0	0	0	0	2	04,06
 601038	Viper Red Shadow	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 601068	Viper Red Kopasus	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-601075	Sea Adventurer Tarantula	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 528004	Lotus medical kit	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 601007	D-fox	2	86400	0	1	0	0	t	0	0	0	0	2	04
 601005	Viper Red	2	86400,259200,604800,2592000	0,600,1500,4500	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
@@ -14444,765 +8630,40 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 601022	Reinforced Viper Red	2	86400,259200,604800,2592000	380,0,1900,5700	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 601026	Reinforced Combo D-fox	2	86400,604800,2592000	400,2000,6000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 601028	Reinforced Viper Red Combo	2	86400,604800,2592000	420,2500,6300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-508005	Pink Smoke Grenade	2	86400,172800,604800,2592000	120,0,360,1200	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-508006	Blue Smoke Grenade	2	86400,172800,604800,2592000	120,0,360,1200	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-508007	Yellow Smoke Grenade	2	86400,604800,2592000	120,360,1200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-508008	CS Gas	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-527006	Perfume Grenade	2	259200,604800,2592000	240,360,1200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528013	Ice Cream Medical Kit	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528018	Medical Kit Bowl	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407096	Angel Grenade	2	259200,604800,2592000	180,270,900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601082	Zombie Tarantula	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601083	Nurse Tarantula	2	259200,604800,2592000	680,1430,2850	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601084	Chinese Dress Tarantula	2	172800	0	1	0	0	f	0	0	0	0	2	05
-601087	Rider Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601089	Swimsuit Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601090	Grim Reaper Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601091	Santa Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601092	Sheep Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601094	Santa Soldier ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601095	Indian Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601096	Sea Adventurer Viper Red	2	86400,259200,604800,2592000	380,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601097	Coast Guard Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601098	B.K Jumpsuit ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601100	Fire Fight Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601101	Ninja Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601104	Nurse Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601105	Chinese Dress Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601106	Bunny Girl Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601107	Army Chic Viper Red	2	86400	0	1	0	0	f	0	0	0	0	2	04
-601108	Rider Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601110	Swimsuit Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601111	Grim Reaper Rica	2	86400,259200,604800,2592000	360,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601112	Santa Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601113	Sheep Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601114	Ms. Solo Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601115	Santa Soldier Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601116	Indian Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601117	Sea Adventurer Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601118	Coast Guard Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601119	B.K Jumpsuit Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601121	Fire Fight Rica	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601123	Double Agent Rica	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601125	Nurse Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601126	Chinese Dress Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601127	Bunny Girl Rica	2	86400,259200,604800,2592000	380,600,1500,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601128	Army Chic Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601129	Rider Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601130	Swimsuit Red bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601131	Mr. Santa Red Bulls	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601133	Santa Soldier Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601134	Indian Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601135	Sea Adventurer Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601136	Hitman Red bulls	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601140	Chemical RedBulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601141	Snowboarder Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601143	Vacance D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400347	NameCard Easter2025  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601086	Army Chic Tarantula	2	86400	0	1	0	0	f	0	0	0	0	2	04
-601139	Ninja Red bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601144	Santa D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601145	Valentine16 D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601146	Santa Soldier D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601147	Indian D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601148	Sea Adventurer D-Fox	2	86400,259200,604800,2592000	380,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601153	Chemical D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601154	Snowboarder D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601244	Swimsuit Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601245	Grim Reaper Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601246	Ms. Sanata Tarantula	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601247	General Tarantula	2	86400,172800,604800,2592000	380,0,1900,5700	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-601249	General Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601254	Fanatic Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601255	PB Quinn Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601256	PB Quinn Rica	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601150	PMC D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601262	WWII D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601263	WWII Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601264	Robot Santa Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601265	Santa Guard Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601138	BasketBal RedBulls	2	86400	1	1	0	0	f	0	0	0	0	2	04
-601266	Santa Guard Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601267	Space Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601268	Astrogirl Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601269	Astrogirl Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601278	Red Eye ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601279	Red Eye Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601280	Red Eye Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601284	UK Rebel Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601285	UK Rebel Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601286	UK SAS Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601290	Pilot ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601291	Pilot Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601292	Pilot Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601298	WWII Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601299	WWII D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601302	Rogue Warrior Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601303	Rogue Warrior Rica	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601304	Virgo Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601313	Valentine Witch Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601314	Valentine Witch Tarantula	2	86400,259200,604800,2592000	380,720,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601315	Valentine Witch Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601317	P-1000 Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601322	Rugby Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601323	Rugby Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601324	Rugby Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601325	Invasion Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601326	Invasion Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601327	Invasion Tarantula	2	86400,604800,2592000	0,1900,6330	1,0,0	0	0	f	0	0	0	0	2	04,08,12
-601149	Hitman D-fox	2	86400,604800,2592000	350,1750,5830	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601152	Ninja D-fox	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601318	Android Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601328	Highschool Rica	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601329	Highschool Viper Red	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601330	Highschool Tarantula	2	86400,604800,2592000	360,1700,4840	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601331	Steam Punk D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601332	Steam Punk Red Bulls	2	86400,604800,2592000	350,1750,5830	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601333	Muaythai D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601334	Muaythai Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601338	Priest Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601339	Priest Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601340	Priest Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601341	Muaythai Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601342	Muaythai Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601343	Muaythai Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601347	Steam Punk Tarantula	2	86400,604800,2592000	380,1900,6330	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601348	Steam Punk Viper Red	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601349	Steam Punk Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601356	Swimsuit 2017 Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601357	Swimsuit 2017 Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601358	Swimsuit 2017 Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601359	Medic Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601365	Rider Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601366	Rider Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601369	Gangsta Tarantula	2	259200,604800,2592000	760,1900,3800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601370	Camocoat Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601371	Camocoat Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601375	Double Agent Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601376	Hawaian Gang D-Fox	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601381	Army-Afghan Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601383	Disco Jockey Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601384	Disco Jockey D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601387	Paramedic Red Bulls	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601388	Paramedic D-Fox	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601391	Ranger Tarantula	2	86400,604800,2592000	360,1700,4840	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601392	Ranger Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601300	Spy Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601397	Psycho Nurse Tarantula	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601398	Psycho Nurse Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601399	Psycho Nurse Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601406	Rangda Rica	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601407	Rangda Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601412	Racer Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601413	Racer Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601414	Racer Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601418	Pharaoh Rica	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601419	Pharaoh Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601420	Pharaoh Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601421	Rudolph Viper Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601422	Rudolph Tarantula	2	86400,259200,604800,2592000	380,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601423	Rudolph Rica	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601430	Bomb Squad Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601431	Bomb Squad Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601433	Puppy Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601434	Puppy Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3110003		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601435	Puppy Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601442	Vampire Hunter Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601443	Vampire Hunter Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601444	Vampire Hunter ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601449	Sweet Heart Rica	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601450	Sweet Heart Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601451	Sweet Heart Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601456	Shopholic Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601457	Shopholic Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601458	Shopholic Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601462	Secret Agent Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601463	Secret Agent Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601464	Secret Agent Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601466	VampireHunter Rica (Normal)	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601469	Archaeologist Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601475	Diver Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601476	Diver Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601486	Shopholic Rica (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601488	Reinforced Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601490	Reinforced Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601491	Diver Viper Red (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601496	Wrestler Tarantula (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601499	ZombieButcher RedBulls	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601529	ViperRed the Death in Black	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601531	Vacance ViperRed (Normal)	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601533	Redeye Viper Red (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601535	Coast Guard Viper Red (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601537	Rash guard Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601539	Rash guard Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601543	Bat Girl Tarantula (Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601544	ZombieButcher D-Fox (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601546	Airforce Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601548	Air Force Rica (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601550	ARB-101 D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601552	ARB-101 Red Bulls (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601556	Paskibra Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601558	Eskimo RedBulls	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601568	Badminton D-Fox (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601570	Spacesuit Viper Red (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601572	Medic Viper Red (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601574	SteamPunk D-Fox (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601576	Tarantula Ninja (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601578	Virgo ViperRed (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601582	Fusion Hanbok Rica (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601470	Archaeologist D-Fox	2	259200,604800,2592000	600,1300,3400	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601495	Wrestler Rica	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601584	Pumpkin Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601586	Pumpkin Tarantula (Normal)	2	86400,604800,2592000	285,1350,3825	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601588	Sekhmet Viper Red (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601590	WWII Officer Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601592	WWII Officer Rica (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601594	Office D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601596	WWII Officer Red Bulls (Normal)	2	86400,604800,2592000	280,1400,4200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601598	X-Mas Tree Dress Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601600	X-Mas Tree Dress Tarantula (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601602	WWII Nurse Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601604	WW2 Nurse Tarantula (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601606	WWII Soldier Red Bulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601608	WW2 Soldier D-Fox (Normal)	2	86400,604800,2592000	280,1400,4200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601610	Pig Mask Play D-Fox (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601616	Zombiekiller Tarantula	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601618	Zombie Killer Viper Red (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601622	Afreeca Hunter Tarantula (Normal) 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601624	Skull Warrior ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601626	Skull Warrior Tarantula(Normal)	2	86400,604800,2592000	270,1200,3150	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601628	Stewardess Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601630	Stewardess ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601634	Persian Warrior Rica (Normal)	2	86400,259200,604800,2592000	270,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601638	Valentine Girl Viper Red	2	259200,604800,2592000	760,1900,3800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601639	Valentine Gir Tarantula(Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601641	Cat Rica	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601643	Cat ViperRed(Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601647	Terrorist RedBulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601649	Millitary police viperred	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601651	Millitary police Tarantula (Normal)	2	259200,604800,2592000	600,1500,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601655	Vampire Tarantula (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601662	Santa ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601664	Santa Rica(Normal)	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601668	Reinforced Natasha	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601670	Valentine suit ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601672	Valentine suit Tarantula(Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601674	Mermaid Rica	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601676	Mermaid Tarantula (Nor)	2	86400,259200,604800,2592000	270,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601682	Halloween Witch Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601684	Halloween Witch ViperRed (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601687	Santa Hood Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601689	Santa Hood ViperRed	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601690	Viking Rica	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601692	Viking Tarantula	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601694	Valentine Prom Queen Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601696	Valentine Prom Queen ViperRed	2	86400,259200,604800,2592000	300,570,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601700	Spider Natasha (normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601703	Camouflage uniform D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601705	Camouflage uniform RedBulls	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601706	KESGAB ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601708	KESGAB ViperRed (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601711	New Kopassus Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601713	New Kopassus ViperRed (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601609	Pig Masked Red Bulls	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601717	Assassin Caiman Grey (Normal)	2	259200,604800,2592000	600,1500,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601719	Coast Guard D-Fox	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601721	Coast Guard Red Bulls	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601723	Pirate Captain ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601725	Pirate Captain Rica	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601727	Biker Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601729	Biker ViperRed (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601731	Spy Black Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601733	Spy Black Tarantula (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-601737	Skull Bride Tarantula (Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601739	Christmas 2021 Tarantula	2	259200	0	76	0	0	f	0	0	0	0	2	01
-601741	Christmas 2021 ViperRed (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601743	Tracksuit Rica	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601745	Tracksuit Tarantula (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601747	FunkyGirl Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601749	FunkyGirl Viper Red(Normal)	2	86400,259200,604800,2592000	300,570,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601752	Military RedBulls	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601754	Military D-Fox (Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601756	BulletProof Rica BUG	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601758	BulletProof Tarantula(Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601760	Mafia Black Tarantula	2	259200,604800,2592000	760,1140,3800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601762	Mafia Black Rica (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601778	Reinforced D-fox EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602156	Swimsuit Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602157	Grim Reaper Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602158	Ms. Santa Keen Eyes	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602159	Sheep KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602161	Santa Soldier KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602162	Western Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602163	Sea Adventurer Keen Eyes	2	86400,259200,604800,2592000	380,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602164	Coast Guard Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602165	B.K Jumpsuit KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602166	Gangster KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602167	FireFight KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602168	Ninja Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602170	Zombie KeenEyes	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602171	Nurse Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 602008	Leopard	2	86400	0	1	0	0	t	0	0	0	0	2	04
-601632	Persian Warrior Tarantula	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601645	Terroris D-Fox	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602169	Double Agent Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602173	Bunny Girl Keen Eyes 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602175	Rider Keen Eyes	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602177	Swimsuit Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602178	Grim Reaper Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602179	Ms. Santa Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602180	Sheep Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602182	Santa Soldier Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602183	Western Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602184	Sea Adventurer Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602185	Coast Guard Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602186	B.K Jumpsuit Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602188	Fire Fight Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602189	Ninja Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602190	SWAT-Sniper Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602192	Nurse Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602193	Chinese Dress Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602195	Army Agent Hide	2	86400	0	1	0	0	f	0	0	0	0	2	04
-602196	Police Squad Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602198	Swimsuit Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602199	Grim Reaper Chou	2	86400,259200,604800,2592000	360,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602200	Santa Chou 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602201	Sheep Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602202	Ms. Solo Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602203	Santa Soldier Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602204	Western Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602205	Sea Adventurer Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602206	Coast Guard Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602207	B.K Jumusuit Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602209	Fire Fight Chou	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602211	SWAT-Sniper Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602213	Nurse Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602214	Chinese Dress Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602215	Bunny Girl Chou 	2	86400,259200,604800,2592000	380,600,1500,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602216	Army Agent Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602217	Police Squad Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602218	Swimsuit Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602219	Mr. Santa Acid Pol	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602220	Valentine16 AcidPol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602221	Santa Soldier Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602223	Sea Adventurer Leopard	2	86400,259200,604800,2592000	380,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602224	Hitman Acid Pol	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602227	Ninja Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602229	Snowboarder Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602232	Santa Leopard 	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602234	Santa Soldier Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602235	Western Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602174	Army Agent Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 602009	Hide	2	86400	0	1	0	0	t	0	0	0	0	2	04
 602011	Chou	2	86400,259200,604800,2592000	300,0,1500,4500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-602236	Sea Adventurer Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602238	PMC Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602241	Chemical Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602242	Snowboarder Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602250	General Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602252	General Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602257	Fanatic Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602258	Fanatic Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602259	PB Quinn Chou	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602270	Space Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602271	Astrogirl Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602272	Astrogirl Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602273	WWII Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602274	WWII Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602275	Santa Guard Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602276	Santa Guard Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602277	Santa Guard Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602281	Red Eye KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602282	Red Eye Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602283	Red Eye Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602287	UK SAS Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602288	UK SAS Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602289	UK SAS Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602293	Pilot KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602294	Pilot Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602295	Pilot Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602296	WWII Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602297	WWII Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602305	Rogue Agent Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602306	Rogue Agent Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602307	Rogue Agent Chou	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602310	Valentine Witch Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602311	Valentine Witch Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602312	Valentine Witch Keen Eyes	2	86400,259200,604800,2592000	380,720,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602228	Chemical AcidPol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602231	Vacance Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602320	P-1000 Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602322	Rugby Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602323	Rugby Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602324	Rugby Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602325	Invasion Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602326	Invasion Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602327	Invasion Keen Eyes	2	86400,604800,2592000	0,1900,6330	1,0,0	0	0	f	0	0	0	0	2	04,08,12
-602328	Highschool Chou	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602329	Highschool Hide	2	86400,604800,2592000	360,1700,4840	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602330	Highschool Keen Eyes	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602331	Steam Punk Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602332	Steam Punk Acid Pol	2	86400,604800,2592000	350,1750,5830	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602237	Hitman Leopard	2	86400,604800,2592000	350,1750,5830	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602240	Ninja Leopard	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602321	Android Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602333	Muaythai Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602334	Muaythai Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602335	Priest Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602336	Priest Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602337	Priest Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602344	Muaythai Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602345	Muaythai Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602346	Muaythai Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602350	Steam Punk Keen Eyes	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602351	Steam Punk Hide	2	86400,604800,2592000	380,1900,6330	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602352	Steam Punk Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602353	Swimsuit 2017 Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602354	Swimsuit 2017 Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602355	Swimsuit 2017 Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602364	Medic KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602367	Rider Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602368	Rider Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602372	Gangsta Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602373	Camocoat Hide	2	259200,604800,2592000	760,1900,3800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602374	Camocoat Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602377	Double Agent Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602378	FBI-MA Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602385	Disco Jockey Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602386	Disco Jockey Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602389	Paramedic Acid Pol	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602390	Paramedic Leopard	2	86400,604800,2592000	350,1750,5250	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602394	Ranger KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602395	Ranger Hide	2	86400,604800,2592000	360,1700,4840	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602400	Psycho Nurse Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602401	Psycho Nurse Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602402	Psycho Nurse Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602403	Pocong Chou	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602404	Pocong KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602409	Racer Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602410	Racer Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602411	Racer Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602415	Pharaoh Chou	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602416	Pharaoh Keen Eyes	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602417	Pharaoh Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602424	Rudolph Hide	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602425	Rudolph Keen Eyes	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602426	Rudolph Chou	2	86400,259200,604800,2592000	380,760,1900,5700	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602427	Bomb Squad Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602428	Bomb Squad Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602436	Puppy Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602437	Puppy Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602438	Puppy Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602439	Vampire Hunter Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602440	Vampire Hunter KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602441	Vampire Hunter Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602447	Sweet Heart Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602448	Sweet Heart Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602452	Sweet Heart Chou	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3200398	SPRAY Easter2025  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602453	Shopholic Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602380	OPS Trainer Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602226	BasketBall AcidPol	2	86400	1	1	0	0	f	0	0	0	0	2	04
-602379	OPS Trainer Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602454	Shopholic Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602455	Shopholic Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602459	Secret Agent Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602460	Secret Agent Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602461	Secret Agent Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602465	VampireHunter Chou (Normal)	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602467	Archaeologist Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602472	Diver Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602473	Diver Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602485	Shopholic Chou (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602487	Reinforced Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602489	Reinforced Acid Pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602492	Diver Hide (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602494	Wrestler KeenEyes (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602497	Frankenstein Acidpol	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602498	Frankenstein Leopard (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602527	Hide the Death in White	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602530	Vacance KeenEyes (Normal)	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602532	Redeye Hide (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602534	Coast Guard Hide (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602536	Rash guard Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602538	Rash guard Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602542	Bat Girl Keen Eyes (Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602545	Airforce KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602547	Air Force Chou (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602549	ASSC Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602551	ASSC Acidpol (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602555	Revolusi Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602557	Eskimo Acidpol	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602567	Badminton Leopard (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602569	Spacesuit Hide (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602571	Medic Hide (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602573	SteamPunk Leopard (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602575	Keeneyes Ninja (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602577	Libra KeenEyes (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602581	Fusion Hanbok Chou (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602583	Pumpkin Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602585	Pumpkin KeenEyes (Normal)	2	86400,604800,2592000	285,1350,3825	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602587	Pharaoh Hide (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602589	WWII Officer Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602591	WWII Officer Keen Eyes (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602593	Office Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602595	WWII Officer Acid pol (Normal)	2	86400,604800,2592000	280,1400,4200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602597	X-Mas Tree Dress Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602599	X-Mas Tree Dress Hide (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602601	WWII Nurse Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602603	WW2 Nurse Hide (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602605	WWII Soldier Acid pol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602607	WW2 Soldier Leopard (Normal)	2	86400,604800,2592000	280,1400,4200	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602612	Pig Mask Play Leopard (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602613	Keeneyes Madness2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602614	Hide Madness2	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602615	Zombiekiller KeenEyes	2	259200,604800,2592000	760,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602617	Zombie Killer Hide (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602621	Afreeca Hunter KeenEyes (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602623	Skull Warrior KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602625	Skull Warrior Hide(Normal)	2	86400,604800,2592000	270,1200,3150	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602627	Stewardess Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602629	Stewardess KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602633	Persian Warrior Hide (Normal)	2	86400,259200,604800,2592000	270,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602635	Valentine Girl Hide	2	259200,604800,2592000	760,1900,3800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103274	AUG A3 Demon Eye	2	86400	0	1	0	0	f	0	0	0	0	2	04
-104288	P90 Ext. Demon Eye	2	86400	0	1	0	0	f	0	0	0	0	2	04
-103347	AUG A3 Green	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301146	Death Scythe Demon Eye	2	86400,259200,604800,2592000	0,500,750,2500	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105167	Cheytac M200 Demon Eye	2	86400	0	1	0	0	f	0	0	0	0	2	04
-601653	Vampire Rica	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602652	Vampire Chou	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106309	M1887 Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301422	GH5007 Night Vision  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105570	Tactilite T2 RedbackSpider  	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106268	M1887 RedbackSpider  	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136295	KrissSuperV RedbackSpider  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103864	AUG A3 RedbackSpider  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602636	Valentine Gir Keen Eyes(Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602640	Cat Chou	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602642	Cat Hide(Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602648	Millitary police Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602650	Millitary police KeenEyes (Normal)	2	259200,604800,2592000	600,1500,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602654	Vampire Hide (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602663	Santa Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602665	Santa Hide(Normal)	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602667	Queen	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602671	Valentine suit Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602673	Valentine suit Chou(Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602675	Mermaid Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602677	Mermaid Hide (Nor)	2	86400,259200,604800,2592000	270,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602683	Halloween Witch Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-2700046	Skull Gold Beret	2	2592000	0	1000	0	2	t	0	0	0	0	2	12
-602685	Halloween Witch Chou (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602686	Santa Hood Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602688	Santa Hood Hide	2	86400,259200,604800,2592000	300,600,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602691	Viking Chou	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602693	Viking Hide	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602695	Valentine Prom Queen Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602697	Valentine Prom Queen Hide	2	86400,259200,604800,2592000	300,570,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602699	Leopard Queen	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602701	Leopard Queen (normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602704	Camouflage uniform Acid Pol	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602707	KESGAB KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602709	KESGAB KeenEyes (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602710	New Kopassus Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602712	New Kopassus KeenEyes (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602714	Assassin Wolf	2	259200	0	76	0	0	f	0	0	0	0	2	01
-602716	Assassin Wolf (Normal)	2	259200,604800,2592000	600,1500,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602718	Coast Guard Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602720	Coast Guard Acid Pol	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602722	Pirate Captain Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602724	Pirate Captain Chou	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602726	Biker Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602728	Biker KeenEyes (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602730	Spy Black Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602732	Spy Black Hide (Normal)	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602736	Skull Bride KeenEyes (Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602738	Christmas 2021 Hide	2	259200	0	76	0	0	f	0	0	0	0	2	01
-602740	Christmas 2021 KeenEyes (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602744	Tracksuit Hide (Normal)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602746	Tracksuit Chou	2	259200,604800,2592000	600,1500,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602748	FunkyGirl KeenEyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602750	Funky Girl Hide(Normal)	2	86400,259200,604800,2592000	300,570,1500,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-602753	Military Leopard (Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602755	BulletProof Chou BUG	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602757	BulletProof Hide(Normal)	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602759	Mafia Black Hide	2	259200,604800,2592000	760,1140,3800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602761	Mafia Black Chou (Normal)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602777	Reinforced Leopard EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-700030	UDT Hat	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-701105	Reinforce Headgear Plus	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-701106	Super headgear	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-702254	Brown Updo hair	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702255	Red Bob hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702256	Blonde Wavy hair	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702267	Short Red Ponytail hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702269	Dark Brown Bun hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702271	Blonde Pigtail hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602702	Camouflage uniform Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602646	Terrorist AcidPol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602751	Military Acidpol	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103974	Pindad SS3 Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105638	Barrett Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105639	Kar98k TSR Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106303	Zombie Slayer Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136439	T77 Hilal  	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301461	FangBlade Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528030	Medical Kit Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200396	SPRAY Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103989	Pindad SS3 Easter2025  	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103990	AUG A3 Easter2025  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103991	Pindad SS2 V5 Easter2025  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105651	Kar98k TSR Easter2025  	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136448	T77 Easter2025  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202297	TEC-9 Easter2025  	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702272	Ashpurple Pigtail hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702274	Ash Bob hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702275	Wavy Black Bob hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702276	Wavy Orange Bob hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702277	Yellow Spronk hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702278	Ashpurple Spronk hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702279	Red Orange Spronk hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702280	Blonde Spronk hair	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702281	Short Purple Bob hair	2	2592000	10000	0	0	0	f	0	0	0	0	2	12
-702282	Short Ashgray Bob hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702285	Short Brown hair	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702286	Short Black hair	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702287	Long Green Bang hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702288	Long Purple Ponytail hair	2	2592000	9500	0	0	0	f	0	0	0	0	2	12
-702289	Long Wavy Brown hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702294	Redfin Brown Pigtail Wig	2	2592000	9500	0	0	0	f	0	0	0	0	2	12
-702295	Bluefin Brown Pigtail Wig	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702301	Red Middle Updo Wig	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702302	Brown Bob Short Wig	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702305	Brown Short Wave Wig	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702306	Black Short Wave Wig	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702309	Middle Brown Dango Flower Wig	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-702310	Middle Black Dango Flower Wig	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800005	M15 Gas mask	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800012	Standard Faceguard  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800018	Face Magic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800021	Frail-Skull Gold Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3110004		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800006	Sports Sunglasses  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800026	Flame Mask  	2	86400,259200,604800,2592000	250,0,1000,3500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 800027	Jester Bw Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800028	Jewelry Mask  	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800029	Two-toned Mask  	2	86400,259200,604800,2592000	250,0,1000,3500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800031	Junk Jason Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800034	Rorschach Mask  	2	86400,259200,604800,2592000	300,0,1500,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800036	Target Mask  	2	86400,259200,604800,2592000	250,0,1000,3500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800037	Unk 800037  	2	86400,172800,259200	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,06
-800122	Italy Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800123	Japan Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800124	S. Africa Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800125	Republic of Korea Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800129	Rusia Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800130	Ukraine Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800138	Frail Skull Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602734	Skull Bride Hide	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800164	Raptr Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800166	England Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800171	Enhanced Black Mask Set  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-700258	Ear Set Blue Wig	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 800032	Pumpkin Mask  	2	259200	0	1	0	0	t	0	0	0	0	2	06
-800001	Boeing Sunglasses	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800035	Golden smile Mask  	2	86400,259200,604800,2592000	300,0,900,3000	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 800191	Trojan Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800200	Green Jungle Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800205	Korean marine corps Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800206	France desert Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800207	PBSC Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800208	PBTN DIGITAL Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800214	Mask - Neon  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800216	PBIC2013 MASK  	2	2592000,5184000	3000,5400	0,0	0	0	f	0	0	0	0	2	12,26
-800258	Graffiti Mask  	2	172800,259200,864000,2592000	300,0,900,3000	0,1,0,0	0	0	f	0	0	0	0	2	05,06,09,12
-800259	Jason Sol Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800262	Unicorn Mask  	2	86400,259200,604800,2592000	250,0,750,2500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800271	Mask NonLogo Mid-night  	2	604800,2592000	0,0	1,1	0	0	f	0	0	0	0	2	08,12
-800272	Galaxy Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800283	4Game Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800284	4Game Spacial Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800288	Mech Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800295	Red Bulls' Face Gear  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800298	Mask Madness Premium  	2	86400,172800,259200	0,0,0	1,1,1	0	0	f	0	0	0	0	2	04,05,06
-800299	Mask PBIC2015 Premium  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800300	Mask PBIC2015 Basic  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800303	Mask Halloween  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800304	Spy Mask  	2	259200,2592000,5184000	0,2300,4140	1,0,0	0	0	f	0	0	0	0	2	06,12,26
-800307	Mask Obsidian  	2	259200,345600	0,0	1,1	0	0	f	0	0	0	0	2	06,15
 800309	DFN Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 800311	Arena Normal Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800312	Special Arena Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800313	Mask Cupid  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800314	Serpent Mask  	2	259200	0	1	0	0	f	0	0	0	0	2	06
-800315	Evolution Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800317	Mask Plasma  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800324	Mask Blue Diamond  	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800329	PBIC 2016 Mask Basic  	2	86400,259200	0,0	1,1	0	0	f	0	0	0	0	2	04,06
-800330	PBIC 2016 Mask Premium  	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 800338	Phantom Mask  	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 800152	Latin Ecuador  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800142	Latin Chile  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136127	White Tiger	2	2592000	4500	0	0	0	f	0	0	0	0	2	12
-103459	AUG A3 WhiteRabbit	2	86400,259200,604800,2592000	380,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104623	P90 Ext. WhiteRabbit	2	86400,259200,604800,2592000	330,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105310	Cheytac M200 WhiteRabbit	2	86400,259200,604800,2592000	530,1300,1950,6500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202150	C.Python WhiteRabbit	2	86400,259200,604800,2592000	285,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301237	Butterfly Knife WhiteRabbit	2	86400,259200,604800,2592000	190,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104405	OA-93 Midnight Blue III	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800201	Yellow Desert Mask  	1	0	0	100	0	0	t	0	0	0	0	2	01
 800257	Midnight Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800261	PBIC 2014 Mask  	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800325	Puzzle Mask  	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-602493	Wrestler Chou	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601085	Bunny Girl Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602194	Bunny Girl Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105532	Tactilite T2 Emerald	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202251	R.B 454 SS8M+S Emerald	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315024	Bone Knife Nusantara	2	86400,259200,604800,2592000	135,130,345,1015	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800400	Nusantara Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104578	Kriss S.V Nusantara	2	86400,259200,604800,2592000	400,760,1020,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105291	Tactilite T2 Nusantara	2	86400,259200,604800,2592000	530,1005,1350,3975	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106141	M1887 Nusantara	2	86400,259200,604800,2592000	450,855,1150,3375	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103814	K2C EBR Job Knight  	2	259200,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105550	Barrett Job Knight  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105551	Cheytac M200 Job Knight  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106257	Zombie Slayer Job Knight  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136247	T77 Job Knight  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3300019	UV Job Knight PER  	2	1	1	1	0	0	f	0	0	0	0	2	00
-301400	Knight Sword  	2	100	1	1	0	0	f	0	0	0	0	2	99
-301277	Hammer Vaquinha	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103534	AUG A3 Vaquinha	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-104741	P90 Ext. Vaquinha	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103643	AzureDragon	2	2592000	4500	0	0	0	f	0	0	0	0	2	12
-104990	Pink Dragon SMG	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103907	HK417 R GGC  	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602222	Western Leopard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602468	Archaeologist Leopard	2	259200,604800,2592000	600,1300,3400	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103787	AUG A3 Element of Fire	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136180	Kriss S.V Emerald	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103821	SC 2010 2023 U20 WC  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103822	Pindad SS2 V5 2023 U20 WC  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105556	Tactilite T2 2023 U20 WC  	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136263	T77 2023 U20 WC  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202262	Taurus 454SS Scope 2023 U20 WC  	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301399	WBC2023 BaseballBat  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301403	Trophy 2023 U20 WC  	2	259200,604800,2592000	540,810,2700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407110	WBC2023 Baseball Grenade  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3200370	2023 U20 WC SPRAY  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3200366	WBC2023 SPRAY	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103908	Pindad SS3 GGC  	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136417	Honey Badger CQB  	2	259200,604800,2592000	117,402,729	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136418	Honey Badger CQB Silver  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528022	Medical Kit Taiwan2024  	2	2592000	1500	0	0	0	f	0	0	0	0	2	12
 103200	AUG A3 Bolivia	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
-601393	Ranger Rica	2	259200,604800,2592000	93,189,675	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-602396	Ranger Chou	2	259200,604800,2592000	93,189,675	0,0,0	0	2	f	0	0	0	0	2	06,08,12
 3200385	Spray Summer2024	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106187	M1887 PinkyPig	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105397	Cheytac M200 PinkyPig	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 3200001	 D-Fox Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200010	 Fabulous Red Bulls Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200044	 Dark Moon Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -15212,80 +8673,9 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3200187	 Overcome COVID-19 Spray	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3200198	 Hygiene Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200221	 Halloween 2020 Spray	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104965	Kriss S.V Angel	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315023	Bone Knife Zepetto	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106169	Zombie Slayer Zepetto	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105523	Tactilite T2 Rivality	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800509	Birds of Heaven Mask	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3000073	Birds of Heaven Key Chain	2	259200,604800,2592000	200,300,1000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400219	Birds of Heaven NameCard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105494	Tactilite T2 Birds of Heaven	2	259200,604800,864000,2592000	1060,1590,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-103724	SC-2010 Birds of Heaven	2	259200,604800,864000,2592000	800,1200,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-136072	Kriss S.V Birds of Heaven	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136076	T77 Birds of Heaven	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136074	OA-93 Birds of Heaven	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104558	P90 Ext. Nevasca	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103429	SC-2010 Nevasca	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800441	Technicolor Mask  	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800396	Nevasca Mask  	2	86400,259200,604800,2592000	150,600,450,1500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800344	Mystic Platinum Mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800345	Mystic Pink Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800351	Ice Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800353	Lightning Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800357	Beyond Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800362	Samurai Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800363	Renegade Mask  	2	86400,172800,604800,2592000	300,0,900,3000	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-800366	Naga Mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800367	Comic Mask  	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800369	PBWC2017 Mask Basic  	2	86400,2592000,5184000	0,2500,4500	1,0,0	0	0	f	0	0	0	0	2	04,12,26
-800370	PBWC2017 Mask Premium  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800373	Nagi-Basic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800374	Nagi-Deluxe Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800375	Mask Shatter  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800376	PH Graffiti Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800378	Bolt Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800380	Phantom Mask  	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800381	Fairy Mask  	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800382	Fairy Half Mask  	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800384	Darkness Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800385	PBST-ES Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800386	PBIC 2017 Premium Mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800387	PBIC 2017 Basic Mask  	2	86400,604800,2592000	200,1000,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800398	Acrylic Mask  	2	172800,864000,3456000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	05,09,24
-800402	Space Basic Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800403	Space Deluxe Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800404	Mask Holi  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800405	Digital Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800406	Maze Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800407	PBWC2018 Basic Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800408	PBWC2018 Premium Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800409	Vittoria Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800410	Forge Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800411	Mask Cyber Blue  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800412	White Rabbit Mask  	2	86400,604800,2592000	150,900,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800413	C.Moon Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800414	Star Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800415	Mask Paladin  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800420	Mask Arcade  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800422	Football Normal Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800423	Football Deluxe Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800425	Renegade2 Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800426	Hanuman Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800427	Red Oni Mask  	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800429	Viper Mask  	2	172800,864000,3456000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	05,09,24
-800431	PBIC2018 Premium Mask  	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800432	PBIC2018 Mask  	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800433	RustIron Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800434	Splash Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800435	Demon Hunter Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800436	GunZeeD Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800437	B.O.G Mask  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800438	B.O.G Deluxe Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800439	SignaturePB Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800442	Komodo Mask  	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800443	Lycan Half Mask  	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-800445	Shark Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800446	PBWC2019 Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 1800056	Clear Clan Point	1	1	5000	0	0	0	f	0	0	0	0	2	51
 1800120	Point Bomb Basic	1	1,3	400,1200	0,0	0	0	f	0	0	0	0	2	51,65
 1800121	Point Bomb Premium	1	1,2,3	800,0,2400	0,1,0	0	0	f	0	0	0	0	2	51,64,65
@@ -15404,7 +8794,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3200128	 Summer Cayman Gray Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200129	 Battle Cup Wanted D-Fox Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200130	 Battle Cup Wanted Viper Red Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136049	Kriss Golden Phoenix	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3200131	 Battle Cup Wanted Hide Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200132	 Battle Cup Wanted Leopard Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3200133	 Battle Cup Trophy Spray	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -15448,7 +8837,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3400036	 Red Heart NameCard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3400037	 Blue Heart NameCard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400038	 Green Heart NameCard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103805	AUG_A3_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3400039	 Digital Rainbow  NameCard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400040	 Cute elephant NameCard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400041	 Cute dog NameCard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -15505,7 +8893,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3400134	 Lovely valentine doll Namecard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400135	 Shy valentine doll Namecard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400145	 Mermaid NameCard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412014	BombTrigger_PBIC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3400147	11th Anniversary Namecard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400148	 Hygiene NameCard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400153	Adana Namecard	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
@@ -15535,23 +8922,7 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3602098	 Season Level	1	1	15	0	0	0	f	0	0	0	0	2	51
 3602099	 Season Level	1	1	15	0	0	0	f	0	0	0	0	2	51
 3400010	 Flag of Brazil	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105327	Tactilite T2 PBWC Brazuca	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103971	XM7 Hwarang  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103264	Famas G2 M203 Ethereal	2	259200,604800,2592000,5184000	900,1350,4500,6840	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-136010	P90 Ext. Bike	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105161	Tactilite T2 Ethereal	2	259200,604800,2592000,5184000	1260,1890,6300,9540	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-136461	Honey Badger Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103972	SC 2010 TBA Hwarang  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3400220	 Skull Bride NameCard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136344	T77 GGC  	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202110	Kriss Vector SDP MechHero	2	86400,259200,604800,2592000	300,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202132	C. Python PBIC2017	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202148	C.Python PBWC 2018	2	86400,604800,2592000,5184000	300,900,3000,5400	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-202177	C. Python PBIWC2019	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-202210	R.B 454 SS8M+S Witch	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202215	C.Python Luxury Valentine 	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301145	Combat Machete PH Strike	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105715		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 214016	Dual D-Eagle G E-Sport	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 3400194	 Goat NameCard	2	259200,604800,2592000	93,189,675	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 3600000	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
@@ -15560,341 +8931,52 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3600003	 Season Challenge Pass	1	1	16000	0	0	0	t	0	0	0	0	2	00
 3600004	 Season Challenge Pass	1	1	16000	0	0	0	t	0	0	0	0	2	00
 3000056	PBOC2020 Key Chain	2	259200,604800,2592000	93,189,675	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-301188	Karambit Anniversary PB2	2	86400,259200,604800,2592000	190,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301190	Ballistic Knife Brazuca2	2	86400,172800,604800,2592000	240,240,720,2400	0,0,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-301239	Combat Machete Ramazan2018	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301280	Combat Machete SignaturePB	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301300	Butterfly Knife RedStar Deluxe	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301324	FangBlade Flower Songkran	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301371	C. Machete Theerathon Five	2	259200,604800,2592000	440,660,2200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315030	BoneKnife Milkyway	2	86400,259200,604800,2592000	125,500,750,2500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103348	SC-2010 Green	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104286	Kriss S.V Demon Eye	2	86400	0	1	0	0	f	0	0	0	0	2	04
-104402	P90 Ext. Green	2	86400,259200,604800,2592000	335,700,1050,3500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105216	Tactilite T2 Green	2	86400,259200,604800,2592000	505,1060,1590,5300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106102	M1887 Green	2	86400,259200,604800,2592000	430,900,1350,4500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800323	Demon Eye Mask  	2	259200	0	1	0	0	f	0	0	0	0	2	06
 3200306	 Skull Bride Spray	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3300036	SPRAY Deadly Hydra PER  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103900	Pindad SS3 Silence Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105656	Cheytac M200 Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202275	Taurus 454SS Scope Night Vision  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202283	Taurus 454SS Scope GGC  	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202300	Taurus 454SS Scope Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301471	Deadly Hydra Lance Durability  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700343	A H Deadly Hydra Helmet  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601735	Skull Bride ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103877	HK417 R Deadly Hydra  	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 202038	HK45 Halloween	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700123	Mask Alien - Blue Eye	2	86400,259200,604800,2592000	300,0,1500,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-700124	Mask Alien - Red Eye	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
 3300042	CartoonTarantula_PER	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3300043	PBIC2026_PER	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702260	Dajeong Hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000155	ACC S Deadly Hydra Red  	2	2592000	0	1000	0	2	t	0	0	0	0	2	12
 3000156	ACC S Deadly Hydra Blue  	2	2592000	0	1000	0	2	t	0	0	0	0	2	12
 3000157	ACC S Deadly Hydra Green  	2	2592000	0	1000	0	2	t	0	0	0	0	2	12
 116003	RPG7 Boss	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 116001	RPG7 Outpost	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601678	Natasha Superstar	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106301	870MCS_Default	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139026	AK-47_SOPMOD_Medical_Point	2	259200	0	2500	0	0	f	0	0	0	0	2	06
-136166	APC9_2022Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136270	APC9_2023Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136339	APC9_Alien	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136443	APC9_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136444	APC9_AoeXe_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136456	APC9_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136303	APC9_Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136384	APC9_Clown	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136393	APC9_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136394	APC9_CombatDiver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136395	APC9_CombatDiver_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136377	APC9_Crow	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136447	APC9_Element_Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136167	APC9_PBIC2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136464	APC9_Popcorn	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136422	APC9_PunkWave	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136267	APC9_Sacrifice23	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136224	APC9_X-MAS2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136400	APC9_X-MAS2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301439	Arabian_Sword_ArtDeco_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301440	Arabian_Sword_ArtDeco_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301433	Arabian_Sword_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301022	Arrow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411023	Arrow_Flashbang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411022	Arrow_Grenade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411041	Arrow_Grenade_Lovely_Valentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411036	Arrow_Grenade_PBIWC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411038	Arrow_Grenade_PBWC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411020	Arrow_Smoke	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411021	Arrow_WPSmoke	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411037	Arrow_WPSmoke_Graduation	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105276	AS_50_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105612	AS_50_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105524	AS_50_Mahou_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105525	AS_50_Mahou_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105271	AS_50_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103797	AS_Val_Biohazard2_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103798	AS_Val_Biohazard2_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103774	AUG_A3_2022Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103832	AUG_A3_2023Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103868	AUG_A3_2024Anniversary	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103886	AUG_A3_Bayram24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103631	AUG_A3_Biohazard_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103632	AUG_A3_Biohazard_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103906	AUG_A3_Drakkhun	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 103205	AUG_A3_Emblem-Chile	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103812	AUG_A3_Esports_Revenge	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601408	ViperRed_Rangda	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-103809	AUG_A3_PBIC2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103880	AUG_A3_PBST24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103941	AUG_A3_Silence_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103836	AUG_A3_Silence_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103855	AUG_A3_Silence_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103839	AUG_A3_Summer2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103879	AUG_A3_Takjil	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103803	AUG_A3_X-MAS2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103844	AUG_A3_Zebra	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103800	AUG_A3_Zodiac	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103432	AUG-A3_Blue_TH	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103810	AUG-A3_PBIC2023_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103735	AUG-A3_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103901	AUG-HBAR_Alien	2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103998	AUG-HBAR_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103871	AUG-HBAR_Bolt	2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103932	AUG-HBAR_Crow	2	259200,604800,2592000	860,1290,4300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103979	AUG-HBAR_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103987	AUG-HBAR_Element_Nature	2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103806	AUG-HBAR_Hunter_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103807	AUG-HBAR_Hunter_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103849	AUG-HBAR_OP3K	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301191	BallisticKnife_Brazuca2_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301318	BallisticKnife_Cyberpunk_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301320	BallisticKnife_Cyberpunk_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301039	BallisticKnife_GRS_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301020	BallisticKnife_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301154	BallisticKnife_Ru_Deluxe_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301152	BallisticKnife_Ru_Normal_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301112	BallisticKnife_SPY_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301116	BallisticKnife_SPY-Deluxe_I3S	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137001	BallisticShield	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105277	Barrett_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105600	Barrett_Comeback2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105545	Barrett_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105531	Barrett_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105535	Barrett_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105623	Barrett_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105629	Barrett_Mecha_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105621	Barrett_PBNC2025_XV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105605	Barrett_Pegasus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105659	Barrett_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105660	Barrett_Persian_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105658	Barrett_Popcorn	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105547	Barrett_Rafflesia	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105542	Barrett_Zodiac	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104399	BattleBox_Dragon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412021	BombTrigger_Bayram24	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412004	BombTrigger_CNY2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412019	BombTrigger_Esports_Revenge	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412018	BombTrigger_Executor	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412008	BombTrigger_Lightning	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412007	BombTrigger_PBIC2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412011	BombTrigger_PBIC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103969	AUG-HBAR_Barong	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-105447	AWP_VermilionBird	2	86400,604800,2592000	630,1890,6300	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-412017	BombTrigger_PBIWC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412006	BombTrigger_PBNC2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412020	BombTrigger_PBST24	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412005	BombTrigger_PBWC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412012	BombTrigger_PBWC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412016	BombTrigger_PBWC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412013	BombTrigger_Sacrifice	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301425	BoneKnife_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301426	BoneKnife_A3_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301442	BoneKnife_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301443	BoneKnife_AoeXe_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301172	BoneKnife_Beyond	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301251	BoneKnife_Bhinneka	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301462	BoneKnife_Curse	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301263	BoneKnife_DemonHunter	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301215	BoneKnife_DesertHound	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301135	BoneKnife_E-Sports2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301294	BoneKnife_GLS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301236	BoneKnife_GSL2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301241	BoneKnife_Lebaran2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301231	BoneKnife_M1LGR4U	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301207	BoneKnife_Military	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301245	BoneKnife_Milkyway	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301175	BoneKnife_PBGC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301199	BoneKnife_PBNC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301206	BoneKnife_PBST-ES	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301252	BoneKnife_PBTC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301404	BoneKnife_Sacrifice23	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301134	BoneKnife_Skeleton	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301354	BoneKnife_TAM_Store	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105529	BORA12_2022Anniv	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105571	BORA12_2024Anniversary	2	259200,604800,2592000	1160,1740,5800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105575	BORA12_Champion	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105537	BORA12_Halloween2022	2	259200,604800,2592000	1160,1740,5800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105560	BORA12_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105609	BORA12_TSR_Clown	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105631	BORA12_TSR_PunkWave	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105593	BORA12_TSR_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105597	BORA12_TSR_Sniper_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105598	BORA12_TSR_Sniper_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105619	BORA12_TSR_X-MAS2024	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105565	BORA12_WhoCares_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105566	BORA12_WhoCares_Deluxe	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105544	BORA12_X-MAS2023	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105543	BORA12_Zodiac	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301420	ButterflyKnife_Champion	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301385	ButterflyKnife_G9	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301415	ButterflyKnife_GZ-GAMING	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301418	ButterflyKnife_PBIC2024_Neon	2	100	1	1	0	0	f	0	0	0	0	2	99
-301423	ButterflyKnife_Songkran2024	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301468	ButterflyKnife_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301412	ButterflyKnife_WhoCares_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301413	ButterflyKnife_WhoCares_Deluxe	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301477	ButterflyKnife_Wildcats	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 5009001	C4	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407115	C5_Bayram24	2	259200,604800,2592000	240,360,1500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407109	C5_Esports_Revenge	2	259200,604800,2592000	400,600,1700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407090	C5_Executor	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136500		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407114	C5_PBST24	2	259200,604800,2592000	240,360,1200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407100	C5_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 135001	Cerberus_Dual	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135004	Cerberus_Dual_FireDragon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135002	Cerberus_Dual_Gorgeous	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135010	Cerberus_Dual_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135003	Cerberus_Dual_Kemerde	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135006	Cerberus_Dual_Lebaran2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135007	Cerberus_Dual_Milkyway	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135008	Cerberus_Dual_Mouse2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135005	Cerberus_Dual_Xmas2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-135009	Cerberus_Dual_Zodiac	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106255	Cerberus_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106254	Cerberus_Zodiac	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301478	CheeringStick_Astel_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301479	CheeringStick_Astel_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105278	Cheytac_M200_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105611	Cheytac_M200_CombatDiver_Silence	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105526	Cheytac_M200_G9	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105273	Cheytac_M200_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301169	Chicken_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301061	ChineseCleaver_Seized	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301062	ChineseCleaver_Seized_DUMMY	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202294	ColtPython_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202295	ColtPython_AoeXe_Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202285	ColtPython_Sniper_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202236	ColtPython_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-234017	Compound_Bow_Songkran2024	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234018	CrossBow_Hwarang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-508013	CS_Gas_ArtDeco_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-508014	CS_Gas_ArtDeco_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-508012	CS_Gas_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301472	Deadly_Hydra_Lance_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301376	Death-Scythe_Wolf_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301377	Death-Scythe_Wolf_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202136	DesertEagle_DesertHound	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214044	DesertEagle_Dual_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214037	DesertEagle_Dual_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202090	DesertEagle_Lebaran2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202139	DesertEagle_Nevasca	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202183	DesertEagle_Ramadan19-Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202206	DesertEagle_RussianSpleen_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202207	DesertEagle_RussianSpleen_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202233	DesertEagle_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315045	Dual_BoneKnife_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315046	Dual_BoneKnife_A3_Deluxe	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315048	Dual_BoneKnife_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315049	Dual_BoneKnife_AoeXe_Deluxe	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315031	Dual_BoneKnife_Bhinneka	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315050	Dual_BoneKnife_Curse	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315043	Dual_BoneKnife_Sacrifice23	2	259200,604800,2592000	260,390,1300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407112	CakeBomb	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 119001	DinoRaptorBite	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 119002	DinoRaptorScratch	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 119003	DinoTRexBite	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-315047	Dual_Kunai_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315042	Dual_Kunai_RMD22	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315044	Dual_Tambourine_PBIC2024_Neon	2	100	1	1	0	0	f	0	0	0	0	2	99
-103410	Famas_G2_Commando_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103421	Famas_G2_Commando_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103770	FAMAS_G2_Commando_Mahou_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103771	FAMAS_G2_Commando_Mahou_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103811	FAMAS_G2_Commando_PBIC2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103416	Famas_G2_Commando_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301405	FangBlade_2023Anniv	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301416	FangBlade_2024Anniversary	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301469	FangBlade_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301457	FangBlade_Barong	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301424	FangBlade_Bayram24	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301417	FangBlade_Bolt	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301444	FangBlade_Clown	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301441	FangBlade_Crow	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301466	FangBlade_Element_Nature	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301451	FangBlade_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301453	FangBlade_Mecha_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301406	FangBlade_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301411	FangBlade_Military_Tactical_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301436	FangBlade_PAP2023	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301397	FangBlade_PBIC2023	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301450	FangBlade_PBNC2025_XV	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 301078	FangBlade_PBNC6	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301359	FangBlade_PBST2015_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301421	FangBlade_PBST24	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301474	FangBlade_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301473	FangBlade_Popcorn	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301455	FangBlade_PunkWave	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301427	FangBlade_Spring2024	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301465	FangBlade_T-Rex2025	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301470	FangBlade_Unix_Paradise	2	259200,604800,2592000	560,840,2800	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301393	FangBlade_Zodiac	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301054	FryingPan_DUMMY	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139027	G11_Point	2	259200	0	1500	0	0	f	0	0	0	0	2	06
-110037	Gatling_Point	2	259200	0	2500	0	0	f	0	0	0	0	2	06
-110026	Gatling_Songkran2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301463	GH5007_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301464	GH5007_AoeXe_Deluxe	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301467	GH5007_Block	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301445	GH5007_CombatDiver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301398	GH5007_Esports_Revenge	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301289	GH5007_Independence2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411029	GrenadeShell_AK_12	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411030	GrenadeShell_AK_12_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411032	GrenadeShell_AK_12_Gorgeous	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411042	GrenadeShell_AK_12_RussianSpleen_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411043	GrenadeShell_AK_12_RussianSpleen_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411008	GrenadeShell_AK_FC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411013	GrenadeShell_AK_FC_Flame	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411019	GrenadeShell_AK_FC_P	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411002	GrenadeShell_Boss	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-999003	Grenade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 103028	FGS_AUG_A3_Sarada	2	86400,604800,2592000	0,0,0	100,300,1000	0	1	t	0	0	0	0	2	04,08,12
 411026	GrenadeShell_EVO3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411027	GrenadeShell_EVO3_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411007	GrenadeShell_FAMAS_G2_M203	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411031	GrenadeShell_FAMAS_G2_M203_E-Sports2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411014	GrenadeShell_GL_06	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411025	GrenadeShell_GL_06_CNY2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411011	GrenadeShell_HK69	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411015	GrenadeShell_K201	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411006	GrenadeShell_M4_SR16_FC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411033	GrenadeShell_M4_SR16_FC_Talos	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411005	GrenadeShell_M4_SR16_LV3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411012	GrenadeShell_M79	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411024	GrenadeShell_MGL_32	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411040	GrenadeShell_MGL_32_MX	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411009	GrenadeShell_POISON	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411017	GrenadeShell_SCAR-L_FC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411035	GrenadeShell_SCAR-L_FC_Freedom	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411028	GrenadeShell_SCAR-L_FC_PBNC2015_US	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103422	Groza_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103417	Groza_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301097	HairDryer_Indonesia	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301100	HairDryer_Indonesia_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301031	Hak_D_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301003	Hak_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301029	Hak_EV_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
@@ -15902,1699 +8984,96 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 301045	Hak_Reload_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301032	Hak_Silver_D_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301010	Hak_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301163	Halloween_Hammer_DUMMY	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105594	HK-PSG1_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103904	HK416_TBA_Alien	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103997	HK416_TBA_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103968	HK416_TBA_Barong	2	432000	1000	0	0	0	f	0	0	0	0	2	07
-103875	HK416_TBA_Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103942	HK416_TBA_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103935	HK416_TBA_Crow	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103978	HK416_TBA_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103986	HK416_TBA_Element_Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103928	HK416_TBA_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103834	HK416_TBA_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103865	HK417_R	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103870	HK417_R_2024Anniversary	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103902	HK417_R_Alien	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103995	HK417_R_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103930	HK417_R_ArtDeco_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103931	HK417_R_ArtDeco_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103966	HK417_R_Barong	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103874	HK417_R_Bolt	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103922	HK417_R_Comeback2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103933	HK417_R_Crow	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103857	HK417_R_Deadly_Hydra	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103976	HK417_R_Element_Fire	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103984	HK417_R_Element_Nature	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103867	HK417_R_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103925	HK417_R_PAP2023	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103876	HK417_R_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103927	HK417_R_Pegasus	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103866	HK417_R_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103885	HK417_R_Songkran2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103893	HK417_R_Spring2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103993	HK417_R_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103858	HK417_R_Wildcats	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214036	Hk45_Dual_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202306	Hk45_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136473	Honey_Badger_Astel_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301395	Hunter_Sword_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301396	Hunter_Sword_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301459	Hwando_Hwarang_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301360	Ice_Fork_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106134	JackHammer_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106130	Jackhammer_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 103047	K-2_IN_MODE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407117	K-400_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411004	RPG7Shell	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411003	RPG7ShellForDino	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411016	RPG7ShellForMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411039	RPG7ShellForMX	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411034	RPG7ShellForSpace	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407089	K-400_Ramadan19-Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139029	K201_Point	2	259200	0	2000	0	0	f	0	0	0	0	2	06
-103905	K2C_EBR_Alien	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103996	K2C_EBR_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103967	K2C_EBR_Barong	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103873	K2C_EBR_Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103837	K2C_EBR_Comic	2	100	1	1	0	0	f	0	0	0	0	2	99
-103936	K2C_EBR_Crow	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103977	K2C_EBR_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103985	K2C_EBR_Element_Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 202009	K5_Dual_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105559	Kar98k_2023Anniv	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105552	Kar98k_Mudik	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105574	Kar98k_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105564	Kar98k_Summer2023	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105572	Kar98k_TSR_2024Anniversary	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105581	Kar98k_TSR_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105582	Kar98k_TSR_A3_Deluxe	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105587	Kar98k_TSR_Alien	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105647	Kar98k_TSR_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105648	Kar98k_TSR_AoeXe_Deluxe	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105654	Kar98k_TSR_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105635	Kar98k_TSR_Barong	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105652	Kar98k_TSR_Block	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105573	Kar98k_TSR_Bolt	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105610	Kar98k_TSR_Clown	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105601	Kar98k_TSR_Comeback2024	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105606	Kar98k_TSR_Crow	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105637	Kar98k_TSR_Curse	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105591	Kar98k_TSR_Drakkhun	2	259200,604800,2592000	1180,1770,5900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105642	Kar98k_TSR_Element_Fire	2	259200,604800,2592000	1220,1830,6100	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105650	Kar98k_TSR_Element_Nature	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105641	Kar98k_TSR_Hilal_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105622	Kar98k_TSR_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105628	Kar98k_TSR_Mecha_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105625	Kar98k_TSR_Mecha_Gold_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105626	Kar98k_TSR_Mecha_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105627	Kar98k_TSR_Mecha_Silver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105603	Kar98k_TSR_PAP2023	2	259200,604800,2592000	1220,1830,6100	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105620	Kar98k_TSR_PBNC2025_XV	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105614	Kar98k_Title	1	100	0	22500	0	0	f	0	0	0	0	2	61
-407074	IceCreamGrenade	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-999001	Hp	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105604	Kar98k_TSR_Pegasus	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105661	Kar98k_TSR_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105662	Kar98k_TSR_Persian_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105657	Kar98k_TSR_Popcorn	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105630	Kar98k_TSR_PunkWave	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105567	Kar98k_TSR_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105568	Kar98k_TSR_Samurai_Girl_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105569	Kar98k_TSR_Samurai_Girl_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105579	Kar98k_TSR_Songkran2024	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105583	Kar98k_TSR_Spring2024	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105618	Kar98k_TSR_Squid_Game2024	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105649	Kar98k_TSR_T-Rex2025	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105653	Kar98k_TSR_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105655	Kar98k_TSR_Unix_Paradise	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105663	Kar98k_TSR_Wildcats	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301325	Karambit_Biohazard_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301326	Karambit_Biohazard_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301394	Karambit_X-MAS2023	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301410	Katana_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106230	Kel_Tec_KSG_15_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106241	Kel_Tec_KSG_15_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301202	Keris_Kemerde	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104786	KrissSuperV_10Anniv_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136164	KrissSuperV_2022Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136165	KrissSuperV_2022Anniv_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104636	KrissSuperV_3rdAnni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104472	KrissSuperV_7th_Anniversary_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104810	KrissSuperV_9th_Anniversary_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104299	KrissSuperV_Alien_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104966	KrissSuperV_Angel_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104640	KrissSuperV_Arcade_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136026	KrissSuperV_Assassin_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104996	KrissSuperV_Barong_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104053	KrissSuperV_Batik_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104048	KrissSuperV_Batik_Dummy_D	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104392	KrissSuperV_Beach_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104259	KrissSuperV_Beast_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104358	KrissSuperV_Beyond_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104667	KrissSuperV_Bhinneka_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104714	KrissSuperV_BlackCat_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104871	KrissSuperV_BloodMoon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104546	KrissSuperV_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104547	KrissSuperV_Blue_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104438	KrissSuperV_Bolt_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136052	KrissSuperV_Bowl_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104466	KrissSuperV_Brightness_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104982	KrissSuperV_Bull_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136071	KrissSuperV_Cendrawasih	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104390	KrissSuperV_Chicano_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104346	KrissSuperV_Chicken_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136391	KrissSuperV_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136392	KrissSuperV_CombatDiver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104397	KrissSuperV_Comic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301409	Katana	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-104947	KrissSuperV_CRB_ArabianNight_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136179	KrissSuperV_CRB_Berserker_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104970	KrissSuperV_CRB_Crow_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104898	KrissSuperV_CRB_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104902	KrissSuperV_CRB_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136431	KrissSuperV_CRB_Hwarang_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136038	KrissSuperV_CRB_Independence2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136172	KrissSuperV_CRB_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136173	KrissSuperV_CRB_Job_Berserker_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104934	KrissSuperV_CRB_Noblesse_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104900	KrissSuperV_CRB_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136356	KrissSuperV_CRB_Silver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136357	KrissSuperV_CRB_Silver_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104818	KrissSuperV_Crimson_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104367	KrissSuperV_Cursed_Valentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136062	KrissSuperV_DarkCrystal_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104469	KrissSuperV_Darkness_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104319	KrissSuperV_DarkSteel_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104840	KrissSuperV_Dayak_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104710	KrissSuperV_DemonHunter_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104287	KrissSuperV_Demonic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104528	KrissSuperV_DesertHound_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104599	KrissSuperV_Digital_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104290	KrissSuperV_Dolphin_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118001	KrissSuperV_Dual	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118300	KrissSuperV_Dual_10Anniv	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118982	KrissSuperV_Dual_2022Anniv	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118236	KrissSuperV_Dual_3rdAnni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118024	KrissSuperV_Dual_4th_Anniversary	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118165	KrissSuperV_Dual_7th_Anniversary	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118309	KrissSuperV_Dual_9th_Anniversary	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118097	KrissSuperV_Dual_Alien	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118905	KrissSuperV_Dual_Angel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118238	KrissSuperV_Dual_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118926	KrissSuperV_Dual_Assassin	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118919	KrissSuperV_Dual_Barong	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118068	KrissSuperV_Dual_Basketball	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118012	KrissSuperV_Dual_Batik	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118015	KrissSuperV_Dual_Batik_D	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118136	KrissSuperV_Dual_Beach	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118082	KrissSuperV_Dual_Beast	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118120	KrissSuperV_Dual_Beyond	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118250	KrissSuperV_Dual_Bhinneka	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118010	KrissSuperV_Dual_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118022	KrissSuperV_Dual_Black_P	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118270	KrissSuperV_Dual_BlackCat	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118337	KrissSuperV_Dual_BloodMoon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118197	KrissSuperV_Dual_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118152	KrissSuperV_Dual_Bolt	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118936	KrissSuperV_Dual_Bowl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118035	KrissSuperV_Dual_Brazuca	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118163	KrissSuperV_Dual_Brightness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118913	KrissSuperV_Dual_Bull	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118946	KrissSuperV_Dual_Cendrawasih	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118036	KrissSuperV_Dual_Champion	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118135	KrissSuperV_Dual_Chicano	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118116	KrissSuperV_Dual_Chicken	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118047	KrissSuperV_Dual_CNY-2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118471	KrissSuperV_Dual_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118138	KrissSuperV_Dual_Comic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118350	KrissSuperV_Dual_CRB	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118046	KrissSuperV_Dual_CoupleBreaker	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	t	0	0	0	0	2	04,08,12
-118373	KrissSuperV_Dual_CRB_ArabianNight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118988	KrissSuperV_Dual_CRB_Berserker_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118907	KrissSuperV_Dual_CRB_Crow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118352	KrissSuperV_Dual_CRB_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118485	KrissSuperV_Dual_CRB_Hwarang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118930	KrissSuperV_Dual_CRB_Independence2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118985	KrissSuperV_Dual_CRB_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118367	KrissSuperV_Dual_CRB_Noblesse	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118351	KrissSuperV_Dual_CRB_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118455	KrissSuperV_Dual_CRB_Silver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118313	KrissSuperV_Dual_Crimson	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118126	KrissSuperV_Dual_Cursed_Valentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118003	KrissSuperV_Dual_D	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118941	KrissSuperV_Dual_DarkCrystal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118062	KrissSuperV_Dual_DarkDays	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118164	KrissSuperV_Dual_Darkness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118105	KrissSuperV_Dual_DarkSteel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118323	KrissSuperV_Dual_Dayak	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118268	KrissSuperV_Dual_DemonHunter	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118093	KrissSuperV_Dual_Demonic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118190	KrissSuperV_Dual_DesertHound	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118073	KrissSuperV_Dual_DFN	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118219	KrissSuperV_Dual_Digital	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118094	KrissSuperV_Dual_Dolphin	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118341	KrissSuperV_Dual_E-Sports_Agon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118087	KrissSuperV_Dual_E-Sports2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118383	KrissSuperV_Dual_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118971	KrissSuperV_Dual_Element_Water	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118989	KrissSuperV_Dual_Emerald	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118963	KrissSuperV_Dual_Erawan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118014	KrissSuperV_Dual_Esports	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118018	KrissSuperV_Dual_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118285	KrissSuperV_Dual_EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118339	KrissSuperV_Dual_Executor	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118187	KrissSuperV_Dual_FireDragon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118058	KrissSuperV_Dual_Flame	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118362	KrissSuperV_Dual_Flower_Songkran	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118192	KrissSuperV_Dual_Freedom	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118041	KrissSuperV_Dual_G_ESports	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118990	KrissSuperV_Dual_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118992	KrissSuperV_Dual_Gamer_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118939	KrissSuperV_Dual_Gatot_Kaca	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118248	KrissSuperV_Dual_GhostHouse	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118305	KrissSuperV_Dual_GLS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118002	KrissSuperV_Dual_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118935	KrissSuperV_Dual_GoldenPhoenix	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118110	KrissSuperV_Dual_Gorgeous	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118212	KrissSuperV_Dual_Graduation	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118149	KrissSuperV_Dual_Graffiti	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118140	KrissSuperV_Dual_Green	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118020	KrissSuperV_Dual_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118023	KrissSuperV_Dual_GRS_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118048	KrissSuperV_Dual_GRS2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118081	KrissSuperV_Dual_GRS3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118208	KrissSuperV_Dual_GRSV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118021	KrissSuperV_Dual_GSL	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118031	KrissSuperV_Dual_GSL2014	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118084	KrissSuperV_Dual_GSL2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118131	KrissSuperV_Dual_GSL2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118227	KrissSuperV_Dual_GSL2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118276	KrissSuperV_Dual_GunZeeD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118071	KrissSuperV_Dual_Halloween	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118266	KrissSuperV_Dual_Halloween2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118321	KrissSuperV_Dual_Halloween2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118902	KrissSuperV_Dual_Halloween2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118954	KrissSuperV_Dual_Halloween2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118335	KrissSuperV_Dual_Hangul2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118055	KrissSuperV_Dual_Harimau	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118206	KrissSuperV_Dual_HeartValentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118363	KrissSuperV_Dual_Hexagon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118117	KrissSuperV_Dual_Hybridman	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118017	KrissSuperV_Dual_IC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118115	KrissSuperV_Dual_Ice	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118091	KrissSuperV_Dual_ID_1stAnni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118148	KrissSuperV_Dual_ID_2stAnni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118315	KrissSuperV_Dual_Independence817	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118347	KrissSuperV_Dual_Indihome	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118030	KrissSuperV_Dual_Inferno	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118994	KrissSuperV_Dual_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118927	KrissSuperV_Dual_Kambing	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118924	KrissSuperV_Dual_KESGAB	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118288	KrissSuperV_Dual_Komodo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118114	KrissSuperV_Dual_Latin6	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118245	KrissSuperV_Dual_LatinChampionship2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118096	KrissSuperV_Dual_Lebaran2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118146	KrissSuperV_Dual_Lebaran2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118234	KrissSuperV_Dual_Lebaran2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118280	KrissSuperV_Dual_Lovely_Valentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118915	KrissSuperV_Dual_LuxuryValentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118290	KrissSuperV_Dual_Lycan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118220	KrissSuperV_Dual_M1LGR4U	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118221	KrissSuperV_Dual_Maze	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118061	KrissSuperV_Dual_Mech	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118372	KrissSuperV_Dual_Mermaid	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118032	KrissSuperV_Dual_Midnight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118038	KrissSuperV_Dual_Midnight_NonLogo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118085	KrissSuperV_Dual_Midnight2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118169	KrissSuperV_Dual_Military	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118242	KrissSuperV_Dual_Milkyway	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118141	KrissSuperV_Dual_MNB3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118229	KrissSuperV_Dual_MNB4	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118077	KrissSuperV_Dual_Monkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118353	KrissSuperV_Dual_Mouse2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118381	KrissSuperV_Dual_Mubarak	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118408	KrissSuperV_Dual_Mudik	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118090	KrissSuperV_Dual_Mummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118112	KrissSuperV_Dual_Mystic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118137	KrissSuperV_Dual_Naga	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118365	KrissSuperV_Dual_NC2020_1st	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118049	KrissSuperV_Dual_NEWBORN_2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118279	KrissSuperV_Dual_NewYear2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118072	KrissSuperV_Dual_Obsidian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118052	KrissSuperV_Dual_Ongame	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118256	KrissSuperV_Dual_Oni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118161	KrissSuperV_Dual_Ottoman	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118232	KrissSuperV_Dual_Paladin	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118199	KrissSuperV_Dual_Pandora	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118320	KrissSuperV_Dual_PBBRIX	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118083	KrissSuperV_Dual_PBGC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118124	KrissSuperV_Dual_PBGC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118025	KrissSuperV_Dual_PBIC2013	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118064	KrissSuperV_Dual_PBIC2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118102	KrissSuperV_Dual_PBIC2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118171	KrissSuperV_Dual_PBIC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118262	KrissSuperV_Dual_PBIC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118331	KrissSuperV_Dual_PBIC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118903	KrissSuperV_Dual_PBIQ2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118180	KrissSuperV_Dual_PBIWC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118297	KrissSuperV_Dual_PBIWC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118361	KrissSuperV_Dual_PBJOC2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118328	KrissSuperV_Dual_PBLC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118059	KrissSuperV_Dual_PBNC2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118106	KrissSuperV_Dual_PBNC2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118159	KrissSuperV_Dual_PBNC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118325	KrissSuperV_Dual_PBNC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118949	KrissSuperV_Dual_PBNC2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118390	KrissSuperV_Dual_PBNC2022	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118051	KrissSuperV_Dual_PBNC6	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118355	KrissSuperV_Dual_PBOC2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118040	KrissSuperV_Dual_PBSC2014	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118168	KrissSuperV_Dual_PBST-ES	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118107	KrissSuperV_Dual_PBST2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118060	KrissSuperV_Dual_PBTC2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118104	KrissSuperV_Dual_PBTC2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118158	KrissSuperV_Dual_PBTC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118252	KrissSuperV_Dual_PBTC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118952	KrissSuperV_Dual_PBTC2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118019	KrissSuperV_Dual_PBTN	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118933	KrissSuperV_Dual_PBTW2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118088	KrissSuperV_Dual_PBWC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118143	KrissSuperV_Dual_PBWC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118224	KrissSuperV_Dual_PBWC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118295	KrissSuperV_Dual_PBWC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118039	KrissSuperV_Dual_PC_Cafe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118376	KrissSuperV_Dual_Pejuang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118156	KrissSuperV_Dual_Phantom	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118311	KrissSuperV_Dual_PinkyPig	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118119	KrissSuperV_Dual_Pirates	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118957	KrissSuperV_Dual_Police	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118100	KrissSuperV_Dual_Puzzle	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118029	KrissSuperV_Dual_R	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118931	KrissSuperV_Dual_Racing	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118401	KrissSuperV_Dual_Rafflesia	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118304	KrissSuperV_Dual_Ramadan19-Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118368	KrissSuperV_Dual_Ramadan20_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118370	KrissSuperV_Dual_Ramadan20_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118231	KrissSuperV_Dual_Ramazan2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118345	KrissSuperV_Dual_RASCAL	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118174	KrissSuperV_Dual_Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118217	KrissSuperV_Dual_Rebel_PC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118209	KrissSuperV_Dual_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118428	KrissSuperV_Dual_RedbackSpider	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118053	KrissSuperV_Dual_Redemption	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118976	KrissSuperV_Dual_RedStar_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118134	KrissSuperV_Dual_Renegade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118951	KrissSuperV_Dual_Republic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118202	KrissSuperV_Dual_RRQ	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118260	KrissSuperV_Dual_Sacrifice	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118129	KrissSuperV_Dual_Salvation	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118133	KrissSuperV_Dual_Samurai	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118424	KrissSuperV_Dual_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118980	KrissSuperV_Dual_SciFi_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118343	KrissSuperV_Dual_Seagames	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118080	KrissSuperV_Dual_Serpent	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118293	KrissSuperV_Dual_Shark	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118067	KrissSuperV_Dual_Sheep	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118284	KrissSuperV_Dual_SignaturePB	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118026	KrissSuperV_Dual_SILENCE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118303	KrissSuperV_Dual_Silence_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118247	KrissSuperV_Dual_Silence_Renegade2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118177	KrissSuperV_Dual_Silence_Shatter_UM	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118176	KrissSuperV_Dual_Silence_Shatter_Z1	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118086	KrissSuperV_Dual_Skeleton	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118281	KrissSuperV_Dual_Snack	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118316	KrissSuperV_Dual_Spider	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118070	KrissSuperV_Dual_Steam	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118092	KrissSuperV_Dual_Strike	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118054	KrissSuperV_Dual_Summer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118307	KrissSuperV_Dual_Summer2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118108	KrissSuperV_Dual_Supreme	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118240	KrissSuperV_Dual_Surfing	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118357	KrissSuperV_Dual_SweetValentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118917	KrissSuperV_Dual_TeamEpic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118028	KrissSuperV_Dual_TH_1YEAR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118955	KrissSuperV_Dual_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118333	KrissSuperV_Dual_Tokopedia	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118042	KrissSuperV_Dual_Toy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118172	KrissSuperV_Dual_TSE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118027	KrissSuperV_Dual_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118359	KrissSuperV_Dual_Unipin	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118154	KrissSuperV_Dual_Vacance17	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118909	KrissSuperV_Dual_Valhala_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118910	KrissSuperV_Dual_Valhala_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118016	KrissSuperV_Dual_Vector	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118938	KrissSuperV_Dual_Vidio	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118945	KrissSuperV_Dual_Vidio_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118258	KrissSuperV_Dual_Viper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118225	KrissSuperV_Dual_Vittoria	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118037	KrissSuperV_Dual_WOE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118965	KrissSuperV_Dual_Wolf_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118966	KrissSuperV_Dual_Wolf_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118960	KrissSuperV_Dual_X-MAS2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118045	KrissSuperV_Dual_Xmas	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118075	KrissSuperV_Dual_Xmas2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118194	KrissSuperV_Dual_Xmas2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118274	KrissSuperV_Dual_Xmas2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118348	KrissSuperV_Dual_Xmas2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118911	KrissSuperV_Dual_Xmas2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118379	KrissSuperV_Dual_Youth	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118419	KrissSuperV_Dual_Zebra	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118396	KrissSuperV_Dual_Zodiac	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104879	KrissSuperV_E-Sports_Agon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104271	KrissSuperV_E-Sports2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136191	KrissSuperV_Element_Fire_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136138	KrissSuperV_Element_Water_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136181	KrissSuperV_Emerald_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136119	KrissSuperV_Erawan_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104754	KrissSuperV_EvosGalaxy_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104875	KrissSuperV_Executor_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104520	KrissSuperV_FireDragon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104202	KrissSuperV_Flame_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104924	KrissSuperV_Flower_Songkran_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104533	KrissSuperV_Freedom_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136182	KrissSuperV_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136183	KrissSuperV_Gamer_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136186	KrissSuperV_Gamer_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136187	KrissSuperV_Gamer_Basic_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136501		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118204	KrissSuperV_Dual_Zepetto	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-118272	KrissSuperV_Dual_Zepetto_Silence	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136058	KrissSuperV_Gatot_Kaca_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104663	KrissSuperV_GhostHouse_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104801	KrissSuperV_GLS_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104028	KrissSuperV_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104331	KrissSuperV_Gorgeous_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104584	KrissSuperV_Graduation_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104427	KrissSuperV_Graffiti_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104401	KrissSuperV_Green_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104084	KrissSuperV_GRS_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104257	KrissSuperV_GRS3_DUMMY	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104575	KrissSuperV_GRSV_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104264	KrissSuperV_GSL2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104382	KrissSuperV_GSL2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104616	KrissSuperV_GSL2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104729	KrissSuperV_GunZeeD_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104706	KrissSuperV_Halloween2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104836	KrissSuperV_Halloween2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104959	KrissSuperV_Halloween2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136089	KrissSuperV_Halloween2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104867	KrissSuperV_Hangul2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104569	KrissSuperV_HeartValentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104926	KrissSuperV_Hexagon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104348	KrissSuperV_Hybridman_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104343	KrissSuperV_Ice_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104281	KrissSuperV_ID_1stAnni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104424	KrissSuperV_ID_2stAnni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104822	KrissSuperV_Independence817_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104892	KrissSuperV_Indihome_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136225	KrissSuperV_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136226	KrissSuperV_Job_Archer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136031	KrissSuperV_Kambing_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136012	KrissSuperV_KESGAB_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104761	KrissSuperV_Komodo_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104340	KrissSuperV_Latin6_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104656	KrissSuperV_LatinChampionship2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104296	KrissSuperV_Lebaran2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104417	KrissSuperV_Lebaran2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104631	KrissSuperV_Lebaran2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104743	KrissSuperV_Lovely_Valentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104986	KrissSuperV_LuxuryValentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104765	KrissSuperV_Lycan_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104601	KrissSuperV_M1LGR4U_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104604	KrissSuperV_Maze_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104944	KrissSuperV_Mermaid_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104266	KrissSuperV_Midnight2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104484	KrissSuperV_Military_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104648	KrissSuperV_Milkyway_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104404	KrissSuperV_MNB3_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104620	KrissSuperV_MNB4_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104904	KrissSuperV_Mouse2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136021	KrissSuperV_Mubarak_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136249	KrissSuperV_Mudik	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136250	KrissSuperV_Mudik_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104279	KrissSuperV_Mummy_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104335	KrissSuperV_Mystic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104394	KrissSuperV_Naga_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104930	KrissSuperV_NC2020_1st_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104737	KrissSuperV_NewYear2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104579	KrissSuperV_Nusantara_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104681	KrissSuperV_Oni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104459	KrissSuperV_Ottoman_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104627	KrissSuperV_Paladin_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104553	KrissSuperV_Pandora_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104833	KrissSuperV_PBBRIX_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104261	KrissSuperV_PBGC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104372	KrissSuperV_PBGC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104313	KrissSuperV_PBIC2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104490	KrissSuperV_PBIC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104696	KrissSuperV_PBIC2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104859	KrissSuperV_PBIC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104962	KrissSuperV_PBIQ2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104510	KrissSuperV_PBIWC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104779	KrissSuperV_PBIWC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104922	KrissSuperV_PBJOC2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104852	KrissSuperV_PBLC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104322	KrissSuperV_PBNC2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104453	KrissSuperV_PBNC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104845	KrissSuperV_PBNC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136078	KrissSuperV_PBNC2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136206	KrissSuperV_PBNC2022_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104910	KrissSuperV_PBOC2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104480	KrissSuperV_PBST-ES_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104324	KrissSuperV_PBST2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104317	KrissSuperV_PBTC2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104451	KrissSuperV_PBTC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104672	KrissSuperV_PBTC2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136085	KrissSuperV_PBTC2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136045	KrissSuperV_PBTW2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104276	KrissSuperV_PBWC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104409	KrissSuperV_PBWC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104610	KrissSuperV_PBWC2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104775	KrissSuperV_PBWC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104953	KrissSuperV_Pejuang_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104447	KrissSuperV_Phantom_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104814	KrissSuperV_PinkyPig_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104356	KrissSuperV_Pirates_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136103	KrissSuperV_Police_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104305	KrissSuperV_Puzzle_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136041	KrissSuperV_Racing_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136237	KrissSuperV_Rafflesia	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136238	KrissSuperV_Rafflesia_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104797	KrissSuperV_Ramadan19-Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104936	KrissSuperV_Ramadan20_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104940	KrissSuperV_Ramadan20_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104625	KrissSuperV_Ramazan2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104888	KrissSuperV_RASCAL_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104496	KrissSuperV_Rebel_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104594	KrissSuperV_Rebel_PC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104595	KrissSuperV_Rebel_PC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104577	KrissSuperV_Red_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136296	KrissSuperV_RedbackSpider_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136149	KrissSuperV_RedStar_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104388	KrissSuperV_Renegade_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136083	KrissSuperV_Republic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104560	KrissSuperV_RRQ_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104688	KrissSuperV_Sacrifice_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104378	KrissSuperV_Salvation_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104386	KrissSuperV_Samurai_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136287	KrissSuperV_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136288	KrissSuperV_Samurai_Girl_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136161	KrissSuperV_SciFi_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104884	KrissSuperV_Seagames_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104117	KrissSuperV_Serpent_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104771	KrissSuperV_Shark_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104752	KrissSuperV_SignaturePB_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104793	KrissSuperV_Silence_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104660	KrissSuperV_Silence_Renegade2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104504	KrissSuperV_Silence_Shatter_UM_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104502	KrissSuperV_Silence_Shatter_Z1_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104268	KrissSuperV_Skeleton_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104746	KrissSuperV_Snack_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104825	KrissSuperV_Spider_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104284	KrissSuperV_Strike_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104806	KrissSuperV_Summer2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104326	KrissSuperV_Supreme_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104644	KrissSuperV_Surfing_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104914	KrissSuperV_SweetValentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104992	KrissSuperV_TeamEpic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136097	KrissSuperV_Title_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104863	KrissSuperV_Tokopedia_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104492	KrissSuperV_TSE_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104918	KrissSuperV_Unipin_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104442	KrissSuperV_Vacance17_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104974	KrissSuperV_Valhala_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104976	KrissSuperV_Valhala_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136055	KrissSuperV_Vidio	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136056	KrissSuperV_Vidio_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136069	KrissSuperV_Vidio_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136070	KrissSuperV_Vidio_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104685	KrissSuperV_Viper_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104612	KrissSuperV_Vittoria_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136124	KrissSuperV_Wolf_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136126	KrissSuperV_Wolf_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136111	KrissSuperV_X-MAS2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104537	KrissSuperV_Xmas2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104725	KrissSuperV_Xmas2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104894	KrissSuperV_Xmas2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104978	KrissSuperV_Xmas2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136017	KrissSuperV_Youth_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136277	KrissSuperV_Zebra	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136278	KrissSuperV_Zebra_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104565	KrissSuperV_Zepetto_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104718	KrissSuperV_Zepetto_Silence_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136217	KrissSuperV_Zodiac	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136218	KrissSuperV_Zodiac_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301387	Kukrii_D_Hunter	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301312	Kukrii_Executor	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301200	Kukrii_Newborn2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301165	Kukrii_Pahlawan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301432	Kukrii_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301364	Kukrii_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301350	Kunai_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301351	Kunai_Gamer_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301429	Kunai_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301378	Kunai_RMD22	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301128	Kunai_Serpent	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105279	L115A1_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105297	L115A1_Rebel_PC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105274	L115A1_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105501	L115A1_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110021	L86LSW_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301148	Ladle_Lebaran2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202277	Luger_P08_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202278	Luger_P08_A3_Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202256	Luger_P08_Biohazard2_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202257	Luger_P08_Biohazard2_Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 301036	M-7_BallisticKnife	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301117	M-7_BallisticKnife_DELUXE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301118	M-7_BallisticKnife_SPY	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301033	M-7_MiniAxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301034	M-7_MiniAxe_D	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301035	M-7_MiniAxe_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301344	M-7_MiniAxe_Flower_Songkran2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301242	M-9_3rdAnni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301230	M-9_Digital	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315041	M-9_Dual_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106263	M1887_2023Anniv	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106135	M1887_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106275	M1887_Champion	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106125	M1887_Chicano_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106250	M1887_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106256	M1887_PBIC2023	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106271	M1887_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106131	M1887_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106267	M1887_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106286	M1887_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106279	M1887_Songkran2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106280	M1887_Spring2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407113	M18A1_Claymore_Champion	2	259200,604800,2592000	260,390,1300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106025	M26_LSS_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136353	M4-CQBR-LV2_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103915	M4A1_SE_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 301091	Madness_Death_Scythe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-117001	M197	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301085	Madness_M-7	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528021	Medical_Kit_Champion	2	259200,604800,2592000	260,390,1500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-528025	Medical_Kit_Clown	2	2592000	1700	0	0	0	f	0	0	0	0	2	12
-528028	Medical_Kit_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528027	Medical_Kit_PBNC2025_XV	2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-528034	Medical_Kit_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528033	Medical_Kit_Popcorn	2	2592000	1700	0	0	0	f	0	0	0	0	2	12
-528029	Medical_Kit_PunkWave	2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-528031	Medical_Kit_T-Rex2025	2	2592000	1700	0	0	0	f	0	0	0	0	2	12
-528032	Medical_Kit_Unix_Paradise	2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-528019	Medical_Kit_Vidio	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528035	Medical_Kit_Wildcats	2	2592000	1700	0	0	0	f	0	0	0	0	2	12
-528026	Medical_Kit_X-MAS2024	2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-301343	MiniAxe_Dummy_Flower_Songkran2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301141	MiniAxe_Dummy_Poison	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301342	MiniAxe_Flower_Songkran2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301367	MiniAxe_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105644	Mk13_Mod7	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105646	Mk13_Mod7_Gold	2	259200,604800,2592000	1180,1770,5900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105645	Mk13_Mod7_Silver	2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-214035	MK23-K5_Dual_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110023	MK46_R	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110034	MK46_R_Block	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110027	MK46_R_Drakkhun	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110025	MK46_R_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110029	MK46_R_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110031	MK46_R_Halloween2024_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110030	MK46_R_Halloween2024_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110024	MK46_R_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301316	Mouse2020_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136489	MP40_Point	2	259200	0	1500	0	0	f	0	0	0	0	2	06
-136352	MP7_DotSight_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104551	MP9_Ext_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104545	MP9_Ext_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103776	MSBS_2022Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103869	MSBS_2024Anniversary	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103903	MSBS_Alien	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103999	MSBS_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103970	MSBS_Barong	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103872	MSBS_Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103838	MSBS_Comic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103934	MSBS_Crow	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103980	MSBS_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103988	MSBS_Element_Nature	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136156	MX4_Mahou_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136157	MX4_Mahou_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136095	MX4_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103878	Noveske_N4	2	100	1	1	0	0	f	0	0	0	0	2	99
-103815	Noveske_N4_Silver	2	100	1	1	0	0	f	0	0	0	0	2	99
-104788	OA93_10Anniv_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104957	OA93_10thYear_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104638	OA93_3rdAnni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104812	OA93_9th_Anniversary_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104475	OA93_Aguila_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104949	OA93_ArabianNight_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104642	OA93_Arcade_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104998	OA93_Barong_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301428	Ninjato	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-528023	Medical_Kit_ArtDeco_Basic	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-528024	Medical_Kit_ArtDeco_Deluxe	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136323	OA93_Bayram24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136324	OA93_Bayram24_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104360	OA93_Beyond_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104669	OA93_Bhinneka_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104539	OA93_Black_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104716	OA93_BlackCat_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104873	OA93_BloodMoon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104548	OA93_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104549	OA93_Blue_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104293	OA93_BlueDiamond_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104440	OA93_Bolt_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104984	OA93_Bull_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136073	OA93_Cendrawasih	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136004	OA93_Champion_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104233	OA93_Cobra_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104820	OA93_Crimson_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104972	OA93_Crow_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104369	OA93_Cursed_Valentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136064	OA93_DarkCrystal_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136121	OA93_DashHeart_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104842	OA93_Dayak_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104712	OA93_DemonHunter_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104530	OA93_DesertHound_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104968	OA93_Devil_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118033	OA93_Dual	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118301	OA93_Dual_10Anniv	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118378	OA93_Dual_10thYear	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118237	OA93_Dual_3rdAnni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118310	OA93_Dual_9th_Anniversary	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118166	OA93_Dual_Aguila	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118374	OA93_Dual_ArabianNight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118239	OA93_Dual_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118920	OA93_Dual_Barong	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118069	OA93_Dual_Basketball	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118441	OA93_Dual_Bayram24	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118121	OA93_Dual_Beyond	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118251	OA93_Dual_Bhinneka	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118195	OA93_Dual_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118271	OA93_Dual_BlackCat	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118338	OA93_Dual_BloodMoon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118198	OA93_Dual_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118095	OA93_Dual_BlueDiamond	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118153	OA93_Dual_Bolt	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118914	OA93_Dual_Bull	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118947	OA93_Dual_Cendrawasih	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118921	OA93_Dual_Champion	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118065	OA93_Dual_Cobra	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118314	OA93_Dual_Crimson	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118908	OA93_Dual_Crow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118127	OA93_Dual_Cursed_Valentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118942	OA93_Dual_DarkCrystal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118964	OA93_Dual_DashHeart	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118324	OA93_Dual_Dayak	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118269	OA93_Dual_DemonHunter	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118191	OA93_Dual_DesertHound	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118906	OA93_Dual_Devil	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118074	OA93_Dual_DFN	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118342	OA93_Dual_E-Sports_Agon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118410	OA93_Dual_Element_Light	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118412	OA93_Dual_Element_Nature	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118967	OA93_Dual_Equanimity	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118405	OA93_Dual_Esports_Revenge	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118286	OA93_Dual_EvosGalaxy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118340	OA93_Dual_Executor	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118123	OA93_Dual_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118188	OA93_Dual_FireDragon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118922	OA93_Dual_Flower_Songkran2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118940	OA93_Dual_Gatot_Kaca	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118450	OA93_Dual_GGC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118249	OA93_Dual_GhostHouse	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118306	OA93_Dual_GLS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118034	OA93_Dual_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118111	OA93_Dual_Gorgeous	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118213	OA93_Dual_Graduation	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118150	OA93_Dual_Graffiti	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118207	OA93_Dual_GRSV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118050	OA93_Dual_GSL2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118132	OA93_Dual_GSL2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118228	OA93_Dual_GSL2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118277	OA93_Dual_GunZeeD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118109	OA93_Dual_Halloween2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118175	OA93_Dual_Halloween2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118267	OA93_Dual_Halloween2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118322	OA93_Dual_Halloween2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118364	OA93_Dual_Hexagon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118218	OA93_Dual_Holi	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118118	OA93_Dual_Hybridman	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118375	OA93_Dual_Hygiene	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118147	OA93_Dual_ID_2stAnni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118056	OA93_Dual_Independence	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118299	OA93_Dual_Independence2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118986	OA93_Dual_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118388	OA93_Dual_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118928	OA93_Dual_Kambing	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118151	OA93_Dual_Kareem	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118162	OA93_Dual_Kemerde	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118925	OA93_Dual_KESGAB	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118289	OA93_Dual_Komodo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118189	OA93_Dual_Latin7	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118336	OA93_Dual_Latin9	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118214	OA93_Dual_LatinChampionship	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118235	OA93_Dual_Lebaran2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118101	OA93_Dual_Liberty	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118916	OA93_Dual_LuxuryValentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118291	OA93_Dual_Lycan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118222	OA93_Dual_Maze	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118122	OA93_Dual_MechHero	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118145	OA93_Dual_MechHero_ID	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118066	OA93_Dual_Medical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118170	OA93_Dual_Military	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118243	OA93_Dual_Milkyway	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118142	OA93_Dual_MNB3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118230	OA93_Dual_MNB4	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118354	OA93_Dual_Mouse2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118382	OA93_Dual_Mubarak	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118366	OA93_Dual_NC2020_1st	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118099	OA93_Dual_Newborn2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118278	OA93_Dual_NewYear2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118961	OA93_Dual_NewYear2022	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118257	OA93_Dual_Oni	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118113	OA93_Dual_Pahlawan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118233	OA93_Dual_Paladin	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118200	OA93_Dual_Pandora	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118125	OA93_Dual_PBGC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118103	OA93_Dual_PBIC2016	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118263	OA93_Dual_PBIC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118332	OA93_Dual_PBIC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118404	OA93_Dual_PBIC2023	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118904	OA93_Dual_PBIQ2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118181	OA93_Dual_PBIWC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118298	OA93_Dual_PBIWC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118292	OA93_Dual_PBLC19	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118329	OA93_Dual_PBLC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118063	OA93_Dual_PBNC2015_US	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136502		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118160	OA93_Dual_PBNC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118326	OA93_Dual_PBNC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118356	OA93_Dual_PBOC2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118167	OA93_Dual_PBST-ES	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118057	OA93_Dual_PBST2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118261	OA93_Dual_PBST2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118436	OA93_Dual_PBST24	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118253	OA93_Dual_PBTC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118934	OA93_Dual_PBTW2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118089	OA93_Dual_PBWC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118144	OA93_Dual_PBWC2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118223	OA93_Dual_PBWC2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118296	OA93_Dual_PBWC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118377	OA93_Dual_Pejuang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118157	OA93_Dual_Phantom	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118956	OA93_Dual_PhayaNak	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118312	OA93_Dual_PinkyPig	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118201	OA93_Dual_Puppy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118043	OA93_Dual_Q	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118932	OA93_Dual_Racing	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118369	OA93_Dual_Ramadan20_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118371	OA93_Dual_Ramadan20_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118923	OA93_Dual_Ramadan2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118346	OA93_Dual_RASCAL	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118173	OA93_Dual_Rebel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118196	OA93_Dual_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118318	OA93_Dual_RedStar_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118319	OA93_Dual_RedStar_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118246	OA93_Dual_Renegade2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118978	OA93_Dual_Rivality	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118969	OA93_Dual_RMD22	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118203	OA93_Dual_RRQ	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118264	OA93_Dual_RustIron	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118130	OA93_Dual_Salvation	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118943	OA93_Dual_SciFi_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118944	OA93_Dual_SciFi_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118344	OA93_Dual_Seagames	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118294	OA93_Dual_Shark	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118179	OA93_Dual_Shatter_UM	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118178	OA93_Dual_Shatter_Z1	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118283	OA93_Dual_SignaturePB_Silence	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118282	OA93_Dual_Snack	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118454	OA93_Dual_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118215	OA93_Dual_Space-Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118973	OA93_Dual_Space-Basic_Permanent	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118216	OA93_Dual_Space-Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118317	OA93_Dual_Spider	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118265	OA93_Dual_Splash	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118308	OA93_Dual_Summer2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118929	OA93_Dual_Summer2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118241	OA93_Dual_Surfing	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118358	OA93_Dual_SweetValentine	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118918	OA93_Dual_TeamEpic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118287	OA93_Dual_Technicolor	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118959	OA93_Dual_Theerathon_Five	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118334	OA93_Dual_Tokopedia	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118360	OA93_Dual_Unipin	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118155	OA93_Dual_Vacance17	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118259	OA93_Dual_Viper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118226	OA93_Dual_Vittoria	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118098	OA93_Dual_Woody	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118044	OA93_Dual_Xmas	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 118076	OA93_Dual_Xmas2015	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118193	OA93_Dual_Xmas2017	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118275	OA93_Dual_Xmas2018	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118349	OA93_Dual_Xmas2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118912	OA93_Dual_Xmas2020	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118380	OA93_Dual_Youth	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104881	OA93_E-Sports_Agon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136254	OA93_Element_Light_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136259	OA93_Element_Nature_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136128	OA93_Equanimity	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136129	OA93_Equanimity_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136243	OA93_Esports_Revenge	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136244	OA93_Esports_Revenge_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104756	OA93_EvosGalaxy_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104877	OA93_Executor_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104365	OA93_Fire_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104523	OA93_FireDragon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136006	OA93_Flower_Songkran2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136060	OA93_Gatot_Kaca_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136343	OA93_GGC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104665	OA93_GhostHouse_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104803	OA93_GLS_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104333	OA93_Gorgeous_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104587	OA93_Graduation_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104429	OA93_Graffiti_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104573	OA93_GRSV_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104384	OA93_GSL2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104618	OA93_GSL2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104731	OA93_GunZeeD_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104329	OA93_Halloween2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104499	OA93_Halloween2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104708	OA93_Halloween2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104838	OA93_Halloween2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104928	OA93_Hexagon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104597	OA93_Holi_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104350	OA93_Hybridman_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104951	OA93_Hygiene_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104422	OA93_ID_2stAnni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104783	OA93_Independence2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136174	OA93_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136175	OA93_Job_Berserker_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136201	OA93_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136202	OA93_Job_Sorceress_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136033	OA93_Kambing_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104432	OA93_Kareem_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104462	OA93_Kemerde_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136014	OA93_KESGAB_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104763	OA93_Komodo_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104525	OA93_Latin7_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104869	OA93_Latin9_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104589	OA93_LatinChampionship_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104633	OA93_Lebaran2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104310	OA93_Liberty_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104988	OA93_LuxuryValentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104767	OA93_Lycan_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104606	OA93_Maze_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104363	OA93_MechHero_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104414	OA93_MechHero_ID_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104229	OA93_Medical_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104487	OA93_Military_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104650	OA93_Milkyway_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104406	OA93_MNB3_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104622	OA93_MNB4_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104906	OA93_Mouse2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136023	OA93_Mubarak_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104932	OA93_NC2020_1st_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104303	OA93_Newborn2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104735	OA93_NewYear2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136574		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118273	OA93_Dual_Zepetto_Silence	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136114	OA93_NewYear2022_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104581	OA93_Nusantara_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104683	OA93_Oni_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104337	OA93_Pahlawan_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104629	OA93_Paladin_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104555	OA93_Pandora_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104374	OA93_PBGC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104315	OA93_PBIC2016_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104698	OA93_PBIC2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104861	OA93_PBIC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136241	OA93_PBIC2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136242	OA93_PBIC2023_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104964	OA93_PBIQ2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104512	OA93_PBIWC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104781	OA93_PBIWC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104769	OA93_PBLC19_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104854	OA93_PBLC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104456	OA93_PBNC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104847	OA93_PBNC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104912	OA93_PBOC2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104477	OA93_PBST-ES_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104694	OA93_PBST2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136312	OA93_PBST24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136313	OA93_PBST24_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104674	OA93_PBTC2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136047	OA93_PBTW2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104274	OA93_PBWC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104411	OA93_PBWC2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104608	OA93_PBWC2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104777	OA93_PBWC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104955	OA93_Pejuang_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104449	OA93_Phantom_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136100	OA93_PhayaNak_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104816	OA93_PinkyPig_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104557	OA93_Puppy_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136043	OA93_Racing_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104938	OA93_Ramadan20_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104942	OA93_Ramadan20_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136008	OA93_Ramadan2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104890	OA93_RASCAL_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104494	OA93_Rebel_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104542	OA93_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104543	OA93_Red_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104829	OA93_RedStar_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104831	OA93_RedStar_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104658	OA93_Renegade2_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136154	OA93_Rivality_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136133	OA93_RMD22_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104563	OA93_RRQ_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104700	OA93_RustIron_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104380	OA93_Salvation_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136066	OA93_SciFi_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136068	OA93_SciFi_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104886	OA93_Seagames_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104773	OA93_Shark_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104508	OA93_Shatter_UM_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104506	OA93_Shatter_Z1_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104750	OA93_SignaturePB_Silence_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104748	OA93_Snack_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136350	OA93_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136351	OA93_Sniper_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104591	OA93_Space-Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136143	OA93_Space-Basic_Dummy_Permanent	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104593	OA93_Space-Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104827	OA93_Spider_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104704	OA93_Splash_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104808	OA93_Summer2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136035	OA93_Summer2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104646	OA93_Surfing_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104916	OA93_SweetValentine_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104994	OA93_TeamEpic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104758	OA93_Technicolor_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136109	OA93_Theerathon_Five_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104865	OA93_Tokopedia_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104920	OA93_Unipin_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104444	OA93_Vacance17_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104687	OA93_Viper_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104614	OA93_Vittoria_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104301	OA93_Woody_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104252	OA93_Xmas2015_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104535	OA93_Xmas2017_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104727	OA93_Xmas2018_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104896	OA93_Xmas2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104980	OA93_Xmas2020_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 104166	OA93_Xmax_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136019	OA93_Youth_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104567	OA93_Zepetto_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104720	OA93_Zepetto_Silence_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104550	P90_Ext_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136396	P90_Ext_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104544	P90_Ext_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136094	P90_Ext_Title	2	100	9000000	9000000	0	0	f	0	0	0	0	2	99
-136221	P90_Ext_Zodiac	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 213005	P99-Hak_CIC_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-213009	P99-Hak_CIC_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105670	PGM-Hecate2_Point	2	259200	0	3000	0	0	f	0	0	0	0	2	06
-301275	Pig_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301448	Piggy_Bank_Hammer	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301449	Piggy_Bank_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136091	Pindad_SS1_R5_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103888	Pindad_SS2_V5_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103889	Pindad_SS2_V5_A3_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103887	Pindad_SS2_V5_Bayram24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103423	Pindad_SS2_V5_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103843	Pindad_SS2_V5_Comeback	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103758	Pindad_SS2_V5_Equanimity	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103813	Pindad_SS2_V5_Esports_Revenge	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103783	Pindad_SS2_V5_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103793	Pindad_SS2_V5_Halloween2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103851	Pindad_SS2_V5_OP3K	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103881	Pindad_SS2_V5_PBST24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103418	Pindad_SS2_V5_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103831	Pindad_SS2_V5_Sacrifice23	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103856	Pindad_SS2_V5_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103852	Pindad_SS2_V5_WhoCares_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103853	Pindad_SS2_V5_WhoCares_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103802	Pindad_SS2_V5_Zodiac	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103937	Pindad_SS3_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103938	Pindad_SS3_AoeXe_Deluxe	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103992	Pindad_SS3_Block	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103939	Pindad_SS3_Clown	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103923	Pindad_SS3_Comeback2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103973	Pindad_SS3_Curse	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103929	Pindad_SS3_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103975	Pindad_SS3_Hilal_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105634	PGM-Hecate2_Title	1	100	0	25000	0	0	f	0	0	0	0	2	61
-103950	Pindad_SS3_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103959	Pindad_SS3_Mecha_Gold_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103960	Pindad_SS3_Mecha_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103898	Pindad_SS3_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103899	Pindad_SS3_Ninja_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103949	Pindad_SS3_PBNC2025_XV	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103926	Pindad_SS3_Pegasus	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103826	Pindad_SS3_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139012	Pindad_SS3_Persian_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103920	Pindad_SS3_Popcorn	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103963	Pindad_SS3_PunkWave	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103951	Pindad_SS3_Silence	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139002	Pindad_SS3_Silence_Deadly_Hydra_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139003	Pindad_SS3_Silence_Deadly_Hydra_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103953	Pindad_SS3_Silence_Gold	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103952	Pindad_SS3_Silence_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103884	Pindad_SS3_Songkran2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103946	Pindad_SS3_Squid_Game2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103994	Pindad_SS3_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103962	Pindad_SS3_Wildcats	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103948	Pindad_SS3_X-MAS2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136488	PP19_Point	2	259200	0	2000	0	0	f	0	0	0	0	2	06
-301219	Puppy_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106137	Remington_ETA_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106133	Remington_ETA_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106237	Remington_ETA_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301217	Rudolph_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301454	Saber_Mars_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301392	Saber_Mercury_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106289	Saiga-12_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106290	Saiga-12_AoeXe_Deluxe	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106274	Saiga-12_CQB_Gold	2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106277	Saiga-12_CQB_Night_Vision_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106278	Saiga-12_CQB_Night_Vision_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106273	Saiga-12_CQB_Silver	2	432000	1125	0	0	0	f	0	0	0	0	2	07
-106291	Saiga-12_CQB_Squid_Game2024	2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106292	Saiga-12_CQB_X-MAS2024	2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106316	Saiga-12_Point	2	259200	0	4000	0	0	f	0	0	0	0	2	06
-106281	Saiga-12_Spring2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103775	SC_2010_2022Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103424	SC_2010_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103842	SC_2010_Comeback	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103772	SC_2010_G9	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103782	SC_2010_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103863	SC_2010_GZ-GAMING	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103792	SC_2010_Halloween2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103777	SC_2010_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103816	SC_2010_Mudik	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103850	SC_2010_OP3K	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103808	SC_2010_Rafflesia	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103419	SC_2010_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103830	SC_2010_Sacrifice23	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103854	SC_2010_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103846	SC_2010_Silence_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103847	SC_2010_Silence_Military_Tactical_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103848	SC_2010_Silence_Military_Tactical_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103912	SC_2010_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103840	SC_2010_Summer2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103833	SC_2010_TBA_2023Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103789	SC_2010_TBA_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103790	SC_2010_TBA_Job_Sorceress_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103835	SC_2010_TBA_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103716	SC_2010_Vidio	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103804	SC_2010_X-MAS2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103845	SC_2010_Zebra	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103801	SC_2010_Zodiac	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103916	SCAR-L_Carbine_GW	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214041	Scorpion_Vz61_2022Anniv	2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214045	Scorpion_Vz61_Block	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106132	SPAS15_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214043	Scorpion_Vz61_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-214042	Scorpion_Vz61_X-MAS2023	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-137002	Shield	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137012	Shield_AoeXe_Deluxe	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-137007	Shield_GGC	2	259200,604800,2592000,2678400	600,900,3000,3000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,21
-137005	Shield_Job_Knight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137003	Shield_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137006	Shield_Night_Vision	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407094	Skull_Grenade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301431	Slipper_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-508009	SmokeGrenadePlus_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301446	Snowflower_Cookie	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301447	Snowflower_Cookie_DUMMY	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301389	Sorceress_Wand	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106136	SPAS15_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106265	SPAS15_MSC_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106238	SPAS15_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 105025	SSG69_IN_MODE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139028	STG44_Point	2	259200	0	2000	0	0	f	0	0	0	0	2	06
-301383	Stick_Mahou_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301384	Stick_Mahou_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301438	Succubus_Scythe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301177	Sword_Samurai	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301158	Sword_TH	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136264	T77_2023_U20_WC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136268	T77_2023Anniv	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136269	T77_2023Anniv_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136299	T77_2024Anniversary	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136300	T77_2024Anniversary_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136325	T77_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136326	T77_A3_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136327	T77_A3_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136328	T77_A3_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136408	T77_ACE_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136337	T77_Alien	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136338	T77_Alien_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136378	T77_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136379	T77_AoeXe_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136380	T77_AoeXe_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136381	T77_AoeXe_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136454	T77_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136455	T77_Arcade_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136362	T77_AttackAllAround4_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136425	T77_Barong	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136426	T77_Barong_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136321	T77_Bayram24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136322	T77_Bayram24_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136450	T77_Block	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136451	T77_Block_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136302	T77_Bolt_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105615	SVD-Dragunov_R_Title	1	100	0	20000	0	0	f	0	0	0	0	2	61
-136424	T77_Butterfly_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136355	T77_Carnival_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136075	T77_Cendrawasih	2	259200,604800,864000,2592000	800,1200,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	06,08,09,12
-136306	T77_Champion	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136307	T77_Champion_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136382	T77_Clown	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136383	T77_Clown_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136275	T77_Comeback	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136276	T77_Comeback_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136359	T77_Comeback2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136360	T77_Comeback2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136375	T77_Crow	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136376	T77_Crow_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136437	T77_Curse	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136438	T77_Curse_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136334	T77_Dark_Cupid_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136460	T77_Deadly_Hydra_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136340	T77_Drakkhun	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136341	T77_Drakkhun_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118182	T77_Dual	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118414	T77_Dual_2023_U20_WC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118416	T77_Dual_2023Anniv	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118430	T77_Dual_2024Anniversary	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118442	T77_Dual_A3_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118443	T77_Dual_A3_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118476	T77_Dual_ACE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118448	T77_Dual_Alien	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118465	T77_Dual_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118466	T77_Dual_AoeXe_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118495	T77_Dual_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118457	T77_Dual_AttackAllAround	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118483	T77_Dual_Barong	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118440	T77_Dual_Bayram24	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118493	T77_Dual_Block	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118431	T77_Dual_Bolt	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118482	T77_Dual_Butterfly	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118999	T77_Dual_Carnival	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118948	T77_Dual_Cendrawasih	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118433	T77_Dual_Champion	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118467	T77_Dual_Clown	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118418	T77_Dual_Comeback	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118456	T77_Dual_Comeback2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118464	T77_Dual_Crow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118487	T77_Dual_Curse	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118497	T77_Dual_Deadly_Hydra	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118449	T77_Dual_Drakkhun	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118492	T77_Dual_Easter2025	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118384	T77_Dual_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118411	T77_Dual_Element_Light	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118413	T77_Dual_Element_Nature	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118972	T77_Dual_Element_Water	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118983	T77_Dual_Emerald	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118968	T77_Dual_Equanimity	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118406	T77_Dual_Esports_Revenge	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118393	T77_Dual_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118937	T77_Dual_Fruit	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118979	T77_Dual_G9	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118991	T77_Dual_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118993	T77_Dual_Gamer_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118451	T77_Dual_GGC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118184	T77_Dual_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118427	T77_Dual_GZ-GAMING	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118392	T77_Dual_Halloween2022	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118460	T77_Dual_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118488	T77_Dual_Hilal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118489	T77_Dual_Hilal_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118399	T77_Dual_Hunter_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118400	T77_Dual_Hunter_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118995	T77_Dual_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118987	T77_Dual_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118407	T77_Dual_Job_Knight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118389	T77_Dual_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118475	T77_Dual_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118480	T77_Dual_Mecha_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118477	T77_Dual_Mecha_Gold_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118478	T77_Dual_Mecha_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118479	T77_Dual_Mecha_Silver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118417	T77_Dual_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118409	T77_Dual_Mudik	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118962	T77_Dual_NewYear2022	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118438	T77_Dual_Night_Vision	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118447	T77_Dual_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118421	T77_Dual_OP3K	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118426	T77_Dual_PAP	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118458	T77_Dual_PAP2023	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118432	T77_Dual_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118950	T77_Dual_PBNC2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118391	T77_Dual_PBNC2022	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118474	T77_Dual_PBNC2025_XV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118435	T77_Dual_PBST24	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118953	T77_Dual_PBTC2021	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118459	T77_Dual_Pegasus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118499	T77_Dual_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118500	T77_Dual_Persian_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118958	T77_Dual_Police	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118498	T77_Dual_Popcorn	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118481	T77_Dual_PunkWave	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118402	T77_Dual_Rafflesia	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118429	T77_Dual_RedbackSpider	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118977	T77_Dual_RedStar_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118970	T77_Dual_RMD22	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118975	T77_Dual_RMD22_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118415	T77_Dual_Sacrifice23	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118425	T77_Dual_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118981	T77_Dual_SciFi_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118984	T77_Dual_SciFi_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118468	T77_Dual_Silence	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118501	T77_Dual_Silence_Astel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118470	T77_Dual_Silence_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118484	T77_Dual_Silence_Hwarang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118490	T77_Dual_Silence_Hwarang_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118486	T77_Dual_Silence_Hwarang_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118469	T77_Dual_Silence_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118183	T77_Dual_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118453	T77_Dual_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118439	T77_Dual_Songkran2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118444	T77_Dual_Spring2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118472	T77_Dual_Squid_Game2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118998	T77_Dual_Summer2023	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118452	T77_Dual_Summer2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118491	T77_Dual_T-Rex2025	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118494	T77_Dual_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118496	T77_Dual_Unix_Paradise	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118422	T77_Dual_WhoCares_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118423	T77_Dual_WhoCares_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118502	T77_Dual_Wildcats	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118398	T77_Dual_X-MAS2023	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118473	T77_Dual_X-MAS2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118420	T77_Dual_Zebra	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118397	T77_Dual_Zodiac	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104514	T77_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136575		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136449	T77_Easter2025_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136193	T77_Element_Fire_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136256	T77_Element_Light_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136261	T77_Element_Nature_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136140	T77_Element_Water_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136169	T77_Emerald_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136130	T77_Equanimity	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136131	T77_Equanimity_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136245	T77_Esports_Revenge	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136246	T77_Esports_Revenge_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136211	T77_EV	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136212	T77_EV_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136054	T77_Fruit_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136158	T77_G9	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136159	T77_G9_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136184	T77_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136185	T77_Gamer_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136188	T77_Gamer_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136189	T77_Gamer_Basic_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136345	T77_GGC_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104518	T77_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136293	T77_GZ-GAMING	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136294	T77_GZ-GAMING_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136209	T77_Halloween2022	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136210	T77_Halloween2022_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136367	T77_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136368	T77_Halloween2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136441	T77_Hilal_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136440	T77_Hilal_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136442	T77_Hilal_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136233	T77_Hunter_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136234	T77_Hunter_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136235	T77_Hunter_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136236	T77_Hunter_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136227	T77_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136228	T77_Job_Archer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136176	T77_Job_Berserker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136177	T77_Job_Berserker_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136248	T77_Job_Knight_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136203	T77_Job_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136204	T77_Job_Sorceress_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136405	T77_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136406	T77_Mecha_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136415	T77_Mecha_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136416	T77_Mecha_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136409	T77_Mecha_Gold_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136410	T77_Mecha_Gold_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136411	T77_Mecha_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136412	T77_Mecha_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136413	T77_Mecha_Silver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136414	T77_Mecha_Silver_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136271	T77_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136272	T77_Military_Tactical_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136251	T77_Mudik	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136252	T77_Mudik_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136116	T77_NewYear2022_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136318	T77_Night_Vision_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136335	T77_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136336	T77_Ninja_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136281	T77_OP3K	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136282	T77_OP3K_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136292	T77_PAP_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136363	T77_PAP2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136364	T77_PAP2023_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136304	T77_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136305	T77_PBIC2024_Neon_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136079	T77_PBNC2021	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136080	T77_PBNC2021_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136207	T77_PBNC2022	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136208	T77_PBNC2022_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136403	T77_PBNC2025_XV	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136404	T77_PBNC2025_XV_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136310	T77_PBST24	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136311	T77_PBST24_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136365	T77_Pegasus	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136366	T77_Pegasus_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136465	T77_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136466	T77_Persian_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136467	T77_Persian_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136468	T77_Persian_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136105	T77_Police_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136462	T77_Popcorn	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136463	T77_Popcorn_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136420	T77_PunkWave	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136421	T77_PunkWave_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136239	T77_Rafflesia	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136240	T77_Rafflesia_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136298	T77_RedbackSpider_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136150	T77_RedStar_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136151	T77_RedStar_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136134	T77_RMD22	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136135	T77_RMD22_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136145	T77_RMD22_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136146	T77_RMD22_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136265	T77_Sacrifice23	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136266	T77_Sacrifice23_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136289	T77_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136290	T77_Samurai_Girl_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136162	T77_SciFi_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136163	T77_SciFi_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136170	T77_SciFi_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136171	T77_SciFi_Basic_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136470	T77_Silence_Astel_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136386	T77_Silence_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136390	T77_Silence_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136429	T77_Silence_Hwarang_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136433	T77_Silence_Hwarang_Dummy_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136436	T77_Silence_Hwarang_Dummy_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136432	T77_Silence_Hwarang_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136435	T77_Silence_Hwarang_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136388	T77_Silence_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104516	T77_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136348	T77_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136349	T77_Sniper_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136319	T77_Songkran2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136320	T77_Songkran2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136329	T77_Spring2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136330	T77_Spring2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136397	T77_Squid_Game2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136398	T77_Squid_Game2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136273	T77_Summer2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136274	T77_Summer2023_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136347	T77_Summer2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136445	T77_T-Rex2025	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136446	T77_T-Rex2025_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136309	T77_Takjil_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136452	T77_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136453	T77_Turkey_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136457	T77_Unix_Paradise	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136458	T77_Unix_Paradise_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136283	T77_WhoCares_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136284	T77_WhoCares_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136285	T77_WhoCares_Deluxe	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136474	T77_Wildcats	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136475	T77_Wildcats_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136222	T77_X-MAS2023	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136223	T77_X-MAS2023_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136401	T77_X-MAS2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136402	T77_X-MAS2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136279	T77_Zebra	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136280	T77_Zebra_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136219	T77_Zodiac	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136220	T77_Zodiac_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105528	Tactilite_T2_2022Anniv	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105558	Tactilite_T2_2023Anniv	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105586	Tactilite_T2_Alien	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105607	Tactilite_T2_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105608	Tactilite_T2_AoeXe_Deluxe	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105580	Tactilite_T2_Bayram24	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105434	Tactilite_T2_Biohazard_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105435	Tactilite_T2_Biohazard_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105280	Tactilite_T2_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105643	Tactilite_T2_Element_Fire	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105549	Tactilite_T2_Esports_Revenge	2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105585	Tactilite_T2_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105548	Tactilite_T2_PBIC2023	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105578	Tactilite_T2_PBST24	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105546	Tactilite_T2_Rafflesia	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105275	Tactilite_T2_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105557	Tactilite_T2_Sacrifice23	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105530	Tactilite_T2_SciFi_Basic_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105488	Tactilite_T2_Vidio	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301419	Tambourine_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103425	TAR-21_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103420	TAR-21_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202250	Taurus_454SS_Scope_2022Anniv	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202270	Taurus_454SS_Scope_2024Anniversary	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202282	Taurus_454SS_Scope_Alien	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202290	Taurus_454SS_Scope_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202291	Taurus_454SS_Scope_AoeXe_Deluxe	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202299	Taurus_454SS_Scope_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202276	Taurus_454SS_Scope_Bayram24	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202201	Taurus_454SS_Scope_Biohazard_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202202	Taurus_454SS_Scope_Biohazard_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202271	Taurus_454SS_Scope_Bolt	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202265	Taurus_454SS_Scope_Comeback	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202292	Taurus_454SS_Scope_Curse	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202293	Taurus_454SS_Scope_Element_Fire	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202296	Taurus_454SS_Scope_Element_Nature	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202243	Taurus_454SS_Scope_Equanimity	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202261	Taurus_454SS_Scope_Esports_Revenge	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202248	Taurus_454SS_Scope_G9	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202252	Taurus_454SS_Scope_Gamer_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202269	Taurus_454SS_Scope_GZ-GAMING	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202264	Taurus_454SS_Scope_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202281	Taurus_454SS_Scope_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202267	Taurus_454SS_Scope_OP3K	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202287	Taurus_454SS_Scope_PAP2023	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202260	Taurus_454SS_Scope_PBIC2023	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202272	Taurus_454SS_Scope_PBIC2024_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202274	Taurus_454SS_Scope_PBST24	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202301	Taurus_454SS_Scope_Popcorn	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202263	Taurus_454SS_Scope_Sacrifice23	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202279	Taurus_454SS_Scope_Spring2024	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202298	Taurus_454SS_Scope_Turkey	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202224	Taurus_454SS_Scope_Vidio	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202302	Taurus_454SS_Scope_Wildcats	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202266	Taurus_454SS_Scope_Zebra	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202258	Taurus_454SS_Scope_Zodiac	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202288	Tec-9_ArtDeco_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202289	Tec-9_ArtDeco_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202254	TEC-9_Halloween2022	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202259	TEC-9_Zodiac	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136002	TEST_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104791	Thompson_10Anniv_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136213	Thompson_Biohazard2_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136214	Thompson_Biohazard2_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136215	Thompson_Biohazard2_Deluxe	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136216	Thompson_Biohazard2_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118244	Thompson_Dual	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118302	Thompson_Dual_10Anniv	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118394	Thompson_Dual_Biohazard2_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118395	Thompson_Dual_Biohazard2_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118255	Thompson_Dual_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118330	Thompson_Dual_PBLC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118327	Thompson_Dual_PBNC2019	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118507	Thompson_Dual_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118254	Thompson_Dual_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104653	Thompson_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136487	Thompson_Dummy_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136371	Thompson_Ext_ArtDeco_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136372	Thompson_Ext_ArtDeco_Basic_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136373	Thompson_Ext_ArtDeco_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136374	Thompson_Ext_ArtDeco_Deluxe_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118385	Thompson_Ext_Dual	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118462	Thompson_Ext_Dual_ArtDeco_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118463	Thompson_Ext_Dual_ArtDeco_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118387	Thompson_Ext_Dual_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118461	Thompson_Ext_Dual_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118996	Thompson_Ext_Dual_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118997	Thompson_Ext_Dual_Job_Archer_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118386	Thompson_Ext_Dual_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118445	Thompson_Ext_Dual_Spring2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136196	Thompson_Ext_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136200	Thompson_Ext_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136369	Thompson_Ext_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136370	Thompson_Ext_Halloween2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136229	Thompson_Ext_Job_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136230	Thompson_Ext_Job_Archer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136231	Thompson_Ext_Job_Archer_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-136232	Thompson_Ext_Job_Archer_Durability_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136198	Thompson_Ext_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136331	Thompson_Ext_Spring2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136332	Thompson_Ext_Spring2024_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104679	Thompson_Gold_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104857	Thompson_PBLC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-104850	Thompson_PBNC2019_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136486	Thompson_Point	2	259200	0	2500	0	0	f	0	0	0	0	2	06
-104677	Thompson_Silver_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301375	Tiger_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202238	U22-Neos_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301408	Ukulele_Summer2023_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110022	Ultimax-100_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106239	UTS-15_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301279	Vaquinha_Hammer_Dummy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103955	XM7_ACE_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103956	XM7_ACE_PERIOD	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103981	XM7_AoeXe_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103982	XM7_AoeXe_Deluxe	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103940	XM7_Clown	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103892	XM7_Gold	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103961	XM7_Popcorn	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103964	XM7_PunkWave	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103891	XM7_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103911	XM7_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103943	XM7_TBA	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103945	XM7_TBA_Gold	2	2592000	5000	0	0	0	f	0	0	0	0	2	12
-103944	XM7_TBA_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103947	XM7_X-MAS2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103731	XM8_Title	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106264	Zombie_Slayer_2023Anniv	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106269	Zombie_Slayer_2024Anniversary	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106283	Zombie_Slayer_Alien	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106307	Zombie_Slayer_Arcade	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106302	Zombie_Slayer_Barong	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106209	Zombie_Slayer_Biohazard_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106210	Zombie_Slayer_Biohazard_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106252	Zombie_Slayer_Biohazard2_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106253	Zombie_Slayer_Biohazard2_Deluxe	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106270	Zombie_Slayer_Bolt	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106288	Zombie_Slayer_Crow	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106284	Zombie_Slayer_Drakkhun	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106304	Zombie_Slayer_Element_Fire	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106306	Zombie_Slayer_Element_Nature	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106287	Zombie_Slayer_Halloween2024	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106294	Zombie_Slayer_Mecha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106299	Zombie_Slayer_Mecha_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106296	Zombie_Slayer_Mecha_Gold_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106297	Zombie_Slayer_Mecha_Silver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106298	Zombie_Slayer_Mecha_Silver_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106282	Zombie_Slayer_Ninja	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106293	Zombie_Slayer_PBNC2025_XV	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106311	Zombie_Slayer_Persian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106310	Zombie_Slayer_Popcorn	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106266	Zombie_Slayer_Summer2023	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106305	Zombie_Slayer_T-Rex2025	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106308	Zombie_Slayer_Unix_Paradise	2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602225	AcidPol_PMC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136576		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105617	Walther_wa2000_Title	1	100	0	15000	0	0	f	0	0	0	0	2	61
-602565	AcidPol_Badminton_TH	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602482	Leopard_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601680	Natasha_Superstar_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602681	Queen_Superboxer_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601137	RedBulls_PMC	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601132	RedBulls_Valentine16	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105540	Barrett_Biohazard2_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105541	Barrett_Biohazard2_Deluxe	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137004	BasicShield	2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-137011	BasicShield_AoeXe_Basic	2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-412015	BombTrigger_Zepetto	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301224	BoneKnife_Nusantara	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301221	BoneKnife_Zepetto	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202165	DesertEagle_Zepetto	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 119010	DinoAcidBite	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 119011	DinoAcidExplosion	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 119021	DinoAcidVulcanBite	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
@@ -17616,142 +9095,14 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 119006	DinoStingSpit	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 119008	DinoTankButt	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 119009	DinoTankCrash	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-119027	DinoTankDashCrash	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 411001	GrenadeShell	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 202025	Hk45	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601151	D-Fox_BasketBall	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601564	D-Fox_Badminton_Normal_ID	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601764	D-Fox_Berserker	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
 412003	MissionSentrygunTrigger	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 412002	MissionTrigger	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601788	Caimangrey_Hunter_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602481	AcidPol_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602830	AcidPol_Night_Vision	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601874	Caimangrey_AeroStrikeCorps	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601876	Caimangrey_AeroStrikeCorps_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601784	Caimangrey_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601786	Caimangrey_Archer_Normal	2	100	1	1	0	0	f	0	0	0	0	2	99
-601846	Caimangrey_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601848	Caimangrey_CombatDiver_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601790	Caimangrey_Hunter_Deluxe_Durability	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602852	Chou_ACE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602851	Chou_ACE_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602857	Chou_Deadly_Hydra_Slayer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602859	Chou_Deadly_Hydra_Slayer_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602815	Chou_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602817	Chou_Samurai_Girl_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602839	Chou_Sniper_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602771	Chou_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602844	Chou_Succubus_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601478	D-Fox_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601831	D-Fox_Night_Vision_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601880	D-Fox_Point	2	259200	0	1250	0	0	f	0	0	0	0	2	06
-664776	Dajeong_Hanbok_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632775	Dajeong_Hanbok_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664821	Dajeong_Neon_Blue_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-632822	Dajeong_Neon_Red_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-664888	Dajeong_Shaman_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664892	Dajeong_Shaman_Blue_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632887	Dajeong_Shaman_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632891	Dajeong_Shaman_Red_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664780	Dasom_Hanbok_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632779	Dasom_Hanbok_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664813	Dasom_Neon_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664823	Dasom_Neon_Blue_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-632814	Dasom_Neon_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632824	Dasom_Neon_Red_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-664782	Gowoon_Hanbok_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632781	Gowoon_Hanbok_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664825	Gowoon_Neon_Blue_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-632826	Gowoon_Neon_Red_Durability	2	100	1	1	0	0	f	0	0	0	0	2	99
-664890	Gowoon_Shaman_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664894	Gowoon_Shaman_Blue_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632889	Gowoon_Shaman_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632893	Gowoon_Shaman_Red_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602484	Hide_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602855	Hide_Hwarang_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602791	Hide_Knight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 602060	Hide_Madness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602871	Hide_Point	2	259200	0	1250	0	0	f	0	0	0	0	2	06
-602819	Hide_Samurai_Girl_Part2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602827	Hide_Samurai_Girl_Part2_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602837	Hide_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602883	Hide_Snowfall_Sovereign	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602885	Hide_Snowfall_Sovereign_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602773	Hide_Sorceress_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602842	Hide_Succubus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602881	Hide_Zombiekiller_Normal_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602483	KeenEyes_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602853	KeenEyes_Hwarang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602793	KeenEyes_Knight_Normal	2	100	1	1	0	0	f	0	0	0	0	2	99
-602807	KeenEyes_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632862	Dajeong_Astel_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664861	Dajeong_Astel_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602809	KeenEyes_Military_Tactical_Normal	2	100	1	1	0	0	f	0	0	0	0	2	99
-602811	KeenEyes_Military_Tactical_Normal_Part2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 602061	Leopard_Madness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602832	Leopard_Night_Vision_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602879	Leopard_Point	2	259200	0	1250	0	0	f	0	0	0	0	2	06
-601801	Natasha_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601802	Natasha_Black_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601768	Natasha_Element_Fire	2	259200,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601770	Natasha_Element_Fire_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601797	Natasha_Element_Nature	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601798	Natasha_Element_Nature_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601834	Natasha_Shinobi	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601836	Natasha_Shinobi_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602799	Queen_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602800	Queen_Black_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602795	Queen_Element_Light	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602796	Queen_Element_Light_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602767	Queen_Element_Water	2	259200,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602769	Queen_Element_Water_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602833	Queen_Shinobi	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602835	Queen_Shinobi_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601477	RedBulls_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601829	RedBulls_Night_Vision	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601878	Reinforced_REBEL_Female_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-601869	Reinforced_REBEL_Male_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-602877	Reinforced_SWAT_Female_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-602870	Reinforced_SWAT_Male_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-601849	Rica_ACE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601850	Rica_ACE_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601858	Rica_Deadly_Hydra_Slayer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601860	Rica_Deadly_Hydra_Slayer_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601820	Rica_Samurai_Girl_Part2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601828	Rica_Samurai_Girl_Part2_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601840	Rica_Sniper_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601772	Rica_Sorceress	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 602058	SWAT_Female_Madness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 602059	SWAT_Male_Madness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601479	Tarantula_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601856	Tarantula_Hwarang_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601794	Tarantula_Knight_Normal	2	100	1	1	0	0	f	0	0	0	0	2	99
-601816	Tarantula_Samurai_Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601818	Tarantula_Samurai_Girl_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601838	Tarantula_Sniper	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601843	Tarantula_Succubus_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601480	ViperRed_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601854	ViperRed_Hwarang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601792	ViperRed_Knight	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601808	ViperRed_Military_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601810	ViperRed_Military_Tactical_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601812	ViperRed_Military_Tactical_Normal_Part2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601872	ViperRed_Point	2	259200	0	1250	0	0	f	0	0	0	0	2	06
-601884	ViperRed_Snowfall_Sovereign	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601886	ViperRed_Snowfall_Sovereign_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601774	ViperRed_Sorceress_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601841	ViperRed_Succubus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601882	ViperRed_Zombiekiller_Normal_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602873	Wolf_AeroStrikeCorps	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602875	Wolf_AeroStrikeCorps_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602783	Wolf_Archer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602785	Wolf_Archer_Normal	2	100	1	1	0	0	f	0	0	0	0	2	99
-602845	Wolf_CombatDiver	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602847	Wolf_CombatDiver_Normal	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602787	Wolf_Hunter_Basic	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602789	Wolf_Hunter_Deluxe_Durability	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-602679	Queen Superboxer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000163	ACC_S_AeroStrikeCorps_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000164	ACC_S_AeroStrikeCorps_Yellow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000095	ACC_S_2022WorldCup_Maroon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
@@ -17801,649 +9152,11 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000165	ACC_S_AeroStrikeCorps_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000180	ACC_S_Hieroglyph	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3000141	ACC_S_Santa_Cookie	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-2700062	A_E_Beret_Brazuca	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136577		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800418	A_F_M15-Gasmask_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800419	A_F_warmer_Skull_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 800203	A_F_Jason_White_EV	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700344	A_H_Cat_Headset_Astel	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800326	O_F_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702262	Gwoon Hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700257	Ear Set Red Wig	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700359	A_H_AeroStrikeCorps	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700235	A_H_Basketball_Cap_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700236	A_H_CX_Lebaran2016_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700237	A_H_Hard-Hat_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701358	A_H_Headgear_Strengthen_Plus_Point	2	259200	0	4000	0	0	f	0	0	0	0	2	06
-700232	A_H_Helmet_BRMode_LV1	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700233	A_H_Helmet_BRMode_LV2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700234	A_H_Helmet_BRMode_LV3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700251	A_H_Helmet_BRMode_LV4	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700357	A_H_Parasol_Band_Summer2025	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700363	A_H_PBIC2026	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700362	A_H_Red-Devil_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700238	A_H_ValentineWitch-Hat_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 700360	A_H_Zombie	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700361	A_H_Zombie_Halloween2025	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702354	I_HW_BlueBeanie_Blond	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702371	I_HW_BlueBinyeo_Brown	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702352	I_HW_BluePin_Pigtail	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702356	I_HW_BlueWave_BigRibbon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702346	I_HW_Dajeong_AstelHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702345	I_HW_Dajeong_AstelHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702297	I_HW_Dajeong_HanbokHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702296	I_HW_Dajeong_HanbokHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702316	I_HW_Dajeong_NeonHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702315	I_HW_Dajeong_NeonHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702348	I_HW_Dasom_AstelHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702347	I_HW_Dasom_AstelHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702261	I_HW_Dasom_Hair	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702304	I_HW_Dasom_HanbokHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702303	I_HW_Dasom_HanbokHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702318	I_HW_Dasom_NeonHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702321	I_HW_Dasom_NeonHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702350	I_HW_Gowoon_AstelHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702349	I_HW_Gowoon_AstelHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702308	I_HW_Gowoon_HanbokHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702307	I_HW_Gowoon_HanbokHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702320	I_HW_Gowoon_NeonHair_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702319	I_HW_Gowoon_NeonHair_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702353	I_HW_PinkBeanie_Blond	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702351	I_HW_PinkPin_Pigtail	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702355	I_HW_PinkWave_BigRibbon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702368	I_HW_UpdoHair_AshGray	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702369	I_HW_UpdoHair_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702370	I_HW_YellowBinyeo_Purple	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702364	IF_H_Dajeong_Shaman-Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702365	IF_H_Dajeong_Shaman-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702366	IF_H_Gowoon_Shaman-Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702367	IF_H_Gowoon_Shaman-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701219	O_H_AcidPol_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701002	O_H_AcidPol_Ori_Cull-F	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701202	O_H_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701213	O_H_Chou_FBI	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701171	O_H_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701018	O_H_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701183	O_H_Hide_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701184	O_H_Hide_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701021	O_H_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701185	O_H_Hide_Recon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701221	O_H_KeenEyes_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701017	O_H_KeenEyes_Ori_Cull-F	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701186	O_H_Leopard_Bope	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701019	O_H_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701182	O_H_Madness_AcidPol	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701192	O_H_Madness_Hide	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701181	O_H_Madness_KeenEyes	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701193	O_H_Madness_Leopard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701220	O_H_RedBulls_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701005	O_H_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701177	O_H_Rica_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701214	O_H_Rica_Spy	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701222	O_H_Tarantula_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701006	O_H_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701188	O_H_ViperRed_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701020	O_H_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701187	O_H_ViperRed_Shadow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701201	O_H_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800416	A_F_Cumbuco-Sunglass_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800545	A_F_Frail-Skull_Gold_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-800544	A_F_Jason_Mask-2_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-800547	A_F_Jason_MechHero_Point	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800546	A_F_Jason_Mystic_Pastel_Point	2	259200	0	5000	0	0	f	0	0	0	0	2	06
-800417	A_F_Jason_Pumpkin_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800548	A_F_Jason_Snowfall_Sovereign_Half	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800549	A_F_Jason_Tarantula	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800394	O_F_AcidPol_Madness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800038	O_F_AcidPol_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800327	O_F_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800289	O_F_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800042	O_F_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800040	O_F_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800393	O_F_KeenEyes_Madness	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800039	O_F_KeenEyes_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800041	O_F_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800003	O_F_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800043	O_F_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800004	O_F_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3400131	NameCard_4Q_KingdomofBlood	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3200287	ID_KukiraKerasTaunyaKertas	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-632864	Dajeong_Astel_Red_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632866	Dasom_Astel_Red_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-632868	Gowoon_Astel_Red_Durability	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-664863	Dajeong_Astel_Blue_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664865	Dasom_Astel_Blue_Durability	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-664867	Gowoon_Astel_Blue_Durability	2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-411044	Arrow_Grenade_Astel	2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
 3200274	UV_BC_Chiroptera	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-301269	M-9 Zepetto	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139013	Pindad_SS3_Silence_Astel_2	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-139014	AUG-HBAR_Astel_2	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-103919	AUG-HBAR_Astel	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-412001	BombTrigger	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103006		2	1	0	10000	0	0	f	0	0	0	0	2	08
-105664		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105665		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105666		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105667		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105668		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105669		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105671		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105672		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105673		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105674		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105675		2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105676		2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105677		2	259200	0	3000	0	0	f	0	0	0	0	2	06
-105678		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105679		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105680		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105681		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105682		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105683		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105684		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105685		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105686		2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105687		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105688		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105689		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105690		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105691		2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105692		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105693		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105694		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105695		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105696		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105697		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105698		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105699		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105700		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105701		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105702		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105703		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105704		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105705		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105706		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105707		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105708		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105709		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105710		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105711		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105712		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105713		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105714		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110035	Gatling_Astel	2	86400,604800,2592000	0,0,0	100,300,1000	0	2	f	0	0	0	0	2	04,08,12
-136469	T77_Silence_Astel	2	86400,604800,2592000	0,0,0	100,300,1000	0	2	f	0	0	0	0	2	04,08,12
-105716		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105717		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105718		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105719		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105720		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105721		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105722		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105723		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105724		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105725		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105726		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105727		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105728		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105729		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105730		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105731		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105732		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-105733		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105734		2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105735		2	259200,604800,2592000	1260,1890,6300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106313		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106314		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106315		2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106317		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106318		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106319		2	86400,604800,2592000	180,459,975	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-106320		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106321		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106322		2	259200	0	4000	0	0	f	0	0	0	0	2	06
-106323		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106324		2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106325		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106326		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106327		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106328		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106329		2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106330		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106331		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106332		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106333		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106334		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106335		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106336		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106337		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106338		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106339		2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106340		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106341		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106342		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106343		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106344		2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106345		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106346		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106347		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106348		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106349		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-106350		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106351		2	259200,604800,2592000	980,1470,4900	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106352		2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-106353		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110036		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110038		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110039		2	259200	0	4000	0	0	f	0	0	0	0	2	06
-110040		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110041		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110042		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110043		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110044		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110045		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110046		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-110047		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-110048		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-110049		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-118503		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118504		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118505		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118506		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118508		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118509		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118510		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118511		2	259200	0	2500	0	0	f	0	0	0	0	2	06
-118512		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118513		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118514		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118515		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118516		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118517		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118518		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118519		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118520		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118521		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118522		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118523		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-118524		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118525		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118526		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118527		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118528		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118529		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118530		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118531		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118532		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118533		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118534		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118535		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118536		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118537		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118538		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118539		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118540		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118541		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118542		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118543		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118544		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118545		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118546		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118547		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118548		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118549		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118550		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-118551		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136476		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136477		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136478		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136479		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136480		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136481		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136482		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136483		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136484		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136485		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136490		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136491		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136492		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136493		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136494		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136495		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136496		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136497		2	259200	0	2500	0	0	f	0	0	0	0	2	06
-136498		2	259200	0	2000	0	0	f	0	0	0	0	2	06
-136499		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136503		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136504		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136505		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136506		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136507		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136508		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136509		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136510		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136511		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136512		2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136513		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136514		2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136515		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136516		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136517		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136518		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136519		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136520		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136521		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136522		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136523		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136524		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136525		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136526		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136527		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136528		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136529		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136530		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136531		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136532		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136533		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136534		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136535		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136536		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136537		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136538		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136539		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136540		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136541		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136542		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136543		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136544		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136545		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136546		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136547		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136548		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136549		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136550		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136551		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136552		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136553		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136554		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136555		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136556		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136557		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136558		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136559		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136560		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136561		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136562		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136563		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136564		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136565		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136566		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136567		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136568		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136569		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136570		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136571		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136572		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136573		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136578		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136579		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136580		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136581		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136582		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136583		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136584		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136585		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136586		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136587		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136588		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136589		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136590		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-136591		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-136592		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-136593		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137009		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137010		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-137013		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137014		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137015		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-137016		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-138002		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-138003		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-138004		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139001		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139004		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139005		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139006		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139007		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139008		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139009		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139010		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139011		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139015		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139016		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139017		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139018		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139019		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139020		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139021		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139022		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139023		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139024		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139025		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139030		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139031		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139032		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139033		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139034		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139035		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139036		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139037		2	259200	0	2000	0	0	f	0	0	0	0	2	06
-139038		2	259200	0	2000	0	0	f	0	0	0	0	2	06
-139039		2	259200	0	2000	0	0	f	0	0	0	0	2	06
-139040		2	259200	0	2500	0	0	f	0	0	0	0	2	06
-139041		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139042		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139043		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139044		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139045		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139046		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139047		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139048		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139049		2	259200,604800,2592000	105,259,775	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139050		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139051		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139052		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139053		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139054		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139055		2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139056		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139057		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139058		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139059		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139060		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139061		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139062		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139063		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139064		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139065		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139066		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139067		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139068		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139069		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139070		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139071		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139072		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139073		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139074		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139075		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139076		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139077		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139078		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139079		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139080		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139081		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139082		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139083		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139084		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139085		2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139086		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139087		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139088		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139089		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139090		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139091		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139092		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139093		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139094		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139095		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139096		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139097		2	259200,604800,2592000	840,1260,4200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139098		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139099		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139100		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-139101		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139102		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139103		2	259200,604800,2592000	900,1350,4500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-139104		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-139105		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202303		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202304		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202305		2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202307		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202308		2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202309		2	259200	0	2000	0	0	f	0	0	0	0	2	06
-202310		2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202311		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202312		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202313		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202314		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202315		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202316		2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202317		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202318		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202319		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202320		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202321		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202322		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202323		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202324		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202325		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202326		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202327		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202328		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-202329		2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202330		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-202331		2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-214047		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-234020		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301480		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301481		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301482		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301483		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301484		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301485		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301486		2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301487		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301488		2	86400,259200,604800	57,126,375	0,0,0	0	0	f	0	0	0	0	2	04,06,08
-301489		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301490		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301491		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301492		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301493		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301494		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301495		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301496		2	259200,604800,2592000	400,600,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301497		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301498		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301499		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301500		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301501		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301502		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301503		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301504		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301505		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301506		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301507		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301508		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301509		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301510		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301511		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301512		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301513		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301514		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301515		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301516		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301517		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301518		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301519		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301520		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301521		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301522		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-301523		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301524		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-301525		2	259200,604800,2592000	500,750,2500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315051		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315052		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315053		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-315054		2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-315055		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407099		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407116		2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-407118		2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-407119		2	2592000	1000	0	0	0	f	0	0	0	0	2	12
-407120		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-407121		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-407122		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411045		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411046		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411047		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-411048		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-412022		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-508015		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-508016		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-527008		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528036		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528037		2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-528038		2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-528039		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528040		2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-528041		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528042		2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-528043		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528044		2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-528045		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528046		2	2592000	1800	0	0	0	f	0	0	0	0	2	12
-528047		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528048		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528049		2	2592000	1700	0	0	0	f	0	0	0	0	2	12
-528050		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528051		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528052		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528053		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528054		2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-528055		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528056		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528057		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528058		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-528059		2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-528060		2	2592000	1500	0	0	0	f	0	0	0	0	2	12
-528061		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601895		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601897		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-601899		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602896		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602898		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-602900		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-700374		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-701102		2	86400,259200,604800,2592000	150,0,750,2000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-702372		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702373		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-800550		2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-800551		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300086		2	100	1000	0	0	0	f	0	0	0	0	2	01
-1300090		2	100	1000	0	0	0	f	0	0	0	0	2	01
-1403140		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 1500505		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 1500514		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 1500515		2	2592000	0	1000	0	0	f	0	0	0	0	2	12
@@ -18985,34 +9698,9 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 301024	Candy Cane	1	100	0	1	0	0	t	0	0	0	0	2	61
 407004	K-413 Dual	1	100,500	0,0	3750,17500	0	0	t	0	0	0	0	2	61,63
 700137	Santa Hat	2	100	0	1	0	0	t	0	0	0	0	2	61
-700140	Coboy Hat	2	86400,259200,604800,2592000	150,0,750,2000	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700125	Panda Hat	2	86400,259200,604800,2592000	280,0,1100,3800	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700107	Angel Ring	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700139	Bandana Hat	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700158	Toy Hat	2	86400,259200,604800,2592000	0,0,0,1500	1,1,1,0	0	0	t	0	0	0	0	2	04,06,08,12
 700195	Monkey Mask	2	259200	0	1	0	0	t	0	0	0	0	2	06
 700038	Pumpkin Mask	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700048	SWAT Helmet	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700147	Keen Eyes Egg Mask	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700133	Tarantula Egg Mask	2	604800	0	1	0	0	t	0	0	0	0	2	08
-700148	Acid Poll Egg Mask	2	604800	0	1	0	0	t	0	0	0	0	2	08
-700134	Red Bulls Egg Mask	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-999002	Ammo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-103409	AK-47_Chicano_Durability	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-103443	BattleBox_Lion	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136301	T77 Bolt	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-407111	Maracas_Summer2023_Grenade	2	259200,604800,2592000	300,450,2000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103894	Pindad SS3 Spring2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-136399	APC9_Squid_Game2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234016	Archer_CrossBow	2	100	1	1	0	0	f	0	0	0	0	2	99
-105322	Kar98k	1	100,500	0,0	22500,105000	0	0	f	0	0	0	0	2	61,63
-136308	T77_Takjil	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105576	Tactilite_T2_Takjil	2	259200,604800,2592000	1060,1590,5300	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-202273	Taurus_454SS_Scope_Takjil	2	259200,604800,2592000	640,960,3200	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103734	AK-SOPMOD_Title	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-105553	Barrett_Mudik	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-105577	Barrett_Takjil	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-105640	Barrett_Hilal_Durability	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301057	Fang Blade Inferno	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	2	t	0	0	0	0	2	04,06,08,12
 105119	XM-2010 Prime	2	86400,604800,2592000	0,0,0	100,300,1000	0	2	t	0	0	0	0	2	04,08,12
 301002	M-9	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	t	0	0	0	0	2	04,08,12
@@ -19032,7 +9720,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 103148	AUG A3 Desert	2	86400,604800,2592000	380,1080,3400	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 103149	AUG A3 Star	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 103153	SC-2010	1	100,500	0,0	20000,90000	0	0	t	0	0	0	0	2	61,63
-103313	Cane Gun	2	86400,259200,604800,2592000	380,720,960,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 104008	UMP45 Ext.	1	100,500	0,0	4500,21000	0	0	t	0	0	0	0	2	61,63
 104103	Kriss S V PBIC2013	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 104105	MP7 GRS	2	259200	0	76	0	0	t	0	0	0	0	2	01
@@ -19042,7 +9729,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 104113	P90 M.C. LATIN3	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 104100	MP5K Reload	1	100,500	0,0	8550,38000	0	0	t	0	0	0	0	2	61,63
 104134	OA-93	2	86400,604800,2592000	330,990,3300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-104099	SS1-R5 Carbine Reload	1	100,500	0,0	8100,37800	0	0	f	0	0	0	0	2	61,63
 105031	Winchester M70	2	86400,259200,604800,2592000	350,0,1050,3500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 105034	DSR-1	2	7200,86400,604800,2592000	0,360,1080,3600	1,0,0,0	0	0	t	0	0	0	0	2	02,04,08,12
 105036	L115A1 SE	2	7200,86400,604800,2592000	0,460,1380,4600	1,0,0,0	0	0	t	0	0	0	0	2	02,04,08,12
@@ -19073,14 +9759,8 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 104115	Kriss S.V Sakura	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 105068	XM-2010 Normal	2	86400,259200,604800,2592000	300,1090,1635,5450	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 104069	P90 Ext. EV	1	25	0	1	0	0	t	0	0	0	0	2	56
-315016	Bone Knife Beyond	2	86400,172800,604800,2592000	125,0,350,1350	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-407056	K-400 Alien	2	86400,2592000,5184000	0,1500,1620	1,0,0	0	0	f	0	0	0	0	2	04,12,26
-508003	Smoke Plus	2	86400,259200,604800,2592000	120,0,360,1200	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-527002	WP Smoke D	2	86400,259200,604800,2592000	100,0,300,1000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-527005	WP Smoke Plus (Period)	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 528003	Chocolate Kit	2	86400,259200,604800,2592000	0,475,675,2500	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 528011	Pigeon Medical Kit	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-527001	WP Smoke	1	100,500	0,0	4500,21000	0	0	f	0	0	0	0	2	61,63
 110002	MK.46 Sl.	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 118007	Dual Uzi Silencer	2	86400,604800,2592000	275,825,2750	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 118008	Dual Mini Uzi Silencer	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
@@ -19099,19 +9779,8 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 602064	Hide Madness	2	86400,259200,604800,2592000	360,680,1430,2850	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 602065	Leopard Madness	2	86400,604800,2592000	380,1900,6330	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 602067	Hide Strike	2	86400,604800,2592000	380,1900,5700	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-118011	Dual Micro Uzi Silencer SL	2	86400,259200,604800,2592000	250,0,750,2500	0,2000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-214006	Dual D-Eagle D	2	86400,259200,604800,2592000	200,0,600,2000	0,1500,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-214009	Dual D-Eagle EV	2	259200,604800,2592000	57,126,375	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601099	Gangster ViperRed	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601248	General Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601309	Hitman Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 601030	REBEL_Male_GRS	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	t	0	0	0	0	2	04,08,12
 602031	SWAT_Male_GRS	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	t	0	0	0	0	2	04,08,12
-103514	STG44	1	100,500	0,0	20000,90000	0	0	f	0	0	0	0	2	61,63
-103730	G36C Ext.	1	100,500	0,0	16500,77000	0	0	f	0	0	0	0	2	61,63
-104652	M1928 Thompson	1	100,500	0,0	9000,42000	0	0	f	0	0	0	0	2	61,63
-105616	RangeMaster762_Title	1	100	0	23500	0	0	f	0	0	0	0	2	61
-105613	Winchester_M70_Title	1	100	0	22500	0	0	f	0	0	0	0	2	61
 104007	MP5K G.	1	100,500	0,0	6000,28000	0	0	t	0	0	0	0	2	61,63
 104033	AKS74U Ext.	1	100,500	0,0	8000,38000	0	0	t	0	0	0	0	2	61,63
 601003	Tarantula	1	25,50,100,500	0,0,0,0	1,1,20000,90000	0	0	t	0	0	0	0	2	56,58,61,63
@@ -19123,7 +9792,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000075	ACC_S_Police	2	100	1000	0	0	0	f	0	0	0	0	2	01
 602023	Reinforced Hide	2	86400,259200,604800,2592000	380,0,1900,5700	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 602027	Reinforced Combo Leopard	2	86400,604800,2592000	400,2000,6000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-602301	FBI Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 3400233	NameCard_Comeback	2	100	1000	0	0	0	f	0	0	0	0	2	01
 3200307	ID_Police	2	100	1000	0	0	0	f	0	0	0	0	2	01
 3200315	UV_X-MAS2021_Tree	2	100	1000	0	0	0	f	0	0	0	0	2	01
@@ -19151,7 +9819,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 103048	AUG A3 Black	2	86400,172800,604800,2592000	250,0,750,2500	0,1,0,0	0	0	t	0	0	0	0	2	04,05,08,12
 103050	FAMAS G2 Commando	2	7200,86400,604800,2592000	0,390,1170,3900	1,0,0,0	0	0	t	0	0	0	0	2	02,04,08,12
 103052	FAMAS G2 M203	2	86400,604800,2592000	400,1200,4000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-103035	SG 550 S D.	2	86400,259200,604800,2592000	350,0,1050,3500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103054	AK-47 G. D	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 103055	M4A1 Wh. D	2	259200	0	76	0	0	t	0	0	0	0	2	01
 103056	SG 550 Sl. D	2	259200	0	2250	0	0	t	0	0	0	0	2	06
@@ -19564,7 +10231,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 301058	Chinese Kitchen Knife	2	86400,259200,604800,2592000	0,0,0,0	1,1500,1,1	0	0	t	0	0	0	0	2	04,06,08,12
 301059	Combat Machete PBSC	2	86400,259200,604800,2592000	210,0,630,2100	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 301064	Badminton Racket	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-202075	MK.23 Yang	2	259200,2592000,5184000	0,1800,3240	1,0,0	0	0	f	0	0	0	0	2	06,12,26
 301067	Fang Blade Latin4	2	259200,604800,2592000	57,126,375	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 301070	Combat Machete Cangaceiro	2	86400,259200,604800,2592000	220,0,660,2200	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 301073	Chinese Cleaver CNY 2015	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
@@ -19750,8 +10416,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 301107	Kunai	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	t	0	0	0	0	2	04,08,12
 528001	Medical Kit	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 528002	Halloween Medical Kit	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800318	SoS Mask  	2	86400,259200,604800,2592000	300,0,900,3000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-800321	Mask Mummy  	2	86400,259200,604800,2592000	285,0,810,2550	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
 103174	XM8	2	86400,172800,604800,2592000	280,0,840,2800	0,1,0,0	0	0	t	0	0	0	0	2	04,05,08,12
 103223	M14 EBR	2	86400,604800,2592000	350,1050,3500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 106020	Kel-Tec KSG	2	86400,259200,604800,2592000	450,0,1400,4500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
@@ -19761,9 +10425,7 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000061	PBJOC2020 Lapel Soldier	2	259200,604800,2592000	93,189,675	0,0,0	0	1	t	0	0	0	0	2	06,08,12
 3000059	PBJOC2020 Soldier	2	259200,604800,2592000	93,189,675	0,0,0	0	1	t	0	0	0	0	2	06,08,12
 3600042	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
-104122	KrissSuperV_TH_1YEAR_DUMMY	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 104055	KrissSuperV_Vector_Dummy	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-527004	WP_SmokeGrenade_EV	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301016	BoneKnife	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 601037	Worldcup Tarantula	2	86400,259200,604800,2592000	380,650,1300,2850	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 2200001	Tutorial Mission Card	1	1	500	0	0	0	t	0	0	0	0	2	51
@@ -19785,18 +10447,11 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 2600015	Human Mission Card	1	1,1	0,0	5000,5000	0	0	t	0	0	0	0	2	00,51
 2600016	Unk Mission Card (Event)	1	1,1	0,0	6500,9500	0	0	t	0	0	0	0	2	00,51
 2600017	Unk Mission Card (Event)	1	1,1	0,0	6000,9000	0	0	t	0	0	0	0	2	00,51
-800002	Meta Gas Mask	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800017	MEMES Troll Mask  	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800157	Latin Peru  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700011	Yellow Star Beret	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 3000013	Ninja Dart	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 3000014	Ninja SD badge	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 3000015	Ninja SD Character	2	86400,604800,2592000	100,300,1000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 3000055	Eagle PBOC2020	2	259200,604800,2592000	93,189,675	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700045	Skull Red Beret	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700007	Red Star Beret	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700005	Cross Star Beret	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700044	Skull Black Beret	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000052	RASCAL Wolf	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 3600007	 Season Challenge Pass	1	1	10600	0	0	0	t	0	0	0	0	2	00
 3600008	 Season Challenge Pass	1	1	10600	0	0	0	t	0	0	0	0	2	00
@@ -19884,42 +10539,21 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3600098	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
 3600099	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
 103201	AUG A3 Ecuador	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
-700149	GRS Headgear	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-103305	G11	1	100,500	0,0	18750,87500	0	0	f	0	0	0	0	2	61,63
 214007	Hk45 Dual	1	100	0	35000	0	0	t	0	0	0	0	2	01
 508002	FlashBang	1	100,500	0,0	2250,10500	0	0	t	0	0	0	0	2	61,63
-103346	AK-47 Ext Comic	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-702270	Blue Bun hair	2	2592000	9000	0	0	2	t	0	0	0	0	2	12
 3600006	 Season Challenge Pass	1	1	10600	0	0	0	t	0	0	0	0	2	00
 3600024	 Season Challenge Pass	1	1	10600	0	0	0	t	0	0	0	0	2	00
 3600047	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
 3600070	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
 3600087	 Season Challenge Pass	1	1	5000	0	0	0	t	0	0	0	0	2	00
-701103	Reinforce headgear	2	86400,259200,604800,2592000	170,0,510,1700	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-701104	Target Tracking Headgear	2	86400,259200,604800,2592000	200,0,600,2000	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 3400345	NameCard Hilal  	2	259200,604800,2592000	93,189,675	0,0,0	0	1	t	0	0	0	0	2	06,08,12
-800007	Skull Warmer  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800008	Gold PB V2 Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800009	Wiley P Sunglasses  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800010	PB 6200 mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800011	Skull Faceguard  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800013	G PB V2 Steel Mask  	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800014	Joker mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800015	Impassive Cartoon Mask  	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800016	Confused Cartoon Mask  	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800019	Death Mask  	2	86400,259200,604800,2592000	250,0,750,2500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 800020	Frail Skull Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800022	Black Mask  	2	7200,86400,172800,259200	0,0,0,0	1,1,1,1	0	0	t	0	0	0	0	2	02,04,05,06
-800025	Yellow Desert Mask  	2	86400,604800,2592000	200,850,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800030	Jason Mask  	2	86400,604800,2592000	160,455,1445	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800033	Red Cross Mask  	2	86400,259200,604800,2592000	170,0,510,1700	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 800113	Pierrot Mask  	2	86400,259200,604800,2592000	300,0,900,3000	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800118	Brazil Mask  	2	86400,259200	0,0	1,1	0	0	t	0	0	0	0	2	04,06
-800120	France Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800121	Germany Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800126	Spain Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800131	Belorus Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800024	Green Jungle Mask  	2	86400,604800,2592000	200,850,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800139	Latin Bahamas  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800140	Latin Bolivia  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800141	Latin Cayman  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
@@ -19936,26 +10570,21 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 800155	Latin Guyana  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800156	Latin Haiti  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800158	Latin Puertorico  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-602611	Pig Masked Acid Pol	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 800159	Latin Suriname  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800160	Latin Trinidad Jason Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800161	Latin Uruguay  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800162	Latin Venezuela  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800163	Latin Argentina  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800165	Canada Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800167	USA Mask  	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800296	Zombie Mask  	2	86400,604800,2592000	235,675,2125	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800319	Skull Mask  	2	259200,345600,2592000,5184000	0,0,3000,5400	1,1,0,0	0	0	t	0	0	0	0	2	06,15,12,26
 800198	IC'12 Mask  	2	2592000,5184000	1500,2700	0,0	0	0	t	0	0	0	0	2	12,26
 800302	Cobra Mask  	2	2592000,5184000	3000,5400	0,0	0	0	t	0	0	0	0	2	12,26
-800199	Blue Tiger Mask  	1	100	0	30000	0	0	t	0	0	0	0	2	01
 103199	AUG A3 Mexico	2	259200,604800,2592000	93,189,675	0,0,0	0	2	t	0	0	0	0	2	06,08,12
 602035	Leopard Special Team	2	86400,172800,604800,2592000	280,0,1400,4200	0,1,0,0	0	0	t	0	0	0	0	2	04,05,08,12
 3400298	NameCard 2023 U20 WC  	2	2592000	0	1000	0	1	t	0	0	0	0	2	12
 3400294	NameCard WBC2023  	2	259200,604800,2592000	93,189,675	0,0,0	0	1	t	0	0	0	0	2	06,08,12
 3400324	NameCard Summer2024	2	259200,604800,2592000	93,189,675	0,0,0	0	1	t	0	0	0	0	2	06,08,12
 213001	P99&HAK	1	100,500	0,0	6000,28000	0	0	t	0	0	0	0	2	61,63
-800395	Pandora Mask premium  	2	86400,604800,2592000	300,1500,4500	0,0,0	0	1	t	0	0	0	0	2	04,08,12
 1800048	Reset History	1	1	3000	0	0	0	t	0	0	0	0	2	51
 1800050	Reset Escape	1	1	6000	0	0	0	t	0	0	0	0	2	51
 1800052	Change Clan Mark	1	1	3000	0	0	0	t	0	0	0	0	2	51
@@ -19976,11 +10605,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3400014	 Flag of Czech	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 3400015	 Flag of Azerbaijan	2	259200,604800,2592000	76,159,475	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 3400050	 Sunrise NameCard	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700032	Unk 700032	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700033	Unk 700033	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700036	Unk 700036	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700039	Tiger Hat	2	86400,604800,2592000	300,1200,2800	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-700035	707 UDT Headgear	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 601024	Reinforced_Bella	2	86400,604800,2592000	1000,5000,15000	0,0,0	0	0	t	0	0	0	0	2	01,08,12
 3000064	ACC_F_Jakarta2020	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000121	ACC_S_A3	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
@@ -20030,9 +10654,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000100	ACC_S_Rafflesia	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000113	ACC_S_RedbackSpider	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 601032	REBEL_Female_GRS	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	t	0	0	0	0	2	04,08,12
-601072	Tarantula_Valentine16	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601093	ViperRed_Valentine16	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601103	ViperRed_Zombie	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
 3000082	ACC_S_RMD22_Lamp	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000090	ACC_S_Sorceress_Blue	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000088	ACC_S_Sorceress_Red	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
@@ -20049,111 +10670,24 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3000109	ACC_S_WhoCares	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000114	ACC_T_2024Anniversary	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000062	ACC_T_Jakarta2020	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700058	A_E_Beret_2024Anniversary	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700030	A_E_Beret_7th_Anniversary	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700059	A_E_Beret_A3_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700060	A_E_Beret_A3_Deluxe	2	259200,604800,2592000	400,600,2000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 2700001	A_E_Beret_Black	2	259200,345600,604800,2592000	0,0,0,0	1,1,1,1	0	0	t	0	0	0	0	2	06,15,08,12
-2700029	A_E_Beret_Blangkon_Kemerde	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700040	A_E_Beret_BOG-Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700041	A_E_Beret_BOG-Deluxe	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 2700002	A_E_Beret_Brazil	2	86400,259200,604800,2592000	170,0,510,1700	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-2700038	A_E_Beret_Brazuca3	2	86400,259200,604800,2592000	170,340,510,1700	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-2700050	A_E_Beret_Cupid2	2	259200,604800,2592000	340,510,2000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700033	A_E_Beret_DesertHound	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700025	A_E_Beret_Fire	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700032	A_E_Beret_FireDragon	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700037	A_E_Beret_Garena	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700027	A_E_Beret_Green	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700054	A_E_Beret_Hunter_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700055	A_E_Beret_Hunter_Deluxe	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700020	A_E_Beret_ID_1stAnni	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700035	A_E_Beret_M1LGR4U	2	86400,259200,604800,2592000	170,340,510,1700	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-2700051	A_E_Beret_Mahou_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700052	A_E_Beret_Mahou_Deluxe	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700031	A_E_Beret_Military	2	86400,604800,2592000	230,690,2300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-2700026	A_E_Beret_PBGC2017	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700056	A_E_Beret_PBIC2023	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700057	A_E_Beret_PBIC2023_Premium	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700048	A_E_Beret_PBIQ2020	2	259200,604800,2592000	700,1200,3500	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700043	A_E_Beret_PBLC2019	2	259200,604800,2592000	1000,1500,5000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700047	A_E_Beret_PBLL2020	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700061	A_E_Beret_PBNC_Champion	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700024	A_E_Beret_PBNC2016	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700028	A_E_Beret_PBNC2017	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700042	A_E_Beret_PBNC2019	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700049	A_E_Beret_PBNC2021	2	259200,604800,2592000	400,1201,5000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-2700053	A_E_Beret_PBNC2022	2	86400,604800,2592000	1500,3200,10500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 2700012	A_E_Beret_PBNC5	2	86400,259200	0,0	1,1	0	0	t	0	0	0	0	2	04,06
 2700013	A_E_Beret_PBTN	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700034	A_E_Beret_RRQ	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700023	A_E_Beret_Russian_Deluxe	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-2700022	A_E_Beret_Russian_Normal	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 2700008	A_E_Beret_S-General	2	86400,604800,2592000	0,0,0	1,1,1	0	0	t	0	0	0	0	2	04,08,12
-2700021	A_E_Beret_Strike	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 2700010	A_E_Beret_Turkey	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 2700019	A_E_Beret_VeraCruz2016	2	86400,259200,604800,2592000	0,340,510,1700	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-2700039	A_E_Beret_Zepetto	2	259200,604800,2592000	460,690,2300	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800542	A_F_ACE_LED_Goggles	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800209	A_F_Death_GW	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800477	A_F_Flower_Songkran_Goggles	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800524	A_F_Jason_2023Anniv	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800454	A_F_Jason_9th_Anniversary	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800539	A_F_Jason_ArtDeco_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800540	A_F_Jason_ArtDeco_Deluxe	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800292	A_F_Jason_Azerbaijan	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800172	A_F_Jason_Azzurro-E-Bianco	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800173	A_F_Jason_Azzurro-E-Rossa	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800365	A_F_Jason_Beach	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800174	A_F_Jason_Bianca-E-Nera	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800175	A_F_Jason_Bianco-E-Azzurro	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800202	A_F_Jason_Black_EV	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800354	A_F_Jason_BlackSkull	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800213	A_F_Jason_BlackSnake	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800176	A_F_Jason_BLU-E-NERA	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800177	A_F_Jason_Blu-E-Rossa	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800377	A_F_Jason_Brazuca2	2	86400,172800,604800,2592000	150,150,750,2250	0,0,0,0	0	0	t	0	0	0	0	2	04,05,08,12
-800421	A_F_Jason_Brazuca3	2	86400,259200,604800,2592000	150,340,510,1700	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 800335	A_F_Jason_BRClown	2	86400,259200,604800,2592000	150,0,450,1500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800383	A_F_Jason_Brightness	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800023	A_F_Jason_Camouflage-blue	2	86400,604800,2592000	200,850,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800537	A_F_Jason_Carnival	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800337	A_F_Jason_Chain	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800364	A_F_Jason_Chicano	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800541	A_F_Jason_Clown	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800371	A_F_Jason_CNPB-T5	2	86400,604800,2592000	140,400,1270	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800526	A_F_Jason_Comeback	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800538	A_F_Jason_Comeback2024	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800456	A_F_Jason_Crimson	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800178	A_F_Jason_Croce-Nera	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800536	A_F_Jason_Drakkhun	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800519	A_F_Jason_Element_Fire	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800522	A_F_Jason_Element_Light	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800523	A_F_Jason_Element_Nature	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800516	A_F_Jason_Element_Water	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800518	A_F_Jason_Emerald	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800515	A_F_Jason_Equanimity	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800133	A_F_Jason_FC_Besiktas	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800134	A_F_Jason_FC_Bursapor	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800135	A_F_Jason_FC_Fenerbahce	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800136	A_F_Jason_FC_Galatasaray	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800137	A_F_Jason_FC_Trabzonspor	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800392	A_F_Jason_Freedom	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800334	A_F_Jason_Furious	2	86400,259200,604800,2592000	150,0,450,1500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800179	A_F_Jason_Giallo-E-Amaranto	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800275	A_F_Jason_GRS2	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800241	A_F_Jason_GSL2014	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800276	A_F_Jason_GSL2015	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800361	A_F_Jason_GSL2017	2	86400,172800,604800,2592000	270,0,1530,4950	0,1,0,0	0	0	t	0	0	0	0	2	04,05,08,12
-800352	A_F_Jason_Hybridman	2	86400,259200,604800,2592000	0,600,900,3000	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 800322	A_F_Jason_ID_1stAnni	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800449	A_F_Jason_Independence2	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800457	A_F_Jason_Independence817	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800168	A_F_Jason_Indonesia	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800267	A_F_Jason_Indonesia_GW	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800517	A_F_Jason_Job_Berserker	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800401	A_F_Jason_Latin_Championship	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800424	A_F_Jason_Latin_Championship2	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800293	A_F_Jason_Latin3	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800269	A_F_Jason_Latin3_NonLogo	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800294	A_F_Jason_Latin3_Premium	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
@@ -20161,60 +10695,21 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 800274	A_F_Jason_Latin4_Premium	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800306	A_F_Jason_Latin5	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800305	A_F_Jason_Latin5_Premium	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800349	A_F_Jason_Latin6	2	86400,604800,2592000	250,1000,3500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800350	A_F_Jason_Latin6_Premium	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800390	A_F_Jason_Latin7	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800391	A_F_Jason_Latin7_Premium	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800372	A_F_Jason_Lebaran2017	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800328	A_F_Jason_Liberty	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800297	A_F_Jason_Madness	2	86400,172800,259200,604800	0,0,0,0	1,1,1,1	0	0	t	0	0	0	0	2	04,05,06,08
 800273	A_F_Jason_Mask_Latin4	2	86400,259200,604800,2592000	250,0,750,2500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800358	A_F_Jason_MechHero	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800525	A_F_Jason_Military_Tactical	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800501	A_F_Jason_Mubarak	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800521	A_F_Jason_Mudik	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800348	A_F_Jason_Mystic_Blue	2	86400,259200,604800,2592000	250,0,1000,3500	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800346	A_F_Jason_Mystic_Gold	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800347	A_F_Jason_Mystic_Pastel	2	86400,604800,2592000	280,1250,4000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800478	A_F_Jason_NC2020_1st	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800180	A_F_Jason_Nera-Bianca-E-Rossa	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800181	A_F_Jason_Nera-E-Bianca	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800182	A_F_Jason_Nera-E-Blu	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800183	A_F_Jason_Nera-E-Rosa	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800184	A_F_Jason_Nera-Gialla-E-Bianca	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800534	A_F_Jason_Night_Vision	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800340	A_F_Jason_NightHunter	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800277	A_F_Jason_Ongame	2	86400,172800,259200	0,0,0	1,1,1	0	0	t	0	0	0	0	2	04,05,06
 800278	A_F_Jason_Ongame_Premium	2	86400,259200,604800,2592000	300,0,900,3000	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800527	A_F_Jason_OP3K	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800514	A_F_Jason_PB_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800513	A_F_Jason_PB_Premium	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800316	A_F_Jason_PBGC	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800359	A_F_Jason_PBGC2017	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800488	A_F_Jason_PBIQ2020	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800389	A_F_Jason_PBIWC2017	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800476	A_F_Jason_PBJOC2020	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800444	A_F_Jason_PBLC19	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800510	A_F_Jason_PBNC2021	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 800215	A_F_Jason_PBNC4	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800475	A_F_Jason_PBOC2020	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800217	A_F_Jason_PBSC2013	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800268	A_F_Jason_PBSC2013_Non-Logo	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800282	A_F_Jason_PBST2015	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800332	A_F_Jason_PBST2016	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800430	A_F_Jason_PBST2018	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800286	A_F_Jason_PBTC2015	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800287	A_F_Jason_PBTC2015_Half	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800331	A_F_Jason_PBTC2016	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800333	A_F_Jason_PBTC2016_Half	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800356	A_F_Jason_Pirates-Blue	2	86400,604800,2592000	250,1000,3500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800355	A_F_Jason_Pirates-Red	2	86400,604800,2592000	170,510,1700	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800512	A_F_Jason_Police	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800543	A_F_Jason_PunkWave	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800520	A_F_Jason_Rafflesia	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800472	A_F_Jason_RASCAL	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800532	A_F_Jason_RedbackSpider	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800185	A_F_Jason_Rosso-E-Gialla	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800336	A_F_Jason_Skull_Half	2	86400,604800,2592000	150,450,1500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 800266	A_F_Jason_Soccer_Canary	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800263	A_F_Jason_Soccer_Eagle	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
@@ -20222,146 +10717,28 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 800264	A_F_Jason_Soccer_Storm	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800260	A_F_Jason_Sol_Premium	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800279	A_F_Jason_Songkran2015	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800533	A_F_Jason_Takjil	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800360	A_F_Jason_Talos	2	86400,604800,2592000	300,1500,4500	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800388	A_F_Jason_TSE	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 800301	A_F_Jason_VeraCruz	2	86400,259200,864000	0,0,0	1,1,1	0	0	t	0	0	0	0	2	04,06,09
-800187	A_F_Jason_Viola	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800119	A_F_Jason_WC_England	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800251	A_F_Jason_WC2014_Algeria	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800224	A_F_Jason_WC2014_Argentina	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800255	A_F_Jason_WC2014_Australia	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800245	A_F_Jason_WC2014_BaH	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800244	A_F_Jason_WC2014_Belgium	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800225	A_F_Jason_WC2014_Brazil	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800252	A_F_Jason_WC2014_Cameroon	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800226	A_F_Jason_WC2014_Chile	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800227	A_F_Jason_WC2014_Colombia	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800240	A_F_Jason_WC2014_CostaRica	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800253	A_F_Jason_WC2014_Cote_dlvoire	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800247	A_F_Jason_WC2014_Croatia	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800228	A_F_Jason_WC2014_Ecuador	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800229	A_F_Jason_WC2014_England	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800230	A_F_Jason_WC2014_France	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800231	A_F_Jason_WC2014_Germany	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800249	A_F_Jason_WC2014_Ghana	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800242	A_F_Jason_WC2014_Greece	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800238	A_F_Jason_WC2014_Honduras	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800254	A_F_Jason_WC2014_Iran	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800232	A_F_Jason_WC2014_Italy	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800233	A_F_Jason_WC2014_Japan	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800234	A_F_Jason_WC2014_Korea	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800239	A_F_Jason_WC2014_Mexico	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800243	A_F_Jason_WC2014_Netherlands	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800250	A_F_Jason_WC2014_Nigeria	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800248	A_F_Jason_WC2014_Portugal	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800256	A_F_Jason_WC2014_Russia	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800235	A_F_Jason_WC2014_Spain	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800246	A_F_Jason_WC2014_Switzerland	2	86400,604800	0,0	1,1	0	0	t	0	0	0	0	2	04,08
-800237	A_F_Jason_WC2014_Uruguay	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800236	A_F_Jason_WC2014_USA	2	86400,259200,604800,2592000	0,450,600,1750	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-800440	A_F_Jason_WhiteRabbit_BR	2	259200,604800,2592000	305,410,1190	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800528	A_F_Jason_WhoCares_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800530	A_F_Jason_WhoCares_Basic_Half	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800529	A_F_Jason_WhoCares_Deluxe	2	259200,604800,2592000	340,510,1700	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800531	A_F_Jason_WhoCares_Deluxe_Half	2	259200,604800,2592000	420,630,2100	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-800498	A_F_Jason_Youth	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800397	A_F_Jason_Zepetto	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-800368	A_F_Mirror_MNB3	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-800535	A_F_Ninja	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700290	A_H_2021Summer	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-700156	A_H_AK_Cap_SASR+Brown	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700157	A_H_AN_Helmet_Leo-Delta+Pilot	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700126	A_H_BA_Egg	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700194	A_H_Basketball_Cap	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700130	A_H_BC_Dino-TRex	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700129	A_H_BC_DinoSkull	2	86400,259200,604800,2592000	300,500,750,2500	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 700138	A_H_BD_ChineseHat-CTF+ChineseHat-FR	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700150	A_H_BE_ChineseHat2-CTF+ChineseHat2-FR	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700314	A_H_BeachHat_Summer2023	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
 700142	A_H_BG_Fes-Hat-CTF+Fes-Hat-FR	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700141	A_H_BH_Hair-Band-CTF+Hair-Band-FR_GW	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700243	A_H_BikeHelmet	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700247	A_H_BikeHelmet_Green	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700248	A_H_BikeHelmet_Indigo	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700245	A_H_BikeHelmet_Orange	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700250	A_H_BikeHelmet_Pink	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700244	A_H_BikeHelmet_Red	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700249	A_H_BikeHelmet_Violet	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700246	A_H_BikeHelmet_Yellow	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700264	A_H_BlueEasterHat	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700151	A_H_Boonie-Hat_Kopassus	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700162	A_H_BR_Hat_Sheriff+Western	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700152	A_H_BW_GRS-White	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700153	A_H_BX_GRS-Red	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700154	A_H_BY_GRS-Gold	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700160	A_H_CC_Hat-GM-CTF+Hat-GM-FR	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700161	A_H_CD_Cangaceiro-Blue+Cangaceiro-Red	2	86400,259200,604800,2592000	0,0,0,0	1,1,1,1	0	0	t	0	0	0	0	2	04,06,08,12
 700175	A_H_CE_Egg-Viper	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700172	A_H_CF_Egg-DFox	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700211	A_H_Chicken	2	86400,259200,604800,2592000	270,0,810,2700	0,1,0,0	0	0	t	0	0	0	0	2	04,06,08,12
 700167	A_H_CJ_LionFlame	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700168	A_H_CK_Harimau	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700170	A_H_CM_Paper-Hat	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700178	A_H_CN_Bicorne	2	86400,259200,604800	0,0,0	1,1,1	0	0	t	0	0	0	0	2	04,06,08
-700340	A_H_CombatDiver	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700196	A_H_CU_Egg-Songkran	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700197	A_H_CV_Tiger_Deluxe	2	86400,604800,2592000	380,1140,3800	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-700200	A_H_CX_Lebaran2016	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700339	A_H_Devil_Horn	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700231	A_H_Fes-Hat_Lebaran2018	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-700240	A_H_Fes-Hat_Milkyway	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700252	A_H_Fes-Hat_Ramadan19	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700317	A_H_Fox_Samurai_Girl	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700342	A_H_Gache_Hwarang	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700179	A_H_Gatotkaca	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700180	A_H_Gatotkaca_Gold	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700241	A_H_GhostHouse	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700230	A_H_Graduation_Cap	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-700328	A_H_HeadBand_PBIC2024_Neon	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-701209	A_H_Headgear_Reinforce_Count	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700311	A_H_Job_Archer	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700313	A_H_Job_Knight	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700293	A_H_Job_Sorceress	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700206	A_H_Kitsune	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700341	A_H_Mannequin	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-700259	A_H_Mouse2020	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-700242	A_H_Pig	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-700253	A_H_PufferFish	2	86400,604800,2592000	300,900,3000	0,0,0	0	0	t	0	0	0	0	2	04,08,12
-700229	A_H_Puppy	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700128	A_H_Red-Devil	2	86400,259200,604800,2592000	0,500,750,2500	1,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700266	A_H_RedEasterHat	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700135	A_H_Sheep	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 700122	A_H_Skull	2	86400,259200,604800,2592000	285,600,900,3000	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700332	A_H_SniperSkull	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700218	A_H_Snorkeling	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700239	A_H_Starfish	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700216	A_H_Valentine_Witch	2	86400,259200,604800,2592000	300,285,810,2400	0,0,0,0	0	0	t	0	0	0	0	2	04,06,08,12
-700299	A_H_Whale_Blue	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700300	A_H_Whale_Camouflage	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700298	A_H_Whale_Pink	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700263	A_H_WhiteEasterHat	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700291	A_H_Wolf_Basic	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700292	A_H_Wolf_Deluxe	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-700265	A_H_YellowEasterHat	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-1300002	A_R_Brown-H	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000004	F_L_DMS+Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-702335	I_HW_BobShort_Hair_Durability	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702338	I_HW_Long_BrownWave_Durability	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702329	I_HW_Long_PurplePonytail_EV	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-702327	I_HW_Pony_BridgeGreen	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702326	I_HW_Pony_BridgePink	2	2592000	9500	0	0	0	t	0	0	0	0	2	12
-702337	I_HW_S_PonyHair_Red_Durability	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702333	I_HW_Shot_Black_Durability	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702325	I_HW_Shot_BridgeBlue	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702324	I_HW_Shot_BridgeBrown	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702331	I_HW_U_PonyHair_Blue_EV	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-702330	I_HW_U_PonyHair_Brown_EV	2	259200,604800,2592000	700,1050,3500	0,0,0	0	0	t	0	0	0	0	2	06,08,12
-702334	I_HW_U_PonyHair_Brown_EV_Durability	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702323	I_HW_Updo_BridgeBrown	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-702322	I_HW_Updo_BridgePurple	2	2592000	7000	0	0	0	t	0	0	0	0	2	12
-702336	I_HW_Wave_Hair_Durability	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-1100028	M_G_Bone	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 3400299	NameCard_1_2023Anniv	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3400058	NameCard_10thConfetti	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3400300	NameCard_2_2023Anniv	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
@@ -20913,9 +11290,6 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 3200405	Zombie2025	2	2592000	0	1000	0	0	t	0	0	0	0	2	12
 3000161	ACC_S_Astel_Blue	2	2592000	0	1000	0	2	t	0	0	0	0	2	12
 3300037	Astel_Dajeong_PER	2	2592000	0	1000	0	2	t	0	0	0	0	2	12
-1403134	P_SK_IF_Dajeong_Astel	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-136471	Honey_Badger_Astel	2	86400,259200,604800,2592000	35,70,150,456	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-301476	CheeringStick_Astel_Durability	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
 700191	A_H_Boonie-Hat_Camo-Soldier	2	100	1000	0	0	0	f	0	0	0	0	2	01
 601012	Normal_D-Fox	2	86400	0	1	0	0	f	0	0	0	0	2	04
 602013	Normal_Leopard	2	86400	0	1	0	0	f	0	0	0	0	2	04
@@ -20928,589 +11302,24 @@ COPY public.system_shop (item_id, item_name, item_consume, "Item_count_list", pr
 301147	Karambit	2	604800,2592000	1120,3800	0,0	0	0	t	0	0	0	0	2	08,12
 602029	Reinforced Hide Combo	2	86400,604800,2592000	420,2500,6300	0,0,0	0	0	t	0	0	0	0	2	04,08,12
 1600006		2	2592000	0	1000	0	0	t	0	0	0	0	2	12
-1200016	A_B_Bigcanteen	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200017	A_B_BottleWarm	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200001	A_B_Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200019	A_B_Dft_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200021	A_B_Dft2_Harimau	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200011	A_B_Doublepocket	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200012	A_B_Glowstickpouch	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200018	A_B_Messkit-belt	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200020	A_B_Skull	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200013	A_B_Square	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200014	A_B_USGI-Bottle	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200002	A_B_WaterBottle	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200015	A_B_worldwar2_US	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300011	A_R_classicleader	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300019	A_R_Croc-Leather	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300001	A_R_Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300020	A_R_Double-Loop	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300026	A_R_Double-Loop_Dark-Days	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300015	A_R_Hard6004	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300012	A_R_longgun	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300016	A_R_Longgun-leather	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300017	A_R_MilitaryVelcro	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300021	A_R_Serve-T	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300013	A_R_soildthigh	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300023	A_R_Soildthigh_LionFlame	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300014	A_R_Solidfurrow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300022	A_R_solidthigh_Gold	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300018	A_R_SwatCTF	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300027	A_R_Tactical	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100016	F_G_Altitude-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100006	F_G_Aquaharbinger	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100033	F_G_Battle-Urban	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1102001	F_G_BF_Engine-Red_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100029	F_G_Bone	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1102002	F_G_Bone_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100031	F_G_Bone-SE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100030	F_G_Combat	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100038	F_G_Crazy_Libra	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100004	F_G_Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100017	F_G_Hitech-PB	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100025	F_G_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100027	F_G_Oakley	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100053	F_G_Oakley_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1106021	F_G_Protec-Dino-Green	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1106022	F_G_Protec-Dino-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100044	F_G_Yoyo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000089	F_L_AA_Air-Force_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000029	F_L_AA_Air-Force+Expl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000030	F_L_AB_Spets-Sergeant+Biker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000032	F_L_AC_ChinaNA+Bnadage-sleeve	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000036	F_L_AD_Patrol+Reporter	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1002001	F_L_AD_Santa-FR_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000045	F_L_AE_CSI+Lisa	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000040	F_L_AF_FBI+Belly	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1002002	F_L_AG_Killbill-FR_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000051	F_L_AG_Maritime+Pirate-Moden	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000050	F_L_AH_Black-Spetz+Punch	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000042	F_L_AI_Black-Condor+Silver-Leggings	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000044	F_L_AJ_Spearhead+Bikini-Hood	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000052	F_L_AK_Sheriff+Bank-Robber	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000056	F_L_AL_Black-Widow+Akimbo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000078	F_L_AM_MountainUnit+Rattle-Snake	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000064	F_L_AP_Soccer-CTF	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000037	F_L_AP_Soccer-CTF+Soccer-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000067	F_L_AP_Soccer-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000053	F_L_AR_Airforce2+ClownKiller	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000073	F_L_AT_Chaser-Blue+Chaser-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1002003	F_L_AT_Chaser-Red_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000063	F_L_BC_Hide_Recon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000068	F_L_BD_ViperRed_Shadow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000060	F_L_BE_Hide_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000069	F_L_BF_ViperRed_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000027	F_L_Grey-knit+Tear-skinny	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000061	F_L_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000023	F_L_Kopassus+Army-Afghan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402027	M_S_AO_WW2-Blue+WW2-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000016	F_L_UDT+Skull-damage-stocking	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403009	F_S_AA_Vacance-CTF+Vacance-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403010	F_S_AB_Holloween-CTF+Holloween-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403019	F_S_AC_NBgirl-Blue+NBgirl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403011	F_S_AD_Santa-CTF+Santa-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403016	F_S_AE_Navy+Pirate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403015	F_S_AF_Cavaliers+Indian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403018	F_S_AG_Killbill-CTF+Killbill-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403012	F_S_AG_Lamb-CTF+Lamb-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403013	F_S_AH_Valentine-CTF+Valentine-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403014	F_S_AI_Winter-CTF+Winter-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403022	F_S_AJ_FireFighter-CTF+FireFighter-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403030	F_S_AK_BunnyGirl-Blue+BunnyGirl-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403058	F_S_AL_Racer-Blue+Racer-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403079	F_S_AM_Madness_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403085	F_S_AM_Madness2_Blue	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403017	F_S_AN_Swimsuit-Blue+Swimsuit-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403036	F_S_AO_Crazy-Libra+F_S_AO_Crazy-Virgo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403048	F_S_AP_Invasion-Blue+Invasion-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403047	F_S_AQ_Rugby-Blue+Rugby-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403050	F_S_AR_Priest-Blue+Priest-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403049	F_S_AS_Highschool-Blue+Highschool-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403023	F_S_AT_Ninja-Blue+Ninja_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403043	F_S_AU_SAS+Croc_Suit	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403035	F_S_AV_General-Blue+F_S_AV_General-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403021	F_S_AW_Zombie-CTF+Zombie-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403031	F_S_AX_Chipao-Blue+Chipao-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403020	F_S_AY_SWAT-Sniper+Somalian-Priate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403024	F_S_AZ_Nurse-Blue+Nurse-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403037	F_S_BA_Gign+F_S_BA_Matilda	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403034	F_S_BB_Medic-Blue+F_S_BB_Medic-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403045	F_S_BC_ValentineWitch-Blue+ValentineWitch-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403029	F_S_BD_Cupid-Blue+Cupid-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403041	F_S_BE_WW2-Blue+WW2-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403038	F_S_BF_Engine-Blue+F_S_BF_Engine-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403032	F_S_BG_Cops_Jumpsuit+Demolition-Girl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403033	F_S_BH_Police_Squad+Bouncer	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403042	F_S_BI_Redeye-Blue+Redeye-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403046	F_S_BJ_P1000-Blue+P1000-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403051	F_S_BK_Muaythai-Blue+Muaythai-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403040	F_S_BL_Space-Wear-Blue+Space-Wear-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403063	F_S_BM_VampireHunter-Blue+Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403039	F_S_BN_FanaticGirl-Blue+FanaticGirl-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403044	F_S_BO_SantaGuard-Blue+SantaGuard-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403052	F_S_BP_SteamPunk-Blue+SteamPunk-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403080	F_S_BQ_Zombiekiller-Blue+Zombiekiller-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403081	F_S_BR_AfreecanBuffalo-Blue+AfreecanBuffalo-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403082	F_S_BS_Skull-BulletProof-Blue+Skull-BulletProof-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403054	F_S_BT_CamoCoat-Blue+CamoCoat-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403059	F_S_BU_Pharaoh+Sekhmet	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403061	F_S_BV_EOD-Blue+EOD-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403053	F_S_BW_Vacance2017-Blue+Vacance2017-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403055	F_S_BX_PBRanger-Blue+PBRanger-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403065	F_S_BY_Shopaholic-Blue+Shopaholic-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403064	F_S_BZ_MintChoco+PinkChoco	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403062	F_S_CA_WarDog-Blue+WarDog-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403088	F_S_CB_MilitaryPolice-Blue+MilitaryPolice-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403057	F_S_CC_Pocong+Rangda	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403056	F_S_CD_HalloweenNurse-Blue+HalloweenNurse-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403060	F_S_CE_Rudolph-Blue+Rudolph-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403083	F_S_CF_Stewardess-Blue+Stewardess-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403066	F_S_CG_FrenchLegion-Blue+SecretAgent-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403069	F_S_CH_Wraith-Blue+Wraith-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403067	F_S_CI_Diver-F_S_CI_Diver-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403072	F_S_CJ_Wildshark-Blue+Wildshark-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403071	F_S_CK_BatGirl-Blue+BatGirl-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403068	F_S_CL_Wrestler-Blue+Wrestler-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403070	F_S_CM_Rashguard-Blue+Rashguard-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403076	F_S_CN_WW2Officer-Blue+WW2Officer-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403078	F_S_CO_WW2Nurse-Blue+WW2Nurse-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403073	F_S_CP_Revolusi-Blue+Paskibra-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403074	F_S_CQ_PBIC2018-Blue+PBIC2018-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403075	F_S_CR_Halloween2018-Blue+Halloween2018-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403084	F_S_CS_Persianwarrior-Blue+Persianwarrior-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403077	F_S_CT_ChristmasTree-Blue+ChristmasTree-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403086	F_S_CU_Valentine2019-Blue+Valentine2019-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403093	F_S_CV_Xmas2019_Blue+Xmas2019_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403087	F_S_CW_CatDoll-Blue+CatDoll-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403098	F_S_CX_Halloween2020-Blue+Halloween2020-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403099	F_S_CY_Xmas2020_Blue+Xmas2020_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403100	F_S_CZ_Viking-Blue+Viking-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403089	F_S_DA_Vampire_Blue+Vampire_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403095	F_S_DB_Valne20_Blue+Valen20_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403097	F_S_DC_Queen-Blue+Natasha-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403101	F_S_DC_Valentine2021_Blue+Valentine2021_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403102	F_S_DD_LeopardQueen-Blue+SpiderNatasha-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403103	F_S_DE_KESGAB_Blue+KESGAB_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403104	F_S_DF_Kopaasus-Blue+Kopaasus_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403105	F_S_DG_NewPirate-Blue+NewPirate_Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403107	F_S_DH_Spy-Blue+Spy-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403108	F_S_DI_SkullBride-Blue+SkullBride-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403106	F_S_DJ_Biker-Blue+Biker-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403110	F_S_DK_TrainingSet-Blue+TrainingSet-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403109	F_S_DL_X-MAS2021-Bluee+X-MAS2021-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403111	F_S_DM_Valentine-Blue+Valentine-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403112	F_S_DN_Bulletproof-Blue+Bulletproof-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403113	F_S_DO_Mafia-Blue+Mafia-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403114	F_S_DP_Element_Water-Blue+Element_Fire-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403115	F_S_DQ_Sorceress-Blue+Sorceress-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403120	F_S_DR_Element_of_Light-Blue+Element_of_Nature-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403119	F_S_DS_Knight-Blue+Knight-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403122	F_S_DT_MillitaryTactical-Blue+MillitaryTactical-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403127	F_S_DT_Samurai_Girl_Part2-Blue+Samurai_Girl_Part2-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403124	F_S_DT_Samurai_Girl-Blue+Samurai_Girl-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403129	F_S_DV_Military_Sniper-Blue+Sniper-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403128	F_S_DW_Shinobi-Red-Blue+Shinobi-Red-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403131	F_S_DX_ACE-Blue+ACE-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403132	F_S_DY_Hwarang-Blue+Hwarang-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403133	F_S_DZ_DeadlyHydra-Blue+DeadlyHydra-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403137	F_S_EA_Snowfall_Sovereign-Blue+Snowfall_Sovereign-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403121	F_S_ST_Black-Blue+Black-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403130	F_S_SV_Succubus-Blue+F_S_SV_Succubus-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403096	F_S_XX_Mermaid-Blue+Mermaid-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900038	F_U_AA_Air-Force+Expl	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900039	F_U_AB_Spets-Sergeant+Biker	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900041	F_U_AC_ChinaNA+Bnadage-sleeve	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900045	F_U_AD_Patrol+Reporter	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900054	F_U_AE_CSI+Lisa	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900049	F_U_AF_FBI+Belly	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900060	F_U_AG_Maritime+Pirate-Moden	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900059	F_U_AH_Black-Spetz+Punch	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900051	F_U_AI_Black-Condor+Silver-Leggings	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900053	F_U_AJ_Spearhead+Bikini-Hood	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900061	F_U_AK_Sheriff+Bank-Robber	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900065	F_U_AL_Black-Widow+Akimbo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900091	F_U_AM_MountainUnit+Rattle-Snake	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900073	F_U_AP_Soccer-CTF	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900046	F_U_AP_Soccer-CTF+Soccer-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900076	F_U_AP_Soccer-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900062	F_U_AR_Airforce2+ClownKiller	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900086	F_U_AT_Chaser-Blue+Chaser-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900072	F_U_BC_Hide_Recon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900077	F_U_BD_ViperRed_Shadow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900069	F_U_BE_Hide_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900078	F_U_BF_ViperRed_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900034	F_U_DMJ+FR_Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900095	F_U_FR_Dft_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900035	F_U_Grey-Knit+3LineArmyJacket	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900070	F_U_Kopassus	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900028	F_U_Kopassus+Army-Afghan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900012	F_U_UDT+Mily-zipup-hood	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-902001	F_U_Vest_BRMode_LV1	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-902002	F_U_Vest_BRMode_LV2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-902003	F_U_Vest_BRMode_LV3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-902004	F_U_Vest_BRMode_LV4	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100018	M_G_Alititude-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100026	M_G_Aquaharbinger	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100034	M_G_Battle-Urban	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1101002	M_G_Bone_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100032	M_G_Bone-SE	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100019	M_G_Combat	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100001	M_G_Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1101001	M_G_Dft_Red_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100020	M_G_Hitech-PB	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100015	M_G_Oakley	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100056	M_G_Oakley_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1106023	M_G_Protec-Dino-Green	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1106024	M_G_Protec-Dino-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100043	M_G_Yoyo	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000028	M_L_707+T-Leader	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000031	M_L_AA_SAS+Spetnaz	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000033	M_L_AB_SASR+ForceRecon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000038	M_L_AC_Leo-Delta+Redbull-Hood	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000034	M_L_AD_ChinaNA+HoodGang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1001001	M_L_AF_Indian_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000035	M_L_AF_STF+Camopadding	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000048	M_L_AG_Coastguard+Oxy-Tank	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000039	M_L_AH_SWAT-Light+Free-Runner	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1001002	M_L_AH_Valentine-FR_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000047	M_L_AI_Suit+Gang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000043	M_L_AJ_Omon+Guerilla	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1001003	M_L_AK_Basketball-Red_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000046	M_L_AK_Omega-Squad+Spets-Combat	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000054	M_L_AL_Comando-Beret+Tiger-Recon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000057	M_L_AM_Old-SAS+Red-Leather	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000041	M_L_AN_Devgru+Devgru_desert	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000049	M_L_AO_BlackWater+Brown	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000090	M_L_AQ_Swat-Scouter_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000072	M_L_AT_Armed-Cop+Chrome-Gang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000065	M_L_Bope	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000010	M_L_Bope+Desert-Wolf	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000001	M_L_Dft+Dft_FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000009	M_L_DMP+Ace-Pants	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402009	M_S_AA_Vacance-CTF+Vacance-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402018	M_S_AB_Hitman+Hitman-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402010	M_S_AC_Santa-CTF+Santa-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402026	M_S_AD_Chemical-Blue+Chemical-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402014	M_S_AE_Navy+Pirate	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402013	M_S_AF_Cavaliers+Indian	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402012	M_S_AG_Winter-CTF+Winter-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402011	M_S_AH_Valentine-CTF+Valentine-FR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402025	M_S_AI_Boarder-Blue+boarder-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402032	M_S_AJ_SWAT-Scouter+ARMY-Afghan	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402019	M_S_AK_Basketball-Blue+Basketball-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402016	M_S_AL_M-Kopa+BNR	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402020	M_S_AM_Ninja-Blue+Ninja-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402031	M_S_AN_FBI-MA+HawaianGang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402030	M_S_AP_Muaythai-Blue+Muaythai-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402029	M_S_AQ_SteamPunk-Blue+SteamPunk-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402028	M_S_AR_Redeye-Blue+Redeye-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402033	M_S_AS_Discojockey-Blue+Discojockey-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402034	M_S_AT_Paramedic-Blue+Paramedic-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402037	M_S_AU_Frankenstein-Blue+ZombieButcher-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402036	M_S_AV_Indiana-Blue+Indiana-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402039	M_S_AW_Eskimo-Blue+Eskimo-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402043	M_S_AX_WW2Soldier-Blue+WW2Soldier-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402038	M_S_AY_ASSC-Blue+ARB101-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402042	M_S_AZ_WW2Soldier2-Blue+WW2Soldier2-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402040	M_S_BA_Badminton_ID-Blue+Badminton_ID-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402041	M_S_BB_Badminton_TH-Blue+Badminton_TH-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402044	M_S_BB_NewYear2019-Blue+NewYear2019-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402045	M_S_BC_Terrorist_Blue+Terrorist-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402046	M_S_BD_Camouflage-Blue+Camouflage-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402048	M_S_BE_Coastguard-Blue+Coastguard-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402049	M_S_BF_Military-Blue+Military-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402050	M_S_BG_Berserker-Blue+Berserker-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402053	M_S_BH_Night_Vision-Blue+Night_Vision-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900036	M_U_707+T-Leader	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900040	M_U_AA_SAS+Spetnaz	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900042	M_U_AB_SASR+ForceRecon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900047	M_U_AC_Leo-Delta+Redbull-Hood	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900043	M_U_AD_ChinaNA+HoodGang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900044	M_U_AF_STF+Camopadding	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900057	M_U_AG_Coastguard+Oxy-Tank	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900048	M_U_AH_SWAT-Light+Free-Runner	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900056	M_U_AI_Suit+Gang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900052	M_U_AJ_Omon+Guerilla	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900055	M_U_AK_Omega-Squad+Spets-Combat	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900063	M_U_AL_Comando-Beret+Tiger-Recon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900066	M_U_AM_Old-SAS+Red-Leather	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900050	M_U_AN_Devgru+Devgru_desert	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900058	M_U_AO_BlackWater+Brown	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900085	M_U_AT_Armed-Cop+Chrome-Gang	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900014	M_U_Bope+Opfor-vest	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900002	M_U_CF_Dft+FR_Dft	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900037	M_U_DMJ+Ace-vest	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900099	M_U_FR_Dft_BRMode	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-901001	M_U_Vest_BRMode_LV1	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-901002	M_U_Vest_BRMode_LV2	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-901003	M_U_Vest_BRMode_LV3	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-901004	M_U_Vest_BRMode_LV4	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200003	O_B_AcidPol_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200025	O_B_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200022	O_B_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200007	O_B_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200008	O_B_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200004	O_B_KeenEyes_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200009	O_B_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200005	O_B_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200023	O_B_Rica_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200006	O_B_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200010	O_B_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1200024	O_B_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100002	O_G_AcidPol_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100046	O_G_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100036	O_G_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100010	O_G_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100048	O_G_Hide_Black	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100013	O_G_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100049	O_G_Hide_Recon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100008	O_G_KeenEyes_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100011	O_G_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100042	O_G_Madness_AcidPol	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100039	O_G_Madness_Hide	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100041	O_G_Madness_KeenEyes	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100040	O_G_Madness_Leopard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100014	O_G_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100037	O_G_Rica_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100003	O_G_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100012	O_G_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100047	O_G_ViperRed_Shadow	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1100045	O_G_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000079	O_L_AcidPol_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000002	O_L_Acidpol_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000077	O_L_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000058	O_L_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000012	O_L_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000015	O_L_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000081	O_L_KeenEyes_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000006	O_L_KeenEyes_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000013	O_L_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000071	O_L_Madness_AcidPol	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000062	O_L_Madness_Hide	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000070	O_L_Madness_KeenEyes	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000066	O_L_Madness_Leopard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000080	O_L_RedBulls_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000005	O_L_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000059	O_L_Rica_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000082	O_L_Tarantula_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000007	O_L_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000014	O_L_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1000076	O_L_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300003	O_R_AcidPol_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300092	O_R_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300024	O_R_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300007	O_R_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300010	O_R_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300004	O_R_KeenEyes_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300008	O_R_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300005	O_R_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300025	O_R_Rica_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300006	O_R_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300009	O_R_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1300091	O_R_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403094	O_S_BC_Queen+Natasha	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900084	O_U_AcidPol_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900005	O_U_AcidPol_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900090	O_U_CaimanGrey_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900067	O_U_Chou_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900015	O_U_DFox_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900018	O_U_Hide_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900083	O_U_KeenEyes_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900007	O_U_KeenEyes_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900016	O_U_Leopard_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900080	O_U_Madness_AcidPol	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900071	O_U_Madness_Hide	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900079	O_U_Madness_KeenEyes	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900075	O_U_Madness_Leopard	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900082	O_U_RedBulls_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900004	O_U_RedBulls_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900068	O_U_Rica_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900081	O_U_Tarantula_GRS	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900008	O_U_Tarantula_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900017	O_U_ViperRed_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-900089	O_U_Wolf_Ori	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403116	P_SK_IF_Dajeong_Hanbok	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403123	P_SK_IF_Dajeong_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403090	P_SK_IF_Dajeong_Office	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403138	P_SK_IF_Dajeong_Shaman	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403117	P_SK_IF_Dasom_Hanbok	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403125	P_SK_IF_Dasom_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403091	P_SK_IF_Dasom_Office	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403118	P_SK_IF_Gowoon_Hanbok	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403135	P_SK_IF_Dasom_Astel	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-1403136	P_SK_IF_Gowoon_Astel	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-1403126	P_SK_IF_Gowoon_Neon	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403092	P_SK_IF_Gowoon_Office	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1403139	P_SK_IF_Gowoon_Shaman	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402035	S_S_AA_Ninja-Blue+Ninja-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402047	S_S_AB_Assassin-Blue+Assassin-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402052	s_S_AC_Hunter-Blue+Hunter-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402051	S_S_AD_Archer_Blue+Archer-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402054	S_S_AE_CombatDiver-Blue+CombatDiver-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
-1402055	S_S_AF_Aero_Strike_Corps-Blue+Aero_Strike_Corps-Red	2	2592000	0	1000	0	0	f	0	0	0	0	2	12
 119004	DinoTRexHowl	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 119005	DinoTRexCrash	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 202006	P99	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-103061	SS2-V4  Para Sniper G	2	7200,259200	0,0	1,3000	0	0	f	0	0	0	0	2	02,06
-103014	SG 550 S.	1	100,500	0,0	18750,87500	0	0	f	0	0	0	0	2	61,63
 103099	AK SOPMOD GRS	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104023	UMP45 Sl.	2	86400,259200,604800,2592000	150,0,450,1500	0,2000,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104049	SS1-R5 Carbine G	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104068	UMP45 Sl. EV	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104078	P90 PBTN	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104079	Kriss S.V PBTN	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104121	Kriss S.V 1st Anniversary	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104123	Kriss S.V R	2	86400,2592000,5184000	0,4000,7200	1,0,0	0	0	f	0	0	0	0	2	04,12,26
-104240	P90 M.C Yang	2	86400,2592000,5184000	0,3200,5760	1,0,0	0	0	f	0	0	0	0	2	04,12,26
-104298	Kriss S.V Alien	2	86400,259200,604800,2592000	0,800,1200,4000	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104357	Kriss S.V Beyond	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104359	OA-93 Beyond	2	86400,604800,2592000,5184000	400,1200,4000,7200	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-104361	P90 Ext Beyond	2	86400,604800,2592000,5184000	350,1050,3900,7020	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105073	Cheytac M200 R	2	259200,604800,2592000,5184000	1260,1890,6300,9540	0,0,0,0	0	0	f	0	0	0	0	2	06,08,12,26
-105133	DSR-1 Yang	2	2592000,5184000	3600,6480	0,0	0	0	f	0	0	0	0	2	12,26
-105174	L115A1 Alien	2	86400,259200,604800,2592000	0,900,1350,4500	1,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-105199	Cheytac M200 Beyond	2	86400,604800,2592000,5184000	530,1590,5300,9540	0,0,0,0	0	0	f	0	0	0	0	2	04,08,12,26
-105200	AS-50 Beyond	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-106090	M1887 Beyond	2	86400,259200,604800,2592000	0,0,0,4500	1,1,1,0	0	0	f	0	0	0	0	2	04,06,08,12
-234001	Compound Bow	2	86400,604800,2592000	250,750,2500	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-234002	Compound Bow Silver	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234003	Compound Bow Gold	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-234005	Compound Bow Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301110	Ballistic Knife Yang	2	172800,259200,2592000,5184000	0,0,2400,4320	1,1,0,0	0	0	f	0	0	0	0	2	05,06,12,26
-527003	WP Smoke Plus	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301109	BoneKnife_Camo-Soldier	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301040	BoneKnife_GRS	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301075	BoneKnife_GRS2	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 301102	BoneKnife_PBNC2015	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
 104080	KrissSuperV_PBTN_Dummy	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-104124	KrissSuperV_R_Dummy	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-103408	AUG HBAR G.	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104436	APC9 G.	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-104792	Kriss S.V Silence G.	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104794	P90 Ext. Silence G.	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105563	Kar98k TSR G.	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-105590	Bora 12 TSR G.	2	86400,259200,604800,2592000	650,1300,1950,6500	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103269	Pindad SS2 V5 G	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103270	Pindad SS2 V5 Silver	2	86400,604800,2592000	370,1110,3700	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103285	Groza Gold	2	86400,259200,604800,2592000	400,0,1200,4000	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-103284	Groza	1	100,500	0,0	20000,90000	0	0	f	0	0	0	0	2	61,63
-103426	AUG A3 Pandora	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	1	f	0	0	0	0	2	04,06,08,12
-103345	AUG A3 Comic	2	86400,259200,604800,2592000	380,800,1200,4000	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-103431	AUG HBAR Pandora	2	259200,604800,2592000	840,1260,4200	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-103582	AUG A3 PBBR IX	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-103583	Pindad SS2 V5 PBBR IX	2	86400,259200,604800,2592000	390,800,1200,4000	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-103584	AUG HBAR PBBR IX	2	86400,259200,604800,2592000	450,840,1260,4200	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-103672	AS Val Gold	2	259200,604800,2592000	800,1200,4000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
 104004	MP7 Ext.	1	100,500	0,0	7500,35000	0	0	f	0	0	0	0	2	61,63
-104352	MX4	1	100,500	0,0	8250,38500	0	0	f	0	0	0	0	2	61,63
-104396	Kriss S.V Comic	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-104554	OA-93 Pandora	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	1	f	0	0	0	0	2	04,06,08,12
-104541	MP9 Ext Black	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-104552	Kriss S.V Pandora	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	1	f	0	0	0	0	2	04,06,08,12
-104834	P90 Ext. PBBR IX	2	86400,259200,604800,2592000	350,700,1050,3500	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-104832	Kriss S.V PBBR IX	2	86400,259200,604800,2592000	400,800,1200,4000	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-105215	Cheytac M200 Comic	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-105282	Cheytac M200 Pandora	2	86400,259200,604800,2592000	530,1060,1590,5300	0,0,0,0	0	1	f	0	0	0	0	2	04,06,08,12
-105232	Barrett M82A1 Premium	2	86400	0	1	0	1	f	0	0	0	0	2	04
-105281	Tactilite T2 Pandora	2	86400,259200,604800,2592000	470,1260,1890,6300	0,0,0,0	0	1	f	0	0	0	0	2	04,06,08,12
-105404	Cheytac M200 PBBR IX	2	86400,259200,604800,2592000	530,1260,1890,6300	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-105405	Rangemaster .338 PBBR IX	2	86400,259200,604800,2592000	430,1160,1740,5800	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-106138	M1887 Pandora	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	1	f	0	0	0	0	2	04,06,08,12
-106101	M1887 Comic	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-106192	M1887 PBBR IX	2	86400,259200,604800,2592000	450,900,1350,4500	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-214002	Dual D-Eagle	1	100,500	0,0	7500,35000	0	0	f	0	0	0	0	2	61,63
-202187	R.B 454 SS8M+S PBBR IX	2	86400,259200,604800,2592000	320,640,960,3200	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-202188	C. Python PBBR IX	2	86400,259200,604800,2592000	300,600,900,3000	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-301211	AITOR OSO NEGRO	2	259200,604800,2592000	600,900,3000	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-301181	Kukri Comic	2	86400,259200,604800,2592000	180,500,750,2500	0,0,0,0	0	2	f	0	0	0	0	2	04,06,08,12
-301274	Pig hammer	2	86400,604800,2592000	200,600,2000	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-301276	M1918 TrenchKnife	2	86400,604800,2592000	280,840,2800	0,0,0	0	0	f	0	0	0	0	2	04,08,12
-103670	AS Val	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-103909	AUG A3 Summer2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-103910	HK417 R Summer2024	2	259200,604800,2592000	900,1350,4500	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-105592	Kar98k TSR Summer2024	2	259200,604800,2592000	1300,1950,6500	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-106285	Saiga-12 CQB Summer2024	2	259200,604800,2592000	1000,1500,5000	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-110028	MK46 R Summer2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-136346	T77 Summer2024	2	259200,604800,2592000	800,1200,4000	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-202284	Taurus 454SS Scope Summer2024	2	259200,604800,2592000	640,960,3200	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-301430	Slipper Summer2024	2	259200,604800,2592000	600,900,3000	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-103983	Pindad SS3 T-Rex2025	2	259200,604800,2592000	9,13,45	0,0,0	0	1	f	0	0	0	0	2	06,08,12
-136472	Honey_Badger_Astel_Durability	2	2592000	0	1000	0	2	f	0	0	0	0	2	12
-103841	AUG-HBAR_Comeback	2	259200,604800,2592000	840,1260,4200	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-103406	AUG HBAR	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-103732	FAMAS G2	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-105403	Barrett M82A1 PBBR IX	2	86400,604800,2592000	0,0,0	100,300,1000	0	2	f	0	0	0	0	2	04,08,12
-106312	Saiga-12_CQB_Astel	2	86400,604800,2592000	0,0,0	100,300,1000	0	2	f	0	0	0	0	2	04,08,12
-118139	BattleBox_Dragon_Dual	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-118205	OA93_Dual_Zepetto	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-118210	KrissSuperV_Dual_Nusantara	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-118211	OA93_Dual_Nusantara	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-118434	T77_Dual_Takjil	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-118446	T77_Dual_Dark_Cupid	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136001	TEST	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136003	TEST2	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-136427	APC9_Barong	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-234019	Compound_Bow_Astel	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-301386	AXE_Berserker	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-301475	CheeringStick_Astel	2	86400,604800,2592000	0,0,0	100,300,1000	0	2	f	0	0	0	0	2	04,08,12
-315015	Ancient Thai Sword	2	86400,604800,2592000	0,0,0	100,300,1000	0	0	f	0	0	0	0	2	04,08,12
-601316	Android Tarantula	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602187	Gangster Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602251	General Hide	2	86400,172800,604800,2592000	380,0,1900,5700	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-602308	French Special Force Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602319	Android Keen Eyes	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601010	Rica	2	86400,259200,604800,2592000	300,0,1500,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,06,08,12
-601069	Caiman Grey	2	86400,172800,604800,2592000	300,0,1500,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-601102	Double Agent Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601120	Gangster Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601122	Ninja Rica	2	86400,172800,604800,2592000	380,0,1900,5700	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-601432	Bomb Squad Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601528	Rica Wraith	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601541	Bat Girl Viper Red	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601562	Redbulls Badminton	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601474	Diver Rica	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601620	Afreeca Hunter Viper Red	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602070	Wolf	2	86400,172800,604800,2592000	300,0,1500,4500	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-602208	Gangster Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602210	Ninja Chou	2	86400,172800,604800,2592000	380,0,1900,5700	0,1,0,0	0	0	f	0	0	0	0	2	04,05,08,12
-602429	Bomb Squad Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602526	Chou Wraith	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602540	Bat Girl Hide	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602561	Acidpol Badminton	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602619	Afreeca Hunter Hide	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602471	Diver Chou	2	259200,604800,2592000	76,159,475	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-602631	Persian Warrior KeenEyes	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-664659	Dasom(Blue)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-632656	Dajeong(Red)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-664657	Dajeong(Blue)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-602644	Terrorist Leopard	2	259200,604800,2592000	130,379,867	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-601446	Ninja CaimanGrey	2	86400,604800,2592000	380,1900,5700	0,0,0	0	2	f	0	0	0	0	2	04,08,12
-602445	Ninja Wolf	2	86400,604800,2592000	380,1900,5700	0,0,0	0	2	f	0	0	0	0	2	04,08,12
-601382	Army-Afghan D-Fox	2	259200,604800,2592000	93,189,675	0,0,0	0	0	f	0	0	0	0	2	06,08,12
-632658	Dasom(Red)	2	259200,604800,2592000	600,1500,4500	0,0,0	0	2	f	0	0	0	0	2	06,08,12
-601124	Rica_Zombie	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601261	Reinforced Caiman Grey	2	86400,604800,2592000	0,0,0	70,330,1000	0	2	f	0	0	0	0	2	04,08,12
-601554	Rica_Paskibra_Normal	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601566	RedBulls_Badminton_TH	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-601766	RedBulls_Berserker_Normal	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602160	KeenEyes_Valentine16	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602181	Hide_Valentine16	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602191	Hide_Zombie	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602212	Chou_Zombie	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602233	Leopard_Valentine16	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602239	Leopard_BasketBall	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602405	Hide_Pocong	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602553	KeenEyes_Revolusi_Normal	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602559	Leopard_Eskimo_Normal	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602563	Leopard_Badminton_Normal_ID	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602763	Leopard_Berserker	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
-602765	AcidPol_Berserker_Normal	2	86400,604800,2592000	0,0,0	70,330,1000	0	0	f	0	0	0	0	2	04,08,12
 \.
 
 
 --
--- TOC entry 6350 (class 0 OID 31347)
--- Dependencies: 337
+-- TOC entry 6351 (class 0 OID 58240)
+-- Dependencies: 338
 -- Data for Name: system_shop_effects; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21565,8 +11374,8 @@ COPY public.system_shop_effects (coupon_id, coupon_name, coupon_count_day_list, 
 
 
 --
--- TOC entry 6351 (class 0 OID 31368)
--- Dependencies: 338
+-- TOC entry 6352 (class 0 OID 58261)
+-- Dependencies: 339
 -- Data for Name: system_shop_limited; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21575,14 +11384,12 @@ COPY public.system_shop_limited (id, item_id, variant_index, start_date, end_dat
 
 
 --
--- TOC entry 6353 (class 0 OID 31382)
--- Dependencies: 340
+-- TOC entry 6354 (class 0 OID 58275)
+-- Dependencies: 341
 -- Data for Name: system_shop_repair; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.system_shop_repair (item_id, price_cash, price_gold, quantity, repairable) FROM stdin;
-601582	0	100000	100	t
-602581	0	100000	100	t
 301007	0	13000	100	t
 301004	0	13000	100	t
 315001	0	13000	100	t
@@ -21596,25 +11403,18 @@ COPY public.system_shop_repair (item_id, price_cash, price_gold, quantity, repai
 103015	0	22000	100	t
 103036	0	22000	100	t
 103013	0	22000	100	t
-103014	0	22000	100	t
-527001	0	12000	100	t
 407002	0	12000	100	t
 106010	0	22000	100	t
 106003	0	22000	100	t
 106004	0	22000	100	t
 214001	0	15000	100	t
-214002	0	15000	100	t
 213001	0	15000	100	t
-702283	40000	0	100	t
-702284	40000	0	100	t
-136472	50000	0	100	t
-301476	50000	0	100	t
 \.
 
 
 --
--- TOC entry 6354 (class 0 OID 31395)
--- Dependencies: 341
+-- TOC entry 6355 (class 0 OID 58288)
+-- Dependencies: 342
 -- Data for Name: system_shop_sets; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21623,8 +11423,8 @@ COPY public.system_shop_sets (id, name, visible) FROM stdin;
 
 
 --
--- TOC entry 6355 (class 0 OID 31404)
--- Dependencies: 342
+-- TOC entry 6356 (class 0 OID 58297)
+-- Dependencies: 343
 -- Data for Name: system_sync_endpoints; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21638,8 +11438,8 @@ COPY public.system_sync_endpoints (remote_port, host, port) FROM stdin;
 
 
 --
--- TOC entry 6356 (class 0 OID 31412)
--- Dependencies: 343
+-- TOC entry 6357 (class 0 OID 58305)
+-- Dependencies: 344
 -- Data for Name: system_template_items; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21664,8 +11464,8 @@ basic	8	301001	M-7	1
 
 
 --
--- TOC entry 6357 (class 0 OID 31422)
--- Dependencies: 344
+-- TOC entry 6358 (class 0 OID 58315)
+-- Dependencies: 345
 -- Data for Name: system_title_awards; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21673,26 +11473,20 @@ COPY public.system_title_awards (title_id, ordinal, item_id, item_count, equip_t
 10	0	103013	10	1	G36C Ext. (10 Qty)
 12	0	103036	10	1	AUG A3 (10 Qty)
 12	1	103015	10	1	AK SOPMOD (10 Qty)
-13	0	2700014	1	3	Beret Title Assault
 14	0	105006	10	1	Dragunov G. (10 Qty)
 16	0	105024	10	1	PSG1 G (10 Qty)
 18	0	105005	10	1	L115A1 (10 Qty)
-19	0	2700016	1	3	Beret Title Sniper
 20	0	104007	10	1	MP5K G. (10 Qty)
 20	1	104009	10	1	Spectre W. (10 Qty)
 22	0	104011	10	1	P90 Ext. (10 Qty)
 24	0	104013	10	1	Kriss S.V (10 Qty)
-25	0	2700017	1	3	Beret Title Submachine
 26	0	315001	10	1	Dual Knife (10 Qty)
 28	0	301004	10	1	Amok Kukri (10 Qty)
 29	0	301007	10	1	Mini Axe (10 Qty)
 30	0	213001	10	1	P99 HAK (10 Qty)
 32	0	214001	10	1	Dual Handgun (10 Qty)
-34	0	2700015	1	3	Beret Title Handgun
 37	0	106003	10	1	SPAS-15 (10 Qty)
-39	0	2700018	1	3	Beret Title Shotgun
 40	0	407002	10	1	C-5 (10 Qty)
-42	0	527001	10	1	WP Smoke (10 Qty)
 8	0	103001	10	1	SG550 DotSight (10 Qty)
 32	1	214004	10	1	DesertEagle Gold (10 Qty)
 35	0	106001	10	1	870MCS (10 Qty)
@@ -21700,8 +11494,8 @@ COPY public.system_title_awards (title_id, ordinal, item_id, item_count, equip_t
 
 
 --
--- TOC entry 6358 (class 0 OID 31434)
--- Dependencies: 345
+-- TOC entry 6359 (class 0 OID 58327)
+-- Dependencies: 346
 -- Data for Name: system_titles; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21754,8 +11548,8 @@ COPY public.system_titles (id, class_id, ribbon, ensign, medal, master_medal, ra
 
 
 --
--- TOC entry 6360 (class 0 OID 31457)
--- Dependencies: 347
+-- TOC entry 6361 (class 0 OID 58350)
+-- Dependencies: 348
 -- Data for Name: web_adminpanel_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21764,8 +11558,8 @@ COPY public.web_adminpanel_log (id, description, category, date, ip_address) FRO
 
 
 --
--- TOC entry 6361 (class 0 OID 31464)
--- Dependencies: 348
+-- TOC entry 6362 (class 0 OID 58357)
+-- Dependencies: 349
 -- Data for Name: web_config; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21774,8 +11568,8 @@ COPY public.web_config (id, token, login, open, "txtUsername", tk, "txtPassword"
 
 
 --
--- TOC entry 6362 (class 0 OID 31469)
--- Dependencies: 349
+-- TOC entry 6363 (class 0 OID 58362)
+-- Dependencies: 350
 -- Data for Name: web_history_topup; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21784,8 +11578,8 @@ COPY public.web_history_topup (truemoney_pin, player_id, amount) FROM stdin;
 
 
 --
--- TOC entry 6363 (class 0 OID 31474)
--- Dependencies: 350
+-- TOC entry 6364 (class 0 OID 58367)
+-- Dependencies: 351
 -- Data for Name: web_log_registros; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21794,8 +11588,8 @@ COPY public.web_log_registros (mac, login) FROM stdin;
 
 
 --
--- TOC entry 6365 (class 0 OID 31480)
--- Dependencies: 352
+-- TOC entry 6366 (class 0 OID 58373)
+-- Dependencies: 353
 -- Data for Name: web_news; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21804,8 +11598,8 @@ COPY public.web_news (id, news_title, news_date, news_description, news_img, new
 
 
 --
--- TOC entry 6367 (class 0 OID 31488)
--- Dependencies: 354
+-- TOC entry 6368 (class 0 OID 58381)
+-- Dependencies: 355
 -- Data for Name: web_promotion_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21814,8 +11608,8 @@ COPY public.web_promotion_log (player_id) FROM stdin;
 
 
 --
--- TOC entry 6369 (class 0 OID 31493)
--- Dependencies: 356
+-- TOC entry 6370 (class 0 OID 58386)
+-- Dependencies: 357
 -- Data for Name: web_quickslide; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21824,8 +11618,8 @@ COPY public.web_quickslide (id, quickslide_title, quickslide_description, quicks
 
 
 --
--- TOC entry 6371 (class 0 OID 31501)
--- Dependencies: 358
+-- TOC entry 6372 (class 0 OID 58394)
+-- Dependencies: 359
 -- Data for Name: web_rankinfo; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21834,8 +11628,8 @@ COPY public.web_rankinfo (id, rank, rank_name, expend) FROM stdin;
 
 
 --
--- TOC entry 6372 (class 0 OID 31510)
--- Dependencies: 359
+-- TOC entry 6373 (class 0 OID 58403)
+-- Dependencies: 360
 -- Data for Name: web_rcon_config; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21844,8 +11638,8 @@ COPY public.web_rcon_config (ip_address, port, password) FROM stdin;
 
 
 --
--- TOC entry 6373 (class 0 OID 31515)
--- Dependencies: 360
+-- TOC entry 6374 (class 0 OID 58408)
+-- Dependencies: 361
 -- Data for Name: web_rcon_logger; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21854,8 +11648,8 @@ COPY public.web_rcon_logger (id, log, created_at) FROM stdin;
 
 
 --
--- TOC entry 6374 (class 0 OID 31521)
--- Dependencies: 361
+-- TOC entry 6375 (class 0 OID 58414)
+-- Dependencies: 362
 -- Data for Name: web_rcon_respone; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21864,8 +11658,8 @@ COPY public.web_rcon_respone (config_id, text, created_at) FROM stdin;
 
 
 --
--- TOC entry 6375 (class 0 OID 31527)
--- Dependencies: 362
+-- TOC entry 6376 (class 0 OID 58420)
+-- Dependencies: 363
 -- Data for Name: web_rcon_token; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21874,8 +11668,8 @@ COPY public.web_rcon_token (token) FROM stdin;
 
 
 --
--- TOC entry 6377 (class 0 OID 31531)
--- Dependencies: 364
+-- TOC entry 6378 (class 0 OID 58424)
+-- Dependencies: 365
 -- Data for Name: web_recharge; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21884,8 +11678,8 @@ COPY public.web_recharge (id, recharge_title, recharge_description, recharge_amo
 
 
 --
--- TOC entry 6379 (class 0 OID 31542)
--- Dependencies: 366
+-- TOC entry 6380 (class 0 OID 58435)
+-- Dependencies: 367
 -- Data for Name: web_report; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21894,8 +11688,8 @@ COPY public.web_report (id, report_title, report_description, report_proof, play
 
 
 --
--- TOC entry 6380 (class 0 OID 31555)
--- Dependencies: 367
+-- TOC entry 6381 (class 0 OID 58448)
+-- Dependencies: 368
 -- Data for Name: web_session; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -21905,7 +11699,7 @@ COPY public.web_session (token, venc, accounts, addr) FROM stdin;
 
 --
 -- TOC entry 6411 (class 0 OID 0)
--- Dependencies: 219
+-- Dependencies: 220
 -- Name: accounts_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21914,7 +11708,7 @@ SELECT pg_catalog.setval('public.accounts_seq', 20, true);
 
 --
 -- TOC entry 6412 (class 0 OID 0)
--- Dependencies: 222
+-- Dependencies: 223
 -- Name: anticheat_detections_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21923,7 +11717,7 @@ SELECT pg_catalog.setval('public.anticheat_detections_id_seq', 1, false);
 
 --
 -- TOC entry 6413 (class 0 OID 0)
--- Dependencies: 224
+-- Dependencies: 225
 -- Name: anticheat_dlls_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21932,7 +11726,7 @@ SELECT pg_catalog.setval('public.anticheat_dlls_id_seq', 10, true);
 
 --
 -- TOC entry 6414 (class 0 OID 0)
--- Dependencies: 226
+-- Dependencies: 227
 -- Name: anticheat_processes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21941,7 +11735,7 @@ SELECT pg_catalog.setval('public.anticheat_processes_id_seq', 13, true);
 
 --
 -- TOC entry 6415 (class 0 OID 0)
--- Dependencies: 228
+-- Dependencies: 229
 -- Name: auth_tokens_token_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21950,7 +11744,7 @@ SELECT pg_catalog.setval('public.auth_tokens_token_id_seq', 1, false);
 
 --
 -- TOC entry 6416 (class 0 OID 0)
--- Dependencies: 230
+-- Dependencies: 231
 -- Name: banned_hwid_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21959,7 +11753,7 @@ SELECT pg_catalog.setval('public.banned_hwid_id_seq', 1, false);
 
 --
 -- TOC entry 6417 (class 0 OID 0)
--- Dependencies: 231
+-- Dependencies: 232
 -- Name: base_auto_ban_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21968,7 +11762,7 @@ SELECT pg_catalog.setval('public.base_auto_ban_seq', 1, false);
 
 --
 -- TOC entry 6418 (class 0 OID 0)
--- Dependencies: 233
+-- Dependencies: 234
 -- Name: base_ban_history_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21977,7 +11771,7 @@ SELECT pg_catalog.setval('public.base_ban_history_seq', 5, true);
 
 --
 -- TOC entry 6419 (class 0 OID 0)
--- Dependencies: 236
+-- Dependencies: 237
 -- Name: base_ban_hwid_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21986,7 +11780,7 @@ SELECT pg_catalog.setval('public.base_ban_hwid_id_seq', 1, false);
 
 --
 -- TOC entry 6420 (class 0 OID 0)
--- Dependencies: 237
+-- Dependencies: 238
 -- Name: base_nick_history_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -21995,7 +11789,7 @@ SELECT pg_catalog.setval('public.base_nick_history_seq', 1, false);
 
 --
 -- TOC entry 6421 (class 0 OID 0)
--- Dependencies: 239
+-- Dependencies: 240
 -- Name: base_redeem_history_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22004,7 +11798,7 @@ SELECT pg_catalog.setval('public.base_redeem_history_seq', 1, false);
 
 --
 -- TOC entry 6422 (class 0 OID 0)
--- Dependencies: 241
+-- Dependencies: 242
 -- Name: base_report_history_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22013,7 +11807,7 @@ SELECT pg_catalog.setval('public.base_report_history_seq', 25, true);
 
 --
 -- TOC entry 6423 (class 0 OID 0)
--- Dependencies: 244
+-- Dependencies: 245
 -- Name: bug_reports_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22022,7 +11816,7 @@ SELECT pg_catalog.setval('public.bug_reports_id_seq', 20, true);
 
 --
 -- TOC entry 6424 (class 0 OID 0)
--- Dependencies: 246
+-- Dependencies: 247
 -- Name: events_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22031,7 +11825,7 @@ SELECT pg_catalog.setval('public.events_id_seq', 1, false);
 
 --
 -- TOC entry 6425 (class 0 OID 0)
--- Dependencies: 248
+-- Dependencies: 249
 -- Name: launcher_access_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22040,7 +11834,7 @@ SELECT pg_catalog.setval('public.launcher_access_id_seq', 1, false);
 
 --
 -- TOC entry 6426 (class 0 OID 0)
--- Dependencies: 250
+-- Dependencies: 251
 -- Name: macro_suspects_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22049,7 +11843,7 @@ SELECT pg_catalog.setval('public.macro_suspects_id_seq', 1, false);
 
 --
 -- TOC entry 6427 (class 0 OID 0)
--- Dependencies: 252
+-- Dependencies: 253
 -- Name: news_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22058,7 +11852,7 @@ SELECT pg_catalog.setval('public.news_id_seq', 1, false);
 
 --
 -- TOC entry 6428 (class 0 OID 0)
--- Dependencies: 254
+-- Dependencies: 255
 -- Name: notifications_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22067,7 +11861,7 @@ SELECT pg_catalog.setval('public.notifications_id_seq', 1, false);
 
 --
 -- TOC entry 6429 (class 0 OID 0)
--- Dependencies: 257
+-- Dependencies: 258
 -- Name: player_characters_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22076,7 +11870,7 @@ SELECT pg_catalog.setval('public.player_characters_seq', 14, true);
 
 --
 -- TOC entry 6430 (class 0 OID 0)
--- Dependencies: 263
+-- Dependencies: 264
 -- Name: player_friends_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22085,7 +11879,7 @@ SELECT pg_catalog.setval('public.player_friends_seq', 1, false);
 
 --
 -- TOC entry 6431 (class 0 OID 0)
--- Dependencies: 265
+-- Dependencies: 266
 -- Name: player_items_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22094,7 +11888,7 @@ SELECT pg_catalog.setval('public.player_items_seq', 16, true);
 
 --
 -- TOC entry 6432 (class 0 OID 0)
--- Dependencies: 267
+-- Dependencies: 268
 -- Name: player_messages_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22103,7 +11897,7 @@ SELECT pg_catalog.setval('public.player_messages_seq', 1, false);
 
 --
 -- TOC entry 6433 (class 0 OID 0)
--- Dependencies: 285
+-- Dependencies: 286
 -- Name: rewards_reward_id_seq1; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22112,7 +11906,7 @@ SELECT pg_catalog.setval('public.rewards_reward_id_seq1', 1, false);
 
 --
 -- TOC entry 6434 (class 0 OID 0)
--- Dependencies: 298
+-- Dependencies: 299
 -- Name: system_clan_invites_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22121,7 +11915,7 @@ SELECT pg_catalog.setval('public.system_clan_invites_seq', 1, false);
 
 --
 -- TOC entry 6435 (class 0 OID 0)
--- Dependencies: 296
+-- Dependencies: 297
 -- Name: system_clan_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22130,7 +11924,7 @@ SELECT pg_catalog.setval('public.system_clan_seq', 1, true);
 
 --
 -- TOC entry 6436 (class 0 OID 0)
--- Dependencies: 313
+-- Dependencies: 314
 -- Name: system_events_visit_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22139,7 +11933,7 @@ SELECT pg_catalog.setval('public.system_events_visit_seq', 1, false);
 
 --
 -- TOC entry 6437 (class 0 OID 0)
--- Dependencies: 339
+-- Dependencies: 340
 -- Name: system_shop_limited_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22148,7 +11942,7 @@ SELECT pg_catalog.setval('public.system_shop_limited_id_seq', 1, false);
 
 --
 -- TOC entry 6438 (class 0 OID 0)
--- Dependencies: 346
+-- Dependencies: 347
 -- Name: web_adminpanel_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22157,7 +11951,7 @@ SELECT pg_catalog.setval('public.web_adminpanel_id_seq', 1, false);
 
 --
 -- TOC entry 6439 (class 0 OID 0)
--- Dependencies: 351
+-- Dependencies: 352
 -- Name: web_news_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22166,7 +11960,7 @@ SELECT pg_catalog.setval('public.web_news_id_seq', 1, false);
 
 --
 -- TOC entry 6440 (class 0 OID 0)
--- Dependencies: 353
+-- Dependencies: 354
 -- Name: web_post_log_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22175,7 +11969,7 @@ SELECT pg_catalog.setval('public.web_post_log_seq', 1, false);
 
 --
 -- TOC entry 6441 (class 0 OID 0)
--- Dependencies: 355
+-- Dependencies: 356
 -- Name: web_quickslide_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22184,7 +11978,7 @@ SELECT pg_catalog.setval('public.web_quickslide_id_seq', 1, false);
 
 --
 -- TOC entry 6442 (class 0 OID 0)
--- Dependencies: 357
+-- Dependencies: 358
 -- Name: web_rankinfo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22193,7 +11987,7 @@ SELECT pg_catalog.setval('public.web_rankinfo_id_seq', 1, false);
 
 --
 -- TOC entry 6443 (class 0 OID 0)
--- Dependencies: 363
+-- Dependencies: 364
 -- Name: web_recharge_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22202,7 +11996,7 @@ SELECT pg_catalog.setval('public.web_recharge_id_seq', 1, false);
 
 --
 -- TOC entry 6444 (class 0 OID 0)
--- Dependencies: 365
+-- Dependencies: 366
 -- Name: web_report_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -22210,7 +12004,7 @@ SELECT pg_catalog.setval('public.web_report_id_seq', 1, false);
 
 
 --
--- TOC entry 6068 (class 2606 OID 31891)
+-- TOC entry 5849 (class 2606 OID 58470)
 -- Name: account_api_credentials account_api_credentials_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22219,7 +12013,7 @@ ALTER TABLE ONLY public.account_api_credentials
 
 
 --
--- TOC entry 5849 (class 2606 OID 31574)
+-- TOC entry 5851 (class 2606 OID 58472)
 -- Name: accounts accounts_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22228,7 +12022,7 @@ ALTER TABLE ONLY public.accounts
 
 
 --
--- TOC entry 5855 (class 2606 OID 31576)
+-- TOC entry 5857 (class 2606 OID 58474)
 -- Name: anticheat_detections anticheat_detections_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22237,7 +12031,7 @@ ALTER TABLE ONLY public.anticheat_detections
 
 
 --
--- TOC entry 5858 (class 2606 OID 31578)
+-- TOC entry 5860 (class 2606 OID 58476)
 -- Name: anticheat_dlls anticheat_dlls_dll_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22246,7 +12040,7 @@ ALTER TABLE ONLY public.anticheat_dlls
 
 
 --
--- TOC entry 5860 (class 2606 OID 31580)
+-- TOC entry 5862 (class 2606 OID 58479)
 -- Name: anticheat_dlls anticheat_dlls_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22255,7 +12049,7 @@ ALTER TABLE ONLY public.anticheat_dlls
 
 
 --
--- TOC entry 5863 (class 2606 OID 31582)
+-- TOC entry 5865 (class 2606 OID 58481)
 -- Name: anticheat_processes anticheat_processes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22264,7 +12058,7 @@ ALTER TABLE ONLY public.anticheat_processes
 
 
 --
--- TOC entry 5865 (class 2606 OID 31584)
+-- TOC entry 5867 (class 2606 OID 58483)
 -- Name: anticheat_processes anticheat_processes_process_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22273,7 +12067,7 @@ ALTER TABLE ONLY public.anticheat_processes
 
 
 --
--- TOC entry 5868 (class 2606 OID 31586)
+-- TOC entry 5870 (class 2606 OID 58485)
 -- Name: auth_tokens auth_tokens_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22282,7 +12076,7 @@ ALTER TABLE ONLY public.auth_tokens
 
 
 --
--- TOC entry 5870 (class 2606 OID 31588)
+-- TOC entry 5872 (class 2606 OID 58487)
 -- Name: auth_tokens auth_tokens_token_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22291,7 +12085,7 @@ ALTER TABLE ONLY public.auth_tokens
 
 
 --
--- TOC entry 5872 (class 2606 OID 31590)
+-- TOC entry 5874 (class 2606 OID 58489)
 -- Name: banned_hwid banned_hwid_hwid_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22300,7 +12094,7 @@ ALTER TABLE ONLY public.banned_hwid
 
 
 --
--- TOC entry 5874 (class 2606 OID 31592)
+-- TOC entry 5876 (class 2606 OID 58491)
 -- Name: banned_hwid banned_hwid_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22309,7 +12103,7 @@ ALTER TABLE ONLY public.banned_hwid
 
 
 --
--- TOC entry 5877 (class 2606 OID 31594)
+-- TOC entry 5879 (class 2606 OID 58493)
 -- Name: base_auto_ban base_auto_ban_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22318,7 +12112,7 @@ ALTER TABLE ONLY public.base_auto_ban
 
 
 --
--- TOC entry 5879 (class 2606 OID 31596)
+-- TOC entry 5881 (class 2606 OID 58495)
 -- Name: base_ban_history base_ban_history_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22327,7 +12121,7 @@ ALTER TABLE ONLY public.base_ban_history
 
 
 --
--- TOC entry 5881 (class 2606 OID 31598)
+-- TOC entry 5883 (class 2606 OID 58497)
 -- Name: base_ban_hwid base_ban_hwid_hardware_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22336,7 +12130,7 @@ ALTER TABLE ONLY public.base_ban_hwid
 
 
 --
--- TOC entry 5883 (class 2606 OID 31600)
+-- TOC entry 5885 (class 2606 OID 58499)
 -- Name: base_ban_hwid base_ban_hwid_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22345,7 +12139,7 @@ ALTER TABLE ONLY public.base_ban_hwid
 
 
 --
--- TOC entry 5885 (class 2606 OID 31602)
+-- TOC entry 5887 (class 2606 OID 58501)
 -- Name: base_nick_history base_nick_history_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22354,7 +12148,7 @@ ALTER TABLE ONLY public.base_nick_history
 
 
 --
--- TOC entry 5887 (class 2606 OID 31604)
+-- TOC entry 5889 (class 2606 OID 58503)
 -- Name: base_redeem_history base_redeem_history_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22363,7 +12157,7 @@ ALTER TABLE ONLY public.base_redeem_history
 
 
 --
--- TOC entry 5889 (class 2606 OID 31606)
+-- TOC entry 5891 (class 2606 OID 58505)
 -- Name: base_report_history base_report_history_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22372,7 +12166,7 @@ ALTER TABLE ONLY public.base_report_history
 
 
 --
--- TOC entry 5892 (class 2606 OID 31608)
+-- TOC entry 5894 (class 2606 OID 58507)
 -- Name: bug_reports bug_reports_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22381,7 +12175,7 @@ ALTER TABLE ONLY public.bug_reports
 
 
 --
--- TOC entry 5894 (class 2606 OID 31610)
+-- TOC entry 5896 (class 2606 OID 58509)
 -- Name: events events_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22390,7 +12184,7 @@ ALTER TABLE ONLY public.events
 
 
 --
--- TOC entry 5901 (class 2606 OID 31612)
+-- TOC entry 5903 (class 2606 OID 58511)
 -- Name: launcher_access launcher_access_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22399,7 +12193,7 @@ ALTER TABLE ONLY public.launcher_access
 
 
 --
--- TOC entry 5903 (class 2606 OID 31614)
+-- TOC entry 5905 (class 2606 OID 58513)
 -- Name: macro_suspects macro_suspects_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22408,7 +12202,7 @@ ALTER TABLE ONLY public.macro_suspects
 
 
 --
--- TOC entry 5905 (class 2606 OID 31616)
+-- TOC entry 5907 (class 2606 OID 58515)
 -- Name: news news_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22417,7 +12211,7 @@ ALTER TABLE ONLY public.news
 
 
 --
--- TOC entry 5907 (class 2606 OID 31618)
+-- TOC entry 5909 (class 2606 OID 58517)
 -- Name: notifications notifications_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22426,7 +12220,7 @@ ALTER TABLE ONLY public.notifications
 
 
 --
--- TOC entry 5909 (class 2606 OID 31620)
+-- TOC entry 5911 (class 2606 OID 58519)
 -- Name: player_characters player_characters_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22435,7 +12229,7 @@ ALTER TABLE ONLY public.player_characters
 
 
 --
--- TOC entry 5911 (class 2606 OID 31622)
+-- TOC entry 5913 (class 2606 OID 58521)
 -- Name: player_competitive player_competitive_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22444,7 +12238,7 @@ ALTER TABLE ONLY public.player_competitive
 
 
 --
--- TOC entry 5913 (class 2606 OID 31624)
+-- TOC entry 5915 (class 2606 OID 58523)
 -- Name: player_configs player_configs_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22453,7 +12247,7 @@ ALTER TABLE ONLY public.player_configs
 
 
 --
--- TOC entry 5915 (class 2606 OID 31626)
+-- TOC entry 5917 (class 2606 OID 58525)
 -- Name: player_equipments player_equipments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22462,7 +12256,7 @@ ALTER TABLE ONLY public.player_equipments
 
 
 --
--- TOC entry 5917 (class 2606 OID 31628)
+-- TOC entry 5919 (class 2606 OID 58527)
 -- Name: player_events player_events_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22471,7 +12265,7 @@ ALTER TABLE ONLY public.player_events
 
 
 --
--- TOC entry 5919 (class 2606 OID 31630)
+-- TOC entry 5921 (class 2606 OID 58529)
 -- Name: player_friends player_friends_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22480,7 +12274,7 @@ ALTER TABLE ONLY public.player_friends
 
 
 --
--- TOC entry 5921 (class 2606 OID 31632)
+-- TOC entry 5923 (class 2606 OID 58532)
 -- Name: player_items player_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22489,7 +12283,7 @@ ALTER TABLE ONLY public.player_items
 
 
 --
--- TOC entry 5923 (class 2606 OID 31634)
+-- TOC entry 5925 (class 2606 OID 58534)
 -- Name: player_messages player_messages_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22498,7 +12292,7 @@ ALTER TABLE ONLY public.player_messages
 
 
 --
--- TOC entry 5925 (class 2606 OID 31636)
+-- TOC entry 5927 (class 2606 OID 58536)
 -- Name: player_mission_slots player_mission_slots_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22507,7 +12301,7 @@ ALTER TABLE ONLY public.player_mission_slots
 
 
 --
--- TOC entry 5927 (class 2606 OID 31638)
+-- TOC entry 5929 (class 2606 OID 58538)
 -- Name: player_missions player_missions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22516,7 +12310,7 @@ ALTER TABLE ONLY public.player_missions
 
 
 --
--- TOC entry 5929 (class 2606 OID 31640)
+-- TOC entry 5931 (class 2606 OID 58540)
 -- Name: player_quickstarts player_quickstarts_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22525,7 +12319,7 @@ ALTER TABLE ONLY public.player_quickstarts
 
 
 --
--- TOC entry 5931 (class 2606 OID 31642)
+-- TOC entry 5933 (class 2606 OID 58542)
 -- Name: player_reports player_reports_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22534,7 +12328,7 @@ ALTER TABLE ONLY public.player_reports
 
 
 --
--- TOC entry 5933 (class 2606 OID 31644)
+-- TOC entry 5935 (class 2606 OID 58544)
 -- Name: player_rewards player_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22543,7 +12337,7 @@ ALTER TABLE ONLY public.player_rewards
 
 
 --
--- TOC entry 5935 (class 2606 OID 31646)
+-- TOC entry 5937 (class 2606 OID 58546)
 -- Name: player_stat_acemodes player_stat_acemodes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22552,7 +12346,7 @@ ALTER TABLE ONLY public.player_stat_acemodes
 
 
 --
--- TOC entry 5939 (class 2606 OID 31648)
+-- TOC entry 5941 (class 2606 OID 58548)
 -- Name: player_stat_battlecups player_stat_battlecups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22561,7 +12355,7 @@ ALTER TABLE ONLY public.player_stat_battlecups
 
 
 --
--- TOC entry 5941 (class 2606 OID 31650)
+-- TOC entry 5943 (class 2606 OID 58550)
 -- Name: player_stat_battleroyales player_stat_battleroyale_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22570,7 +12364,7 @@ ALTER TABLE ONLY public.player_stat_battleroyales
 
 
 --
--- TOC entry 5943 (class 2606 OID 31652)
+-- TOC entry 5945 (class 2606 OID 58552)
 -- Name: player_stat_clans player_stat_clan_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22579,7 +12373,7 @@ ALTER TABLE ONLY public.player_stat_clans
 
 
 --
--- TOC entry 5945 (class 2606 OID 31654)
+-- TOC entry 5947 (class 2606 OID 58554)
 -- Name: player_stat_dailies player_stat_dailies_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22588,7 +12382,7 @@ ALTER TABLE ONLY public.player_stat_dailies
 
 
 --
--- TOC entry 5947 (class 2606 OID 31656)
+-- TOC entry 5949 (class 2606 OID 58556)
 -- Name: player_stat_mercenaries player_stat_mercenaries_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22597,7 +12391,7 @@ ALTER TABLE ONLY public.player_stat_mercenaries
 
 
 --
--- TOC entry 5949 (class 2606 OID 31658)
+-- TOC entry 5951 (class 2606 OID 58558)
 -- Name: player_stat_seasons player_stat_seasons_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22606,7 +12400,7 @@ ALTER TABLE ONLY public.player_stat_seasons
 
 
 --
--- TOC entry 5951 (class 2606 OID 31660)
+-- TOC entry 5953 (class 2606 OID 58560)
 -- Name: player_stat_weapons player_stat_weapons_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22615,7 +12409,7 @@ ALTER TABLE ONLY public.player_stat_weapons
 
 
 --
--- TOC entry 5937 (class 2606 OID 31662)
+-- TOC entry 5939 (class 2606 OID 58562)
 -- Name: player_stat_basics player_stats_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22624,7 +12418,7 @@ ALTER TABLE ONLY public.player_stat_basics
 
 
 --
--- TOC entry 5953 (class 2606 OID 31664)
+-- TOC entry 5955 (class 2606 OID 58564)
 -- Name: player_titles player_titles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22633,7 +12427,7 @@ ALTER TABLE ONLY public.player_titles
 
 
 --
--- TOC entry 5955 (class 2606 OID 31666)
+-- TOC entry 5957 (class 2606 OID 58566)
 -- Name: player_vip player_vip_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22642,7 +12436,7 @@ ALTER TABLE ONLY public.player_vip
 
 
 --
--- TOC entry 5957 (class 2606 OID 31668)
+-- TOC entry 5959 (class 2606 OID 58568)
 -- Name: rewards rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22651,7 +12445,7 @@ ALTER TABLE ONLY public.rewards
 
 
 --
--- TOC entry 5959 (class 2606 OID 31670)
+-- TOC entry 5961 (class 2606 OID 58570)
 -- Name: system_access_levels system_access_levels_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22660,7 +12454,7 @@ ALTER TABLE ONLY public.system_access_levels
 
 
 --
--- TOC entry 5961 (class 2606 OID 31672)
+-- TOC entry 5963 (class 2606 OID 58572)
 -- Name: system_access_rights system_access_rights_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22669,7 +12463,7 @@ ALTER TABLE ONLY public.system_access_rights
 
 
 --
--- TOC entry 5963 (class 2606 OID 31674)
+-- TOC entry 5965 (class 2606 OID 58574)
 -- Name: system_battle_box_rewards system_battle_box_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22678,7 +12472,7 @@ ALTER TABLE ONLY public.system_battle_box_rewards
 
 
 --
--- TOC entry 5965 (class 2606 OID 31676)
+-- TOC entry 5967 (class 2606 OID 58576)
 -- Name: system_battle_boxes system_battle_boxes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22687,7 +12481,7 @@ ALTER TABLE ONLY public.system_battle_boxes
 
 
 --
--- TOC entry 5967 (class 2606 OID 31678)
+-- TOC entry 5969 (class 2606 OID 58578)
 -- Name: system_battle_reward_goods system_battle_reward_goods_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22696,7 +12490,7 @@ ALTER TABLE ONLY public.system_battle_reward_goods
 
 
 --
--- TOC entry 5969 (class 2606 OID 31680)
+-- TOC entry 5971 (class 2606 OID 58580)
 -- Name: system_battle_rewards system_battle_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22705,7 +12499,7 @@ ALTER TABLE ONLY public.system_battle_rewards
 
 
 --
--- TOC entry 5971 (class 2606 OID 31682)
+-- TOC entry 5973 (class 2606 OID 58582)
 -- Name: system_battlepass_cards system_battlepass_cards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22714,7 +12508,7 @@ ALTER TABLE ONLY public.system_battlepass_cards
 
 
 --
--- TOC entry 5973 (class 2606 OID 31684)
+-- TOC entry 5975 (class 2606 OID 58584)
 -- Name: system_battlepass_seasons system_battlepass_seasons_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22723,7 +12517,7 @@ ALTER TABLE ONLY public.system_battlepass_seasons
 
 
 --
--- TOC entry 5975 (class 2606 OID 31686)
+-- TOC entry 5977 (class 2606 OID 58586)
 -- Name: system_channels system_channels_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22732,7 +12526,7 @@ ALTER TABLE ONLY public.system_channels
 
 
 --
--- TOC entry 5979 (class 2606 OID 31688)
+-- TOC entry 5981 (class 2606 OID 58588)
 -- Name: system_clan_invites system_clan_invites_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22741,7 +12535,7 @@ ALTER TABLE ONLY public.system_clan_invites
 
 
 --
--- TOC entry 5977 (class 2606 OID 31690)
+-- TOC entry 5979 (class 2606 OID 58590)
 -- Name: system_clan system_clan_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22750,7 +12544,7 @@ ALTER TABLE ONLY public.system_clan
 
 
 --
--- TOC entry 5981 (class 2606 OID 31692)
+-- TOC entry 5983 (class 2606 OID 58592)
 -- Name: system_clan_ranks system_clan_ranks_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22759,7 +12553,7 @@ ALTER TABLE ONLY public.system_clan_ranks
 
 
 --
--- TOC entry 5983 (class 2606 OID 31694)
+-- TOC entry 5985 (class 2606 OID 58594)
 -- Name: system_competitive_ranks system_competitive_ranks_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22768,7 +12562,7 @@ ALTER TABLE ONLY public.system_competitive_ranks
 
 
 --
--- TOC entry 5985 (class 2606 OID 31696)
+-- TOC entry 5987 (class 2606 OID 58596)
 -- Name: system_coupon_effects system_coupon_effects_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22777,7 +12571,7 @@ ALTER TABLE ONLY public.system_coupon_effects
 
 
 --
--- TOC entry 5987 (class 2606 OID 31698)
+-- TOC entry 5989 (class 2606 OID 58598)
 -- Name: system_direct_libraries system_direct_libraries_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22786,7 +12580,7 @@ ALTER TABLE ONLY public.system_direct_libraries
 
 
 --
--- TOC entry 5989 (class 2606 OID 31700)
+-- TOC entry 5991 (class 2606 OID 58600)
 -- Name: system_event_boost system_event_boost_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22795,7 +12589,7 @@ ALTER TABLE ONLY public.system_event_boost
 
 
 --
--- TOC entry 5991 (class 2606 OID 31702)
+-- TOC entry 5993 (class 2606 OID 58602)
 -- Name: system_event_login system_event_login_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22804,7 +12598,7 @@ ALTER TABLE ONLY public.system_event_login
 
 
 --
--- TOC entry 5993 (class 2606 OID 31704)
+-- TOC entry 5995 (class 2606 OID 58604)
 -- Name: system_event_login_rewards system_event_login_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22813,7 +12607,7 @@ ALTER TABLE ONLY public.system_event_login_rewards
 
 
 --
--- TOC entry 5995 (class 2606 OID 31706)
+-- TOC entry 5997 (class 2606 OID 58606)
 -- Name: system_event_quest system_event_quest_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22822,7 +12616,7 @@ ALTER TABLE ONLY public.system_event_quest
 
 
 --
--- TOC entry 5999 (class 2606 OID 31708)
+-- TOC entry 6001 (class 2606 OID 58608)
 -- Name: system_event_rankup_bonuses system_event_rankup_bonuses_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22831,7 +12625,7 @@ ALTER TABLE ONLY public.system_event_rankup_bonuses
 
 
 --
--- TOC entry 5997 (class 2606 OID 31710)
+-- TOC entry 5999 (class 2606 OID 58610)
 -- Name: system_event_rankup system_event_rankup_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22840,7 +12634,7 @@ ALTER TABLE ONLY public.system_event_rankup
 
 
 --
--- TOC entry 6003 (class 2606 OID 31712)
+-- TOC entry 6005 (class 2606 OID 58612)
 -- Name: system_event_visit_boxes system_event_visit_boxes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22849,7 +12643,7 @@ ALTER TABLE ONLY public.system_event_visit_boxes
 
 
 --
--- TOC entry 6001 (class 2606 OID 31714)
+-- TOC entry 6003 (class 2606 OID 58614)
 -- Name: system_event_visit system_event_visit_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22858,7 +12652,7 @@ ALTER TABLE ONLY public.system_event_visit
 
 
 --
--- TOC entry 6005 (class 2606 OID 31716)
+-- TOC entry 6007 (class 2606 OID 58616)
 -- Name: system_event_xmas system_event_xmas_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22867,7 +12661,7 @@ ALTER TABLE ONLY public.system_event_xmas
 
 
 --
--- TOC entry 6007 (class 2606 OID 31718)
+-- TOC entry 6009 (class 2606 OID 58618)
 -- Name: system_game_rule_bans system_game_rule_bans_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22876,7 +12670,7 @@ ALTER TABLE ONLY public.system_game_rule_bans
 
 
 --
--- TOC entry 6009 (class 2606 OID 31720)
+-- TOC entry 6011 (class 2606 OID 58620)
 -- Name: system_game_rules system_game_rules_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22885,7 +12679,7 @@ ALTER TABLE ONLY public.system_game_rules
 
 
 --
--- TOC entry 6011 (class 2606 OID 31722)
+-- TOC entry 6013 (class 2606 OID 58622)
 -- Name: system_internet_cafe_bonuses system_internet_cafe_bonuses_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22894,7 +12688,7 @@ ALTER TABLE ONLY public.system_internet_cafe_bonuses
 
 
 --
--- TOC entry 6014 (class 2606 OID 31724)
+-- TOC entry 6016 (class 2606 OID 58624)
 -- Name: system_item_statistics system_item_statistics_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22903,7 +12697,7 @@ ALTER TABLE ONLY public.system_item_statistics
 
 
 --
--- TOC entry 6016 (class 2606 OID 31726)
+-- TOC entry 6018 (class 2606 OID 58626)
 -- Name: system_map_matches system_map_matches_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22912,7 +12706,7 @@ ALTER TABLE ONLY public.system_map_matches
 
 
 --
--- TOC entry 6018 (class 2606 OID 31728)
+-- TOC entry 6020 (class 2606 OID 58628)
 -- Name: system_map_rules system_map_rules_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22921,7 +12715,7 @@ ALTER TABLE ONLY public.system_map_rules
 
 
 --
--- TOC entry 6020 (class 2606 OID 31730)
+-- TOC entry 6022 (class 2606 OID 58630)
 -- Name: system_mission_awards system_mission_awards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22930,7 +12724,7 @@ ALTER TABLE ONLY public.system_mission_awards
 
 
 --
--- TOC entry 6022 (class 2606 OID 31732)
+-- TOC entry 6024 (class 2606 OID 58632)
 -- Name: system_mission_stores system_mission_stores_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22939,7 +12733,7 @@ ALTER TABLE ONLY public.system_mission_stores
 
 
 --
--- TOC entry 6024 (class 2606 OID 31734)
+-- TOC entry 6026 (class 2606 OID 58634)
 -- Name: system_mission_stream_rewards system_mission_stream_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22948,7 +12742,7 @@ ALTER TABLE ONLY public.system_mission_stream_rewards
 
 
 --
--- TOC entry 6026 (class 2606 OID 31736)
+-- TOC entry 6028 (class 2606 OID 58636)
 -- Name: system_mission_stream_tasks system_mission_stream_tasks_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22957,7 +12751,7 @@ ALTER TABLE ONLY public.system_mission_stream_tasks
 
 
 --
--- TOC entry 6028 (class 2606 OID 31738)
+-- TOC entry 6030 (class 2606 OID 58638)
 -- Name: system_mission_streams system_mission_streams_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22966,7 +12760,7 @@ ALTER TABLE ONLY public.system_mission_streams
 
 
 --
--- TOC entry 6030 (class 2606 OID 31740)
+-- TOC entry 6032 (class 2606 OID 58640)
 -- Name: system_pc_cafe_rewards system_pc_cafe_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22975,7 +12769,7 @@ ALTER TABLE ONLY public.system_pc_cafe_rewards
 
 
 --
--- TOC entry 6032 (class 2606 OID 31742)
+-- TOC entry 6034 (class 2606 OID 58642)
 -- Name: system_pc_cafes system_pc_cafes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22984,7 +12778,7 @@ ALTER TABLE ONLY public.system_pc_cafes
 
 
 --
--- TOC entry 6034 (class 2606 OID 31744)
+-- TOC entry 6036 (class 2606 OID 58644)
 -- Name: system_permissions system_permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -22993,7 +12787,7 @@ ALTER TABLE ONLY public.system_permissions
 
 
 --
--- TOC entry 6036 (class 2606 OID 31746)
+-- TOC entry 6038 (class 2606 OID 58646)
 -- Name: system_player_rank_rewards system_player_rank_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23002,7 +12796,7 @@ ALTER TABLE ONLY public.system_player_rank_rewards
 
 
 --
--- TOC entry 6038 (class 2606 OID 31748)
+-- TOC entry 6040 (class 2606 OID 58648)
 -- Name: system_player_ranks system_player_ranks_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23011,7 +12805,7 @@ ALTER TABLE ONLY public.system_player_ranks
 
 
 --
--- TOC entry 6040 (class 2606 OID 31750)
+-- TOC entry 6042 (class 2606 OID 58650)
 -- Name: system_random_box_rewards system_random_box_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23020,7 +12814,7 @@ ALTER TABLE ONLY public.system_random_box_rewards
 
 
 --
--- TOC entry 6042 (class 2606 OID 31752)
+-- TOC entry 6044 (class 2606 OID 58652)
 -- Name: system_random_boxes system_random_boxes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23029,7 +12823,7 @@ ALTER TABLE ONLY public.system_random_boxes
 
 
 --
--- TOC entry 6044 (class 2606 OID 31754)
+-- TOC entry 6046 (class 2606 OID 58654)
 -- Name: system_redeem_code_rewards system_redeem_code_rewards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23038,7 +12832,7 @@ ALTER TABLE ONLY public.system_redeem_code_rewards
 
 
 --
--- TOC entry 6046 (class 2606 OID 31756)
+-- TOC entry 6048 (class 2606 OID 58656)
 -- Name: system_redeem_codes system_redeem_codes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23047,7 +12841,7 @@ ALTER TABLE ONLY public.system_redeem_codes
 
 
 --
--- TOC entry 6048 (class 2606 OID 31758)
+-- TOC entry 6050 (class 2606 OID 58658)
 -- Name: system_servers system_servers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23056,7 +12850,7 @@ ALTER TABLE ONLY public.system_servers
 
 
 --
--- TOC entry 6050 (class 2606 OID 31760)
+-- TOC entry 6052 (class 2606 OID 58660)
 -- Name: system_shop system_shop_copy1_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23065,7 +12859,7 @@ ALTER TABLE ONLY public.system_shop
 
 
 --
--- TOC entry 6052 (class 2606 OID 31762)
+-- TOC entry 6054 (class 2606 OID 58662)
 -- Name: system_shop_effects system_shop_effects_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23074,7 +12868,7 @@ ALTER TABLE ONLY public.system_shop_effects
 
 
 --
--- TOC entry 6054 (class 2606 OID 31764)
+-- TOC entry 6056 (class 2606 OID 58664)
 -- Name: system_shop_limited system_shop_limited_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23083,7 +12877,7 @@ ALTER TABLE ONLY public.system_shop_limited
 
 
 --
--- TOC entry 6056 (class 2606 OID 31766)
+-- TOC entry 6058 (class 2606 OID 58666)
 -- Name: system_shop_repair system_shop_repair_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23092,7 +12886,7 @@ ALTER TABLE ONLY public.system_shop_repair
 
 
 --
--- TOC entry 6058 (class 2606 OID 31768)
+-- TOC entry 6060 (class 2606 OID 58668)
 -- Name: system_shop_sets system_shop_sets_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23101,7 +12895,7 @@ ALTER TABLE ONLY public.system_shop_sets
 
 
 --
--- TOC entry 6060 (class 2606 OID 31770)
+-- TOC entry 6062 (class 2606 OID 58670)
 -- Name: system_sync_endpoints system_sync_endpoints_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23110,7 +12904,7 @@ ALTER TABLE ONLY public.system_sync_endpoints
 
 
 --
--- TOC entry 6062 (class 2606 OID 31772)
+-- TOC entry 6064 (class 2606 OID 58672)
 -- Name: system_template_items system_template_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23119,7 +12913,7 @@ ALTER TABLE ONLY public.system_template_items
 
 
 --
--- TOC entry 6064 (class 2606 OID 31774)
+-- TOC entry 6066 (class 2606 OID 58674)
 -- Name: system_title_awards system_title_awards_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23128,7 +12922,7 @@ ALTER TABLE ONLY public.system_title_awards
 
 
 --
--- TOC entry 6066 (class 2606 OID 31776)
+-- TOC entry 6068 (class 2606 OID 58676)
 -- Name: system_titles system_titles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23137,7 +12931,7 @@ ALTER TABLE ONLY public.system_titles
 
 
 --
--- TOC entry 5890 (class 1259 OID 31777)
+-- TOC entry 5892 (class 1259 OID 58677)
 -- Name: bug_reports_account_created_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23145,7 +12939,7 @@ CREATE INDEX bug_reports_account_created_idx ON public.bug_reports USING btree (
 
 
 --
--- TOC entry 5850 (class 1259 OID 31778)
+-- TOC entry 5852 (class 1259 OID 58678)
 -- Name: idx_accounts_hwid; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23153,7 +12947,7 @@ CREATE INDEX idx_accounts_hwid ON public.accounts USING btree (hwid);
 
 
 --
--- TOC entry 5851 (class 1259 OID 31779)
+-- TOC entry 5853 (class 1259 OID 58679)
 -- Name: idx_accounts_token; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23161,7 +12955,7 @@ CREATE INDEX idx_accounts_token ON public.accounts USING btree (token);
 
 
 --
--- TOC entry 5852 (class 1259 OID 31780)
+-- TOC entry 5854 (class 1259 OID 58680)
 -- Name: idx_accounts_username; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23169,7 +12963,7 @@ CREATE INDEX idx_accounts_username ON public.accounts USING btree (username);
 
 
 --
--- TOC entry 5856 (class 1259 OID 31781)
+-- TOC entry 5858 (class 1259 OID 58681)
 -- Name: idx_anticheat_detections_hwid; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23177,7 +12971,7 @@ CREATE INDEX idx_anticheat_detections_hwid ON public.anticheat_detections USING 
 
 
 --
--- TOC entry 5861 (class 1259 OID 31782)
+-- TOC entry 5863 (class 1259 OID 58682)
 -- Name: idx_anticheat_dlls_name; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23185,7 +12979,7 @@ CREATE INDEX idx_anticheat_dlls_name ON public.anticheat_dlls USING btree (dll_n
 
 
 --
--- TOC entry 5866 (class 1259 OID 31783)
+-- TOC entry 5868 (class 1259 OID 58683)
 -- Name: idx_anticheat_processes_name; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23193,7 +12987,7 @@ CREATE INDEX idx_anticheat_processes_name ON public.anticheat_processes USING bt
 
 
 --
--- TOC entry 5875 (class 1259 OID 31784)
+-- TOC entry 5877 (class 1259 OID 58684)
 -- Name: idx_banned_hwid_hwid; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23201,7 +12995,7 @@ CREATE INDEX idx_banned_hwid_hwid ON public.banned_hwid USING btree (hwid);
 
 
 --
--- TOC entry 5895 (class 1259 OID 31785)
+-- TOC entry 5897 (class 1259 OID 58685)
 -- Name: idx_events_created_at; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23209,7 +13003,7 @@ CREATE INDEX idx_events_created_at ON public.events USING btree (created_at);
 
 
 --
--- TOC entry 5896 (class 1259 OID 31786)
+-- TOC entry 5898 (class 1259 OID 58686)
 -- Name: idx_events_dates; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23217,7 +13011,7 @@ CREATE INDEX idx_events_dates ON public.events USING btree (start_date, end_date
 
 
 --
--- TOC entry 5897 (class 1259 OID 31787)
+-- TOC entry 5899 (class 1259 OID 58687)
 -- Name: idx_events_event_type; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23225,7 +13019,7 @@ CREATE INDEX idx_events_event_type ON public.events USING btree (event_type);
 
 
 --
--- TOC entry 5898 (class 1259 OID 31788)
+-- TOC entry 5900 (class 1259 OID 58688)
 -- Name: idx_events_is_featured; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23233,7 +13027,7 @@ CREATE INDEX idx_events_is_featured ON public.events USING btree (is_featured);
 
 
 --
--- TOC entry 5899 (class 1259 OID 31789)
+-- TOC entry 5901 (class 1259 OID 58689)
 -- Name: idx_launcher_access_hwid; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23241,7 +13035,7 @@ CREATE INDEX idx_launcher_access_hwid ON public.launcher_access USING btree (hwi
 
 
 --
--- TOC entry 6012 (class 1259 OID 31790)
+-- TOC entry 6014 (class 1259 OID 58690)
 -- Name: idx_system_item_statistics_item; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23249,7 +13043,7 @@ CREATE INDEX idx_system_item_statistics_item ON public.system_item_statistics US
 
 
 --
--- TOC entry 5853 (class 1259 OID 31791)
+-- TOC entry 5855 (class 1259 OID 58691)
 -- Name: ux_accounts_token_nonempty; Type: INDEX; Schema: public; Owner: postgres
 --
 
@@ -23257,7 +13051,7 @@ CREATE UNIQUE INDEX ux_accounts_token_nonempty ON public.accounts USING btree (t
 
 
 --
--- TOC entry 6069 (class 2606 OID 31792)
+-- TOC entry 6069 (class 2606 OID 58692)
 -- Name: anticheat_detections anticheat_detections_player_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23266,7 +13060,7 @@ ALTER TABLE ONLY public.anticheat_detections
 
 
 --
--- TOC entry 6070 (class 2606 OID 31797)
+-- TOC entry 6070 (class 2606 OID 58697)
 -- Name: auth_tokens auth_tokens_player_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23275,7 +13069,7 @@ ALTER TABLE ONLY public.auth_tokens
 
 
 --
--- TOC entry 6071 (class 2606 OID 31802)
+-- TOC entry 6071 (class 2606 OID 58702)
 -- Name: events events_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23284,7 +13078,7 @@ ALTER TABLE ONLY public.events
 
 
 --
--- TOC entry 6072 (class 2606 OID 31807)
+-- TOC entry 6072 (class 2606 OID 58707)
 -- Name: news news_ibfk_1; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23293,7 +13087,7 @@ ALTER TABLE ONLY public.news
 
 
 --
--- TOC entry 6073 (class 2606 OID 31812)
+-- TOC entry 6073 (class 2606 OID 58712)
 -- Name: player_rewards player_rewards_player_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23302,7 +13096,7 @@ ALTER TABLE ONLY public.player_rewards
 
 
 --
--- TOC entry 6074 (class 2606 OID 31817)
+-- TOC entry 6074 (class 2606 OID 58717)
 -- Name: player_rewards player_rewards_reward_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23311,7 +13105,7 @@ ALTER TABLE ONLY public.player_rewards
 
 
 --
--- TOC entry 6075 (class 2606 OID 31822)
+-- TOC entry 6075 (class 2606 OID 58722)
 -- Name: system_access_rights system_access_rights_level_key_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23320,7 +13114,7 @@ ALTER TABLE ONLY public.system_access_rights
 
 
 --
--- TOC entry 6076 (class 2606 OID 31827)
+-- TOC entry 6076 (class 2606 OID 58727)
 -- Name: system_access_rights system_access_rights_permission_key_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23329,7 +13123,7 @@ ALTER TABLE ONLY public.system_access_rights
 
 
 --
--- TOC entry 6077 (class 2606 OID 31832)
+-- TOC entry 6077 (class 2606 OID 58732)
 -- Name: system_battle_reward_goods system_battle_reward_goods_reward_type_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23338,7 +13132,7 @@ ALTER TABLE ONLY public.system_battle_reward_goods
 
 
 --
--- TOC entry 6078 (class 2606 OID 31837)
+-- TOC entry 6078 (class 2606 OID 58737)
 -- Name: system_channels system_channels_server_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23347,7 +13141,7 @@ ALTER TABLE ONLY public.system_channels
 
 
 --
--- TOC entry 6079 (class 2606 OID 31842)
+-- TOC entry 6079 (class 2606 OID 58742)
 -- Name: system_event_login_rewards system_event_login_rewards_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23356,7 +13150,7 @@ ALTER TABLE ONLY public.system_event_login_rewards
 
 
 --
--- TOC entry 6080 (class 2606 OID 31847)
+-- TOC entry 6080 (class 2606 OID 58747)
 -- Name: system_event_rankup_bonuses system_event_rankup_bonuses_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23365,7 +13159,7 @@ ALTER TABLE ONLY public.system_event_rankup_bonuses
 
 
 --
--- TOC entry 6081 (class 2606 OID 31852)
+-- TOC entry 6081 (class 2606 OID 58752)
 -- Name: system_event_visit_boxes system_event_visit_boxes_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23374,7 +13168,7 @@ ALTER TABLE ONLY public.system_event_visit_boxes
 
 
 --
--- TOC entry 6082 (class 2606 OID 31857)
+-- TOC entry 6082 (class 2606 OID 58757)
 -- Name: system_game_rule_bans system_game_rule_bans_rule_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23383,7 +13177,7 @@ ALTER TABLE ONLY public.system_game_rule_bans
 
 
 --
--- TOC entry 6083 (class 2606 OID 31862)
+-- TOC entry 6083 (class 2606 OID 58762)
 -- Name: system_player_rank_rewards system_player_rank_rewards_rank_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23392,7 +13186,7 @@ ALTER TABLE ONLY public.system_player_rank_rewards
 
 
 --
--- TOC entry 6084 (class 2606 OID 31867)
+-- TOC entry 6084 (class 2606 OID 58767)
 -- Name: system_redeem_code_rewards system_redeem_code_rewards_token_type_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -23400,11 +13194,11 @@ ALTER TABLE ONLY public.system_redeem_code_rewards
     ADD CONSTRAINT system_redeem_code_rewards_token_type_fkey FOREIGN KEY (token, type) REFERENCES public.system_redeem_codes(token, type) ON DELETE CASCADE;
 
 
--- Completed on 2026-11-19 07:49:55
+-- Completed on 2026-12-18 16:04:04
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict OCHexBfH7m2nSAiidT3XmtvzplUdrXFlQqNzlHmJkUpAztZ6tkUfwrNoup2kPTi
+\unrestrict PkalkKZCbSUG1KPiONFK5yFGQGisCvS1A5O1jwYsunewWD5MoBmwvnI6AFV6cgT
 
