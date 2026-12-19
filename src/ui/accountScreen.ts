@@ -351,22 +351,29 @@ function ensureStyles(): void {
     .pb-land-modal-host canvas { left: 0 !important; top: 0 !important; }
     .pb-land-modal-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .pb-land-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .pb-land-stat-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; }
-    .pb-land-stat-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .pb-land-online-n {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 800;
-      font-size: 56px;
-      line-height: 1;
-      color: var(--pb-accent);
-    }
+	.pb-land-stat-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; }
+    .pb-land-stat-card:first-child {
+	  display: flex;
+	  flex-direction: column;
+	  justify-content: center;
+	  align-items: center;
+	  text-align: center;
+	}
+	.pb-land-stat-title {
+	  font-family: 'Barlow Condensed', sans-serif;
+	  font-weight: 700;
+	  font-size: 20px;
+	  letter-spacing: 0.04em;
+	  text-transform: uppercase;
+	  margin-bottom: 12px;
+	}
+	.pb-land-online-n {
+	  font-family: 'Barlow Condensed', sans-serif;
+	  font-weight: 800;
+	  font-size: 56px;
+	  line-height: 1;
+	  color: var(--pb-accent);
+	}
     .pb-land-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .pb-land-table th, .pb-land-table td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--pb-line); }
     .pb-land-table th { color: var(--pb-muted); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
