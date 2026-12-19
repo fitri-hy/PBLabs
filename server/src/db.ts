@@ -50,9 +50,12 @@ export async function accountByToken(token: string): Promise<AccountRow | null> 
   const hashed = storedToken(token);
   const r = await pool.query(
     `SELECT player_id, username, password, nickname, rank, gold, cash, tags, access_level, online, clan_id,
-            ban_object_id, status, token FROM accounts WHERE token=$1 OR token=$2 LIMIT 1`, [hashed, token]);
+            ban_object_id, status, token, token_expires FROM accounts WHERE token=$1 OR token=$2 LIMIT 1`, [hashed, token]);
   const x = r.rows[0];
   if (!x) return null;
+  // Guest tokens (web/accounts/guest.ts) carry an expiry; a normal account's column stays NULL. An expired
+  // guest token is dead: the Auth answers LOGIN_ID_PASS_INCORRECT, exactly like a wrong token.
+  if (x.token_expires != null && (x.token_expires as Date).getTime() <= Date.now()) return null;
   if (x.token !== hashed) await pool.query("UPDATE accounts SET token=$1 WHERE player_id=$2 AND token=$3", [hashed, x.player_id, token]);
   return {
     playerId: BigInt(x.player_id), username: x.username ?? "", password: x.password ?? "", nickname: x.nickname ?? "",

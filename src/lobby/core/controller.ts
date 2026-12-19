@@ -60,6 +60,11 @@ export interface Lobby2017Deps {
   /** account-api session (src/ui/accountScreen.ts) */
   username: string;
   token: Uint8Array;
+  /** [guest] ephemeral Watch-only session (POST /api/guest): every action but Watch is refused client-side
+   *  (the server refuses them too: roomHandlers handleCreateRoom/handleJoinRoom, socialHandlers handleChat). */
+  guestWatch?: boolean;
+  /** ISO expiry of the guest token: a Watch started past it is refused with a notice. */
+  guestExpiresAt?: string;
   mac?: Uint8Array;
   render(): void;
   /** room battle went live (boot.ts playBattle) */
@@ -262,8 +267,8 @@ export class Lobby2017 {
   /** loading screen caption while a long step runs (login, server / channel entry, room join); null = none */
   loading: string | null = null;
   create: CreateState | null = null;
-  /** password asked before joining a locked room */
-  pwdPrompt: { roomId: number; text: string } | null = null;
+  /** password asked before joining a locked room (`watch` = the prompt feeds a live Watch instead of a normal join) */
+  pwdPrompt: { roomId: number; text: string; watch?: boolean } | null = null;
   menu: MenuUi = defaultMenuUi();
   menuFrom: "lobby" | "room" = "lobby";
   buy: BuyState | null = null;
@@ -278,11 +283,16 @@ export class Lobby2017 {
   private poll: ReturnType<typeof setTimeout> | null = null;
   private offs: (() => void)[] = [];
   private disposed = false;
+  /** [guest] Watch-only ephemeral session: set from deps at construction, or later via setGuestWatch(). */
+  guestWatch = false;
+  private guestExpiresAt: string | null = null;
 
   readonly deps: Lobby2017Deps;
 
   constructor(deps: Lobby2017Deps) {
     this.deps = deps;
+    this.guestWatch = !!deps.guestWatch;
+    this.guestExpiresAt = deps.guestExpiresAt ?? null;
     setPreviewEquip(() => this.previewEquip());
     startFpsProbe();
     setBugOpener(() => this.openBug());
@@ -312,6 +322,24 @@ export class Lobby2017 {
 
   get player() { return this.session?.player ?? null; }
 
+  /** [guest] mark this session as an ephemeral Watch-only guest (boot.ts, after the lobby shell exists). */
+  setGuestWatch(expiresAt?: string): void {
+    this.guestWatch = true;
+    if (expiresAt) this.guestExpiresAt = expiresAt;
+  }
+
+  /** [guest] true when the guest token has expired: the account is dead, so Watch (and anything else) is refused. */
+  private guestExpired(): boolean {
+    return this.guestWatch && !!this.guestExpiresAt && Date.now() > Date.parse(this.guestExpiresAt);
+  }
+
+  /** [guest] refuse a non-Watch action for an ephemeral guest with one consistent notice. */
+  private guestRefused(): boolean {
+    if (!this.guestWatch) return false;
+    this.say(this.guestExpired() ? "This guest session has expired." : "Guest sessions can only watch live matches.", true);
+    return true;
+  }
+
   // ------------------------------------------------------------------------------------------ lifecycle
 
   async start(): Promise<void> {
@@ -322,9 +350,13 @@ export class Lobby2017 {
     this.say(`${S.waitState} (${this.deps.username})`);
     try {
       await this.loginAuth();
+      // A queued landing Watch goes straight to its server + channel: no manual server/channel picks. busy must be
+      // cleared first: drainPendingWatch/autoEnterPendingWatch refuse to run while busy (start() owns the flag here).
       this.busy = false;
-      if (this.servers.length === 1) await this.pickServer(this.servers[0]);
-      else { this.loading = null; this.channels = null; this.server = null; this.chSelected = 0; this.draw(); }
+      if (!(await this.drainPendingWatch())) {
+        if (this.servers.length === 1) await this.pickServer(this.servers[0]);
+        else { this.loading = null; this.channels = null; this.server = null; this.chSelected = 0; this.draw(); }
+      }
     } catch (e) {
       this.busy = false;
       this.fail(e, () => this.deps.onExit());
@@ -439,6 +471,7 @@ export class Lobby2017 {
     this.busy = true;
     try {
       await this.joinChannel(this.server, this.login, channelId);
+      this.drainPendingWatch();
     } catch (e) {
       this.busy = false;
       this.teardown();
@@ -508,6 +541,8 @@ export class Lobby2017 {
   private lost(why: string): void {
     console.error(`[lobby] connection lost: ${why}`);
     if (this.disposed || this.reconnecting) return;
+    // [guest] a Watch-only session has no lobby to reconnect into: exit to the landing page at once.
+    if (this.guestWatch) { this.exitGuestWatch(); return; }
     if (this.kickedByServer) {
       this.teardown();
       // [RECRIADO] texts (no original string for the kicked side; the new login sees STBL_IDX_EP_LOGIN_ALREADY_LOGIN_Q); OK goes back to the login
@@ -601,6 +636,8 @@ export class Lobby2017 {
   private stopPolling(): void { this.pollGen++; if (this.poll) clearTimeout(this.poll); this.poll = null; }
 
   private async openRoom(kind: "create" | "join", roomId = 0, password = ""): Promise<boolean> {
+    // A guest is read-only: create/join-as-player are refused before any loading state or packet is touched.
+    if (this.guestRefused()) return false;
     const game = this.game, session = this.session;
     if (!game || !session || this.roomScreen || this.busy) return false;
     this.busy = true;
@@ -718,6 +755,7 @@ export class Lobby2017 {
   }
 
   private backToLobby(): void {
+    if (this.guestWatch) { this.exitGuestWatch(); return; }
     this.battleLoading(null);
     this.roomScreen = null;
     this.clanPairing = false;
@@ -741,7 +779,7 @@ export class Lobby2017 {
    * No sound in that path. Re-entry is blocked server side (intervalEnterRoomAfterKickSeconds). */
   private roomKicked(rs: RoomScreen): void {
     if (this.roomScreen !== rs) return;
-    void this.leaveRoom().then(() => { this.msg = { text: T.roomKicked }; this.draw(); });
+    void this.leaveRoom().then(() => { if (!this.guestWatch) { this.msg = { text: T.roomKicked }; this.draw(); } });
   }
 
   private async quickStart(): Promise<void> {
@@ -753,6 +791,7 @@ export class Lobby2017 {
   /** Cross lbSpecialWarWin row: the create window on `mode` (a text); with `name` the room is created at once
    * (AI room: 8 enemies, level 1 = openCreate's defaults, like 0x8315a0). Map = the mode's first map [INFERIDO]. */
   specialWar(mode: string, name?: string): void {
+    if (this.guestRefused()) return;
     const i = ROOM_MODES.findIndex((m) => m.text === mode);
     if (this.busy || i < 0) return;
     this.openCreate();
@@ -764,6 +803,7 @@ export class Lobby2017 {
   }
 
   private openCreate(): void {
+    if (this.guestRefused()) return;
     const maps = stageChoices();
     const modeList = ROOM_MODES.map((_, i) => i);
     this.create = {
@@ -926,6 +966,129 @@ export class Lobby2017 {
     else if (this.servers[i]) { playUiSound(UI_SERVER_CONNECT); void this.pickServer(this.servers[i]); }
   }
 
+  /** Public live Watch (landing card): a running battle on server `serverId` (the row id of GET /api/live), channel
+   *  `channelId`, `roomId`, entered as a delayed spectator (observer seat 16/17). Same server+channel: straight in.
+   *  Any other server/channel: Game sessions are per-process, so reconnect there first (the 2400 list index is the
+   *  `server` the reconnect takes; the live entry's serverId maps to it through serverRowId), then watch.
+   *  `hasPassword` asks at the lobby prompt (GM skips, like joinSelected). */
+  watchRoom(entry: { serverId: number; channel: number; roomId: number; hasPassword?: boolean; password?: string }): void {
+    if (this.guestExpired()) { this.guestRefused(); return; }
+    if (this.busy || this.page !== "lobby") {
+      this.pendingWatch = { serverId: entry.serverId, channel: entry.channel, roomId: entry.roomId, hasPassword: !!entry.hasPassword };
+      void this.drainPendingWatch();
+      return;
+    }
+    const { serverId, channel, roomId } = entry;
+    const target = this.servers.find((s) => serverRowId(s) === serverId);
+    if (!target) return this.say(T.notExistRoom, true);
+    if (target === this.server && channel === this.channelId) return this.watchRoomById(roomId, entry.password ?? "", !!entry.hasPassword);
+    void this.watchOtherChannel(target.index, channel, roomId, entry.password ?? "", !!entry.hasPassword);
+  }
+
+  /** Watch intent remembered before the lobby channel is entered (landing card -> login -> server/channel pick):
+   *  resolved as soon as the session lands on the lobby page, same-channel or after a reconnect to the room's home. */
+  private pendingWatch: { serverId: number; channel: number; roomId: number; hasPassword: boolean } | null = null;
+
+  /** Queue a Watch from the landing page (before/without an entered channel yet): the target server + channel are
+   *  entered automatically (autoEnterPendingWatch once Auth is up, or as soon as the lobby is reached). */
+  queueWatch(entry: { serverId: number; channel: number; roomId: number; hasPassword?: boolean }): void {
+    this.pendingWatch = { serverId: entry.serverId, channel: entry.channel, roomId: entry.roomId, hasPassword: !!entry.hasPassword };
+    void this.drainPendingWatch();
+  }
+
+  /** Enter the queued Watch's server + channel in one go (the Auth session is still up) and watch. False = nothing
+   *  queued, or Auth/the server list is not ready yet (start() fires this again once it is). */
+  private async autoEnterPendingWatch(): Promise<boolean> {
+    const p = this.pendingWatch;
+    if (!p || this.disposed || this.busy || this.roomScreen || this.page !== "channels" || this.session) return false;
+    const target = this.servers.find((s) => serverRowId(s) === p.serverId);
+    if (!target || !this.login || !this.auth) return false;
+    this.pendingWatch = null;
+    this.busy = true;
+    this.loading = T.loadConnect;
+    this.say(`${S.waitState} (${this.deps.username})`);
+    this.draw();
+    try {
+      await this.joinChannel(target, this.login, p.channel);
+    } catch (e) {
+      this.busy = false;
+      this.teardown();
+      this.fail(e, () => this.deps.onExit());
+      return true; // consumed: the error popup takes over (its OK exits to the landing)
+    }
+    this.watchRoomById(p.roomId, "", p.hasPassword);
+    return true;
+  }
+
+  /** Fire a queued landing Watch: straight into the target channel while the Auth session is up, or as soon as the
+   *  lobby page is entered. Resolves true when it was consumed (the caller stops). */
+  private async drainPendingWatch(): Promise<boolean> {
+    const p = this.pendingWatch;
+    if (!p || this.disposed || this.busy || this.roomScreen) return false;
+    if (this.page === "channels" && !this.session) {
+      // Auth is up but no channel yet: enter the target server + channel directly, no manual picks.
+      if (!this.servers.length) return false;
+      if (!this.servers.some((s) => serverRowId(s) === p.serverId)) { this.pendingWatch = null; this.say(T.notExistRoom, true); return true; }
+      return this.autoEnterPendingWatch();
+    }
+    if (this.page !== "lobby") return false;
+    this.pendingWatch = null;
+    this.watchRoom({ serverId: p.serverId, channel: p.channel, roomId: p.roomId, hasPassword: p.hasPassword });
+    return true;
+  }
+
+  private watchRoomById(roomId: number, password: string, hasPassword: boolean): void {
+    if (hasPassword && !password && !chat.isGM) { this.pwdPrompt = { roomId, text: "", watch: true }; this.draw(); return; }
+    void this.openWatch(roomId, password);
+  }
+
+  private async watchOtherChannel(serverIndex: number, channel: number, roomId: number, password: string, hasPassword: boolean): Promise<void> {
+    this.teardown();
+    await this.reconnect({ server: serverIndex, channel, page: "lobby" });
+    if (this.page !== "lobby" || this.disposed) return;
+    this.watchRoomById(roomId, password, hasPassword);
+  }
+
+  /** [guest] the watched battle is over (or the watch left any other way): a guest's one job is done, so the whole
+   *  session exits to the landing page instead of dropping back into the lobby/room. Never throws. */
+  private exitGuestWatch(): void {
+    if (!this.guestWatch || this.disposed) return;
+    this.pendingWatch = null;
+    try { this.teardown(); } catch { /* the landing is one reload away either way */ }
+    this.deps.onExit();
+  }
+
+  /** Watch join: RoomScreen.join with the watcher flag, then the mid-match bootstrap (no STARTBATTLE/RESPAWN). */
+  private async openWatch(roomId: number, password: string): Promise<boolean> {
+    const game = this.game, session = this.session;
+    if (!game || !session || this.roomScreen || this.busy) return false;
+    this.busy = true;
+    this.loading = T.wait;
+    this.stopPolling();
+    this.say(S.waitState);
+    try {
+      const rs = await RoomScreen.join(game, this.roomHost(), roomId, password, false, true);
+      respawnWithLoadout(rs.room, session.player);
+      rs.room.onRoomKicked = () => this.roomKicked(rs);
+      this.roomScreen = rs;
+      this.create = null;
+      this.busy = false;
+      this.loading = null;
+      this.page = "room";
+      this.draw();
+      await rs.watch();
+      return true;
+    } catch (e) {
+      this.busy = false;
+      this.loading = null;
+      if (this.guestWatch) { this.exitGuestWatch(); return false; }
+      const joinMsg = JOIN_FAIL[(e as { code?: number }).code! >>> 0];
+      this.say(joinMsg ?? (e instanceof Error ? e.message : String(e)), true);
+      this.startPolling();
+      return false;
+    }
+  }
+
   /** Visitar (exe 0x884d70 -> fila 0x78fb50 -> executor 0x515250, sala do amigo, estado 6; ver community.ts). Mesmo canal:
    * entra pela lista da lobby. Outro canal ou servidor: sai do canal e entra no do amigo pelo caminho do reconnect
    * (loginAuth + joinChannel), depois entra na sala. [INFERIDO] o exe troca de canal dentro do vtable+0x104 da tela
@@ -975,7 +1138,7 @@ export class Lobby2017 {
     if (c !== "i3UIButtonOK") return;
     this.pwdPrompt = null;
     this.draw();
-    void this.openRoom("join", q.roomId, q.text);
+    void (q.watch ? this.openWatch(q.roomId, q.text) : this.openRoom("join", q.roomId, q.text));
   }
 
   private onMain(c: string): void {

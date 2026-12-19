@@ -37,6 +37,8 @@ export class ObserverHud {
   private badge: HTMLDivElement;
   private help: HTMLDivElement;
   private helpText: ObsHelp = { next: "", prev: "", weapon: "", view: "", title: "" };
+  /** the four control-hint lines under the nick: off for a public live Watch spectator */
+  private helpOn = true;
   private nick = { text: "", team: 0 as 0 | 1, gm: false, set: false };
   private on = false;
   private since = 0;
@@ -66,6 +68,9 @@ export class ObserverHud {
 
   /** the four help lines (STBL_IDX_OBSERVER_NEXT / _PREV / _WEAPON "%s %s" with the key / _VIEW) and the HP list title */
   setHelp(t: ObsHelp): void { this.helpText = t; }
+
+  /** show / hide the four help lines (the band and the observed nick stay either way) */
+  setHelpVisible(on: boolean): void { this.helpOn = on; this.layoutBand(); }
 
   /** whole block on / off (CHud::SetMode 0x73f3f0: mode 3 = observing with the HUD, mode 4 = FLY hides it) */
   setVisible(on: boolean): void {
@@ -105,8 +110,12 @@ export class ObserverHud {
     placeText(this.nickEl, nt);
     const h = this.helpText;
     const line = (text: string, x: number, y: number): I3Text => ({ text, x, y: H - y, w: 400, h: 20, face: "Arial", size: b.next.size, color: WHITE });
-    [line(h.next, b.next.x, b.next.y), line(h.prev, b.prev.x, b.prev.y), line(h.weapon, W - b.weapon.fromRight, b.weapon.y), line(h.view, W - b.view.fromRight, b.view.y)]
-      .forEach((t, i) => placeText(this.lines[i], t));
+    if (this.helpOn) {
+      [line(h.next, b.next.x, b.next.y), line(h.prev, b.prev.x, b.prev.y), line(h.weapon, W - b.weapon.fromRight, b.weapon.y), line(h.view, W - b.view.fromRight, b.view.y)]
+        .forEach((t, i) => placeText(this.lines[i], t));
+    } else {
+      for (const el of this.lines) el.textContent = "";
+    }
   }
 
   /** the list (rows ordered by slot); `y(n, i)` = game/observer.ts hpRowY; `gm` draws the hud4 seat icons */

@@ -36,6 +36,16 @@ export class Input {
   chatOpen = false;
 
   /**
+   * Public live Watch spectator (set from main.ts when opts.net.watchOnly).
+   * Only Space (camera) and mouse buttons 0 / 2 (next / prev player) reach the game;
+   * every other key / button / wheel is ignored. Look (lookDX / lookDY, physical and
+   * virtual) is untouched: a watcher may aim the free camera anywhere. That closes
+   * Enter (chat), T (respawn weapon menu), Tab (scoreboard), F1 (help image), radio,
+   * weapon keys and the minimap zoom for spectators in one place.
+   */
+  watchOnly = false;
+
+  /**
    * Touch play mode. Mobile browsers never grant Pointer Lock, but the game gates
    * look / fire / chat on `input.locked`. While touch play is on, `locked` is true
    * so the touch controls can drive the game. Set by VirtualKeyMapping.
@@ -56,6 +66,7 @@ export class Input {
       (e) => {
         if (this.chatOpen) return;
 
+        const blocked = this.watchOnly && e.code !== "Space";
         // Prevent browser shortcuts used by the game.
         if (
           e.code === "Tab" ||
@@ -64,6 +75,7 @@ export class Input {
         ) {
           e.preventDefault();
         }
+        if (blocked) return;
 
         // Check combined physical + virtual state.
         // Avoid duplicate pressed events when a virtual key is already held.
@@ -172,7 +184,7 @@ export class Input {
       (e) => {
         this.activity = true;
 
-        if (this.pointerLocked && !this.chatOpen) {
+        if (this.pointerLocked && !this.chatOpen && !this.watchOnly) {
           this.wheel += Math.sign(e.deltaY);
         }
       },
@@ -196,6 +208,7 @@ export class Input {
    */
   setVirtualKey(code: string, isDown: boolean): void {
     if (this.chatOpen) return;
+    if (isDown && this.watchOnly && code !== "Space") return;
 
     if (isDown) {
       // Only create a new edge if the combined key was not already down.
@@ -224,6 +237,7 @@ export class Input {
    */
   setVirtualButton(button: number, isDown: boolean): void {
     if (this.chatOpen) return;
+    if (isDown && this.watchOnly && button !== 0 && button !== 2) return;
 
     if (isDown) {
       if (!this.button(button)) {
@@ -375,6 +389,7 @@ export class Input {
    * True if physical OR virtual key is held.
    */
   key(code: string): boolean {
+    if (this.watchOnly && code !== "Space") return false;
     return (
       this.down.has(code) ||
       this.virtualDown.has(code)
@@ -385,6 +400,7 @@ export class Input {
    * True during the frame the key was first pressed.
    */
   keyPressed(code: string): boolean {
+    if (this.watchOnly && code !== "Space") return false;
     return (
       this.pressed.has(code) ||
       this.virtualPressed.has(code)
@@ -399,6 +415,7 @@ export class Input {
    * True if physical OR virtual mouse button is held.
    */
   button(button: number): boolean {
+    if (this.watchOnly && button !== 0 && button !== 2) return false;
     return (
       this.mouse.has(button) ||
       this.virtualMouse.has(button)
@@ -409,6 +426,7 @@ export class Input {
    * True during the frame the mouse button was first pressed.
    */
   buttonPressed(button: number): boolean {
+    if (this.watchOnly && button !== 0 && button !== 2) return false;
     return (
       this.mousePressed.has(button) ||
       this.virtualMousePressed.has(button)

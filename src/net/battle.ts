@@ -128,6 +128,10 @@ export interface BattleNetOptions {
   interpDelayMs?: number; // default 100
   /** TCP room session: enables kill reporting (DEATH_REQ/ACK) and auto RESPAWN_REQ. */
   room?: RoomClient;
+  /** Public live Watch: receive-only spectator. Every remote event is emitted `watchDelayMs` late (default 15000),
+   *  and this client never sends state/hit/kill/drop/throw nor respawns/reportKills. */
+  watchOnly?: boolean;
+  watchDelayMs?: number; // default 15000 when watchOnly
   /** P2P extras (tests: RTCPeerConnection implementation, Worker factory, leader flag, match data) */
   p2p?: Partial<P2POptions>;
 }
@@ -263,6 +267,9 @@ export class PbBattleNet implements NetAdapter {
   private ticker: ReturnType<typeof setInterval> | null = null;
   private sendIntervalMs: number;
   private interpDelayMs: number;
+  /** live Watch: receive-only, with every remote event held back by this delay */
+  readonly watchOnly: boolean;
+  private watchDelayMs = 0;
   private room: RoomClient | null;
   /** puts back the room hooks this battle wrapped (RoomClient outlives the match) */
   private restoreRoomHooks: (() => void) | null = null;
@@ -317,6 +324,9 @@ export class PbBattleNet implements NetAdapter {
     for (const r of opts.roster) this.roster.set(r.slot, r);
     this.sendIntervalMs = 1000 / (opts.sendHz ?? 25);
     this.interpDelayMs = opts.interpDelayMs ?? 100;
+    this.watchOnly = !!opts.watchOnly;
+    this.watchDelayMs = this.watchOnly ? (opts.watchDelayMs ?? 15000) : 0;
+    if (this.watchOnly) { this.interpDelayMs = Math.max(this.interpDelayMs, this.watchDelayMs + 100); }
     this.link.onActions = (actions) => this.onActions(actions);
     this.room = opts.room ?? null;
     if (this.room) {
@@ -325,7 +335,7 @@ export class PbBattleNet implements NetAdapter {
       const prev = room.onDeath;
       const onDeath: NonNullable<RoomClient["onDeath"]> = (d) => {
         prev?.(d);
-        if (!live) return;
+        if (!live || this.watchOnly) return;
         for (const v of d.victims) {
           if (slotId(v.slot) === this.localId) continue;
           this.emitKill({ killerId: slotId(d.killerSlot), victimId: slotId(v.slot), weapon: weaponName(d.weaponId), headshot: v.headshot, t: Date.now() });
@@ -356,10 +366,18 @@ export class PbBattleNet implements NetAdapter {
     const { openP2P } = await import("../p2p/session.ts"); // its own chunk, loaded when a battle starts
     this.p2p = await openP2P({
       session: this.link.session, serverUrl: this.link.serverUrl, room: this.room,
+      // a watcher is always a guest of the leader's host, never the host itself
+      leader: this.watchOnly ? false : undefined,
       bridge: { reportKill: (v, w, hs, kp, vp) => this.reportKillOnce(v, w, hs, kp, vp) },
       ...this.p2pOpts,
+      ...(this.watchOnly ? { leader: false } : {}),
     });
     const t = this.p2p.transport;
+    // a guest's WebRTC link is already open: matchUdpLink.open() never wires ws.onclose for it, so forward the
+    // transport close (host stopped / ICE failed / channels closed) into the same onLinkClosed path. Without
+    // this a watcher never learned the match ended when the host/core went away.
+    const prevTClose = t.onclose;
+    t.onclose = (why) => { prevTClose?.(why); this.onLinkClosed(why); };
     this.link.transport = () => t;
     this.hostSlot = this.room?.leaderSlot ?? -1;
     const prevClose = this.link.onClose;
@@ -451,6 +469,7 @@ export class PbBattleNet implements NetAdapter {
 
   /** One record per bot (same ActionState / PosRotation / HpSync / WeaponSync / HitData as a player), batched per datagram. */
   sendBotStates(states: PlayerState[]): void {
+    if (this.watchOnly) return;
     const now = Date.now();
     this.botLastSend = now;
     this.botDirty = false;
@@ -459,7 +478,7 @@ export class PbBattleNet implements NetAdapter {
       const slot = idSlot(s.id);
       if (slot < 0 || !this.ownBots.has(slot)) continue;
       let mark = 0;
-      if (s.alive) this.botDeath.delete(slot);
+      if (s.alive) { this.botDeath.delete(slot); this.reportedBots.delete(slot); }
       else {
         const d = this.botDeath.get(slot);
         if (d) mark = ((d.killer + 1) & 0x7f) | (d.headshot ? 0x80 : 0);
@@ -491,11 +510,19 @@ export class PbBattleNet implements NetAdapter {
   /** A bot of ours died: its dead-state records carry the killer (and the headshot bit) like a player's death mark, and every
    *  peer turns that into the kill (no DEATH_REQ: Server.Game only takes the killer's own report and knows no AI slot). */
   sendBotKill(e: KillEvent): void {
+    if (this.watchOnly) return;
     const victim = idSlot(e.victimId);
     if (!this.ownBots.has(victim)) return;
     const killer = e.killerId ? idSlot(e.killerId) : -1;
     this.botDeath.set(victim, { killer: killer >= 0 ? killer : MARK_NO_KILLER - 1, headshot: e.headshot });
     this.botDirty = true;
+    // [web] the host owns the bots: also report this bot's death to Server.Game so its team
+    // score (the landing Live now score) moves. The server only accepts it from the leader.
+    if (this.room?.isLeader && killer >= 0 && !this.reportedBots.has(victim)) {
+      this.reportedBots.add(victim);
+      const w = WEAPON_IDS[e.weapon] ?? 0;
+      this.room.reportKill(victim, w, e.headshot, [0, 0, 0], [0, 0, 0], killer);
+    }
   }
 
   /** The P2P link died with the battle still running (host tab frozen / closed / crashed): "troca de host". The server
@@ -503,6 +530,16 @@ export class PbBattleNet implements NetAdapter {
    * every slot replayed, src/host/bridge.ts replay), the others reconnect to it and register again. Lost with the old
    * core: current hp / dead flags (everyone comes back at full life until the next respawn). */
   private onLinkClosed(why: string): void {
+    if (this.watchOnly) {
+      // a spectator never takes over the host, but a dead link mid-watch means the battle is over
+      // (host tab gone, every player left, room dissolved): end the watch through the same
+      // ENDBATTLE-leave path a give-up takes, so the caller exits (a guest: back to the landing)
+      if (!this.disposed && this.room) {
+        console.warn(`[watch] live link closed (${why}); leaving the watch`);
+        this.room.onEndBattle?.({ winner: 2, left: true });
+      }
+      return;
+    }
     if (this.disposed || this.failingOver || !this.room || why.startsWith("1001")) return; // 1001 = match over
     this.startFailover(why, false);
   }
@@ -603,6 +640,7 @@ export class PbBattleNet implements NetAdapter {
   }
 
   sendState(s: PlayerState): void {
+    if (this.watchOnly) return; // live Watch never publishes a body (no state/hits/drops/throws)
     const now = Date.now();
     // Instant respawn (coupon) flips alive back before any dead packet went out, so the killer never sees the death
     // mark (no kill report, no headshot banner). Keep sending the corpse state for DEATH_HOLD_MS after the death.
@@ -674,15 +712,17 @@ export class PbBattleNet implements NetAdapter {
   }
 
   sendPropBreak(index: number): void {
+    if (this.watchOnly) return;
     this.pendingPropBreaks.push(index);
   }
 
   sendObjectiveHit(objectId: number, damage: number, point: Vec3): void {
+    if (this.watchOnly) return;
     this.pendingObjectiveHits.push({ objectId, damage: Math.max(1, Math.min(2047, Math.round(damage))), point });
   }
   /** a bot of ours hit an enemy objective: it goes in that bot's next record (sendBotStates), like sendObjectiveHit for us */
   sendBotObjectiveHit(slot: number, objectId: number, damage: number, point: Vec3): void {
-    if (!this.ownBots.has(slot)) return;
+    if (this.watchOnly || !this.ownBots.has(slot)) return;
     const q = this.botObjHits.get(slot) ?? [];
     q.push({ objectId, damage: Math.max(1, Math.min(2047, Math.round(damage))), point });
     this.botObjHits.set(slot, q);
@@ -691,6 +731,7 @@ export class PbBattleNet implements NetAdapter {
   onRemotePropBreak(cb: (index: number) => void): () => void { this.propBreakCbs.add(cb); return () => this.propBreakCbs.delete(cb); }
 
   sendHit(e: HitEvent): void {
+    if (this.watchOnly) return;
     // a hit of one of our bots rides that bot's own record (the record slot is the attacker the others see)
     const by = idSlot(e.attackerId);
     if (this.ownBots.has(by)) {
@@ -704,18 +745,23 @@ export class PbBattleNet implements NetAdapter {
   }
 
   sendDrop(e: WeaponDropEvent): void {
+    if (this.watchOnly) return;
     this.pendingDrops.push(e);
   }
   sendPickup(e: WeaponDropEvent): void {
+    if (this.watchOnly) return;
     this.pendingPickups.push(e);
   }
   sendRadio(e: RadioEvent): void {
+    if (this.watchOnly) return;
     this.pendingRadio.push(e);
   }
   sendThrow(e: ThrowEvent): void {
+    if (this.watchOnly) return;
     this.pendingThrows.push(e);
   }
   sendDropped(e: DroppedSyncEvent): void {
+    if (this.watchOnly) return;
     this.pendingDropped.set(e.idx, e);
   }
   onRemoteThrow(cb: (e: ThrowEvent) => void): () => void { this.throwCbs.add(cb); return () => this.throwCbs.delete(cb); }
@@ -725,6 +771,7 @@ export class PbBattleNet implements NetAdapter {
   onRemoteRadio(cb: (e: RadioEvent) => void): () => void { this.radioCbs.add(cb); return () => this.radioCbs.delete(cb); }
 
   sendKill(e: KillEvent): void {
+    if (this.watchOnly) return; // live Watch never reports a kill over TCP
     if (e.victimId !== this.localId) return; // only the victim reports (see header)
     const killer = e.killerId ? idSlot(e.killerId) : -1;
     const mySlot = this.link.session.slot;
@@ -756,6 +803,7 @@ export class PbBattleNet implements NetAdapter {
   }
 
   private onLocalRespawn(): void {
+    if (this.watchOnly) return; // live Watch never respawns
     this.deathMark = null;
     this.room?.respawn(undefined, this.respawnEquip ?? undefined).then((n) => this.setRespawnCount(n)).catch((err) => console.warn("[battle] respawn", err));
   }
@@ -775,6 +823,15 @@ export class PbBattleNet implements NetAdapter {
    * per 1.5 s window, far shorter than any respawn.
    */
   emitKill(e: KillEvent): void {
+    if (this.watchQueue) { // captured during onActions: replayed with the rest of the burst, after the delay
+      const held = e;
+      this.watchQueue.push(() => this.emitKillNow(held));
+      return;
+    }
+    this.emitKillNow(e);
+  }
+
+  private emitKillNow(e: KillEvent): void {
     const now = Date.now(), last = this.lastKillAt.get(e.victimId) ?? -Infinity;
     if (now - last < 1500) return;
     this.lastKillAt.set(e.victimId, now);
@@ -813,9 +870,41 @@ export class PbBattleNet implements NetAdapter {
 
   // ------------------------------------------------------------------ incoming
 
+  /** Live Watch deferral: events captured during `onActions` are held and re-emitted once `watchDelayMs` has
+   *  passed. `onActions` runs under `watchHoldUntil` while every emit site pushes into `watchQueue` instead of
+   *  calling game callbacks, so no remote event can leak early. Null outside that capture. */
+  private watchQueue: Array<() => void> | null = null;
+  private emitTo(cb: (...args: any[]) => void, ...args: any[]): void {
+    if (this.watchQueue) this.watchQueue.push(() => cb(...args));
+    else cb(...args);
+  }
+  private laterHits(cb: (e: HitEvent) => void, e: HitEvent): void { this.emitTo(cb, e); }
+  private laterPropBreak(cb: (i: number) => void, i: number): void { this.emitTo(cb, i); }
+  private laterThrow(cb: (e: ThrowEvent) => void, e: ThrowEvent): void { this.emitTo(cb, e); }
+  private laterDropped(cb: (e: DroppedSyncEvent) => void, e: DroppedSyncEvent): void { this.emitTo(cb, e); }
+  private laterDrop(cb: (e: WeaponDropEvent) => void, e: WeaponDropEvent): void { this.emitTo(cb, e); }
+  private laterRadio(cb: (e: RadioEvent) => void, e: RadioEvent): void { this.emitTo(cb, e); }
+
   private onActions(actions: ActionIn[]): void {
     const now = Date.now();
     const me = this.link.session.slot;
+    // Live Watch: capture this burst's emittable events and replay them after the delay. Bookkeeping below
+    // (buffers/weapons/lastSeen) still runs now, so the delayed interpolation sits on complete data.
+    const hold = this.watchOnly ? [] as Array<() => void> : null;
+    const prevQueue = this.watchQueue;
+    if (hold) this.watchQueue = hold;
+    try {
+      this.onActionsLive(actions, now, me);
+    } finally {
+      this.watchQueue = prevQueue;
+    }
+    if (hold && hold.length) {
+      const due = now + this.watchDelayMs;
+      setTimeout(() => { if (!this.disposed) for (const fn of hold) fn(); }, Math.max(0, due - Date.now()));
+    }
+  }
+
+  private onActionsLive(actions: ActionIn[], now: number, me: number): void {
     for (const a of actions) {
       if (a.grenade || a.dropped) {
         this.objectRecord(a);
@@ -836,7 +925,7 @@ export class PbBattleNet implements NetAdapter {
       if (a.hits) {
         for (const h of a.hits) {
           if (h.objectType === OBJECT_OBJECT) {
-            if (h.victimSlot >= PROP_ID_BASE && a.slot !== me) for (const cb of this.propBreakCbs) cb(h.victimSlot - PROP_ID_BASE);
+            if (h.victimSlot >= PROP_ID_BASE && a.slot !== me) for (const cb of this.propBreakCbs) this.laterPropBreak(cb, h.victimSlot - PROP_ID_BASE);
             continue;
           }
           const { zone, helmetBlocked } = decodeHitPart(h.part);
@@ -846,7 +935,7 @@ export class PbBattleNet implements NetAdapter {
             zone, baseDamage: h.damage, helmetPenetrate: 0, falloff: 1,
             point: h.end as Vec3, t: now, helmetBlocked,
           };
-          for (const cb of this.hitCbs) cb(e);
+          for (const cb of this.hitCbs) this.laterHits(cb, e);
         }
       }
       if (a.slot !== this.link.session.slot) this.dropsAndRadio(a);
@@ -899,7 +988,8 @@ export class PbBattleNet implements NetAdapter {
       if (!this.buffers.has(a.slot) && !s.bot) this.room?.requestEquip?.(a.slot);
       const buf = this.buffers.get(a.slot) ?? [];
       buf.push({ at: now, s });
-      while (buf.length > 32) buf.shift();
+      const cap = this.watchOnly ? 1000 : 32; // 15 s of delay at 25 Hz needs ~375 snapshots per slot
+      while (buf.length > cap) buf.shift();
       this.buffers.set(a.slot, buf);
       this.lastSeen.set(a.slot, now);
       if (s.bot) this.botSnap.set(a.slot, s);
@@ -914,25 +1004,25 @@ export class PbBattleNet implements NetAdapter {
       const state = THROW_NAME(g.state);
       if (g.owner === me || !state) return;
       const e: ThrowEvent = { actorId: slotId(g.owner), idx: a.slot, state, weaponId: g.weaponId, pos: g.pos, vel: g.vel };
-      for (const cb of this.throwCbs) cb(e);
+      for (const cb of this.throwCbs) this.laterThrow(cb, e);
     } else if (a.dropped) {
       const d = a.dropped;
       if (d.owner === me) return;
       const f = parseDropFlags(d.flags);
       const e: DroppedSyncEvent = { actorId: slotId(d.owner), idx: a.slot, weaponId: d.weaponId, slot: f.slot, death: f.death,
         ammo: d.ammo, extra: d.extra, reserve: d.reserve, pos: d.pos, resting: d.resting };
-      for (const cb of this.droppedCbs) cb(e);
+      for (const cb of this.droppedCbs) this.laterDropped(cb, e);
     }
   }
 
   private dropsAndRadio(a: ActionIn): void {
     const id = slotId(a.slot);
-    if (a.radio) for (const cb of this.radioCbs) cb({ actorId: id, id: a.radio.id, area: a.radio.area });
+    if (a.radio) for (const cb of this.radioCbs) this.laterRadio(cb, { actorId: id, id: a.radio.id, area: a.radio.area });
     const last = this.latest(a.slot);
     const pos = a.posRot ? ([a.posRot.x, a.posRot.y, a.posRot.z] as Vec3) : last?.pos;
     const yaw = a.posRot?.yaw ?? last?.yaw;
-    if (a.drop) for (const cb of this.dropCbs) cb(fromDropInfo(id, a.drop, pos, yaw));
-    if (a.pickup) for (const cb of this.pickupCbs) cb(fromDropInfo(id, a.pickup, pos, yaw));
+    if (a.drop) for (const cb of this.dropCbs) this.laterDrop(cb, fromDropInfo(id, a.drop, pos, yaw));
+    if (a.pickup) for (const cb of this.pickupCbs) this.laterDrop(cb, fromDropInfo(id, a.pickup, pos, yaw));
   }
 
   /** Victim's death mark addressed to us -> report the kill (once per victim life) over TCP. */
@@ -955,13 +1045,18 @@ export class PbBattleNet implements NetAdapter {
     this.reportKillOnce(a.slot, weaponId, (v & 0x80) !== 0, this.lastLocalPos, victim as [number, number, number]);
   }
 
-  /** A dead-state record with a kill mark where the victim or the killer is an AI slot: one kill event per life of the victim. */
+  /** A dead-state record with a kill mark where the victim or the killer is an AI slot: one kill event per life of the victim.
+   *  The room leader (match host) is the only peer that reports these to Server.Game: whichever
+   *  side is the bot, the host's report carries both slots and the server credits the team. */
   private botKillMark(victim: number, killer: number, v: number): void {
     if (this.reportedBots.has(victim)) return;
     this.reportedBots.add(victim);
     const noKiller = killer < 0 || killer >= 18;
     const lh = this.lastHitBy.get(victim);
     const w = lh && lh.by === killer ? lh.weaponId : (this.clientWeapon.get(killer) ?? this.serverWeapon.get(killer) ?? 0);
+    if (this.room?.isLeader && !noKiller) {
+      this.room.reportKill(victim, w, (v & 0x80) !== 0, this.lastLocalPos, this.latest(victim)?.pos ?? [0, 0, 0], killer);
+    }
     this.emitKill({
       killerId: noKiller ? null : slotId(killer), victimId: slotId(victim),
       weapon: noKiller ? "Queda" : w ? weaponName(w) : "", headshot: (v & 0x80) !== 0, t: Date.now(),
@@ -970,6 +1065,7 @@ export class PbBattleNet implements NetAdapter {
 
   /** DEATH_REQ once per victim life: from the victim's kill mark, or (P2P host) from the match core's own damage. */
   private reportKillOnce(victimSlot: number, weaponId: number, headshot: boolean, killerPos: [number, number, number], victimPos: [number, number, number]): void {
+    if (this.watchOnly) return; // live Watch never reports kills over TCP
     if (this.reportedVictims.has(victimSlot)) return;
     this.reportedVictims.add(victimSlot);
     this.room?.reportKill(victimSlot, weaponId, headshot, killerPos, victimPos);
@@ -978,7 +1074,7 @@ export class PbBattleNet implements NetAdapter {
   private lastLocalPos: [number, number, number] = [0, 0, 0];
 
   private tick(): void {
-    this.watchLeader();
+    if (!this.watchOnly) this.watchLeader(); // a spectator never takes over the match host
     if (this.ownBots.size) this.yieldBotSeats();
     const now = Date.now();
     const renderAt = now - this.interpDelayMs;

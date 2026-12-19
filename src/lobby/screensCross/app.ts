@@ -10,6 +10,7 @@ import type { LobbyPlayer, RoomInfoAdd } from "../../net/gameClient.ts";
 import { WIRE_READY } from "../../net/roomClient.ts";
 import { defaultServerUrl, GW_OVERRIDE } from "../../net/connection.ts";
 import { clearSession } from "../../net/accountApi.ts";
+import type { LandingWatchTarget } from "../../ui/accountScreen.ts";
 import { allowLeave } from "../../ui/fullscreen.ts";
 import { ClassicOptionWindow } from "../../game/classicOptionWindow.ts";
 import { jsonOnce } from "../../jsonOnce.ts";
@@ -64,7 +65,7 @@ const RANDOM_MAP_ROWS = 40;
 const ROOM_MAP_POPUP_THUMB = { y0: 20, y1: 52 };
 
 export interface LobbyScreenCrossOptions {
-  session: { token: Uint8Array; username: string };
+  session: { token: Uint8Array; username: string; guestWatch?: boolean; guestExpiresAt?: string };
   onBattle(net: PbBattleNet, room: RoomClient): void;
   onLocalPlay(map: MapId, bots: { botCount: number; botSkill: number }): void;
 }
@@ -206,6 +207,8 @@ export class LobbyScreenCross {
       serverUrl: savedServerUrl(),
       username: opts.session.username,
       token: opts.session.token,
+      guestWatch: opts.session.guestWatch,
+      guestExpiresAt: opts.session.guestExpiresAt,
       render: () => { this.paint(); this.syncBgm(); },
       onBattle: (net, room) => { this.bgm?.pause(); opts.onBattle(net, room); },
       onLocalPlay: (map, bots) => { this.bgm?.pause(); opts.onLocalPlay(map, bots); },
@@ -1159,9 +1162,11 @@ export class LobbyScreenCross {
     const page: Page = c.page;
     const loading = c.loading ?? (c.loadingRooms && page === "lobby" && !c.roomScreen ? T.loadingRooms : null);
     const chrome = c.chrome();
-    // CPhaseServerList (server cards) until a server is picked, then CPhaseChannelList (ssServerWin)
-    gui.show("ssServerListWin", page === "channels" && !c.channels);
-    gui.show("ssServerWin", page === "channels" && !!c.channels);
+    // CPhaseServerList (server cards) until a server is picked, then CPhaseChannelList (ssServerWin).
+    // [guest] a Watch-only session auto-enters its server + channel (controller autoEnterPendingWatch) and never
+    // picks by hand: keep both windows hidden so the server list does not flash before the auto-enter lands.
+    gui.show("ssServerListWin", page === "channels" && !c.channels && !c.guestWatch);
+    gui.show("ssServerWin", page === "channels" && !!c.channels && !c.guestWatch);
     for (const w of ["lbUserListWin", "lbRoomWin"]) gui.show(w, page === "lobby");
     // 0x836850: no room picked (this+0x698 == -1) -> 0x834450 clears the values and hides lbInfoWin (vf +0x110, 0 at 0x834594)
     gui.show("lbInfoWin", page === "lobby" && !!this.rooms()[c.roomSel]);
@@ -1837,6 +1842,15 @@ export class LobbyScreenCross {
 
   /** mission cards of the Game session, handed to the match for its HUD; null outside a channel */
   get missions(): MissionClient | null { return this.ctl.missions; }
+
+  /** a live match picked on the landing page: queue it into the controller (fires once the lobby page is up) */
+  watch(target: LandingWatchTarget): void { this.ctl.queueWatch(target); }
+
+  /** [guest] an ephemeral Watch-only session (POST /api/guest): the controller refuses every action but Watch. */
+  setGuestWatch(expiresAt?: string): void { this.ctl.setGuestWatch(expiresAt); }
+
+  /** [guest] true while this screen is an ephemeral Watch-only guest session (boot.ts ENDBATTLE -> back to the landing) */
+  get guestWatch(): boolean { return this.ctl.guestWatch; }
 
   hide(): void { this.host.hidden = true; }
 

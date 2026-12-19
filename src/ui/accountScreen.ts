@@ -1,10 +1,26 @@
-import { registerAccount, loginAccount, tokenToBytes, AccountApiError } from "../net/accountApi.js";
+import { registerAccount, loginAccount, guestAccount, tokenToBytes, AccountApiError } from "../net/accountApi.js";
 import { Stage } from "../lobby/ui/LayoutRenderer.ts";
 import { canOfferInstall, installHint, onInstallChange, promptInstall } from "../pwa/install.ts";
+
+/** A live match picked on the landing page (GET /api/live): carried through login into the lobby, where
+ *  Lobby2017.watchRoom joins it as a delayed spectator (observer seat 16/17). serverId is the row id of the
+ *  live entry (the same id serverRowId uses on the 2400 list); channel is the channel index in that row. */
+export interface LandingWatchTarget {
+  serverId: number;
+  channel: number;
+  roomId: number;
+  hasPassword: boolean;
+}
 
 export interface AccountSession {
   token: Uint8Array;
   username: string;
+  watch?: LandingWatchTarget;
+  /** Ephemeral Watch-only guest (POST /api/guest): the lobby opens with every action except Watch refused,
+   *  and the pending `watch` is drained as soon as the channel is entered. Not a saved session. */
+  guestWatch?: boolean;
+  /** ISO expiry of the guest token: past it the lobby refuses to start a Watch. */
+  guestExpiresAt?: string;
 }
 
 const STYLE_ID = "pb-modern-account-screen-style";
@@ -378,7 +394,22 @@ function ensureStyles(): void {
     .pb-land-table th, .pb-land-table td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--pb-line); }
     .pb-land-table th { color: var(--pb-muted); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
     .pb-land-table td:last-child, .pb-land-table th:last-child { text-align: right; }
-    .pb-land-empty { color: var(--pb-muted); font-size: 13px; } .pb-acc__tagline { margin-bottom: 24px; } 
+    .pb-land-empty { color: var(--pb-muted); font-size: 13px; } .pb-acc__tagline { margin-bottom: 24px; }
+    .pb-land-live { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .pb-land-live-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .pb-land-live-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .pb-land-live-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.05; }
+    .pb-land-live-hot { color: var(--pb-accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .pb-land-live-score { font-size: 13px; color: var(--pb-muted); }
+    .pb-land-live-score b { color: var(--pb-text); }
+    .pb-land-live-meta { font-size: 12px; color: var(--pb-muted); }
+    .pb-land-live-watch {
+      appearance: none; margin-top: auto; height: 40px; border: 1px solid var(--pb-accent); background: rgba(76,195,255,0.08);
+      color: var(--pb-accent); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pb-land-live-watch:hover:not(:disabled) { background: var(--pb-accent); color: var(--pb-on-accent); }
+    .pb-land-live-watch:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .pb-land-rank {
   flex: 0 0 24px;
@@ -802,10 +833,34 @@ const ICON_EYE_OFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 
 const ICON_INSTALL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>`;
 
-export function showAccountScreen(): Promise<AccountSession> {
+export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.ts").PbBattleNet, room: import("../net/roomClient.ts").RoomClient) => void): Promise<AccountSession & { watch?: LandingWatchTarget }> {
   ensureStyles();
 
   return new Promise((resolve) => {
+    let pendingWatch: LandingWatchTarget | null = null;
+    let guestBusy = false;
+    // Direct Watch (no login, no lobby): click -> ephemeral guest -> Auth/Game/channel -> join as watcher ->
+    // the live battle, fullscreen. The landing overlay is dropped only once the battle is up; on any failure
+    // it stays (the clicked card just re-enables) and the account form remains usable throughout.
+    async function watchDirectFromLanding(target: LandingWatchTarget): Promise<void> {
+      if (guestBusy) return;
+      guestBusy = true;
+      try {
+        const { watchDirect } = await import("../net/directWatch.ts");
+        await watchDirect(target, {
+          onBattle: (net, room) => {
+            protectionController.abort();
+            offInstall();
+            overlay.remove();
+            onDirectBattle?.(net, room);
+          },
+          status: (m) => { const el = overlay.querySelector(".pb-land-live-note"); if (el) el.textContent = m; },
+        });
+      } catch (err) {
+        guestBusy = false;
+        showError(err instanceof AccountApiError ? err.message : err instanceof Error && err.message ? err.message : "Could not start a guest session.");
+      }
+    }
     const overlay = document.createElement("div");
     overlay.className = "pb-acc";
 
@@ -837,6 +892,14 @@ export function showAccountScreen(): Promise<AccountSession> {
         </div>
 		-->
 		
+        <section class="pb-land-sec" id="pb-land-live-sec">
+          <div class="pb-land-sec-head">
+            <h2 class="pb-land-sec-title">Live now</h2>
+            <span class="pb-land-sec-note" id="pb-land-live-note"></span>
+          </div>
+          <div class="pb-land-live" id="pb-land-live"><p class="pb-land-empty">Loading…</p></div>
+        </section>
+
         <section class="pb-land-sec" id="pb-land-weapons-sec">
           <div class="pb-land-sec-head">
             <h2 class="pb-land-sec-title">Best weapons</h2>
@@ -1053,7 +1116,7 @@ export function showAccountScreen(): Promise<AccountSession> {
         protectionController.abort();
         offInstall();
         overlay.remove();
-        resolve({ token: tokenToBytes(result.token), username: result.nickname });
+        resolve({ token: tokenToBytes(result.token), username: result.nickname, watch: pendingWatch ?? undefined });
       } catch (err) {
         const message = err instanceof AccountApiError ? err.message : "Connection failed with the authentication server.";
         showError(message);
@@ -1100,6 +1163,13 @@ export function showAccountScreen(): Promise<AccountSession> {
     // every section here degrades on its own if the endpoint or a 3D load fails.
     interface LandingWeapon { item_id: number; name: string; damage: number; fire_delay: number; range: number; bullet_loaded: number; bullet_total: number }
     interface LandingMap { id: string; name: string; pack?: string; mapId: number | null; bounds?: { min: number[]; max: number[] } }
+    interface LiveRoomEntry {
+      serverId: number; channelId: number; roomId: number; name: string; mapId: number; rule: number; stage: number;
+      roomType: number; state: number; players: number; watchers: number; watchFree: boolean; hasPassword: boolean;
+      frKills: number; ctKills: number; frRounds: number; ctRounds: number;
+      frDino?: number; ctDino?: number;
+      scoreKind?: "dino" | "kills" | "rounds"; frScore?: number; ctScore?: number;
+    }
     interface LandingData {
       online: number;
       clans: { name: string; rank: number; point: number; matches: number; match_wins: number; logo: string | number }[];
@@ -1171,7 +1241,7 @@ export function showAccountScreen(): Promise<AccountSession> {
         host.style.opacity = "1";
       } catch {
         if (tk !== weaponPreviewToken) return;
-        loading.textContent = "Preview 3D tidak tersedia";
+        loading.textContent = "3D preview is not available";
       }
     }
 
@@ -1298,7 +1368,7 @@ export function showAccountScreen(): Promise<AccountSession> {
         };
       } catch {
         if (tk !== mapToken) return;
-        loading.textContent = "Preview 3D tidak tersedia";
+        loading.textContent = "3D preview is not available";
       }
     }
 
@@ -1319,6 +1389,47 @@ export function showAccountScreen(): Promise<AccountSession> {
           btn.setAttribute("aria-pressed", "true");
           const m = maps.find((x) => x.id === btn.dataset.map);
           if (m) { const modes = (m.mapId != null ? mapModes[String(m.mapId)] : undefined) ?? []; void showMapPreview(m, modes); }
+        });
+      });
+    }
+
+    /** Live matches (GET /api/live, same-origin): a Watch click mints an ephemeral guest and goes straight to the
+     *  lobby (no login); if the guest mint fails, the room is remembered and the pending target rides a normal
+     *  sign-in into the lobby instead (AccountSession.watch). */
+    let liveWatchers = 0;
+    let liveWatchMax = 10;
+    /** Landing shows at most five live rooms, picked at random from the full list (fresh pick per changed poll batch). */
+    const MAX_LIVE_SHOWN = 5;
+    function pickLiveRooms(rooms: LiveRoomEntry[]): LiveRoomEntry[] {
+      const pool = [...rooms];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, MAX_LIVE_SHOWN);
+    }
+    function renderLiveRooms(rooms: LiveRoomEntry[], totalRooms = rooms.length): void {
+      const box = $("#pb-land-live")!;
+      const note = $("#pb-land-live-note")!;
+      if (!rooms.length) { box.innerHTML = `<p class="pb-land-empty">No live match right now.</p>`; note.textContent = `${liveWatchers}/${liveWatchMax} watching`; return; }
+      note.textContent = `${totalRooms} live · ${liveWatchers}/${liveWatchMax} watching · 15s delayed`;
+      box.innerHTML = rooms.map((r) => {
+        const picked = guestBusy || (pendingWatch?.roomId === r.roomId && pendingWatch.serverId === r.serverId && pendingWatch.channel === r.channelId);
+        return `<div class="pb-land-live-card">
+          <div class="pb-land-live-top"><span class="pb-land-live-name">${esc(r.name || "Room")}</span><span class="pb-land-live-hot">Live</span></div>
+          <div class="pb-land-live-score"><b>FR ${typeof r.frScore === "number" ? r.frScore : r.frRounds || r.frKills}</b> — <b>${typeof r.ctScore === "number" ? r.ctScore : r.ctRounds || r.ctKills} CT</b>${r.scoreKind === "kills" ? " · kills" : r.scoreKind === "dino" ? " · dino points" : ""}${r.hasPassword ? " · 🔒" : ""}</div>
+          <div class="pb-land-live-meta">${r.players} playing · ${r.watchers} watching · server ${r.serverId} ch ${r.channelId + 1}</div>
+          <button type="button" class="pb-land-live-watch" data-i="${rooms.indexOf(r)}" ${r.watchFree && !guestBusy ? "" : "disabled"}>${guestBusy ? "Starting watch…" : picked ? "Watching…" : r.watchFree ? "Watch" : "Watch full"}</button>
+        </div>`;
+      }).join("");
+      box.querySelectorAll<HTMLButtonElement>(".pb-land-live-watch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const r = rooms[Number(btn.dataset.i)];
+          if (!r || !r.watchFree || guestBusy) return;
+          const target: LandingWatchTarget = { serverId: r.serverId, channel: r.channelId, roomId: r.roomId, hasPassword: r.hasPassword };
+          pendingWatch = target;
+          void watchDirectFromLanding(target);
+          renderLiveRooms(rooms);
         });
       });
     }
@@ -1414,36 +1525,79 @@ export function showAccountScreen(): Promise<AccountSession> {
         swatHost.style.opacity = "1";
       } catch {
         if (tk !== heroToken) return;
-        rebelLoading.textContent = "Preview 3D tidak tersedia";
-        swatLoading.textContent = "Preview 3D tidak tersedia";
+        rebelLoading.textContent = "3D preview is not available";
+        swatLoading.textContent = "3D preview is not available";
       }
     }
     void initHeroes();
+    let livePollTimer: ReturnType<typeof setTimeout> | null = null;
+    let livePollStopped = false;
+    let lastLiveJson = "";
+    let lastLandingJson = "";
+    const fetchJson = async (url: string): Promise<unknown> => {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    };
+    const refreshLive = async (): Promise<void> => {
+      if (livePollStopped || document.hidden) return;
+      try {
+        const live = (await fetchJson(`${location.origin}/api/live`)) as { rooms?: LiveRoomEntry[]; watchers?: number; watchMax?: number };
+        if (livePollStopped) return;
+        if (typeof live.watchers === "number") liveWatchers = live.watchers;
+        if (typeof live.watchMax === "number") liveWatchMax = live.watchMax;
+        const rooms = Array.isArray(live.rooms) ? live.rooms : [];
+        const j = JSON.stringify({ liveWatchers, liveWatchMax, rooms });
+        if (j !== lastLiveJson) { lastLiveJson = j; renderLiveRooms(pickLiveRooms(rooms), rooms.length); }
+      } catch { /* keep the last render; the next poll retries */ }
+      if (livePollStopped) return;
+      try {
+        const data = (await fetchJson(`${location.origin}/api/landing`)) as LandingData;
+        if (livePollStopped) return;
+        const j = JSON.stringify({ online: data.online, clans: data.clans, players: data.players });
+        if (j !== lastLandingJson) { lastLandingJson = j; renderStats(data); }
+      } catch { /* keep the last render; the next poll retries */ }
+    };
+    const scheduleLivePoll = (): void => {
+      if (livePollTimer) clearTimeout(livePollTimer);
+      livePollTimer = setTimeout(() => { void refreshLive().finally(scheduleLivePoll); }, 5000);
+    };
     // --- live data + map index (both same-origin; failures leave the sections with their empty states) ---
     void (async () => {
-      const [landingRes, mapsRes] = await Promise.allSettled([
-        fetch(`${location.origin}/api/landing`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-        fetch("/assets/maps/index.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-      ]);
-      const data = landingRes.status === "fulfilled" ? (landingRes.value as LandingData) : null;
-      const rawMaps = mapsRes.status === "fulfilled" ? (Array.isArray(mapsRes.value) ? mapsRes.value : mapsRes.value?.maps ?? []) : [];
-      const maps: LandingMap[] = (rawMaps as LandingMap[]).filter((m) => m && m.id);
-      if (data) {
-        renderWeapons(data.weapons ?? []);
-        renderStats(data);
-        $("#pb-land-stats-note")!.textContent = "update langsung dari server";
-      } else {
-        renderWeapons([]);
-        $("#pb-land-online")!.textContent = "0";
-        $("#pb-land-clans")!.innerHTML = `<p class="pb-land-empty">Clan data is not yet available.</p>`;
-        $("#pb-land-players")!.innerHTML = `<p class="pb-land-empty">Player data is not yet available.</p>`;
+	  const [landingRes, mapsRes, liveRes] = await Promise.allSettled([
+		fetch(`${location.origin}/api/landing`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+		fetch("/assets/maps/index.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+		fetch(`${location.origin}/api/live`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+	  ]);
+	  if (liveRes.status === "fulfilled") {
+        if (typeof liveRes.value?.watchers === "number") liveWatchers = liveRes.value.watchers;
+        if (typeof liveRes.value?.watchMax === "number") liveWatchMax = liveRes.value.watchMax;
+        lastLiveJson = JSON.stringify({ liveWatchers, liveWatchMax, rooms: liveRes.value?.rooms ?? [] });
       }
+	  const allLive = liveRes.status === "fulfilled" && Array.isArray(liveRes.value?.rooms) ? (liveRes.value.rooms as LiveRoomEntry[]) : [];
+	  renderLiveRooms(pickLiveRooms(allLive), allLive.length);
+      scheduleLivePoll();
+	  const data = landingRes.status === "fulfilled" ? (landingRes.value as LandingData) : null;
+	  const rawMaps = mapsRes.status === "fulfilled" ? (Array.isArray(mapsRes.value) ? mapsRes.value : mapsRes.value?.maps ?? []) : [];
+	  const maps: LandingMap[] = (rawMaps as LandingMap[]).filter((m) => m && m.id);
+	  if (data) {
+		renderWeapons(data.weapons ?? []);
+		renderStats(data);
+	  } else {
+		renderWeapons([]);
+		$("#pb-land-online")!.textContent = "0";
+		$("#pb-land-clans")!.innerHTML = `<p class="pb-land-empty">Clan data is not yet available.</p>`;
+		$("#pb-land-players")!.innerHTML = `<p class="pb-land-empty">Player data is not yet available.</p>`;
+	  }
       const filteredMaps = maps.length > 4 ? maps.sort(() => Math.random() - 0.5).slice(0, 4) : maps;
       renderMaps(filteredMaps, data?.mapModes ?? {});
     })();
 
     // on successful login the overlay unmounts: release the 3D previews and their GL contexts
     const landCleanup = () => {
+      livePollStopped = true;
+      if (livePollTimer) clearTimeout(livePollTimer);
+      livePollTimer = null;
       heroToken++; weaponPreviewToken++; mapToken++;
       mapDispose?.();
       mapDispose = null;

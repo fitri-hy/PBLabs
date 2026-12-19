@@ -34,6 +34,7 @@ function world(roomType = TDM, balance = 0) {
     getAccount: (pid: bigint) => accounts.find((a) => a.playerId === pid) ?? null,
     send: (a: Account, b: Uint8Array) => { sent.push({ to: a.playerId, op: opOf(b), bytes: b }); },
     updateStatus: async () => {},
+    watchGuests: () => 0,
   };
   let room: RoomModel | null = null;
   const ch = { id: 0, type: 0, serverId: 1, lobbyPlayers: [] as Account[], rooms: [], getRoom: (id: number) => (room && id === room.roomId ? room : null) } as unknown as ChannelModel;

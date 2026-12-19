@@ -144,7 +144,12 @@ export class RoomScreen {
     }, () => this.room.isLeader);
     this.room.onCountdown = (n) => this.onCountdown(n);
     this.room.onEndBattle = (e) => this.onEnd(e);
-    this.room.onKicked = (why) => { this.host.status(`Kicked from match: ${why}`, true); this.stopNet(); this.phase = "room"; this.draw(); };
+    this.room.onKicked = (why) => {
+      this.host.status(`Kicked from match: ${why}`, true); this.stopNet();
+      // a watcher has no battle to fall back to: out through onLeave (a guest exits to the landing there)
+      if (this.watching) { this.host.onLeave(); return; }
+      this.phase = "room"; this.draw();
+    };
   }
 
   /** Without `preset` the host card first shows a map picker (M. Station default, Metro); "Voltar" rejects. */
@@ -175,10 +180,10 @@ export class RoomScreen {
     });
   }
 
-  static async join(game: GameClient, host: RoomScreenHost, roomId: number, password = "", stealth = false): Promise<RoomScreen> {
+  static async join(game: GameClient, host: RoomScreenHost, roomId: number, password = "", stealth = false, watcher = false): Promise<RoomScreen> {
     const s = new RoomScreen(game, host);
     try {
-      await s.room.join(roomId, password, stealth);
+      await s.room.join(roomId, password, stealth, watcher);
     } catch (e) {
       s.room.dispose();
       throw e;
@@ -186,6 +191,46 @@ export class RoomScreen {
     s.draw();
     host.status(`It fit into the slot ${s.room.mySlot + 1} (${TEAM[s.room.mySlot % 2]}).`);
     return s;
+  }
+
+  /** Public live Watch: join a running battle as a delayed spectator. Mid-match bootstrap only — no LOADING_START
+   *  rendezvous, no STARTBATTLE, no RESPAWN. The server's watcher branch of PRESTARTBATTLE mints the signal ticket
+   *  and the 5130 endpoint; `PbBattleNet` (watchOnly) then holds every remote event 15 s before emitting it. */
+  async watch(): Promise<void> {
+    if (this.phase !== "room") return;
+    this.watching = true;
+    this.phase = "starting";
+    this.stopCountdown();
+    const r = this.room;
+    try {
+      this.host.loading?.(BATTLE_CAPTION.load);
+      this.host.status("Watching live match...");
+      const ep = await r.preStart();
+      const roster = r.slots.filter((s) => s.state >= 12).map((s) => ({ slot: s.slot, name: s.nick || `slot ${s.slot + 1}`, team: (s.slot % 2) as 0 | 1 }));
+      const net = new PbBattleNet({
+        session: { uniqueRoomId: ep.uniqueRoomId, roomSeed: ep.roomSeed, slot: ep.slot, accountId: this.accountIdByte(), signalTicket: ep.signalTicket },
+        roster, serverUrl: r.game.conn.serverUrl || this.host.serverUrl || defaultServerUrl(), room: r,
+        watchOnly: true, watchDelayMs: 15000,
+      });
+      this.net = net;
+      watchRespawnEquip(r as unknown as RespawnAckSource);
+      this.host.loading?.(BATTLE_CAPTION.connect);
+      setBattleProgress(0.93);
+      this.host.status(`Connecting to live match (room ${ep.uniqueRoomId})...`);
+      await net.connect();
+      this.phase = "battle";
+      this.draw();
+      this.host.status("Watching live match (15s delayed).");
+      this.host.onBattle?.(net, r);
+    } catch (e) {
+      this.host.loading?.(null);
+      this.host.status(`Falha ao assistir a partida: ${(e as Error).message}`, true);
+      this.stopNet();
+      this.phase = "room";
+      this.draw();
+      // let the caller decide: a guest leaves the session for the landing, a signed-in watcher stays in the room
+      throw e;
+    }
   }
 
   /** A room the server seated this client in (clan-war pairing): the ROOM_JOIN_ACK body already read, no request sent. */
@@ -372,6 +417,9 @@ export class RoomScreen {
     // the away kick brought him back: the exe's message box text for it (the kick itself: awayChecker.ts 0x76c6c0)
     if (e.away) this.host.popup?.(tOr("STBL_IDX_EP_GAME_AWAY_INPUT_LOBBY", "Because you were inactive in the match for too long, you have been moved to the waiting room."));
   }
+
+  /** true while this screen is a live Watch (a watcher seat never becomes a combatant) */
+  watching = false;
 
   private stopNet(): void {
     this.net?.dispose();

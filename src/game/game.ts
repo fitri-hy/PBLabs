@@ -217,6 +217,8 @@ export class Game implements BotHost {
   readonly hud: Hud;
   private nameTags = new NameTags();
   readonly match: Match;
+  /** per victim: when the local simulation last registered that death (performance.now ms) — the network echo of my own kill arrives twice (local onDeath + 5136 over TCP) and must count once */
+  private lastLocalKillAt = new Map<string, number>();
   readonly net: NetAdapter;
   readonly player: Player;
   readonly me: PlayerActor;
@@ -445,7 +447,7 @@ export class Game implements BotHost {
     if (netRoom) {
       this.social = new BattleSocial({
         host: document.getElementById("app") ?? document.body, input: d.input, room: netRoom,
-        canOpenChat: () => d.input.locked && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen && !this.finalOn,
+        canOpenChat: () => !(this.net as unknown as { watchOnly?: boolean }).watchOnly && d.input.locked && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen && !this.finalOn, // a live watcher never opens the chat (Enter)
         radioMenuOpen: () => this.radio?.menu.open != null,
         onKicked: () => this.onLeave?.(), // the vote already removed the slot on the server: the normal leave path
       });
@@ -469,7 +471,8 @@ export class Game implements BotHost {
       // from before this call (that ordering bug left the blocker covering the menu on every unlock).
       // the Escape that closed the chat field, or a report / vote / bug popup (they free the pointer): no ESC menu for those
       const modal = !!this.social?.modalOpen || !!this.social?.escConsumed();
-      if (!locked && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen && !this.finalOn && !modal) this.escMenu?.openMenu();
+      if (!locked && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen && !this.finalOn && !modal
+        && !(this.net as unknown as { watchOnly?: boolean }).watchOnly) this.escMenu?.openMenu(); // a live watcher opens no menu
       if (!locked && this.social?.escConsumed() && !this.social.modalOpen) try { void lockPointer(); } catch { /* no gesture: the blocker click re-locks */ }
       document.getElementById("blocker")?.classList.toggle("hidden", locked || !!this.escMenu?.isOpen || !!this.respawnMenu?.isOpen || this.finalOn || modal);
     }, { signal: this.escAbort.signal });
@@ -478,6 +481,7 @@ export class Game implements BotHost {
         if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Space" || e.code === "Escape") { e.preventDefault(); this.endFinal(); }
         return;
       }
+      if ((this.net as unknown as { watchOnly?: boolean }).watchOnly) return; // a live watcher gets no ESC menu (and keeps pointer lock)
       if (e.code !== "Escape" || this.respawnMenu?.isOpen || this.social?.chatOpen || this.social?.modalOpen || this.social?.escConsumed()) return;
       if (this.escMenu?.isOpen) this.escMenu.close();
       else if (document.pointerLockElement) document.exitPointerLock(); // -> pointerlockchange above opens it
@@ -932,6 +936,7 @@ export class Game implements BotHost {
     if (victim === this.me && weapon !== "Queda" && gmActive()?.god) { victim.hp = victim.maxHp; return; } // GM god mode (falling out of the map still kills)
     victim.alive = false;
     victim.hp = 0;
+    this.lastLocalKillAt.set(victim.id, performance.now()); // the network echo of this kill (5136 / UDP) must not count it again
     this.match.registerKill({ killer, victim, weapon, headshot, time: this.time });
     // Bomb Mission: nobody respawns inside a round (the next round spawns everyone)
     if (!this.bomb) this.respawnAt.set(victim.id, this.time + this.respawnDelayOf(victim));
@@ -1297,8 +1302,13 @@ export class Game implements BotHost {
     const r = this.bombRoom;
     if (r) {
       // joined a running round: the server left our slot out of the round's slots flag (Room.SpawnReadyPlayers: Spectator = true)
-      // (sitsOutRound: a GM observer sits every round out too; the flag carries its seat like any other, C# GetSlotsFlag)
-      if (r.lastRoundStart) this.spectating = r.sitsOutRound(r.lastRoundStart.slotsFlag);
+      // (sitsOutRound: a GM observer sits every round out too; the flag carries its seat like any other, C# GetSlotsFlag).
+      // Replay the round counts too: a 5153 that landed while the map loaded (mid-match Watch / late joiner) would
+      // otherwise leave the HUD score and round number at 0-0 / 1 until the next round.
+      if (r.lastRoundStart) {
+        this.spectating = r.sitsOutRound(r.lastRoundStart.slotsFlag);
+        this.match.beginRound(r.lastRoundStart.round, r.lastRoundStart.frRounds, r.lastRoundStart.ctRounds);
+      }
       const prev = { bomb: r.onBomb, start: r.onRoundStart, end: r.onRoundEnd };
       // the RoomClient outlives the match: a Game that was disposed (world freed) must not answer the next match's 5153 / 5155
       // ("Cannot read properties of undefined (reading 'coSetEnabled')" left the new round never starting)
@@ -1384,6 +1394,9 @@ export class Game implements BotHost {
     if (!r || this.net.mode !== "net") return;
     const prev = { start: r.onRoundStart, end: r.onRoundEnd, gen: r.onGenerator };
     this.unhookRoom = () => { r.onRoundStart = prev.start; r.onRoundEnd = prev.end; r.onGenerator = prev.gen; };
+    // a 5153 that landed while the map loaded (mid-match Watch / late joiner): replay its round counts, or the
+    // HUD sits at 0-0 until the next round (the live handler below only sees packets from now on)
+    if (r.lastRoundStart) this.match.beginRound(r.lastRoundStart.round, r.lastRoundStart.frRounds, r.lastRoundStart.ctRounds);
     r.onGenerator = (e) => {
       prev.gen?.(e);
       if (this.disposed) return;
@@ -1415,6 +1428,8 @@ export class Game implements BotHost {
     if (!r || this.net.mode !== "net") return;
     const prev = { start: r.onRoundStart, end: r.onRoundEnd };
     this.unhookRoom = () => { r.onRoundStart = prev.start; r.onRoundEnd = prev.end; };
+    // a 5153 that landed while the map loaded (mid-match Watch / late joiner): replay its round counts (see initDestroy)
+    if (r.lastRoundStart) this.match.beginRound(r.lastRoundStart.round, r.lastRoundStart.frRounds, r.lastRoundStart.ctRounds);
     r.onRoundStart = (e) => {
       prev.start?.(e);
       if (this.disposed) return;
@@ -2134,7 +2149,19 @@ export class Game implements BotHost {
       const victim = this.actorById(e.victimId);
       if (!victim || victim === this.me) return;
       victim.alive = false;
+      // My own kill is already counted by the local onDeath (the 5136 echo would double the team
+      // score — boot.ts already set the absolute count — and my personal stats). Skip the re-count;
+      // other players' kills never pass through the local onDeath, so they are unaffected.
+      if (e.killerId === this.me.id && performance.now() - (this.lastLocalKillAt.get(victim.id) ?? -Infinity) < 1500) return;
+      // A live watcher gets this kill twice: here (delayed 15 s) and as the absolute 5136 over TCP.
+      // The TCP count wins (boot.ts setScore seeds it from 5163 even for a mid-match joiner), so
+      // registerKill keeps the feed/stats but must never bump the local team score — in bot rooms
+      // too, where a player's local count still stands but a watcher's starts at the join moment.
+      const wc = this.net as unknown as { watchOnly?: boolean; room?: RoomClient | null };
+      const keepScore = !!wc.watchOnly;
+      const s0 = this.match.score[0], s1 = this.match.score[1];
       this.match.registerKill({ killer: e.killerId ? this.actorById(e.killerId) : null, victim, weapon: e.weapon, headshot: e.headshot, time: this.time });
+      if (keepScore) { this.match.score[0] = s0; this.match.score[1] = s1; }
     });
   }
 
@@ -2426,6 +2453,10 @@ export class Game implements BotHost {
     const inp = this.input, me = this.me;
     const rules = observerRules(this.net.watchRule ?? (this.offlineSpectate ? WATCH.ON | WATCH.ENEMY | WATCH.ENEMY_HP | WATCH.THIRD : DEFAULT_WATCH));
     const gm = this.isGM();
+    const publicWatch = !!(this.net as unknown as { watchOnly?: boolean }).watchOnly;
+    // Public Watch is team-neutral: every spectator may follow Rebels or CT Force, regardless of the room's
+    // observer rules; only the free FLY camera stays closed, Space cycles FPS / third / third2.
+    if (publicWatch) Object.assign(rules, { on: false, enemy: true, enemyHp: true, third: true, firstOnly: false });
     // the GM block ignores the room watch rules: FLY, both teams and their HP list, every view; before the target list is built [INFERIDO, 6.3]
     if (gm) Object.assign(rules, { on: true, enemy: true, enemyHp: true, third: true, firstOnly: false });
     const others = [...this.actors()].filter((a) => a !== me);
@@ -2436,6 +2467,8 @@ export class Game implements BotHost {
 
     if (this.obsFirstFrame) { this.obsView = entryView(rules); this.obsFirstFrame = false; this.applyObsFov(); }
     if (inp.locked && inp.keyPressed("Space")) this.setObsView(nextView(this.obsView, rules));
+    // a public watcher never leaves the watched-player cameras for free FLY, even if a stale view was set
+    if (publicWatch && !gm && this.obsView === "fly") this.setObsView("fps");
     if (this.obsView === "fly" && !rules.on) this.setObsView("fps"); // the room forbids the FLY camera
     const fly = this.obsView === "fly";
 
@@ -2463,6 +2496,7 @@ export class Game implements BotHost {
     this.obsAskEquip(others, dt);
     const hud = this.obsHudGet();
     if (!t && !fly) {
+      if (publicWatch && !gm) { hud.setVisible(false); return false; } // nobody alive to follow: keep the death camera, never FLY
       if (!rules.on) { hud.setVisible(false); return false; }
       this.setObsView("fly"); // nobody to watch and the FLY camera is allowed: free flight from where the view was
     }
@@ -2831,6 +2865,7 @@ export class Game implements BotHost {
         weapon: `${tOr("STBL_IDX_OBSERVER_WEAPON", "Change weapon:")} ${key}`, // "%s %s" with the weapon-change key (0x748312)
         view: tOr("STBL_IDX_OBSERVER_VIEW", "Change view: spacebar"),
       });
+      if ((this.net as unknown as { watchOnly?: boolean }).watchOnly) hud.setHelpVisible(false); // a live watcher gets no control-hint text in the bottom band
     }
     return this.obsHud;
   }
@@ -3088,7 +3123,7 @@ export class Game implements BotHost {
       invincibleSec: m.cfg.spawnProtect + this.invincibleExtra,
       // Bomb round end (Mission Success/Failed mini scoreboard): T stays open, the pick equips at the next round's
       // spawn (spawnActor -> applyRespawnLoadout) [INFERIDO]; the final result screen still closes it
-      canOpen: m.phase !== "ended" || (!!this.bomb && !this.finalOn),
+      canOpen: !(this.net as unknown as { watchOnly?: boolean }).watchOnly && (m.phase !== "ended" || (!!this.bomb && !this.finalOn)), // a live watcher never opens the respawn weapon menu (T)
     });
     if (dead) {
       const k = this.me.lastAttacker;

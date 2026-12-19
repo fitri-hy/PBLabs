@@ -59,7 +59,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string,
 export interface LobbyScreenOptions {
   onPlay: () => void;
   /** Token from the account screen (account-api); skips the manual login form. */
-  session?: { token: Uint8Array; username: string };
+  session?: { token: Uint8Array; username: string; guestWatch?: boolean; guestExpiresAt?: string };
   /** A room battle went live: plug the NetAdapter into the game loop. */
   onBattle?: (net: PbBattleNet, room: RoomClient) => void;
 }
@@ -132,6 +132,14 @@ export class LobbyScreen {
   get player(): PlayerStore | null {
     return this.meta?.player ?? null;
   }
+
+  /** [guest] the table lobby has no Watch entry point, so a guest session only gets a refusal notice. */
+  setGuestWatch(_expiresAt?: string): void {
+    this.status("Guest sessions can only watch live matches.", true);
+  }
+
+  /** [guest] true while this table lobby is an ephemeral Watch-only guest session (boot.ts ENDBATTLE -> back to the landing) */
+  get guestWatch(): boolean { return !!this.opts.session?.guestWatch; }
 
   hide(): void {
     this.root.classList.add("hidden");
@@ -309,6 +317,7 @@ export class LobbyScreen {
     exit.onclick = () => { this.teardown(); this.showLogin(); };
     const create = el("button", { class: "primary" }, "Create Room");
     create.onclick = () => {
+      if (this.opts.session?.guestWatch) { this.status("Guest sessions can only watch live matches.", true); return; }
       create.disabled = true;
       void this.openRoom(s, channelId, (game, host) => RoomScreen.create(game, host, `${this.login?.username ?? "web"}'s room`))
         .finally(() => (create.disabled = false));
@@ -323,7 +332,10 @@ export class LobbyScreen {
       roomsBody.replaceChildren(...[...this.rooms.values()].sort((a, b) => a.roomId - b.roomId).map((r) => {
         const tr = el("tr", { style: "cursor:pointer", title: "Join Room" }, el("td", {}, String(r.roomId + 1)), el("td", {}, r.name), el("td", {}, String(r.mapId)),
           el("td", {}, ROOM_STATES[r.state] ?? String(r.state)), el("td", {}, `${r.players}/${r.slots}`));
-        tr.onclick = () => void this.openRoom(s, channelId, (game, host) => RoomScreen.join(game, host, r.roomId));
+        tr.onclick = () => {
+          if (this.opts.session?.guestWatch) { this.status("Guest sessions can only watch live matches.", true); return; }
+          void this.openRoom(s, channelId, (game, host) => RoomScreen.join(game, host, r.roomId));
+        };
         return tr;
       }));
       if (!this.rooms.size) roomsBody.append(el("tr", {}, el("td", { colspan: "5" }, "No rooms available")));

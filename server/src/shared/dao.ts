@@ -120,6 +120,7 @@ export function applyAccountRow(a: Account, x: Record<string, unknown>): void {
   a.inventoryPlus = int(x.inventory_plus);
   a.countryFlags = int(x.country_flags);
   a.token = str(x.token);
+  a.guestWatch = x.token_expires != null; // any expiring token is a guest (web/accounts/guest.ts)
 }
 
 /** AccountManager.GetAccountDB(value, type, searchFlag): type 0 token, 1/2 player_id (Game uses 2 for the id). */

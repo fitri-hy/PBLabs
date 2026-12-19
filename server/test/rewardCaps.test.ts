@@ -18,7 +18,7 @@ after(() => { q.mock.restore(); });
 const MIN = 60000;
 function room(n: number, actors: number, matchMs: number) {
   const accounts: Account[] = [];
-  const svc = { getAccount: (pid: bigint) => accounts.find((a) => a.playerId === pid) ?? null, send: () => {}, updateStatus: async () => {} };
+  const svc = { getAccount: (pid: bigint) => accounts.find((a) => a.playerId === pid) ?? null, send: () => {}, updateStatus: async () => {}, watchGuests: () => 0 };
   const r = new RoomModel(3, { id: 0, type: 0, serverId: 1, lobbyPlayers: [], rooms: [] } as unknown as ChannelModel, svc);
   Object.assign(r, { state: RoomState.BATTLE, mapId: 4, rule: 0, stage: 1, roomType: 4, killTime: 0, leader: 0 });
   r.battleStart = Date.now() - 181000;

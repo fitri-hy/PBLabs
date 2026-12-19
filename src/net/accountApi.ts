@@ -47,6 +47,23 @@ export function loginAccount(username: string, password: string): Promise<Accoun
   return postCredentials("/api/login", { username, password });
 }
 
+export interface GuestApiResult extends AccountApiResult {
+  /** ISO expiry of the guest token (90 min): the lobby stops offering Watch once it has passed. */
+  expiresAt: string;
+}
+
+/** POST /api/guest: mint an ephemeral Watch-only guest (server/src/web/accounts/guest.ts) - a real accounts
+ *  row with an expiring token, so the landing Watch button needs no register/login. Never persisted: the
+ *  landing keeps it in memory only and saveSession is not called for it. */
+export async function guestAccount(): Promise<GuestApiResult> {
+  const res = await fetch(accountApiUrl("/api/guest"), { method: "POST" });
+  const body = await res.json().catch(() => ({}) as { error?: string });
+  if (!res.ok) {
+    throw new AccountApiError(res.status, (body as { error?: string }).error ?? `request failed (${res.status})`);
+  }
+  return body as GuestApiResult;
+}
+
 const SESSION_KEY = "pb.session";
 
 /** Dev convenience: keep the last login (base64 token + nickname) in sessionStorage for auto-login. */

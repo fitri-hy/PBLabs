@@ -99,6 +99,8 @@ export async function handleChat(c: GameClient, r: PacketReader): Promise<void> 
     if (isClientCommand(text) || (await playerCommands(p, text))) { p.last.chatting = Date.now(); return; }
   }
   if (type === 1 || type === 6) {
+    // A Watch guest is read-only: no chat anywhere (and no GM/player commands through it).
+    if (p.guestWatch) return;
     if (!room && !c.channelOf(p)) return;
     if (await serverCommands(p, text)) { p.last.chatting = Date.now(); return; }
   }

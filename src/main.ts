@@ -4,6 +4,7 @@ import { lockPointer } from "./lockPointer.ts";
 import { Game, type GameDeps } from "./game/game";
 import { Input } from "./game/input";
 import { createVirtualControls } from "./game/createVirtualControls";
+import { WatchControls } from "./game/watchControls";
 import { buildTestLevel } from "./testLevel";
 import { buildRealLevel } from "./realLevel";
 import { setCompressedTextureSupport } from "./render/compressedTex";
@@ -358,8 +359,15 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
   // Input desktop + mobile.
   const input = new Input(document.body);
 
+  // Public live Watch: no full virtual key mapping for a spectator, only the prev/camera/next touch buttons.
+  const watchOnly = !!(opts.net as unknown as { watchOnly?: boolean } | undefined)?.watchOnly;
+  input.watchOnly = watchOnly; // spectator: only Space / left / right / look reach the game
+  const touchDevice = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(any-pointer: coarse)").matches;
+  const watchControls = watchOnly && touchDevice ? new WatchControls(input) : null;
+  watchControls?.mount();
+
   // Mount virtual controls only on touch-capable devices.
-  const virtualControls = createVirtualControls(input, {
+  const virtualControls = watchOnly ? null : createVirtualControls(input, {
     sensitivityX: 1.8,
     sensitivityY: 1.4,
     invertY: false,
@@ -400,6 +408,7 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
       clanMatch: opts.clanMatch
     });
   } catch (error) {
+    watchControls?.destroy();
     virtualControls?.destroy();
     input.dispose();
     ac.abort();
@@ -421,6 +430,7 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
     "keydown",
     (e) => {
       if (e.code === "F4") {
+        if (watchOnly) return; // no debug toggle for a spectator
         e.preventDefault();
         debugVisible = !debugVisible;
         debugGroup.visible = debugVisible;
@@ -545,6 +555,7 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
       ac.abort();
 
       // Destroy touchscreen controls and release all virtual input.
+      watchControls?.destroy();
       virtualControls?.destroy();
 
       // Remove physical and virtual Input listeners/state.

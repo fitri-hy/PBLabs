@@ -82,6 +82,9 @@ export class Account {
   /** ClanManager.GetClan(ClanId) cache (default ClanModel when no clan) */
   clan: ClanModel = { id: 0, rank: 0, exp: 0, name: "", ownerId: 0n, logo: 0xffffffff, nameColor: 0, effect: 0, unit: 0 };
   hideGMcolor = false;
+  /** Ephemeral Watch-only guest (web/accounts/guest.ts): marked from a non-NULL accounts.token_expires. The
+   *  server refuses it everywhere except the watcher seat (create/join-as-player/chat/signal-host all refuse). */
+  guestWatch = false;
   antiKickGM = false;
   refreshLobbyInfo = false;
   updateSeasonpass = false;

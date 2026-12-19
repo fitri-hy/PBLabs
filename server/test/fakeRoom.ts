@@ -45,6 +45,7 @@ export function battleRoom(n: number, opts: { rank?: number } = {}): Fixture {
     getAccount: (pid: bigint) => accounts.find((a) => a.playerId === pid) ?? null,
     send: (a: Account, b: Uint8Array) => { sent.push({ to: a.playerId, op: opOf(b), bytes: b }); },
     updateStatus: async () => {},
+    watchGuests: () => 0,
   };
   const ch = { id: 0, type: 0, serverId: 1, lobbyPlayers: [] as Account[], rooms: [] } as unknown as ChannelModel;
   const room = new RoomModel(3, ch, svc);

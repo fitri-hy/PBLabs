@@ -60,6 +60,10 @@ export class SlotModel {
   playerId = 0n;
   equipment: PlayerEquipment | null = null;
   deathState: number = DeadEnum.Alive;
+  /** [web] Bot seats have no server RESPAWN packet: repeated bot deaths are timed here
+   *  instead of through the human deathState/respawn gate (which would stick at Dead). */
+  botDeaths = 0;
+  botDeathAt = 0;
   firstRespawn = true;
   ping = 5;
   latency = 0;
@@ -68,6 +72,9 @@ export class SlotModel {
   specGM = false;
   /** GM observer that joined hidden (seat 16 / 17): only GM accounts see this slot, nobody else gets its nick, equipment or head count */
   stealth = false;
+  /** [web] public Watch spectator (seat 16 / 17, visible): read-only observer for a non-GM account. Like `specGM` for combat
+   *  guards, but never stealth: the seat is announced, counted as a viewer, and kept out of every team/ready count. */
+  watcher = false;
   viewType = 0;
   spectator = false;
   withHost = false;
@@ -114,13 +121,13 @@ export class SlotModel {
   /** SlotModel.ResetSlot (the SHD array is not cleared, like the C#). `stealth` [web] survives it: the hidden GM stays hidden after a battle; clear it where the seat is vacated. */
   resetSlot(): void {
     this.stopTiming();
-    this.deathState = DeadEnum.Alive; this.ping = 5; this.latency = 0; this.failLatencyTimes = 0;
+    this.deathState = DeadEnum.Alive; this.botDeaths = 0; this.botDeathAt = 0; this.ping = 5; this.latency = 0; this.failLatencyTimes = 0;
     this.score = 0; this.allKills = 0; this.allDeaths = 0; this.allAssists = 0; this.allHeadshots = 0; this.killsOnLife = 0; this.lastKillState = 0;
     this.passSequence = 0; this.spawnsCount = 0; this.objects = 0; this.earnedEXP = 0; this.damageBar1 = 0; this.damageBar2 = 0; this.exp = 0; this.gold = 0; this.cash = 0; this.seasonPoint = 0; this.bonusSeasonPoint = 0;
     this.bonusFlags = 0; this.bonusCafeExp = 0; this.bonusItemExp = 0; this.bonusEventExp = 0; this.bonusCafePoint = 0; this.bonusItemPoint = 0; this.bonusEventPoint = 0; this.bonusBattlePass = 0;
     this.isPlaying = 0; this.aiLevel = 0;
     this.check = false; this.specGM = this.stealth; this.withHost = false; // [web] a hidden GM keeps its observer role too (never leader, never waited for)
-    this.spectator = false; this.repeatLastState = false; this.missionsCompleted = false;
+    this.spectator = false; this.watcher = false; this.repeatLastState = false; this.missionsCompleted = false;
     this.firstRespawn = true; this.missions = null; this.itemUsages = [];
     if (this.respawnTimer) clearTimeout(this.respawnTimer);
     this.respawnTimer = null; this.deathAt = 0; this.strikes = 0;
@@ -142,6 +149,8 @@ export const slotLeftHooks: ((r: RoomModel, slotId: number) => void)[] = [];
 // ---- RoomModel ---------------------------------------------------------------------------------------------------
 export interface RoomServices {
   getAccount(pid: bigint): Account | null;
+  /** [web] active public Watch guests across this process (the MAX_WATCH_GUESTS cap, gameServer.ts) */
+  watchGuests(): number;
   send(a: Account, bytes: Uint8Array): void;
   /** AccountStatus.Method0: UPDATE accounts SET status */
   updateStatus(a: Account): Promise<void>;
@@ -249,6 +258,13 @@ export class RoomModel {
   isStartingMatch(): boolean { return this.state > RoomState.READY; }
   thisModeHaveCD(): boolean { const t = this.roomType; return t === RoomCondition.Bomb || t === RoomCondition.Annihilation || t === RoomCondition.Boss || t === RoomCondition.CrossCounter || t === RoomCondition.Convoy || t === RoomCondition.Ace; }
   thisModeHaveRounds(): boolean { const t = this.roomType; return t === RoomCondition.Bomb || t === RoomCondition.Destroy || t === RoomCondition.Annihilation || t === RoomCondition.Defense || t === RoomCondition.Convoy || t === RoomCondition.Ace; }
+  /** [web] Authoritative Live-now pair for the room type: Dino points for Boss, kills for
+   *  DeathMatch/FreeForAll/CrossCounter, otherwise round wins. Mirrors getWinnerTeam. */
+  scorePair(): { kind: "dino" | "kills" | "rounds"; fr: number; ct: number } {
+    if (this.isDinoMode("DE")) return { kind: "dino", fr: this.frDino, ct: this.ctDino };
+    if (this.thisModeHaveRounds()) return { kind: "rounds", fr: this.frRounds, ct: this.ctRounds };
+    return { kind: "kills", fr: this.frKills, ct: this.ctKills };
+  }
   isTeamSwap(): boolean { return (this.flag & StageFlag.TEAM_SWAP) !== 0; }
   validateTeam(team: number, costume: number): number {
     if (this.roomType === RoomCondition.FreeForAll) return costume;
@@ -307,6 +323,19 @@ export class RoomModel {
     return out;
   }
   getAllPlayersExceptPid(pid: bigint): Account[] { return this.getAllPlayers().filter((a) => a.playerId !== pid); }
+
+  /** [web] recipients of the in-battle broadcasts (5136 / 5153 / 5155 / 5157 / 5159 / 5167 / ping): the BATTLE slots
+   *  plus the public Watch spectators, whose seat stays NORMAL (getAllPlayers(BATTLE, 0) would skip them, so a
+   *  mid-match watcher never saw the score move). SpecGM seats that are not watchers stay out, like before. */
+  getBattleRecipients(): Account[] {
+    const out = this.getAllPlayers(SlotState.BATTLE, 0);
+    for (const s of this.slots) {
+      if (!s.watcher || !(s.playerId > 0n)) continue;
+      const a = this.svc.getAccount(s.playerId);
+      if (a && a.slotId !== -1 && !out.includes(a)) out.push(a);
+    }
+    return out;
+  }
 
   /** GetPlayingPlayers(team, state, type, exc). */
   getPlayingPlayers(team: number, state: number, type: number, exc = -1): number {
@@ -393,7 +422,14 @@ export class RoomModel {
     if (this.state < RoomState.LOADING || this.state > RoomState.BATTLE_END) return false;
     const s = this.getSlot(slot);
     const a = s && s.playerId > 0n && s.playerId === playerId ? this.svc.getAccount(s.playerId) : null;
-    if (!s || !a || a.room !== this || a.slotId !== slot || s.state < SlotState.LOAD) return false;
+    // a watcher never reaches LOAD (its seat stays NORMAL), so the LOAD floor below applies to fighters only
+    if (!s || !a || a.room !== this || a.slotId !== slot || (!s.watcher && s.state < SlotState.LOAD)) return false;
+    // [web] a public Watch spectator may receive the mesh as a guest — never as the host, and only before host election:
+    // once the leader has claimed the host role the host rejects unknown slots, so a late watcher simply gets no stream
+    // until the match ends. Seat-only proof (playerId in the slot) is the admission ticket, same as for fighters.
+    if (s.watcher) return role === "guest";
+    // A Watch guest must never host (it is refused everywhere else too; this is the belt and braces).
+    if (a.guestWatch) return false;
     return role === "guest" || this.leader === slot;
   }
 
@@ -420,6 +456,29 @@ export class RoomModel {
     s.playerId = p.playerId;
     s.state = SlotState.NORMAL;
     s.specGM = true; s.stealth = true; s.viewType = 2;
+    p.room = this;
+    p.slotId = s.id;
+    s.equipment = p.equipment;
+    p.status.roomId = this.roomId & 0xff;
+    void this.svc.updateStatus(p);
+    const i = this.channel.lobbyPlayers.indexOf(p);
+    if (i >= 0) this.channel.lobbyPlayers.splice(i, 1);
+    return s.id;
+  }
+
+  /**
+   * [web] public Watch join: observer seat 16 / 17, visible and read-only (`watcher` + `specGM`, never `stealth`).
+   * -1 = both seats taken. The caller has already checked the room password.
+   */
+  addWatcherPlayer(p: Account): number {
+    // [web] global cap on concurrent Watch guests (gameServer.MAX_WATCH_GUESTS): the landing lock is only
+    // advisory, so the seat allocator enforces it.
+    if (this.svc.watchGuests() >= 10) return -1;
+    const s = this.slots.find((x) => x.id >= 16 && x.playerId === 0n && x.state === SlotState.EMPTY);
+    if (!s) return -1;
+    s.playerId = p.playerId;
+    s.state = SlotState.NORMAL;
+    s.specGM = true; s.stealth = false; s.watcher = true; s.viewType = 2;
     p.room = this;
     p.slotId = s.id;
     s.equipment = p.equipment;

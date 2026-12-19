@@ -37,6 +37,7 @@ import * as voteKick from "./voteKick.ts";
 import * as voteLeader from "./voteLeader.ts";
 import { handleBugReport } from "./bugReports.ts";
 import { signalGate, signalKey } from "../web/signal.ts";
+import { deleteGuestAccount } from "../web/accounts/guest.ts";
 import { readEnterTicket } from "../web/signalTicket.ts";
 
 const log = (m: string) => console.log(`${new Date().toISOString()} [game-ts] ${m}`);
@@ -66,6 +67,7 @@ export class GameClient {
 
 const roomServices = {
   getAccount: (pid: bigint) => onlineAccounts.get(pid) ?? null,
+  watchGuests: () => watchGuestCount(),
   send: (a: Account, b: Uint8Array) => (a.connection as GameClient | null)?.session.send(b),
   updateStatus: async (a: Account) => { await dao.update1("accounts", "status", a.status.buffer, "player_id", a.playerId); },
 };
@@ -684,6 +686,9 @@ async function onClose(c: GameClient, destroy: boolean): Promise<void> {
     if (p.status.reset()) await dao.update1("accounts", "status", 0xffffffff, "player_id", p.playerId);
     if (onlineAccounts.get(p.playerId) === p) onlineAccounts.delete(p.playerId);
     await sh.syncPlayerToFriends(p, false);
+    // Ephemeral Watch guest (web/accounts/guest.ts): the session is over, so is the account. A guest that
+    // only ever reached Auth (never a Game session) is left for the sweeper in main.ts.
+    if (p.guestWatch) { await deleteGuestAccount(p.playerId); log(`guest ${p.username} (pid ${p.playerId}) deleted at session end`); }
   }
   if (onlineAccounts.get(p.playerId) === p) onlineAccounts.delete(p.playerId);
 }
@@ -781,6 +786,48 @@ export function hostedRowIds(rows: readonly { id: number; gateway: string }[], i
 export function hostsGameServer(id: number): boolean { return states.has(id); }
 
 export { AccessLevel, getIdStatics, equipmentDataChara, getGood };
+
+/** [web] Watch list (GET /api/live): every room whose battle has started, across the servers/channels this process
+hosts. A password-protected room is listed too (the password is never exposed; the client asks for it on Watch).
+Watch seats already taken are counted so the client can disable the button instead of a refused join. */
+export interface LiveRoomEntry {
+  serverId: number; channelId: number; roomId: number; name: string; mapId: number; rule: number; stage: number;
+  roomType: number; state: number; players: number; watchers: number; watchFree: boolean; hasPassword: boolean;
+  frKills: number; ctKills: number; frRounds: number; ctRounds: number;
+  frDino: number; ctDino: number;
+  scoreKind: "dino" | "kills" | "rounds"; frScore: number; ctScore: number;
+}
+
+/** [web] hard cap on concurrent public Watch guests (this process): at the cap every Watch button locks. */
+export const MAX_WATCH_GUESTS = 10;
+
+/** Active Watch spectators across every room this process hosts (seat-16/17 watchers only). */
+export function watchGuestCount(): number {
+  let n = 0;
+  for (const st of states.values()) for (const ch of st.channels) for (const r of ch.rooms)
+    for (const s of r.slots) if (s.id >= 16 && s.watcher && s.playerId > 0n) n++;
+  return n;
+}
+
+export function liveRooms(): LiveRoomEntry[] {
+  const out: LiveRoomEntry[] = [];
+  const totalWatchers = watchGuestCount();
+  const watchFull = totalWatchers >= MAX_WATCH_GUESTS;
+  for (const st of states.values()) for (const ch of st.channels) for (const r of ch.rooms) {
+    if (r.state < RoomState.PRE_BATTLE) continue;
+    const players = r.slots.filter((s) => s.id < 16 && s.playerId > 0n && !s.specGM).length;
+    if (!players) continue;
+    const watchers = r.slots.filter((s) => s.id >= 16 && s.watcher).length;
+    const watchFree = !watchFull && r.slots.some((s) => s.id >= 16 && s.playerId === 0n && s.state === SlotState.EMPTY);
+    out.push({
+      serverId: st.info.id, channelId: ch.id, roomId: r.roomId, name: r.name, mapId: r.mapId, rule: r.rule,
+      stage: r.stage, roomType: r.roomType, state: r.state, players, watchers, watchFree,
+      hasPassword: r.password.length > 0, frKills: r.frKills, ctKills: r.ctKills, frRounds: r.frRounds, ctRounds: r.ctRounds,
+      frDino: r.frDino, ctDino: r.ctDino, ...(() => { const s = r.scorePair(); return { scoreKind: s.kind, frScore: s.fr, ctScore: s.ct }; })(),
+    });
+  }
+  return out.sort((a, b) => b.players - a.players);
+}
 
 /** Session of a browser WebSocket (web/webServer.ts target game<N>): same as a TCP accept on game server N. */
 export function acceptGame(serverId: number, sock: net.Socket): void {

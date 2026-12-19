@@ -3,6 +3,7 @@
 //   ws://HOST:PORT/signal?room=&role=&slot=         -> WebRTC signaling of the leader-hosted match (signal.ts)
 //   GET  /health                                    -> JSON with live session counts
 //   GET  /api/nodes                                 -> centralized server/channel config + the gateway of each VPS
+//   GET  /api/live                                  -> matches in progress on this process (Watch list of the landing page)
 //   POST /api/kick                                  -> drop one live Game session (cross-VPS duplicate login)
 //   POST /api/register, POST /api/login             -> account HTTP API (bcrypt + Postgres, ./accounts)
 import http from "node:http";
@@ -13,6 +14,7 @@ import { pool, systemServers, systemChannels, onlineCounts } from "../db.ts";
 import { handleSignal, signalStats, warmTurn } from "./signal.ts";
 import { credentialsSchema } from "./accounts/validation.ts";
 import { registerAccount, loginAccount, AccountApiError } from "./accounts/accounts.ts";
+import { createGuestAccount } from "./accounts/guest.ts";
 import { isRateLimited } from "./accounts/rateLimit.ts";
 import { WsSocket } from "./wsSocket.ts";
 import { IpCap } from "./guard.ts";
@@ -110,6 +112,13 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, pa
       sendJson(res, 200, await loginAccount(body.username, body.password));
       return;
     }
+    if (req.method === "POST" && pathname === "/api/guest") {
+      // Ephemeral Watch-only guest (accounts/guest.ts): the landing page's Watch button mints one and enters the
+      // lobby with it - no register/login. Rate-limited per IP like login: each call is one accounts row.
+      if (isRateLimited(`guest:${ip}`)) throw new AccountApiError(429, "too many requests, slow down");
+      sendJson(res, 201, await createGuestAccount());
+      return;
+    }
     if (req.method === "GET" && pathname === "/api/nodes") {
       // The centralized config of a multi-VPS deployment, read from the shared Postgres so every node answers the same
       // list: which system_servers row lives where (gateway), and its channels with the live counts. The client uses
@@ -157,6 +166,14 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, pa
         mapModes: Object.fromEntries(mapModes.map((r: { map_id: number; modes: string }) => [r.map_id, String(r.modes ?? "").split(",").filter(Boolean)])),
         generatedAt: new Date().toISOString(),
       });
+      return;
+    }
+    if (req.method === "GET" && pathname === "/api/live") {
+      // Rooms whose battle has started, on the game servers this process hosts. Read in-process (webServer and the
+      // Game listeners share the process, same as /api/kick); a room on another VPS shows up only on that node's
+      // /api/live. Passwords are never exposed: `hasPassword` just tells the client to ask before joining.
+      const { liveRooms, watchGuestCount, MAX_WATCH_GUESTS } = await import("../game/gameServer.ts");
+      sendJson(res, 200, { ok: true, node: config.nodeId || null, rooms: liveRooms(), watchers: watchGuestCount(), watchMax: MAX_WATCH_GUESTS, generatedAt: new Date().toISOString() });
       return;
     }
     if (req.method === "POST" && pathname === "/api/kick") {

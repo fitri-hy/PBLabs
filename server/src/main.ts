@@ -13,6 +13,7 @@ import { config } from "./config.ts";
 import { loadStaticData } from "./shared/data.ts";
 import { loadShop } from "./shared/shop.ts";
 import { startBugRetention } from "./game/bugReports.ts";
+import { sweepExpiredGuests } from "./web/accounts/guest.ts";
 
 await loadStaticData();
 await loadShop();
@@ -26,6 +27,10 @@ for (const g of gameServers) acceptors[`game${g.id}`] = (sock) => acceptGame(g.i
 await ensureAccountSchema();
 servers.push(await startWebServer(acceptors));
 startBugRetention();
+// Ephemeral Watch guests that never reached a Game session (web/accounts/guest.ts): expired rows are deleted
+// hourly; a guest its visitor is still watching is `online`, so it survives until its token expires.
+void sweepExpiredGuests().then((n) => { if (n) console.log(`[server] swept ${n} expired guest(s)`); }).catch((e) => console.error("[server] guest sweep:", e));
+setInterval(() => { void sweepExpiredGuests().then((n) => { if (n) console.log(`[server] swept ${n} expired guest(s)`); }).catch((e) => console.error("[server] guest sweep:", e)); }, 60 * 60_000).unref();
 console.log(`[server] up${config.nodeId ? ` (node ${config.nodeId})` : ""}: targets ${Object.keys(acceptors).join(", ")}${config.nodeGateway ? `, gateway ${config.nodeGateway}` : ""}`);
 // a stray exception / rejection in a timer or a DB call must not take every session down with the process
 process.on("uncaughtException", (e) => console.error("[server] uncaughtException:", e));

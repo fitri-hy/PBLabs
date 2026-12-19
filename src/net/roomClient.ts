@@ -64,6 +64,7 @@ export const RoomOp = {
   BATTLE_MISSION_BOMB_INSTALL_ACK: 5157,
   BATTLE_MISSION_BOMB_UNINSTALL_REQ: 5158,
   BATTLE_MISSION_BOMB_UNINSTALL_ACK: 5159,
+  BATTLE_RECORD_ACK: 5163,
   BATTLE_MISSION_GENERATOR_INFO_REQ: 5166,
   BATTLE_MISSION_GENERATOR_INFO_ACK: 5167,
   BATTLE_TIMERSYNC_REQ: 5168,
@@ -279,6 +280,8 @@ export interface EndBattleInfo {
   away?: boolean;
 }
 
+/** 5163 RECORD (server roomPackets recordAck): H frKills, H frDeaths, H frAssists, H ctKills, H ctDeaths, H ctAssists, per-slot triples. */
+export interface RecordInfo { frKills: number; frDeaths: number; frAssists: number; ctKills: number; ctDeaths: number; ctAssists: number }
 /** 5153 ROUND_START: C rounds, D timeLeft, D slotsFlag, C swap, H FR rounds, H CT rounds (server roomPackets roundStartAck). */
 export interface RoundStartInfo { round: number; timeLeft: number; swap: boolean; frRounds: number; ctRounds: number; /** bit per slot that plays this round (late joiners of a round mode are left out: spectators) */ slotsFlag: number }
 /** 5155 ROUND_END: C winner (0 FR, 1 CT, 2 draw), C motive (1 time out, 2 bomb fire, 3 uninstall, 4 all dead), H FR, H CT. */
@@ -373,8 +376,10 @@ export class RoomClient {
   /** joined hidden (ROOM_JOIN_REQ stealth byte, honoured: a GM seated in 16 / 17): the server keeps slot.stealth, and specGM = stealth,
    *  for the whole stay in the room, whatever seat it holds later */
   hiddenGm = false;
+  /** Public spectator (live Watch): visible on an observer seat (16/17), never spawns, never sends battle state. */
+  watchOnly = false;
   /** observer seats 16 / 17 are the hidden GM's: always an observer whatever READY was sent (a start that races the click, ready() without mode, a late join) */
-  get gmObserver(): boolean { return this.gmObserverMode || (this.isGM && (this.mySlot >= 16 || this.hiddenGm)); }
+  get gmObserver(): boolean { return this.watchOnly || this.gmObserverMode || (this.isGM && (this.mySlot >= 16 || this.hiddenGm)); }
   /** Round modes: this slot sits the round out (no body, observer camera). The 5153 slots flag leaves out a late joiner
    *  (Spectator) but carries a GM observer's seat like any other (C# GetSlotsFlag), so the GM observer is checked first. */
   sitsOutRound(slotsFlag: number): boolean { return this.gmObserver || !((slotsFlag >>> this.mySlot) & 1); }
@@ -410,6 +415,10 @@ export class RoomClient {
   onRoundStart: ((e: RoundStartInfo) => void) | null = null;
   onRoundEnd: ((e: RoundEndInfo) => void) | null = null;
   onBomb: ((e: BombNetEvent) => void) | null = null;
+  /** 5163 RECORD: the server's team kill counts (the mid-match Watch seed; late joiners of a running battle get it too) */
+  onRecord: ((e: RecordInfo) => void) | null = null;
+  /** the last 5163: a Game created after it (map loading) seeds its score from here instead of starting 0-0 */
+  lastRecord: RecordInfo | null = null;
   /** Destroy: 5167 GENERATOR_INFO_ACK, the objectives' bars and each slot's damage this round */
   onGenerator: ((e: GeneratorInfo) => void) | null = null;
   /** current round (5153 C rounds; 1 until the first one) */
@@ -550,6 +559,11 @@ export class RoomClient {
       this.round = round;
       this.lastRoundStart = { round, timeLeft, swap, frRounds: fr, ctRounds: ct, slotsFlag };
       this.onRoundStart?.(this.lastRoundStart);
+    });
+    h(RoomOp.BATTLE_RECORD_ACK, (r) => {
+      const e: RecordInfo = { frKills: r.readH(), frDeaths: r.readH(), frAssists: r.readH(), ctKills: r.readH(), ctDeaths: r.readH(), ctAssists: r.readH() };
+      this.lastRecord = e;
+      this.onRecord?.(e);
     });
     h(RoomOp.BATTLE_MISSION_BOMB_INSTALL_ACK, (r) => {
       const slot = r.readD(), zone = r.readC();
@@ -719,15 +733,15 @@ export class RoomClient {
   }
 
   /** `stealth` (web extension, GM accounts only): join hidden in an observer seat; the server ignores it for other accounts */
-  async join(roomId: number, password = "", stealth = false): Promise<number> {
-    const w = new PacketWriter().writeD(roomId).writeS(password, 4).writeC(0).writeC(stealth ? 1 : 0);
+  async join(roomId: number, password = "", stealth = false, watcher = false): Promise<number> {
+    const w = new PacketWriter().writeD(roomId).writeS(password, 4).writeC(0).writeC(watcher ? 2 : stealth ? 1 : 0);
     const r = await this.request(RoomOp.ROOM_JOIN_REQ, w, RoomOp.ROOM_JOIN_ACK);
-    return this.adopt(r, stealth);
+    return this.adopt(r, stealth, watcher);
   }
 
   /** The ROOM_JOIN_ACK (3586) body, reader right after the opcode: seats this client in the room the server put it in. join() reads
    *  it after its request; the clan-war pairing (clanWarHandlers buildBattleRoom) pushes the same ACK, with no request. */
-  adopt(r: PacketReader, stealth = false): number {
+  adopt(r: PacketReader, stealth = false, watcher = false): number {
     r.readH();
     const err = r.readD();
     if (err !== 0) throw new GameError("JOIN_ROOM", err);
@@ -751,6 +765,7 @@ export class RoomClient {
     this.mySlot = r.readC();
     if ((this.slots[this.mySlot]?.auth ?? 0) > 0) this.isGM = true;
     this.hiddenGm = stealth && this.isGM && this.mySlot >= 16;
+    this.watchOnly = watcher;
     this.changed();
     return this.mySlot;
   }
@@ -885,14 +900,16 @@ export class RoomClient {
     return this.mySpawns;
   }
 
-  /** BATTLE_DEATH_REQ: must be sent by the killer (killerSlot == mySlot). */
-  reportKill(victimSlot: number, weaponId: number, headshot: boolean, killerPos: [number, number, number] = [0, 0, 0], victimPos: [number, number, number] = [0, 0, 0]): void {
-    const w = new PacketWriter(64).writeC(0).writeC(1).writeC(this.mySlot).writeD(weaponId)
+  /** BATTLE_DEATH_REQ: sent by the killer (killerSlot == mySlot); in a bot room the leader-host
+   *  reports a bot killer's kills with killerSlot set to the bot seat (the server only accepts
+   *  that from the room leader in a bot-mode room). */
+  reportKill(victimSlot: number, weaponId: number, headshot: boolean, killerPos: [number, number, number] = [0, 0, 0], victimPos: [number, number, number] = [0, 0, 0], killerSlot = this.mySlot): void {
+    const w = new PacketWriter(64).writeC(0).writeC(1).writeC(killerSlot).writeD(weaponId)
       .writeT(killerPos[0]).writeT(killerPos[1]).writeT(killerPos[2]).writeC(0).writeC(0);
     const deathType = headshot ? 3 : 1; // CharaDeath.HEADSHOT / DEFAULT
     w.writeC(victimSlot).writeC(Math.floor(weaponId / 100000) % 100).writeC((deathType << 4) | (victimSlot & 15)).writeH(0).writeC(0)
       .writeT(victimPos[0]).writeT(victimPos[1]).writeT(victimPos[2])
-      .writeC(this.mySlot).zeros(4); // assist = killer (no assist); server indexes Slots[assist], 255 throws
+      .writeC(killerSlot).zeros(4); // assist = killer (no assist); server indexes Slots[assist], 255 throws
     this.game.conn.send(RoomOp.BATTLE_DEATH_REQ, w);
   }
 

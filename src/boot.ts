@@ -5,6 +5,7 @@
 import "./assetBoot.ts"; // first: the production asset map hooks (no-op without VITE_ASSET_BASE)
 import "./net/errorRing.ts"; // last 20 console errors for the bug report (/bug)
 import { LobbyScreen, respawnEquipFor, type LobbyScreenOptions } from "./ui/lobbyScreen.ts";
+import type { LandingWatchTarget } from "./ui/accountScreen.ts";
 import { aiSkill } from "./lobby/core/controller.ts";
 import { showAccountScreen } from "./ui/accountScreen.ts";
 import { installFullscreen } from "./ui/fullscreen.ts";
@@ -42,6 +43,12 @@ interface LobbyScreenLike {
   readonly channelType?: number | null;
   /** the room was adopted from the clan-war pairing (controller adoptClanRoom, 6930 / 3586): always a clan match */
   readonly clanPairing?: boolean | null;
+  /** a live match picked on the landing page (accountScreen.ts): queued into the lobby controller after boot */
+  watch?: (target: LandingWatchTarget) => void;
+  /** [guest] an ephemeral Watch-only session (POST /api/guest): the controller refuses every action but Watch */
+  setGuestWatch?: (expiresAt?: string) => void;
+  /** [guest] true while this screen is an ephemeral Watch-only guest session (boot.ts: ENDBATTLE -> back to the landing) */
+  readonly guestWatch?: boolean;
 }
 
 /** Clan vs clan match (the clan HUD: Clan_On banner, Result clan block): a room of the clan channel with a clan seat on each side.
@@ -155,21 +162,27 @@ function playBattle(screen: LobbyScreenLike, net: PbBattleNet, room: RoomClient)
   const prevEnd = room.onEndBattle;
   const prevKick = room.onKicked;
   const prevDeath = room.onDeath;
+  const prevRecord = room.onRecord;
   const finish = () => {
     if (ended) return;
     ended = true;
     room.onEndBattle = prevEnd;
     room.onKicked = prevKick;
     room.onDeath = prevDeath;
+    room.onRecord = prevRecord;
     if (room.game.conn.onClose !== prevCloseRef.fn) room.game.conn.onClose = prevCloseRef.fn;
     handle?.stop();
     handle = null;
     busy = false;
     hideBattleLoading();
+    // [guest] a Watch-only session: the battle is over, so out to the landing page (full reload), never back to the room/lobby.
+    if (screen.guestWatch) { location.reload(); return; }
     screen.show();
   };
   // ENDBATTLE: the end-of-match screen (GameResult) first, the room after its button / countdown; a give-up leaves at once
   room.onEndBattle = (e) => {
+    // [guest] a watcher has no result screen to confirm: ENDBATTLE ends the session at once (finish reloads to the landing)
+    if (screen.guestWatch) { finish(); return; }
     prevEnd?.(e);
     const g = handle?.game;
     if (e.left || !g) { finish(); return; }
@@ -195,7 +208,16 @@ function playBattle(screen: LobbyScreenLike, net: PbBattleNet, room: RoomClient)
   // replicated to the others as slot records; Server.Game knows no AI slot, so its DEATH scores miss the bot kills. Every peer
   // gets the same kill events (the dead-state mark of the slot), so each local match keeps the same score.
   const botRoom = room.isBotRoom;
-  room.onDeath = (d) => { prevDeath?.(d); if (!botRoom) handle?.game.setScore(d.frKills, d.ctKills); };
+  // [guest] a Watch spectator joins mid-match and never saw the earlier kill events, so its score
+  // can only come from the server's absolute counts (5163 seed + every 5136) — in bot rooms too:
+  // the P2P host reports bot kills to the server, which counts them (handleDeath). A bot-room
+  // PLAYER still scores locally from the kill events, as before.
+  const seedAbsolute = !botRoom || room.watchOnly;
+  room.onDeath = (d) => { prevDeath?.(d); if (seedAbsolute) handle?.game.setScore(d.frKills, d.ctKills); };
+  // 5163 RECORD: the server's kill counts at spawn. A mid-match joiner (the public Watch) never saw the earlier
+  // 5136s, so this seeds the HUD; the 5136 broadcast (now also to watchers) keeps it exact afterwards. Bot rooms
+  // score locally from the kill events instead, so their (bot-blind) server counts must not seed.
+  room.onRecord = (e) => { prevRecord?.(e); if (seedAbsolute && !ROUND_MATCH_MODE[room.room?.roomType ?? -1]) handle?.game.setScore(e.frKills, e.ctKills); };
 
   // Original lobby: inventory + equipped loadout (6150/3082) for the respawn weapon change (T) and the first life.
   const player = screen.player;
@@ -237,6 +259,9 @@ function playBattle(screen: LobbyScreenLike, net: PbBattleNet, room: RoomClient)
       hideBattleLoading(); // the curtain (game/battleLoading.ts) stayed up from START until the game is ready
       if (ended) { h.stop(); return; } // ENDBATTLE arrived while the map was loading
       handle = h;
+      // Seed the score from the 5163 that landed while the map loaded (mid-match Watch / late joiner): without it
+      // the HUD sits at 0-0 until the next 5136. Round modes seed from the last 5153 inside Game instead.
+      if (seedAbsolute && !ROUND_MATCH_MODE[room.room?.roomType ?? -1] && room.lastRecord) h.game.setScore(room.lastRecord.frKills, room.lastRecord.ctKills);
       // First life: the server spawned us with the equipped weapons (RESPAWN 5137, lobbyScreen respawnWithLoadout);
       // show the same ones (later lives go through the respawn menu, which starts from the same loadout).
       // (Sniper / Shotgun / Knife rooms: the barred weapons already swapped, same as respawnWithLoadout)
@@ -347,26 +372,39 @@ if (params.has("playtest") || params.has("play") || location.hash === "#play") {
   openLobby();
 } else {
   // login: the account card (ui/accountScreen.ts) on the Point Blank Cross login art
-  void showAccountScreen().then((session) => openLobby(session)).catch(fatal);
+  // Direct Watch sink: a landing Watch click hands the live battle straight to playBattle behind a headless
+  // screen (no lobby ever mounts): player null (a watcher never respawns), guestWatch true (ENDBATTLE reloads
+  // to the landing, exactly like the old guest session).
+  const directScreen: LobbyScreenLike = { hide() {}, show() {}, player: null, missions: null, channelType: null, clanPairing: null, guestWatch: true };
+  void showAccountScreen((net, room) => playBattle(directScreen, net, room)).then((session) => openLobby(session)).catch(fatal);
 }
 
-function openLobby(session?: LobbyScreenOptions["session"]): void {
-  // ?lobby= in the URL wins; without it, Configuração > Interface (settings.lobbyUi, read once per load)
-  const variant = params.get("lobby") ?? getSettings().lobbyUi;
-  let screen: LobbyScreenLike;
+function openLobby(session?: LobbyScreenOptions["session"] & { guestWatch?: boolean; guestExpiresAt?: string }): void {
+  // ?lobby= in the URL wins; without it, Configuração > Interface (settings.lobbyUi, read once per load).
+  // A landing Watch target forces the Cross lobby: the table lobby has no Watch entry point, and a guest
+  // landing there would stall on the server/channel pickers instead of watching.
+  const hasWatch = !!(session as { watch?: LandingWatchTarget } | undefined)?.watch;
+  const variant = hasWatch ? "default" : (params.get("lobby") ?? getSettings().lobbyUi);
+  let screen: LobbyScreenLike | undefined;
   // F2 in the lobby: offline test launcher (ui/devLauncher.ts)
   window.addEventListener("keydown", (e) => {
     if (e.code !== "F2" || busy) return;
     e.preventDefault();
     if (document.getElementById("pbdevl")) document.getElementById("pbdevl")!.remove();
-    else void loadMapIndex().then(() => openDevLauncher((map) => playLocal(screen, map)));
+    else void loadMapIndex().then(() => openDevLauncher((map) => playLocal(screen!, map)));
   });
-  const onBattle = (net: PbBattleNet, room: RoomClient) => playBattle(screen, net, room);
-  setBattlePrep({ run: (room) => prepareBattle(screen, room), discard: () => void import("./main.ts").then((m) => m.discardPrepared()) });
+  const onBattle = (net: PbBattleNet, room: RoomClient) => playBattle(screen!, net, room);
+  setBattlePrep({ run: (room) => prepareBattle(screen!, room), discard: () => void import("./main.ts").then((m) => m.discardPrepared()) });
   if (variant === "web" || !session) {
     screen = new LobbyScreen({ onPlay: () => playLocal(screen), onBattle, session });
   } else {
     // the lobby controller (core/controller.ts: state and protocol only) drawn with the Point Blank Cross i3Gui windows (lobby/screensCross)
-    void import("./lobby/screensCross/app.ts").then((m) => { screen = new m.LobbyScreenCross({ session, onBattle, onLocalPlay: (map, bots) => playLocal(screen, map, false, bots) }); }).catch(fatal);
+    void import("./lobby/screensCross/app.ts").then((m) => { screen = new m.LobbyScreenCross({ session, onBattle, onLocalPlay: (map, bots) => playLocal(screen, map, false, bots) }); if ((session as { guestWatch?: boolean }).guestWatch) screen.setGuestWatch?.((session as { guestExpiresAt?: string }).guestExpiresAt); const w = (session as { watch?: LandingWatchTarget }).watch; if (w) screen.watch?.(w); }).catch(fatal);
   }
+  // [guest] mark the session BEFORE queueing the watch: the lobby must already refuse every non-Watch
+  // action (and hide the server/channel pickers) on its very first paint, or the pickers flash on screen.
+  const guest = session as { guestWatch?: boolean; guestExpiresAt?: string } | undefined;
+  if (guest?.guestWatch) screen?.setGuestWatch?.(guest.guestExpiresAt);
+  const watch = (session as { watch?: LandingWatchTarget } | undefined)?.watch;
+  if (watch) screen?.watch?.(watch);
 }
