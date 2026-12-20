@@ -24,6 +24,14 @@ export interface VirtualKeyMappingOptions {
   sensitivityX?: number;
   sensitivityY?: number;
   invertY?: boolean;
+  /**
+   * Sumber perubahan state menu ESC dari Game (Game.onEscMenuOpenChange).
+   * Dipakai agar mapping sembunyi saat menu dibuka dan tampil lagi saat menu
+   * ditutup dari tombol Cancel/LANJUT game, bukan hanya dari tombol MENU virtual.
+   */
+  onEscMenuOpenChange?: (
+    listener: (open: boolean) => void,
+  ) => () => void;
   /** Joystick base diameter in px (before scale). */
   joystickSize?: number;
   /** 0..1: stick travel below this is ignored. */
@@ -97,9 +105,12 @@ const ITEM_SCALE_MAX = 2;
  * Cara tombol radio mengirim key ke game:
  *  "event"   = keydown / keyup sungguhan di document (sama seperti menekan keyboard di desktop)
  *  "virtual" = Input.setVirtualKey (sama seperti tombol senjata 1-6)
- * Kalau menu radio tidak terbuka dengan satu mode, coba mode yang lain.
+ * Wajib "virtual": Input menolak SEMUA KeyboardEvent sintetis (`!isTrusted`, guard anti-cheat),
+ * jadi tap "event" tidak pernah tercatat sebagai pressed dan menu radio tidak pernah terbuka.
+ * Game membaca radio dari `inp.keyPressed(code)` (game.ts), dan setVirtualKey menyediakan edge itu,
+ * sama seperti tombol senjata 1-6. Mode "event" hanya bekerja sebelum guard isTrusted ada.
  */
-const RADIO_KEY_MODE: "event" | "virtual" = "event";
+const RADIO_KEY_MODE: "event" | "virtual" = "virtual";
 
 /** Panel radio di layar menutup sendiri setelah sekian ms tanpa disentuh. */
 const RADIO_UI_TIMEOUT_MS = 6000;
@@ -172,6 +183,9 @@ export class VirtualKeyMapping {
   private haptics: boolean;
   private hideHudUnderControls: boolean;
   private hudSelector: string;
+  private escMenuSource:
+    | ((listener: (open: boolean) => void) => () => void)
+    | null;
 
   // Custom layout (diatur pemain)
   private storageKey: string;
@@ -186,6 +200,10 @@ export class VirtualKeyMapping {
 
   /** Fallback menu state when window.__pb is not available. */
   private localMenu = false;
+  /** Unsubscribe dari perubahan state menu ESC game; null bila Game belum expose API ini. */
+  private unsubscribeEscMenu: (() => void) | null = null;
+  /** Apakah state menu terakhir datang dari Game (bukan tebakan lokal tombol MENU). */
+  private escMenuKnown = false;
 
   private hudHidden = new Set<Element>();
   private hudTick = 0;
@@ -210,6 +228,8 @@ export class VirtualKeyMapping {
     action: PB_KEYS.action[0],
     extension: PB_KEYS.extension[0],
     extension2: PB_KEYS.extension2[0],
+    /** Balik badan (V): PB_KEYS.quickTurn. A plain virtual key like every other button; it must NOT call Game.quickTurn() through window.__pb, which exists only under ?debug=1, so in production the turn button was dead. */
+    quickTurn: PB_KEYS.quickTurn[0],
     /** Ganti senjata (T): PB_KEYS.change dari keymap.ts, fallback keyboard T. */
     dualWeapon:
       (PB_KEYS as unknown as Record<string, string[] | undefined>).change?.[0] ??
@@ -237,6 +257,7 @@ export class VirtualKeyMapping {
     this.haptics = options.haptics ?? true;
     this.hideHudUnderControls = options.hideHudUnderControls ?? false;
     this.hudSelector = options.hudSelector ?? "#pbhud";
+    this.escMenuSource = options.onEscMenuOpenChange ?? null;
 
     this.storageKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
     this.customizable = options.customizable ?? true;
@@ -254,6 +275,7 @@ export class VirtualKeyMapping {
     this.abort = new AbortController();
 
     this.blockPointerLock();
+    this.bindGameEscMenu();
 
     this.createStyle();
     this.createUI();
@@ -287,6 +309,9 @@ export class VirtualKeyMapping {
     this.destroyed = true;
     this.enabled = false;
     this.playing = false;
+
+    this.unsubscribeEscMenu?.();
+    this.unsubscribeEscMenu = null;
 
     window.clearInterval(this.chatTimer);
     this.abort?.abort();
@@ -354,6 +379,22 @@ export class VirtualKeyMapping {
   }
 
   /**
+   * Pasang sumber perubahan state menu ESC dari Game bila Game dibuat setelah
+   * VKM (urutan main.ts saat ini). Aman dipanggil setelah mount(); listener
+   * langsung menerima state menu terakhir dari Game.
+   */
+  bindEscMenu(
+    source: (listener: (open: boolean) => void) => () => void,
+  ): void {
+    if (this.destroyed || typeof source !== "function") return;
+
+    this.unsubscribeEscMenu?.();
+    this.unsubscribeEscMenu = null;
+    this.escMenuSource = source;
+    this.bindGameEscMenu();
+  }
+
+  /**
    * MENU button = the Escape key. Closed -> opens the game's ESC menu,
    * open -> closes it. No separate "resume" button.
    */
@@ -385,7 +426,19 @@ export class VirtualKeyMapping {
     this.setMenuOpen(true);
 
     // game.ts listens to pointerlockchange and opens the ESC menu when the pointer is free
+    // Urutan listener: Game membuka EscMenu lebih dulu, callback onOpenChange
+    // lalu menyinkronkan VKM via onGameEscMenuChange().
     document.dispatchEvent(new Event("pointerlockchange"));
+
+    // Bila callback game tidak datang (menu belum termuat / tertunda), jatuhkan
+    // ke keydown Escape game, sama seperti closeMenu().
+    if (!this.escMenuKnown) {
+      window.setTimeout(() => {
+        if (this.destroyed || !this.paused) return;
+        const g = this.game();
+        if (!g?.escMenu?.isOpen) this.tapKeyEvent("Escape");
+      }, 60);
+    }
   }
 
   private closeMenu(): void {
@@ -398,7 +451,7 @@ export class VirtualKeyMapping {
     // 2) fallback: the game's Escape handler. Skipped when step 1 already closed the menu,
     //    otherwise a toggle-style Escape handler would re-open it right away.
     const g = this.game();
-    if (!g?.escMenu || g.escMenu.isOpen) this.tapKeyEvent("Escape");
+    if ((!g?.escMenu || g.escMenu.isOpen) && !this.escMenuKnown) this.tapKeyEvent("Escape");
 
     this.setMenuOpen(false);
 
@@ -498,6 +551,42 @@ export class VirtualKeyMapping {
     return (window as unknown as { __pb?: any }).__pb;
   }
 
+  /**
+   * Ikuti state menu ESC langsung dari Game. Jalur ini wajib ada karena
+   * window.__pb hanya dipasang pada ?debug=1; tanpa callback ini, menutup menu
+   * dari tombol Cancel/LANJUT game tidak akan pernah diketahui VKM dan mapping
+   * akan tetap tersembunyi sampai tombol MENU virtual disentuh lagi.
+   */
+  private bindGameEscMenu(): void {
+    if (this.unsubscribeEscMenu) return;
+
+    // Sumber eksplisit dari factory/main adalah jalur produksi.
+    // window.__pb hanya fallback untuk sesi ?debug=1 atau pemakaian manual lama.
+    const source =
+      this.escMenuSource ??
+      ((this.game() as {
+        onEscMenuOpenChange?: (listener: (open: boolean) => void) => () => void;
+      } | undefined)?.onEscMenuOpenChange?.bind(this.game()));
+
+    if (typeof source !== "function") return;
+
+    try {
+      this.unsubscribeEscMenu = source((open) => {
+        this.onGameEscMenuChange(open);
+      });
+    } catch {
+      this.unsubscribeEscMenu = null;
+    }
+  }
+
+  private onGameEscMenuChange(open: boolean): void {
+    if (this.destroyed) return;
+
+    this.escMenuKnown = true;
+    this.localMenu = open;
+    this.setMenuOpen(open);
+  }
+
   private fakePointerLockChange(): void {
     try {
       Object.defineProperty(document, "pointerLockElement", {
@@ -518,6 +607,16 @@ export class VirtualKeyMapping {
    */
   private syncWithGame(): void {
     if (!this.playing || !this.enabled) return;
+
+    // Callback Game adalah sumber utama. Poll window.__pb hanya fallback debug.
+    if (this.unsubscribeEscMenu) {
+      if (this.escMenuKnown) return; // state selalu sinkron lewat callback
+      this.bindGameEscMenu();
+      return;
+    }
+
+    this.bindGameEscMenu();
+    if (this.unsubscribeEscMenu) return;
 
     const g = this.game();
     const open = g?.escMenu ? !!g.escMenu.isOpen : this.localMenu;
@@ -1365,7 +1464,9 @@ export class VirtualKeyMapping {
     if (!row) return;
 
     // T: ganti senjata. Game membacanya dari event keyboard (sama seperti di desktop),
-    // jadi dikirim sebagai keydown + keyup sungguhan, bukan virtual key.
+    // jadi dikirim sebagai keydown + keyup sungguhan, bukan virtual key. Listener-nya
+    // (respawnMenu.ts) tidak punya guard isTrusted, jadi event sintetis ini sampai;
+    // JANGAN diubah ke virtual key sebelum respawnMenu membaca Input.keyPressed(KeyT).
     this.makeButton(row, {
       id: "changeWeapon",
       label: "Switch weapon",
@@ -1605,13 +1706,15 @@ export class VirtualKeyMapping {
 
     hud.appendChild(sideKeys);
 
-    // Balik badan (quick turn 180 degrees): calls Game.quickTurn() directly, so it never fires the Dual key (F)
+    // Balik badan (quick turn 180 degrees): a plain virtual V tap, exactly like the physical key.
+    // It used to call Game.quickTurn() via window.__pb (?debug=1 only), so the button was dead in production,
+    // and sharing KeyF with Dual meant the Dual tap also flipped the view.
     this.makeButton(hud, {
       id: "turn",
       label: "Quick turn",
       html: ICON.turn,
       className: "vkm-round",
-      onTap: () => this.game()?.quickTurn?.(),
+      key: this.keys.quickTurn,
       br: { x: 152, y: 84, size: BTN.normal },
     });
 

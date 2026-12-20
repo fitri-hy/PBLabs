@@ -363,7 +363,7 @@ export class Input {
 
   /** Real browser Pointer Lock (desktop mouse). */
   get pointerLocked(): boolean {
-    return document.pointerLockElement === this.lockTarget;
+    return !!document.pointerLockElement; // whichever element holds the lock
   }
 
   /** True when the game may read look / fire: Pointer Lock OR touch play mode. */

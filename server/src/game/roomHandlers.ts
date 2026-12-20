@@ -573,7 +573,12 @@ function startCounter(r: RoomModel, type: number, p: Account, s: SlotModel): voi
     send(p, rp.giveUpBattleAck(p, 0));
     r.changeSlotState(s, SlotState.NORMAL, true);
     battleEndPlayersCount(r, r.isBotMode());
-  }, type === 0 ? 90000 : 30000);
+  // [web] type 1 (PRESTART -> STARTBATTLE) opened up from the exe's 30 s: in this port the client only
+  // sends STARTBATTLE after the P2P link to the leader's tab is up (src/ui/roomScreen.ts bootstrapBattle
+  // -> PbBattleNet.connect), and a guest on a slow mobile network can legitimately need longer than 30 s
+  // for the host wait + ICE attempts. With 30 s it was kicked (0x8000100b) and the match ended for it
+  // before it could ever ready up. 60 s covers the guest's worst-case connect budget (src/p2p/session.ts).
+  }, type === 0 ? 90000 : 60000);
 }
 
 export function handleLoadingStart(c: GameClient, rd: PacketReader): void {
@@ -612,9 +617,17 @@ export function handlePreStartBattle(c: GameClient, rd: PacketReader): void {
   // [web] public Watch: a watcher sits in an observer seat at NORMAL (never LOAD) and joins a match that is already
   // running. It still needs the match endpoint (5130) and its /signal ticket, so serve those without the LOAD gate,
   // without moving the room state and without startCounter (which would kick the spectator after 30 s).
-  if (s?.watcher && r.isPreparing() && r.udpServer) {
+  // [web] a watcher must ALWAYS get a 5130 answer: silently returning here left the client hanging on
+  // its 8 s "PRESTARTBATTLE: no response" timeout with the spectator stuck in the room. When the room
+  // cannot serve a watcher yet (still LOADING, no endpoint, no leader), answer with the null ack so
+  // the client fails fast and cleanly back to the lobby instead.
+  if (s?.watcher) {
+    if (!r.isPreparing() || !r.udpServer || !r.getLeader()) {
+      c.session.send(rp.preStartBattleAck(null, null, true)); // D=0: client reads it as a clean rejection
+      return;
+    }
     const L = r.getLeader();
-    if (!L) return;
+    if (!L) { c.session.send(rp.preStartBattleAck(null, null, true)); return; }
     c.session.sendText({ t: "signalTicket", ticket: mintSignalTicket(signalKey(r.uniqueRoomId, r.seed), s.id, p.playerId) });
     c.session.send(rp.preStartBattleAck(p, r, true));
     // [web] mid-match Watch: the watcher missed the spawn broadcasts (5132/5151/5153/5163), so seed the score here,

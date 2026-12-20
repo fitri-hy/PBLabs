@@ -250,7 +250,7 @@ function handleGetRoomList(c: GameClient): void {
   const rpages = Math.ceil(rooms.length / 10), ppages = Math.ceil(wait.length / 8);
   if (p.lastRoomPage >= rpages) p.lastRoomPage = 0;
   if (p.lastPlayerPage >= ppages) p.lastPlayerPage = 0;
-  const rs = p.lastRoomPage * (p.lastRoomPage === 0 ? 10 : 11), ps = p.lastPlayerPage * (p.lastPlayerPage === 0 ? 8 : 9);
+  const rs = p.lastRoomPage * 10, ps = p.lastPlayerPage * 8;
   const rsel = rooms.slice(rs).filter(Boolean).slice(0, 10), psel = wait.slice(ps).slice(0, 8);
   const cat = (l: Uint8Array[]) => { const n = l.reduce((a, b) => a + b.length, 0), o = new Uint8Array(n); let i = 0; for (const b of l) { o.set(b, i); i += b.length; } return o; };
   c.session.send(gp.roomListAck(rooms.length, wait.length, p.lastRoomPage++, p.lastPlayerPage++, rsel.length, psel.length, cat(rsel.map(roomListEntry)), cat(psel.map(lobbyPlayerEntry))));
@@ -798,8 +798,8 @@ export interface LiveRoomEntry {
   scoreKind: "dino" | "kills" | "rounds"; frScore: number; ctScore: number;
 }
 
-/** [web] hard cap on concurrent public Watch guests (this process): at the cap every Watch button locks. */
-export const MAX_WATCH_GUESTS = 10;
+/** [web] Watch is uncapped: no process-wide limit on concurrent spectators (only the 2 observer seats per room bind). */
+export const MAX_WATCH_GUESTS: number | null = null;
 
 /** Active Watch spectators across every room this process hosts (seat-16/17 watchers only). */
 export function watchGuestCount(): number {
@@ -811,14 +811,13 @@ export function watchGuestCount(): number {
 
 export function liveRooms(): LiveRoomEntry[] {
   const out: LiveRoomEntry[] = [];
-  const totalWatchers = watchGuestCount();
-  const watchFull = totalWatchers >= MAX_WATCH_GUESTS;
+  const totalWatchers = watchGuestCount(); // informational counter only; Watch carries no cap
   for (const st of states.values()) for (const ch of st.channels) for (const r of ch.rooms) {
     if (r.state < RoomState.PRE_BATTLE) continue;
     const players = r.slots.filter((s) => s.id < 16 && s.playerId > 0n && !s.specGM).length;
     if (!players) continue;
     const watchers = r.slots.filter((s) => s.id >= 16 && s.watcher).length;
-    const watchFree = !watchFull && r.slots.some((s) => s.id >= 16 && s.playerId === 0n && s.state === SlotState.EMPTY);
+    const watchFree = r.slots.some((s) => s.id >= 16 && s.playerId === 0n && s.state === SlotState.EMPTY);
     out.push({
       serverId: st.info.id, channelId: ch.id, roomId: r.roomId, name: r.name, mapId: r.mapId, rule: r.rule,
       stage: r.stage, roomType: r.roomType, state: r.state, players, watchers, watchFree,

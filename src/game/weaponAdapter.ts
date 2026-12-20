@@ -25,6 +25,8 @@ export interface WeaponInput {
   lastWeapon?: boolean;
   /** F pressed this frame: Dual extension (single <-> dual item) */
   extension2?: boolean;
+  /** B pressed this frame: laser on/off toggle (virtual button rides the same Input) */
+  extension?: boolean;
   /** drop zoom / scope (round or match over) */
   cancelZoom?: boolean;
 }
@@ -350,6 +352,7 @@ export class PbWeaponsBridge implements WeaponSystem {
       slot: input.switchSlot as PBW.SlotIndex | null,
       lastWeapon: input.lastWeapon,
       extension2: input.extension2,
+      extension: input.extension,
       cancelZoom: input.cancelZoom,
       scroll: input.cycle,
       speed: ctx.moveRatio * 4.5,

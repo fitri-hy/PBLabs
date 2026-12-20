@@ -203,8 +203,8 @@ class PlayerActor implements Actor {
   }
 }
 
-/** keyboard key of the quick turn. NOTE: KeyF is also the default of the Dual weapon key (extension2): change it here if both must not fire together */
-const QUICK_TURN_KEY = "KeyF";
+/** keyboard key of the quick turn. Deliberately NOT KeyF: F is the Dual extension key (extension2 in keymap.ts), and sharing it made the virtual Dual button also flip the view 180 degrees. Single source: PB_KEYS.quickTurn. */
+const QUICK_TURN_KEY = PB_KEYS.quickTurn[0];
 
 export class Game implements BotHost {
   readonly scene: THREE.Scene;
@@ -260,8 +260,12 @@ export class Game implements BotHost {
   private room: RoomRule | undefined;
   private unsubSettings: (() => void) | null = null;
   private escMenu: EscMenu | null = null;
+  /** Subscriber state menu ESC untuk kontrol sentuh (tanpa bergantung pada window.__pb debug). */
+  private escMenuOpenListener: ((open: boolean) => void) | null = null;
   /** room battle chat / votes / report / bug popups (battleSocial.ts); null offline */
   private social: BattleSocial | null = null;
+  /** a deliberate MLive-table unlock is in flight: the pointerlockchange handler must not open ESC */
+  private obsTableUnlock = false;
   private escAbort = new AbortController();
   /** in-battle away kick (awayChecker.ts): only with a leave path (onLeave), the offline ?playtest has none */
   private away = new AwayTimer();
@@ -440,6 +444,7 @@ export class Game implements BotHost {
     EscMenu.create(document.getElementById("app") ?? document.body).then((m) => {
       if (this.escAbort.signal.aborted) { m.dispose(); return; } // the match ended while the scene loaded
       m.onLeave = () => this.onLeave?.();
+      m.onOpenChange = (open) => this.escMenuOpenListener?.(open);
       this.escMenu = m;
       this.wireSocialMenu();
     }).catch((err) => console.error("[game] esc menu failed to load", err));
@@ -464,14 +469,16 @@ export class Game implements BotHost {
     // then the original keydown's user-activation is gone, so a poll-driven requestPointerLock() on close silently
     // fails (leaves the "Clique para jogar" blocker up forever). Doing both inline in the real event keeps it.
     document.addEventListener("pointerlockchange", () => {
-      const locked = document.pointerLockElement === document.body;
+      const locked = !!document.pointerLockElement; // any element: Firefox / Safari retarget differently than Chrome
       // locked again by any other path (blocker click...) while the menu is up: the menu goes away with it
       if (locked && this.escMenu?.isOpen) this.escMenu.close();
       // openMenu() first: the blocker-hide check right after must see the POST-open isOpen, not the stale false
       // from before this call (that ordering bug left the blocker covering the menu on every unlock).
       // the Escape that closed the chat field, or a report / vote / bug popup (they free the pointer): no ESC menu for those
       const modal = !!this.social?.modalOpen || !!this.social?.escConsumed();
-      if (!locked && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen && !this.finalOn && !modal
+      const tableUnlock = !locked && this.obsTableUnlock;
+      this.obsTableUnlock = false;
+      if (!locked && !tableUnlock && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen && !this.finalOn && !modal
         && !(this.net as unknown as { watchOnly?: boolean }).watchOnly) this.escMenu?.openMenu(); // a live watcher opens no menu
       if (!locked && this.social?.escConsumed() && !this.social.modalOpen) try { void lockPointer(); } catch { /* no gesture: the blocker click re-locks */ }
       document.getElementById("blocker")?.classList.toggle("hidden", locked || !!this.escMenu?.isOpen || !!this.respawnMenu?.isOpen || this.finalOn || modal);
@@ -485,7 +492,56 @@ export class Game implements BotHost {
       if (e.code !== "Escape" || this.respawnMenu?.isOpen || this.social?.chatOpen || this.social?.modalOpen || this.social?.escConsumed()) return;
       if (this.escMenu?.isOpen) this.escMenu.close();
       else if (document.pointerLockElement) document.exitPointerLock(); // -> pointerlockchange above opens it
+      else if (!this.respawnMenu?.isOpen) { // pointer already free (lost lock with no menu): ESC must still open it
+        this.escMenu?.openMenu();
+        document.getElementById("blocker")?.classList.add("hidden");
+      }
     }, { signal: this.escAbort.signal });
+    // Firefox / Safari: a refused lock only fires pointerlockerror (no pointerlockchange), so the click-to-play blocker
+    // would stay hidden with the pointer free. Show it again so the next click can re-request the lock.
+    document.addEventListener("pointerlockerror", () => {
+      if (this.finalOn || this.escMenu?.isOpen || this.respawnMenu?.isOpen) return;
+      document.getElementById("blocker")?.classList.remove("hidden");
+    }, { signal: this.escAbort.signal });
+    // Cross-browser re-lock: a trusted click while the pointer is free re-requests the lock synchronously inside the
+    // handler (Firefox only accepts click / mousedown / keydown gestures, and drops the activation after any await).
+    document.addEventListener("click", (e) => {
+      if (!e.isTrusted || e.button !== 0 || document.pointerLockElement) return;
+      if (this.finalOn || this.escMenu?.isOpen || this.respawnMenu?.isOpen
+        || this.social?.modalOpen || this.social?.chatOpen || this.social?.escConsumed()) return;
+      if ((this.net as unknown as { watchOnly?: boolean }).watchOnly) return;
+      if (this.input.touchLocked) return;
+      try { void lockPointer(); } catch { /* the blocker stays up */ }
+    }, { signal: this.escAbort.signal });
+    // Leave Live button (ObserverHud): a public watcher has no ESC menu, so this is his exit.
+    // While Pointer Lock is on, clicks are retargeted to <body> and never reach the button, so
+    // intercept a trusted left press over the button's rect in capture phase (same pattern as the
+    // MLive table click below), free the pointer, and leave. The button's own click covers the
+    // already-unlocked case (touch, or after ESC freed the pointer).
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.isTrusted || e.button !== 0 || !document.pointerLockElement) return;
+      if (!(this.net as unknown as { watchOnly?: boolean }).watchOnly || !this.onLeave || !this.obsHud) return;
+      const btn = this.obsHud.leaveButtonRect();
+      if (!btn || e.clientX < btn.left || e.clientX >= btn.right || e.clientY < btn.top || e.clientY >= btn.bottom) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.obsTableUnlock = true; // suppress the ESC menu the imminent pointer-unlock would open
+      document.exitPointerLock();
+      this.onLeave();
+    }, { capture: true, signal: this.escAbort.signal });
+    // MLive table (ObserverHud rows): while Pointer Lock is on, the browser retargets pointer events
+    // to <body>, so a row click never reaches its hit button. Intercept a trusted left press in capture
+    // phase, before Input records it as next/prev cycling: only over a visible row do we free the
+    // pointer (the click then lands on that row), and never while a menu/modal owns the mouse.
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.isTrusted || e.button !== 0 || !document.pointerLockElement || this.obsHudMode !== "view") return;
+      if (this.finalOn || this.escMenu?.isOpen || this.respawnMenu?.isOpen || this.social?.modalOpen || this.social?.escConsumed()) return;
+      // follow the row on the press itself and keep the pointer locked: the old unlock-then-wait-for-click path
+      // never got its click (down target = <body> while locked), so the pointer stayed free with no ESC menu
+      if (!this.obsHud?.pressRowAt(e.clientX, e.clientY)) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, { capture: true, signal: this.escAbort.signal });
     this.hitColliders = new HitColliders(d.world, d.R);
     d.scene.add(d.camera); // camera children (view model) must be in the scene graph
 
@@ -1879,6 +1935,24 @@ export class Game implements BotHost {
     this.match.score[1] = blue;
   }
 
+  /**
+   * Berlangganan perubahan state menu ESC. Dipakai VirtualKeyMapping agar mapping
+   * langsung sembunyi saat menu dibuka dan tampil lagi saat menu ditutup dari
+   * tombol Cancel/LANJUT game, keyboard Esc, pointer lock, maupun modal sosial.
+   * Mengembalikan fungsi unsubscribe.
+   */
+  onEscMenuOpenChange(listener: (open: boolean) => void): () => void {
+    this.escMenuOpenListener = listener;
+    const menu = this.escMenu;
+    if (menu) {
+      menu.onOpenChange = (open) => this.escMenuOpenListener?.(open);
+      listener(menu.isOpen);
+    }
+    return () => {
+      if (this.escMenuOpenListener === listener) this.escMenuOpenListener = null;
+    };
+  }
+
   /** ESC menu buttons of the battle social layer (Denunciar / Votar para expulsar / Reportar bug); both the menu and the social part load async */
   private wireSocialMenu(): void {
     const m = this.escMenu, s = this.social;
@@ -1889,6 +1963,7 @@ export class Game implements BotHost {
   /** Removes everything this Game added to the scene/page; the caller drops the renderer/world. */
   dispose(): void {
     this.disposed = true;
+    this.escMenuOpenListener = null;
     setRagdollSystem(null);
     this.unhookRoom?.();
     this.unhookRoom = null;
@@ -2332,7 +2407,12 @@ export class Game implements BotHost {
       // swapping is not tied to the live phase: the digit keys already worked in the countdown / round-end result; Q and the wheel
       // were the ones dead there [INFERIDO]: no exe gate on the round-end state was found (no disassembler/dump; ProcessWeapon 0xa21c00 reads only the stroke bits)
       lastWeapon: canSwap && pressed(inp, "lastWeapon"),
-      extension2: canShoot && pressed(inp, "extension2"),
+      // like swapping, the extension keys are not tied to the live phase: digit keys and Q already worked during countdown,
+      // while F (extension2) and B (extension) were dead until the round went live. Pausing still consumes them because canSwap = alive + locked + !finalOn
+      extension2: canSwap && pressed(inp, "extension2"),
+      // laser toggle (B / extension slot 40): read from Input so the virtual Laser button works too.
+      // Mixing the physical keydown listener (weapons/laser.ts) with this frame read would double-toggle.
+      extension: canSwap && pressed(inp, "extension"),
       cycle: canSwap ? inp.wheel : 0,
     };
     this.hitColliders.sync();
@@ -2407,7 +2487,7 @@ export class Game implements BotHost {
     if (this.dropStream.size) this.streamDrops();
     this.radio.update(dt, this.match.phase !== "ended");
     this.social?.update(clockDt);
-    // quick turn key (the on-screen button of virtual-keymapping.ts calls quickTurn() directly)
+    // quick turn key (V; the on-screen turn button taps the same virtual key, so physical and touch share this path)
     if (inp.keyPressed(QUICK_TURN_KEY)) this.quickTurn();
 
     // Respawns
@@ -2490,6 +2570,8 @@ export class Game implements BotHost {
       if (dir) { const s = stepTarget(list, t?.id ?? null, dir); if (s) t = byId(s.id); }
     }
     if (this.gmPick) { const p = byId(this.gmPick); if (p && list.some((x) => x.id === p.id)) t = p; this.gmPick = null; }
+    // MLive table click: follow the clicked player directly (word from pickSpectateTarget / ObserverHud row)
+    if (this.specPick) { const p = byId(this.specPick); if (p && p.alive && list.some((x) => x.id === p.id)) t = p; this.specPick = null; }
     if (t !== this.specTarget) this.setSpecTarget(t);
     this.obsIdx = t ? list.findIndex((x) => x.id === t!.id) : -1;
 
@@ -2866,19 +2948,72 @@ export class Game implements BotHost {
         view: tOr("STBL_IDX_OBSERVER_VIEW", "Change view: spacebar"),
       });
       if ((this.net as unknown as { watchOnly?: boolean }).watchOnly) hud.setHelpVisible(false); // a live watcher gets no control-hint text in the bottom band
+      // Leave Live: a public live watcher has no ESC menu, so this button is his way back to the lobby
+      if ((this.net as unknown as { watchOnly?: boolean }).watchOnly && this.onLeave) {
+        hud.setLeave(() => this.onLeave?.());
+        hud.setLeaveAlways(true); // visible even before the first followable target arrives (15 s delay)
+      }
     }
     return this.obsHud;
   }
 
-  /** HP list (0x7147c0): one row per present player, red slots left, blue right; the enemy column needs room rule 0x08 */
+  /** pending click-to-follow target (actor id), set by the MLive table click, consumed by spectateCam */
+  private specPick: string | null = null;
+
+  /** aim the observer camera straight at this player (click on his name in the MLive table, Rebels left / CT right).
+   *  Only a living player that is in the current observe list can be picked; a dead pick is ignored and the
+   *  camera stays on the current target. FLY is left immediately so the click always lands on a follow view. */
+  private pickSpectateTarget(id: string | null): void {
+    if (!id) return;
+    const hits = [...this.actors()].filter((a) => a.id === id && a.alive && a !== this.me);
+    if (hits.length === 0) return; // dead / gone: keep the current target
+    const target = hits[0];
+    if (this.obsView === "fly") this.setObsView("fps");
+    this.specPick = target.id;
+    this.obsFirstFrame = false;
+    this.obsDeadT = 0;
+    // The row click only reaches pickSpectateTarget after the pointer was freed (see the capture
+    // pointerdown above). Re-lock on this same user gesture, otherwise the game stays unlocked:
+    // the OS cursor is visible and Input discards every mousemove, so the crosshair cannot move
+    // until the player happens to click outside the MLive HUD band. Touch play never locks, and
+    // the touch devices' requestPointerLock is a harmless no-op while virtual controls are up.
+    if (!this.finalOn && !this.escMenu?.isOpen && !this.respawnMenu?.isOpen
+      && !this.social?.modalOpen && !this.social?.escConsumed()
+      && !document.pointerLockElement) {
+      try { void lockPointer(); } catch { /* no gesture: the next canvas click re-locks */ }
+    }
+  }
+
+  /** HP list (0x7147c0): one row per present player, red slots left, blue right; the enemy column needs room rule 0x08.
+   *  Clicking a name follows that player (MLive table): the row hit-area lives in ObserverHud, this wires it to
+   *  pickSpectateTarget -> spectateCam's specPick, and marks the followed row. */
   private obsRows(hud: ObserverHud, rules: ObserverRules): void {
     const cols = hpColumns(rules, this.me.team);
     const kills = new Map(this.match.rows().map((r) => [r.id, r.kills]));
     const rows = [...this.actors()]
       .filter((a) => !(a === this.me && this.spectating) && (a.team === 0 ? cols.red : cols.blue))
       .sort((a, b) => a.team - b.team || this.slotOf(a) - this.slotOf(b))
-      .map((a) => ({ team: a.team, nick: a.name, score: kills.get(a.id) ?? 0, weapon: a.weaponName, fill: hpFill(a.hp, a.maxHp, a.alive), seat: this.slotOf(a) }));
-    hud.setRows(rows, (n, i) => hpRowY(hud.height, n, i), this.isGM());
+      .map((a) => ({ id: a.id, alive: a.alive, team: a.team, nick: a.name, score: kills.get(a.id) ?? 0, weapon: a.weaponName, fill: hpFill(a.hp, a.maxHp, a.alive), seat: this.slotOf(a) }));
+    // Watch entry: the 15 s delay holds every remote state, so no RemoteActor exists during loading
+    // and the table above would be empty. Seed rows for roster players who have no actor yet from the
+    // room slots (name + team only, full HP placeholder); each row is replaced by the live actor row
+    // the moment its first delayed state arrives. Nothing future is revealed: no state is read early.
+    const wc = this.net as unknown as { watchOnly?: boolean; room?: RoomClient | null };
+    if (wc.watchOnly && wc.room) {
+      const have = new Set(rows.map((r) => r.id));
+      const seeded: typeof rows = [];
+      for (const s of wc.room.slots) {
+        if (!s || s.slot >= 16 || !s.nick || s.state < 12) continue; // playing slots only; 16/17 are observer seats
+        const id = `slot${s.slot}`;
+        if (have.has(id)) continue;
+        const team = (s.slot % 2) as 0 | 1;
+        if (!(team === 0 ? cols.red : cols.blue)) continue;
+        seeded.push({ id, alive: true, team, nick: s.nick, score: kills.get(id) ?? 0, weapon: "", fill: 1, seat: s.slot });
+      }
+      if (seeded.length) rows.push(...seeded.sort((a, b) => a.team - b.team || (a.seat ?? 0) - (b.seat ?? 0)));
+    }
+    hud.setActiveRow(this.specTarget?.id ?? null);
+    hud.setRows(rows, (n, i) => hpRowY(hud.height, n, i), this.isGM(), (row) => this.pickSpectateTarget(row.id ?? null));
   }
 
   /** FPS view: his own eyes (CAMERA_TYPE 0, the option FOV) */

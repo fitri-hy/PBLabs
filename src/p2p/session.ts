@@ -23,8 +23,14 @@ const loadData = (): Promise<MatchData> => (dataP ??= import("../host/data/match
 export function preloadP2P(): void { void loadData().catch(() => { dataP = null; }); }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-/** Escalating timeouts: a lost offer / ICE packet costs 7 s, not the whole join. Each attempt has its own sid. */
-const GUEST_ATTEMPT_MS = [7000, 10000, 15000];
+/** Escalating timeouts: a lost offer / ICE packet costs 8 s, not the whole join. Each attempt has its own sid.
+ *  The counter starts at PRESTARTBATTLE, but the client only sends STARTBATTLE after this connect resolves
+ *  (server startCounter type 1, widened to 60 s for this port): a guest that needed the old 7+10+15 s of
+ *  attempts plus the 30 s host wait was kicked with 0x8000100b (and the match ended for it) before it could
+ *  ever ready up. On slow mobile networks / CGNAT the first attempt routinely times out, so the budget is
+ *  now spent where it matters: one 8 s probe, then the long haul. Worst case for the attempts alone:
+ *  8 + 0.25 + 14 + 0.5 + 5 + 0.75 ≈ 28.5 s, plus the 10 s host wait ≈ 38.5 s < 60 s. */
+const GUEST_ATTEMPT_MS = [8000, 14000, 5000];
 
 async function connectWithRetry(sig: WebSignaling, ice: RTCConfiguration, o: P2POptions, log: (l: string) => void): Promise<RtcGuestTransport> {
   let last: unknown = new Error("p2p: signaling closed");
@@ -51,7 +57,8 @@ export interface P2POptions {
   /** TURN only */
   relayOnly?: boolean;
   RTCPeerConnection?: typeof RTCPeerConnection;
-  /** guest: how long to wait for the host to show up on /signal (default 30 s) */
+  /** guest: how long to wait for the host to show up on /signal (default 10 s: the host must already be
+   *  up before guests connect; the server's PRESTART counter bounds the whole connect to 60 s) */
   hostWaitMs?: number;
   /** the match Worker (default: the browser Worker of src/host/worker.ts) */
   worker?: () => WorkerLike;
@@ -114,7 +121,7 @@ export async function openP2P(o: P2POptions): Promise<P2PHandle> {
   if (!leader) {
     const sig = new WebSignaling(o.serverUrl, key, "guest", session.slot, session.signalTicket);
     const ice = iceConfig(await sig.ready, o.relayOnly);
-    await sig.hostReady(o.hostWaitMs);
+    await sig.hostReady(o.hostWaitMs ?? 10000);
     log(`room ${key}: host online, connecting slot ${session.slot}`);
     let transport: RtcGuestTransport;
     try {

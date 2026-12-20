@@ -34,6 +34,8 @@ export class EscMenu {
   private options: ClassicOptionWindow;
   private open = false;
   onLeave: (() => void) | null = null;
+  /** Dipanggil setiap menu ESC dibuka / ditutup (termasuk tombol Cancel game). */
+  onOpenChange: ((open: boolean) => void) | null = null;
   private social: EscSocial | null = null;
 
   private constructor(host: HTMLElement, root: GNode, options: ClassicOptionWindow) {
@@ -98,6 +100,7 @@ export class EscMenu {
     this.open = false;
     this.stage.el.style.display = "none";
     this.options.close();
+    this.onOpenChange?.(false);
   }
 
   get isOpen(): boolean {
@@ -112,6 +115,7 @@ export class EscMenu {
   openMenu(): void {
     this.open = true;
     this.stage.el.style.display = "block";
+    this.onOpenChange?.(true);
     if (document.pointerLockElement) document.exitPointerLock();
   }
 
@@ -119,6 +123,7 @@ export class EscMenu {
     this.open = false;
     this.stage.el.style.display = "none";
     this.options.close();
+    this.onOpenChange?.(false);
     if (document.pointerLockElement !== document.body) {
       try { void lockPointer(); } catch { /* no user gesture: main.ts blocker click re-locks */ }
     }

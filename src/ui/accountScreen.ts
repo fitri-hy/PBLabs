@@ -96,106 +96,106 @@ function ensureStyles(): void {
     }
 
     /* Wordmark: solid accent tile + heavy condensed type, slightly italicised */
-.pb-acc__wordmark {
-  display: flex;
-  justify-content: flex-start;
-  align-items: stretch;
-  width: fit-content;
-  margin: 0;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: clamp(64px, 9vw, 176px);
-  line-height: 0.9;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  color: var(--pb-text);
-  transform: skewX(-7deg);
-  transform-origin: left bottom;
-  white-space: nowrap;
-}
-.pb-acc__wm-pb {
-  flex: 0 0 auto;
-  padding: 0.05em 0.2em 0.02em 0.1em;
-  background: var(--pb-accent);
-  color: var(--pb-on-accent);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.14em) 100%, 0 100%);
-}
-.pb-acc__wm-labs {
-  flex: 0 0 auto;
-  padding: 0.05em 0 0.02em 0.14em;
-}
+    .pb-acc__wordmark {
+      display: flex;
+      justify-content: flex-start;
+      align-items: stretch;
+      width: fit-content;
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(64px, 9vw, 176px);
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--pb-text);
+      transform: skewX(-7deg);
+      transform-origin: left bottom;
+      white-space: nowrap;
+    }
+    .pb-acc__wm-pb {
+      flex: 0 0 auto;
+      padding: 0.05em 0.2em 0.02em 0.1em;
+      background: var(--pb-accent);
+      color: var(--pb-on-accent);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 0.14em) 100%, 0 100%);
+    }
+    .pb-acc__wm-labs {
+      flex: 0 0 auto;
+      padding: 0.05em 0 0.02em 0.14em;
+    }
 
-.pb-acc__rule {
-  position: relative;
-  width: min(100%, 420px);
-  height: 1px;
-  margin: 26px 0 0;
-  background: var(--pb-line-strong);
-}
+    .pb-acc__rule {
+      position: relative;
+      width: min(100%, 420px);
+      height: 1px;
+      margin: 26px 0 0;
+      background: var(--pb-line-strong);
+    }
 
-.pb-acc__rule::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: -1px;
-  width: 72px;
-  height: 3px;
-  background: var(--pb-accent);
-}
+    .pb-acc__rule::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -1px;
+      width: 72px;
+      height: 3px;
+      background: var(--pb-accent);
+    }
 
-.pb-acc__tagline {
-  margin: 20px 0 24px;
-  max-width: 420px;
-  font-size: 18px;
-  line-height: 1.5;
-  text-align: left;
-  color: var(--pb-muted);
-}
+    .pb-acc__tagline {
+      margin: 20px 0 24px;
+      max-width: 420px;
+      font-size: 18px;
+      line-height: 1.5;
+      text-align: left;
+      color: var(--pb-muted);
+    }
 
-.pb-acc__stage {
-  position: relative;
-  width: 100%;
-  height: min(95vh, 960px);
-  min-height: 560px;
-  margin-top: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  gap: -48px; /* ubah ke -24px atau -72px jika ingin makin dempet */
-}
+    .pb-acc__stage {
+      position: relative;
+      width: 100%;
+      height: min(95vh, 960px);
+      min-height: 560px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: -48px; /* ubah ke -24px atau -72px jika ingin makin dempet */
+    }
 
     /* Landing stage: two hero fighters side by side (REBEL left, SWAT right), each drag to rotate */
     .pb-acc__stage {
       position: relative;
       width: 100%;
       height: min(75vh, 720px);
-  min-height: 420px;
+      min-height: 420px;
       margin-top: 8px;
       display: flex;
       gap: 12px;
     }
-.pb-land-fighter {
-  position: relative;
-  flex: 0 1 auto;
-  width: clamp(220px, 28vw, 360px);
-  min-width: 0;
-}
+    .pb-land-fighter {
+      position: relative;
+      flex: 0 1 auto;
+      width: clamp(220px, 28vw, 360px);
+      min-width: 0;
+    }
     .pb-land-stage-host { position: absolute; inset: 0; }
     .pb-land-stage-host canvas { left: 0 !important; top: 0 !important; }
-.pb-land-fighter-name {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  transform: translateX(-50%);
-  text-align: center;
-  white-space: nowrap;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: 0.03em;
-  pointer-events: none;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-}
+    .pb-land-fighter-name {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
     .pb-land-fighter[data-team="rebel"] .pb-land-fighter-name { color: #ff7a59; }
     .pb-land-fighter[data-team="swat"] .pb-land-fighter-name { color: var(--pb-accent); }
     .pb-land-hint { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pb-muted); margin-top: 8px; text-align: center; }
@@ -367,64 +367,71 @@ function ensureStyles(): void {
     .pb-land-modal-host canvas { left: 0 !important; top: 0 !important; }
     .pb-land-modal-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .pb-land-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-	.pb-land-stat-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; }
+    .pb-land-stat-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; }
     .pb-land-stat-card:first-child {
-	  display: flex;
-	  flex-direction: column;
-	  justify-content: center;
-	  align-items: center;
-	  text-align: center;
-	}
-	.pb-land-stat-title {
-	  font-family: 'Barlow Condensed', sans-serif;
-	  font-weight: 700;
-	  font-size: 20px;
-	  letter-spacing: 0.04em;
-	  text-transform: uppercase;
-	  margin-bottom: 12px;
-	}
-	.pb-land-online-n {
-	  font-family: 'Barlow Condensed', sans-serif;
-	  font-weight: 800;
-	  font-size: 56px;
-	  line-height: 1;
-	  color: var(--pb-accent);
-	}
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .pb-land-stat-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pb-land-online-n {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--pb-accent);
+    }
     .pb-land-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .pb-land-table th, .pb-land-table td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--pb-line); }
     .pb-land-table th { color: var(--pb-muted); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
     .pb-land-table td:last-child, .pb-land-table th:last-child { text-align: right; }
     .pb-land-empty { color: var(--pb-muted); font-size: 13px; } .pb-acc__tagline { margin-bottom: 24px; }
-    .pb-land-live { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .pb-land-live-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .pb-land-live-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    .pb-land-live-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.05; }
-    .pb-land-live-hot { color: var(--pb-accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-    .pb-land-live-score { font-size: 13px; color: var(--pb-muted); }
-    .pb-land-live-score b { color: var(--pb-text); }
-    .pb-land-live-meta { font-size: 12px; color: var(--pb-muted); }
-    .pb-land-live-watch {
-      appearance: none; margin-top: auto; height: 40px; border: 1px solid var(--pb-accent); background: rgba(76,195,255,0.08);
-      color: var(--pb-accent); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px;
-      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+
+    /* Live now: compact two-line cards, icon-only Watch button */
+    .pb-land-live { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .pb-land-live-card { background: var(--pb-panel); border: 1px solid var(--pb-line); padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .pb-land-live-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .pb-land-live-name {
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.1;
     }
+    .pb-land-live-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pb-land-live-dot { flex: 0 0 auto; width: 8px; height: 8px; }
+    .pb-land-live-name svg:not(.pb-land-live-dot) { flex: 0 0 auto; width: 12px; height: 12px; color: var(--pb-muted); }
+    .pb-land-live-sub { font-size: 12px; color: var(--pb-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pb-land-live-sub b { color: var(--pb-text); }
+    .pb-land-live-watch {
+      appearance: none; flex: 0 0 auto; width: 34px; height: 28px; padding: 0; display: grid; place-items: center;
+      border: 1px solid var(--pb-accent); background: rgba(76,195,255,0.08); color: var(--pb-accent);
+      cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pb-land-live-watch svg { width: 14px; height: 14px; }
     .pb-land-live-watch:hover:not(:disabled) { background: var(--pb-accent); color: var(--pb-on-accent); }
     .pb-land-live-watch:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.pb-land-rank {
-  flex: 0 0 24px;
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-repeat: no-repeat;
-}
+    .pb-land-rank {
+      flex: 0 0 24px;
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background-repeat: no-repeat;
+    }
 
-.pb-land-cm {
-  flex: 0 0 24px;
-  display: block;
-  width: 24px;
-  height: 24px;
-}
+    .pb-land-cm {
+      flex: 0 0 24px;
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
 
     /* Panel (right) */
     .pb-acc__panel {
@@ -585,17 +592,17 @@ function ensureStyles(): void {
       -webkit-box-shadow: 0 0 0 1000px #0c1117 inset !important;
       transition: background-color 5000s ease-in-out 0s;
     }
-.pb-land-cell-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  vertical-align: middle;
-  line-height: 1.2;
-}
+    .pb-land-cell-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
 
-.pb-land-cell-title {
-  display: inline-block;
-}
+    .pb-land-cell-title {
+      display: inline-block;
+    }
     .pb-acc__peek {
       flex: 0 0 auto;
       width: 44px;
@@ -675,15 +682,15 @@ function ensureStyles(): void {
     }
     .pb-account-error.visible { display: block; }
 
-	.pb-acc__foot {
-	  margin-top: 32px;
-	  margin-bottom: auto;
-	  padding-top: 18px;
-	  border-top: 1px solid var(--pb-line);
-	  font-size: 12px;
-	  color: #98a6b8;
-	  text-align: center;
-	}
+    .pb-acc__foot {
+      margin-top: 32px;
+      margin-bottom: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--pb-line);
+      font-size: 12px;
+      color: #98a6b8;
+      text-align: center;
+    }
 
     .pb-acc :focus-visible {
       outline: 2px solid var(--pb-accent);
@@ -712,23 +719,23 @@ function ensureStyles(): void {
         border-left: 0;
         border-top: 1px solid var(--pb-line);
       }
-	.pb-acc__wordmark {
-	  display: flex;
-	  justify-content: flex-start;
-	  align-items: stretch;
-	  width: fit-content;
-	  margin: 0;
-	  font-family: 'Barlow Condensed', sans-serif;
-	  font-weight: 800;
-	  font-size: clamp(64px, 9vw, 176px);
-	  line-height: 0.9;
-	  letter-spacing: -0.015em;
-	  text-transform: uppercase;
-	  color: var(--pb-text);
-	  transform: skewX(-7deg);
-	  transform-origin: left bottom;
-	  white-space: nowrap;
-	}
+      .pb-acc__wordmark {
+        display: flex;
+        justify-content: flex-start;
+        align-items: stretch;
+        width: fit-content;
+        margin: 0;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 800;
+        font-size: clamp(64px, 9vw, 176px);
+        line-height: 0.9;
+        letter-spacing: -0.015em;
+        text-transform: uppercase;
+        color: var(--pb-text);
+        transform: skewX(-7deg);
+        transform-origin: left bottom;
+        white-space: nowrap;
+      }
       .pb-acc__tagline { font-size: 16px; }
     }
 
@@ -833,6 +840,11 @@ const ICON_EYE_OFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 
 const ICON_INSTALL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>`;
 
+// Live now icons
+const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>`;
+const ICON_BAN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>`;
+const ICON_LIVE_DOT = `<svg class="pb-land-live-dot" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="#ff4040"/></svg>`;
+
 export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.ts").PbBattleNet, room: import("../net/roomClient.ts").RoomClient) => void): Promise<AccountSession & { watch?: LandingWatchTarget }> {
   ensureStyles();
 
@@ -885,17 +897,16 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
           </div>
         </div>
 
-		<!--
+        <!--
         <div class="pb-land-cta" id="pb-land-cta">
           <button type="button" id="pb-land-play">Main sekarang</button>
           <button type="button" id="pb-land-shop">Lihat shop</button>
         </div>
-		-->
-		
+        -->
+
         <section class="pb-land-sec" id="pb-land-live-sec">
           <div class="pb-land-sec-head">
             <h2 class="pb-land-sec-title">Live now</h2>
-            <span class="pb-land-sec-note" id="pb-land-live-note"></span>
           </div>
           <div class="pb-land-live" id="pb-land-live"><p class="pb-land-empty">Loading…</p></div>
         </section>
@@ -1399,7 +1410,7 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
      *  lobby (no login); if the guest mint fails, the room is remembered and the pending target rides a normal
      *  sign-in into the lobby instead (AccountSession.watch). */
     let liveWatchers = 0;
-    let liveWatchMax = 10;
+    let liveWatchMax: number | null = null; // null = uncapped (server no longer limits Watch guests)
     /** Landing shows at most five live rooms, picked at random from the full list (fresh pick per changed poll batch). */
     const MAX_LIVE_SHOWN = 5;
     function pickLiveRooms(rooms: LiveRoomEntry[]): LiveRoomEntry[] {
@@ -1410,20 +1421,34 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
       }
       return pool.slice(0, MAX_LIVE_SHOWN);
     }
+    /** Team score: the explicit score when the feed carries one, else rounds, else kills. */
+    const liveScore = (r: LiveRoomEntry, fr: boolean): number => {
+      const d = fr ? r.frScore : r.ctScore;
+      if (typeof d === "number") return d;
+      return (fr ? r.frRounds || r.frKills : r.ctRounds || r.ctKills) || 0;
+    };
     function renderLiveRooms(rooms: LiveRoomEntry[], totalRooms = rooms.length): void {
       const box = $("#pb-land-live")!;
-      const note = $("#pb-land-live-note")!;
-      if (!rooms.length) { box.innerHTML = `<p class="pb-land-empty">No live match right now.</p>`; note.textContent = `${liveWatchers}/${liveWatchMax} watching`; return; }
-      note.textContent = `${totalRooms} live · ${liveWatchers}/${liveWatchMax} watching · 15s delayed`;
-      box.innerHTML = rooms.map((r) => {
-        const picked = guestBusy || (pendingWatch?.roomId === r.roomId && pendingWatch.serverId === r.serverId && pendingWatch.channel === r.channelId);
-        return `<div class="pb-land-live-card">
-          <div class="pb-land-live-top"><span class="pb-land-live-name">${esc(r.name || "Room")}</span><span class="pb-land-live-hot">Live</span></div>
-          <div class="pb-land-live-score"><b>FR ${typeof r.frScore === "number" ? r.frScore : r.frRounds || r.frKills}</b> — <b>${typeof r.ctScore === "number" ? r.ctScore : r.ctRounds || r.ctKills} CT</b>${r.scoreKind === "kills" ? " · kills" : r.scoreKind === "dino" ? " · dino points" : ""}${r.hasPassword ? " · 🔒" : ""}</div>
-          <div class="pb-land-live-meta">${r.players} playing · ${r.watchers} watching · server ${r.serverId} ch ${r.channelId + 1}</div>
-          <button type="button" class="pb-land-live-watch" data-i="${rooms.indexOf(r)}" ${r.watchFree && !guestBusy ? "" : "disabled"}>${guestBusy ? "Starting watch…" : picked ? "Watching…" : r.watchFree ? "Watch" : "Watch full"}</button>
-        </div>`;
-      }).join("");
+      if (!rooms.length) {
+        box.innerHTML = `<p class="pb-land-empty">No live match right now.</p>`;
+        return;
+      }
+      box.innerHTML = rooms
+        .map((r, i) => {
+          const picked = pendingWatch?.roomId === r.roomId && pendingWatch.serverId === r.serverId && pendingWatch.channel === r.channelId;
+          const can = r.watchFree && !guestBusy;
+          const label = guestBusy ? "Starting watch…" : picked ? "Watching…" : r.watchFree ? "Watch" : "Watch full";
+          const kind = r.scoreKind === "kills" ? " · kills" : r.scoreKind === "dino" ? " · dino" : "";
+          const tip = esc(`${r.name || "Room"} · server ${r.serverId} ch ${r.channelId + 1} · ${r.players} playing · ${r.watchers} watching`);
+          return `<div class="pb-land-live-card" title="${tip}">
+            <div class="pb-land-live-row">
+              <span class="pb-land-live-name">${ICON_LIVE_DOT}<span>${esc(r.name || "Room")}</span>${r.hasPassword ? ICON_LOCK : ""}</span>
+              <button type="button" class="pb-land-live-watch" data-i="${i}" aria-label="${label}" title="${label}" ${can ? "" : "disabled"}>${r.watchFree ? ICON_PLAY : ICON_BAN}</button>
+            </div>
+            <div class="pb-land-live-sub"><b>FR ${liveScore(r, true)}</b> – <b>${liveScore(r, false)} CT</b>${kind} · ${r.players}p · ${r.watchers}w</div>
+          </div>`;
+        })
+        .join("");
       box.querySelectorAll<HTMLButtonElement>(".pb-land-live-watch").forEach((btn) => {
         btn.addEventListener("click", () => {
           const r = rooms[Number(btn.dataset.i)];
@@ -1431,46 +1456,46 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
           const target: LandingWatchTarget = { serverId: r.serverId, channel: r.channelId, roomId: r.roomId, hasPassword: r.hasPassword };
           pendingWatch = target;
           void watchDirectFromLanding(target);
-          renderLiveRooms(rooms);
+          renderLiveRooms(rooms, totalRooms);
         });
       });
     }
 
     function renderStats(meta: LandingData): void {
-	  $("#pb-land-online")!.textContent = String(meta.online);
+      $("#pb-land-online")!.textContent = String(meta.online);
 
-	  const clansEl = $("#pb-land-clans")!;
-	  clansEl.innerHTML = meta.clans.length
-		? `<table class="pb-land-table"><tr><th>Clan</th><th>Point</th><th>Win</th></tr>${meta.clans
-			.map(
-			  (c) =>
-				`<tr><td><span class="pb-land-cell-inline"><canvas class="pb-land-cm" data-logo="${Number(c.logo) >>> 0}" width="24" height="24"></canvas><span class="pb-land-cell-title">${esc(c.name)}</span></span></td><td>${fmt(Number(c.point))}</td><td>${fmt(Number(c.match_wins))}/${fmt(Number(c.matches))}</td></tr>`
-			)
-			.join("")}</table>`
-		: `<p class="pb-land-empty">No clan yet.</p>`;
+      const clansEl = $("#pb-land-clans")!;
+      clansEl.innerHTML = meta.clans.length
+        ? `<table class="pb-land-table"><tr><th>Clan</th><th>Point</th><th>Win</th></tr>${meta.clans
+            .map(
+              (c) =>
+                `<tr><td><span class="pb-land-cell-inline"><canvas class="pb-land-cm" data-logo="${Number(c.logo) >>> 0}" width="24" height="24"></canvas><span class="pb-land-cell-title">${esc(c.name)}</span></span></td><td>${fmt(Number(c.point))}</td><td>${fmt(Number(c.match_wins))}/${fmt(Number(c.matches))}</td></tr>`
+            )
+            .join("")}</table>`
+        : `<p class="pb-land-empty">No clan yet.</p>`;
 
-	  const playersEl = $("#pb-land-players")!;
-	  playersEl.innerHTML = meta.players.length
-		? `<table class="pb-land-table"><tr><th>Player</th><th>Match</th><th>K/D</th></tr>${meta.players
-			.map(
-			  (p) =>
-				`<tr><td><span class="pb-land-cell-inline"><span class="pb-land-rank" style="background-image:url(/assets/ui/cross/atlas/interface_level_icon.png);background-position:-${(Number(p.rank) % 10) * 24}px -${Math.floor(Number(p.rank) / 10) * 24}px" title="Rank ${Number(p.rank)}"></span><span class="pb-land-cell-title">${esc(p.nickname)}</span></span></td><td>${fmt(Number(p.total_matches))}</td><td>${fmt(Number(p.kills_count))}/${fmt(Number(p.deaths_count))}</td></tr>`
-			)
-			.join("")}</table>`
-		: `<p class="pb-land-empty">No player data available.</p>`;
+      const playersEl = $("#pb-land-players")!;
+      playersEl.innerHTML = meta.players.length
+        ? `<table class="pb-land-table"><tr><th>Player</th><th>Match</th><th>K/D</th></tr>${meta.players
+            .map(
+              (p) =>
+                `<tr><td><span class="pb-land-cell-inline"><span class="pb-land-rank" style="background-image:url(/assets/ui/cross/atlas/interface_level_icon.png);background-position:-${(Number(p.rank) % 10) * 24}px -${Math.floor(Number(p.rank) / 10) * 24}px" title="Rank ${Number(p.rank)}"></span><span class="pb-land-cell-title">${esc(p.nickname)}</span></span></td><td>${fmt(Number(p.total_matches))}</td><td>${fmt(Number(p.kills_count))}/${fmt(Number(p.deaths_count))}</td></tr>`
+            )
+            .join("")}</table>`
+        : `<p class="pb-land-empty">No player data available.</p>`;
 
-	  void import("../lobby/clanMark.ts")
-		.then(async (m) => {
-		  const cv = clansEl.querySelectorAll<HTMLCanvasElement>("canvas.pb-land-cm");
-		  if (!cv.length) return;
-		  const atlas = await m.loadClanMarkAtlas("/assets/ui/clanmark/");
-		  cv.forEach((c) => {
-			const g = c.getContext("2d");
-			if (!g || !m.drawClanMark(g, Number(c.dataset.logo) >>> 0, 0, 0, 24, atlas)) c.remove();
-		  });
-		})
-		.catch(() => clansEl.querySelectorAll("canvas.pb-land-cm").forEach((c) => c.remove()));
-	}
+      void import("../lobby/clanMark.ts")
+        .then(async (m) => {
+          const cv = clansEl.querySelectorAll<HTMLCanvasElement>("canvas.pb-land-cm");
+          if (!cv.length) return;
+          const atlas = await m.loadClanMarkAtlas("/assets/ui/clanmark/");
+          cv.forEach((c) => {
+            const g = c.getContext("2d");
+            if (!g || !m.drawClanMark(g, Number(c.dataset.logo) >>> 0, 0, 0, 24, atlas)) c.remove();
+          });
+        })
+        .catch(() => clansEl.querySelectorAll("canvas.pb-land-cm").forEach((c) => c.remove()));
+    }
 
     // --- hero character 3D: two fighters simultaneously (REBEL left, SWAT right), each drag-to-rotate via ItemPreview, random from all chars ---
     interface CharaIndexEntry { itemId: number; itemName?: string; name?: string; team?: string }
@@ -1547,7 +1572,7 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
         const live = (await fetchJson(`${location.origin}/api/live`)) as { rooms?: LiveRoomEntry[]; watchers?: number; watchMax?: number };
         if (livePollStopped) return;
         if (typeof live.watchers === "number") liveWatchers = live.watchers;
-        if (typeof live.watchMax === "number") liveWatchMax = live.watchMax;
+        liveWatchMax = typeof live.watchMax === "number" ? live.watchMax : null;
         const rooms = Array.isArray(live.rooms) ? live.rooms : [];
         const j = JSON.stringify({ liveWatchers, liveWatchMax, rooms });
         if (j !== lastLiveJson) { lastLiveJson = j; renderLiveRooms(pickLiveRooms(rooms), rooms.length); }
@@ -1566,31 +1591,31 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
     };
     // --- live data + map index (both same-origin; failures leave the sections with their empty states) ---
     void (async () => {
-	  const [landingRes, mapsRes, liveRes] = await Promise.allSettled([
-		fetch(`${location.origin}/api/landing`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-		fetch("/assets/maps/index.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-		fetch(`${location.origin}/api/live`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
-	  ]);
-	  if (liveRes.status === "fulfilled") {
+      const [landingRes, mapsRes, liveRes] = await Promise.allSettled([
+        fetch(`${location.origin}/api/landing`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+        fetch("/assets/maps/index.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+        fetch(`${location.origin}/api/live`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))),
+      ]);
+      if (liveRes.status === "fulfilled") {
         if (typeof liveRes.value?.watchers === "number") liveWatchers = liveRes.value.watchers;
-        if (typeof liveRes.value?.watchMax === "number") liveWatchMax = liveRes.value.watchMax;
+        liveWatchMax = typeof liveRes.value?.watchMax === "number" ? liveRes.value.watchMax : null;
         lastLiveJson = JSON.stringify({ liveWatchers, liveWatchMax, rooms: liveRes.value?.rooms ?? [] });
       }
-	  const allLive = liveRes.status === "fulfilled" && Array.isArray(liveRes.value?.rooms) ? (liveRes.value.rooms as LiveRoomEntry[]) : [];
-	  renderLiveRooms(pickLiveRooms(allLive), allLive.length);
+      const allLive = liveRes.status === "fulfilled" && Array.isArray(liveRes.value?.rooms) ? (liveRes.value.rooms as LiveRoomEntry[]) : [];
+      renderLiveRooms(pickLiveRooms(allLive), allLive.length);
       scheduleLivePoll();
-	  const data = landingRes.status === "fulfilled" ? (landingRes.value as LandingData) : null;
-	  const rawMaps = mapsRes.status === "fulfilled" ? (Array.isArray(mapsRes.value) ? mapsRes.value : mapsRes.value?.maps ?? []) : [];
-	  const maps: LandingMap[] = (rawMaps as LandingMap[]).filter((m) => m && m.id);
-	  if (data) {
-		renderWeapons(data.weapons ?? []);
-		renderStats(data);
-	  } else {
-		renderWeapons([]);
-		$("#pb-land-online")!.textContent = "0";
-		$("#pb-land-clans")!.innerHTML = `<p class="pb-land-empty">Clan data is not yet available.</p>`;
-		$("#pb-land-players")!.innerHTML = `<p class="pb-land-empty">Player data is not yet available.</p>`;
-	  }
+      const data = landingRes.status === "fulfilled" ? (landingRes.value as LandingData) : null;
+      const rawMaps = mapsRes.status === "fulfilled" ? (Array.isArray(mapsRes.value) ? mapsRes.value : mapsRes.value?.maps ?? []) : [];
+      const maps: LandingMap[] = (rawMaps as LandingMap[]).filter((m) => m && m.id);
+      if (data) {
+        renderWeapons(data.weapons ?? []);
+        renderStats(data);
+      } else {
+        renderWeapons([]);
+        $("#pb-land-online")!.textContent = "0";
+        $("#pb-land-clans")!.innerHTML = `<p class="pb-land-empty">Clan data is not yet available.</p>`;
+        $("#pb-land-players")!.innerHTML = `<p class="pb-land-empty">Player data is not yet available.</p>`;
+      }
       const filteredMaps = maps.length > 4 ? maps.sort(() => Math.random() - 0.5).slice(0, 4) : maps;
       renderMaps(filteredMaps, data?.mapModes ?? {});
     })();

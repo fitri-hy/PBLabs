@@ -252,6 +252,8 @@ export interface WeaponInput {
   lastWeapon?: boolean;
   /** Dual extension key (F, press frame only): single <-> dual item of a weapon with pef Extension2 Type "Dual" [INFERIDO key] */
   extension2?: boolean;
+  /** laser toggle key (B / extension slot 40, press frame only): flips the WeaponDotLaser option. Fed from Input (game.ts) so the virtual Laser button works; the physical keydown listener in laser.ts is then redundant and must not double-toggle. */
+  extension?: boolean;
   /** wheel delta this frame (sign used) */
   scroll?: number;
   /** horizontal speed m/s (or just moving=true) */

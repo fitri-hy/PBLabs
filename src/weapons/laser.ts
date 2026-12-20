@@ -22,6 +22,10 @@ import { laserDotWhileScoped, weaponFx, weaponFxInfo } from "./sights";
  *  - crosshair: CGameCharaHUDControl::OnApplyCrosshair 0xa6585f turns the screen crosshair off for a laser weapon while
  *          the laser is on (option, zoom, or forced), so the red dot is the only reticle (LaserSight.active).
  * Starts ON: forced-on laser weapons ignore the option, and the web keeps B as a toggle for every laser weapon.
+ * The toggle is read from the game Input every frame now (WeaponSystem input.extension, fed by game.ts from the
+ * physical AND virtual B key), so the on-screen Laser button works. The old bindKey document listener only saw
+ * physical keydowns (a dispatched synthetic event is rejected by Input's isTrusted guard, and a virtual key is not
+ * an event at all) — that is why the virtual Laser button did nothing. bindKey stays for tests / manual use.
  */
 export type LaserRay = (origin: THREE.Vector3, dir: THREE.Vector3, max: number) => THREE.Vector3 | null;
 

@@ -152,7 +152,7 @@ export const slotLeftHooks: ((r: RoomModel, slotId: number) => void)[] = [];
 // ---- RoomModel ---------------------------------------------------------------------------------------------------
 export interface RoomServices {
   getAccount(pid: bigint): Account | null;
-  /** [web] active public Watch guests across this process (the MAX_WATCH_GUESTS cap, gameServer.ts) */
+  /** [web] active public Watch guests across this process (informational only; Watch is uncapped) */
   watchGuests(): number;
   send(a: Account, bytes: Uint8Array): void;
   /** AccountStatus.Method0: UPDATE accounts SET status */
@@ -474,9 +474,7 @@ export class RoomModel {
    * -1 = both seats taken. The caller has already checked the room password.
    */
   addWatcherPlayer(p: Account): number {
-    // [web] global cap on concurrent Watch guests (gameServer.MAX_WATCH_GUESTS): the landing lock is only
-    // advisory, so the seat allocator enforces it.
-    if (this.svc.watchGuests() >= 10) return -1;
+    // [web] Watch is uncapped: as many spectators as there are observer seats get in; no process-wide limit.
     const s = this.slots.find((x) => x.id >= 16 && x.playerId === 0n && x.state === SlotState.EMPTY);
     if (!s) return -1;
     s.playerId = p.playerId;

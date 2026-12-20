@@ -31,8 +31,10 @@ export const PB_KEYS = {
   action: ["KeyE"],
   /** slot 40, hi 0x8000: extension toggle (laser, WeaponDotLaser; bound in weapons/laser.ts) */
   extension: ["KeyB"],
-  /** slot 8, hi 0x400 (F, "not traced" in the key map): Dual extension, single <-> dual item (pef Extension2 Type, WeaponSystem.toggleDual) [INFERIDO: the slot's use is not decoded] */
+  /** slot 8, hi 0x400 (F, "not traced" in the key map): Dual extension ONLY, single <-> dual item (pef Extension2 Type, WeaponSystem.toggleDual). F must not also turn the view: it used to share the quick-turn key, so the virtual Dual button flipped the player 180 degrees too. Quick turn lives on V now. [INFERIDO: the slot's use is not decoded] */
   extension2: ["KeyF"],
+  /** quick turn (balik badan, 180 degrees; not a GAME_KEY_STRUCT slot). V, never F: F is the Dual key above. Physical and virtual keyboards share it, so the on-screen turn button is a plain tap of this key. */
+  quickTurn: ["KeyV"],
   /** scoreboard (Tab is not a game-key slot: the HUD reads it directly) */
   scoreboard: ["Tab"],
 } as const;

@@ -45,8 +45,10 @@ export class ChannelModel {
 
   getRoom(id: number): RoomModel | null { return this.rooms.find((r) => r.roomId === id) ?? null; }
 
-  /** ChannelModel.RemoveEmptyRooms (at most once per EmptyRoomRemovalInterval). */
-  removeEmptyRooms(intervalMs = 10000): void {
+  /** ChannelModel.RemoveEmptyRooms (at most once per EmptyRoomRemovalInterval). The 1.5s
+   *  poll-driven cadence matters: an emptied room otherwise lingers in every lobby list for
+   *  up to the full 10s interval, which reads as a stale/ghost room to the player. */
+  removeEmptyRooms(intervalMs = 1500): void {
     const now = Date.now();
     if (now - this.lastEmptyRoomSweep < intervalMs) return;
     this.lastEmptyRoomSweep = now;

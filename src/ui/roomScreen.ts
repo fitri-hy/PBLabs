@@ -7,7 +7,7 @@ import { RoomClient, ROOM_STATE_NAMES, RoomState, WIRE_READY, mapName, slotState
 import { PbBattleNet } from "../net/battle.ts";
 import { defaultServerUrl } from "../net/connection.ts";
 import { watchRespawnEquip, type RespawnAckSource } from "../game/charEquip.ts";
-import { setBattleProgress } from "../game/battleLoading.ts";
+import { playersFromRoom, setBattlePlayers, setBattleProgress } from "../game/battleLoading.ts";
 import { discardBattlePrep, runBattlePrep } from "../game/battlePrep.ts";
 import { AVAILABLE_MAPS, MAP_LABELS, loadMapIndex, mapIndexEntry } from "../config.ts";
 import { RoomCountdown, type Rgba } from "./roomCountdown.ts";
@@ -204,9 +204,14 @@ export class RoomScreen {
     const r = this.room;
     try {
       this.host.loading?.(BATTLE_CAPTION.load);
+      // The loading curtain's player table: Watch never runs prepareBattle (boot.ts), so fill it from the
+      // room slots here. ONLY the 16 real combatants go in: the watcher seat (>= 16) and every slot that
+      // never reached a battle state are dropped by playersFromRoom / this filter, so a spectator name
+      // can never appear on the live loading table.
+      setBattlePlayers(playersFromRoom(r).filter((p) => p.team === 0 || p.team === 1));
       this.host.status("Watching live match...");
       const ep = await r.preStart();
-      const roster = r.slots.filter((s) => s.state >= 12).map((s) => ({ slot: s.slot, name: s.nick || `slot ${s.slot + 1}`, team: (s.slot % 2) as 0 | 1 }));
+      const roster = r.slots.filter((s) => s.state >= 12 && s.slot < 16).map((s) => ({ slot: s.slot, name: s.nick || `slot ${s.slot + 1}`, team: (s.slot % 2) as 0 | 1 }));
       const net = new PbBattleNet({
         session: { uniqueRoomId: ep.uniqueRoomId, roomSeed: ep.roomSeed, slot: ep.slot, accountId: this.accountIdByte(), signalTicket: ep.signalTicket },
         roster, serverUrl: r.game.conn.serverUrl || this.host.serverUrl || defaultServerUrl(), room: r,
@@ -346,7 +351,7 @@ export class RoomScreen {
       await runBattlePrep(r, PREP_CAP_MS);
       this.host.status("PRESTARTBATLE...");
       const ep = await r.preStart();
-      const roster = r.slots.filter((s) => s.state >= 12).map((s) => ({ slot: s.slot, name: s.nick || `slot ${s.slot + 1}`, team: (s.slot % 2) as 0 | 1 }));
+      const roster = r.slots.filter((s) => s.state >= 12 && s.slot < 16).map((s) => ({ slot: s.slot, name: s.nick || `slot ${s.slot + 1}`, team: (s.slot % 2) as 0 | 1 }));
       const net = new PbBattleNet({
         session: { uniqueRoomId: ep.uniqueRoomId, roomSeed: ep.roomSeed, slot: ep.slot, accountId: this.accountIdByte(), signalTicket: ep.signalTicket },
         // Follow the room's own Game socket: on a multi-VPS row /signal and the match link must reach the node that
@@ -414,6 +419,9 @@ export class RoomScreen {
     this.phase = "room";
     this.draw();
     this.host.status("Match ended (ENDBATTLE). Back to the lobby.");
+    // a watcher has no ready room to return to: the battle is over, so out through onLeave to the
+    // lobby (a guest session exits to the landing there), exactly like the kick path above
+    if (this.watching) { this.host.onLeave(); return; }
     // the away kick brought him back: the exe's message box text for it (the kick itself: awayChecker.ts 0x76c6c0)
     if (e.away) this.host.popup?.(tOr("STBL_IDX_EP_GAME_AWAY_INPUT_LOBBY", "Because you were inactive in the match for too long, you have been moved to the waiting room."));
   }

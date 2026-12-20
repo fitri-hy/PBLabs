@@ -3,8 +3,12 @@ import RAPIER from "@dimforge/rapier3d-compat";
 import { lockPointer } from "./lockPointer.ts";
 import { Game, type GameDeps } from "./game/game";
 import { Input } from "./game/input";
-import { createVirtualControls } from "./game/createVirtualControls";
+import {
+  bindVirtualControlsEscMenu,
+  createVirtualControls
+} from "./game/createVirtualControls";
 import { WatchControls } from "./game/watchControls";
+import { hasFinePointer, isTouchPlayDevice } from "./game/touchDevice";
 import { buildTestLevel } from "./testLevel";
 import { buildRealLevel } from "./realLevel";
 import { setCompressedTextureSupport } from "./render/compressedTex";
@@ -362,7 +366,9 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
   // Public live Watch: no full virtual key mapping for a spectator, only the prev/camera/next touch buttons.
   const watchOnly = !!(opts.net as unknown as { watchOnly?: boolean } | undefined)?.watchOnly;
   input.watchOnly = watchOnly; // spectator: only Space / left / right / look reach the game
-  const touchDevice = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(any-pointer: coarse)").matches;
+  // Only a coarse-primary device (phone/tablet) gets touch play. A touchscreen laptop also reports
+  // maxTouchPoints / any-pointer: coarse, but its mouse must keep the Pointer Lock desktop path.
+  const touchDevice = isTouchPlayDevice();
   const watchControls = watchOnly && touchDevice ? new WatchControls(input) : null;
   watchControls?.mount();
 
@@ -418,6 +424,11 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
     throw error;
   }
 
+  // VKM dimount sebelum Game.create(), jadi sumber state ESC-nya dipasang di sini.
+  // Tanpa ini, menutup menu dari tombol Cancel/LANJUT game tidak diketahui VKM
+  // saat ?debug=1 tidak aktif (window.__pb tidak dipasang).
+  bindVirtualControlsEscMenu(virtualControls, game);
+
   await new Promise((r) => setTimeout(r, 0));
 
   await warmScene(renderer, scene, camera).catch((e) => {
@@ -452,11 +463,14 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
       // Virtual control clicks must not request pointer lock.
       if (target?.closest(".pb-virtual-controls")) return;
 
-      const hasTouch =
-        navigator.maxTouchPoints > 0 ||
-        window.matchMedia("(pointer: coarse)").matches;
+      // MLive observer-table row clicks must not re-lock either: Game deliberately freed the pointer so the
+      // row's own click could land (see the pointerdown capture in game.ts); re-locking here would swallow it.
+      if (target?.closest("[data-pb-obshud]")) return;
 
-      if (hasTouch) return;
+      // Touch-play devices (coarse primary pointer) never Pointer Lock. A device with a fine
+      // pointer (mouse/trackpad) locks normally even when a touchscreen is also present: gating
+      // on maxTouchPoints alone left every button dead on touchscreen laptops.
+      if (isTouchPlayDevice() && !hasFinePointer()) return;
 
       if (game.finalOn) return;
 

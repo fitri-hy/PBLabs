@@ -707,7 +707,7 @@ export class Lobby2017 {
       render: () => { if (this.roomScreen) this.draw(); },
       status: (m, err) => this.say(m, !!err),
       loading: (caption) => this.battleLoading(caption),
-      onLeave: () => this.backToLobby(),
+      onLeave: () => this.leaveAfterWatch(),
       popup: (text) => this.say(text, true),
       onBattle: (net, room) => { this.battleLoading(null, true); this.page = "room"; this.buy = null; this.msg = null; this.inspect = null; this.roomTab = "map"; this.deps.onBattle(net, room); },
       serverUrl: this.deps.serverUrl,
@@ -752,6 +752,25 @@ export class Lobby2017 {
       }, 60000);
     } else if (!keep) hideBattleLoading();
     this.draw();
+  }
+
+  /** RoomScreen.onLeave: a live watcher (Leave Live / battle end / kick) must be taken off its observer seat on the
+   *  server (LOBBY_ENTER) and its RoomClient disposed, or the seat stays taken and the stale room listeners keep
+   *  parsing packets while the lobby shows again. Everyone else was already removed by RoomScreen.leave(). */
+  private leavingWatch = false;
+  private leaveAfterWatch(): void {
+    const rs = this.roomScreen;
+    if (!rs || !rs.watching) { this.backToLobby(); return; }
+    if (this.leavingWatch) return; // ENDBATTLE right after Leave Live: the first call is already on its way out
+    this.leavingWatch = true;
+    const finish = () => {
+      if (!this.leavingWatch) return;
+      this.leavingWatch = false;
+      try { rs.dispose(); } catch { /* already gone */ }
+      this.backToLobby();
+    };
+    setTimeout(finish, 2500); // never strand the spectator if the ACK never comes
+    void rs.room.leave().catch(() => {}).finally(finish);
   }
 
   private backToLobby(): void {
@@ -1084,6 +1103,12 @@ export class Lobby2017 {
       if (this.guestWatch) { this.exitGuestWatch(); return false; }
       const joinMsg = JOIN_FAIL[(e as { code?: number }).code! >>> 0];
       this.say(joinMsg ?? (e instanceof Error ? e.message : String(e)), true);
+      // A failed Watch must never strand the spectator inside the room screen: leave the room on the
+      // server and put the lobby back on top (the guest path above reloads to the landing instead).
+      try { this.roomScreen?.dispose(); } catch { /* already gone */ }
+      this.roomScreen = null;
+      this.page = "lobby";
+      this.draw();
       this.startPolling();
       return false;
     }

@@ -329,7 +329,7 @@ async function prepareBattle(screen: LobbyScreenLike, room: RoomClient): Promise
   const roster = (): BattleLoadingPlayer[] => {
     const present = new Set<number>();
     for (const s of room.slots) {
-      if (!s.nick) continue;
+      if (!s.nick || s.slot >= 16) continue; // slots 16/17 are spectator/observer seats, never combatants on the loading table
       present.add(s.slot);
       const me = s.slot === slot;
       const ack = room.equipAcks.get(s.slot);
@@ -345,7 +345,7 @@ async function prepareBattle(screen: LobbyScreenLike, room: RoomClient): Promise
   };
   setBattlePlayers(roster());
   // the other slots' USER_EQUIPMENT 3667 comes right after the LOADING_START ack, which resolved first: let it land
-  const others = room.slots.filter((s) => s.state >= 12 && s.slot !== slot && s.nick);
+  const others = room.slots.filter((s) => s.state >= 12 && s.slot < 16 && s.slot !== slot && s.nick);
   for (let t = 0; t < 1500 && others.some((s) => !room.equipAcks.has(s.slot)); t += 50) {
     await new Promise((r) => setTimeout(r, 50));
     if (t % 250 === 200) setBattlePlayers(roster());

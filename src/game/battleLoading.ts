@@ -240,12 +240,16 @@ export function setBattlePlayers(players: BattleLoadingPlayer[]): void {
 
 /** room.slots (+ room.mySlot) -> table rows. `weaponsOf(slot)` = the weapon names of that slot, when known. Empty slots (no nick) are skipped. */
 export function playersFromRoom(
-  room: { slots: { slot: number; nick: string; rank?: number; country?: string }[]; mySlot: number },
+  room: { slots: { slot: number; nick: string; rank?: number; country?: string; state?: number }[]; mySlot: number },
   weaponsOf?: (slot: number) => string[] | undefined,
 ): BattleLoadingPlayer[] {
   const out: BattleLoadingPlayer[] = [];
   for (const s of room.slots) {
-    if (!s.nick) continue;
+    if (!s.nick || s.slot >= 16) continue; // slots 16/17 are spectator/observer seats, never combatants on the loading table
+    // A public Watch spectator sits on a combatant-looking seat only by a stale slot record; the live
+    // loading table is for the 16 real players, so a seat that never reached a battle state
+    // (LOAD 14 .. PLAYING 18 on the wire) is never a combatant either.
+    if (s.state !== undefined && s.state < 14) continue;
     out.push({ name: s.nick, team: (s.slot % 2) as 0 | 1, weapons: weaponsOf?.(s.slot), rank: s.rank, country: s.country, me: s.slot === room.mySlot });
   }
   return out;

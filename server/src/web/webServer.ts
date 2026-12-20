@@ -172,8 +172,9 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, pa
       // Rooms whose battle has started, on the game servers this process hosts. Read in-process (webServer and the
       // Game listeners share the process, same as /api/kick); a room on another VPS shows up only on that node's
       // /api/live. Passwords are never exposed: `hasPassword` just tells the client to ask before joining.
-      const { liveRooms, watchGuestCount, MAX_WATCH_GUESTS } = await import("../game/gameServer.ts");
-      sendJson(res, 200, { ok: true, node: config.nodeId || null, rooms: liveRooms(), watchers: watchGuestCount(), watchMax: MAX_WATCH_GUESTS, generatedAt: new Date().toISOString() });
+      const { liveRooms, watchGuestCount } = await import("../game/gameServer.ts");
+      // watchMax: null = uncapped. Kept in the payload so older clients stop locking Watch at a stale cap.
+      sendJson(res, 200, { ok: true, node: config.nodeId || null, rooms: liveRooms(), watchers: watchGuestCount(), watchMax: null, generatedAt: new Date().toISOString() });
       return;
     }
     if (req.method === "POST" && pathname === "/api/kick") {

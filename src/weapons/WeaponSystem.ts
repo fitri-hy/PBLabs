@@ -320,7 +320,8 @@ export class WeaponSystem {
       const h = this.castNormal(o, d, max);
       return h ? o.clone().addScaledVector(d, h.timeOfImpact) : null;
     });
-    this.laser.bindKey();
+    // No bindKey(): the laser toggle is read from Input each frame (input.extension below), so the physical
+    // B key and the virtual Laser button share one path. A document keydown listener never saw virtual keys.
     this.tinnitus = new FlashTinnitus(this.audio.listener);
     this.grenades = new GrenadePhysics(scene, ctx.world, ctx.RAPIER,
       (g, p) => this.explode(g, p),
@@ -782,6 +783,9 @@ export class WeaponSystem {
     else if (input.lastWeapon) this.switchTo(this.prev); // Q: the slot that was current before the last swap
     if (input.scroll) this.cycle(input.scroll > 0 ? 1 : -1);
     if (input.extension2) this.toggleDual();
+    // laser toggle (B, extension slot 40): frame read from Input, so physical and virtual keys share one path.
+    // The old document keydown listener (LaserSight.bindKey) is gone: it never saw virtual keys.
+    if (input.extension && this.laser.has) this.laser.enabled = !this.laser.enabled;
 
     this.runPending();
     this.updateHeal();
