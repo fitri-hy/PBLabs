@@ -85,6 +85,41 @@ function missingAssets404(): Plugin {
   };
 }
 
+/** Same hardening headers as scripts/serve-prod.mjs (CSP + anti-clickjacking), so dev/preview behave like prod.
+ * connect-src keeps ws:/wss: (the HMR socket + the /tcp, /signal proxies are same-origin but the browser still
+ * reports them under ws/wss); scripts/workers stay 'self' + blob:, the Rapier WASM needs 'wasm-unsafe-eval'. */
+const PB_CSP = [
+  "default-src 'self'",
+  "script-src 'self' blob: 'wasm-unsafe-eval'",
+  "worker-src 'self' blob:",
+  "child-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob: data:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' ws: wss: blob: data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+function securityHeaders(): Plugin {
+  const apply = (_req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    res.setHeader("Content-Security-Policy", PB_CSP);
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+    next();
+  };
+  return {
+    name: "pb-security-headers",
+    configureServer(s: ViteDevServer) { s.middlewares.use(apply); },
+    configurePreviewServer(s: PreviewServer) { s.middlewares.use(apply); },
+  };
+}
+
 /**a VITE_* value lands in the public bundle (import.meta.env), so a static TURN credential must never be
  *  one. The client no longer reads VITE_TURN_* (src/p2p/ice.ts: TURN only comes from /signal); a build that still sets them fails. */
 function noStaticTurn(): Plugin {
@@ -101,7 +136,7 @@ function noStaticTurn(): Plugin {
 export default defineConfig(({ mode }) => ({
   root: ".",
   publicDir: mode === "prod" ? false : "public",
-  plugins: mode === "prod" ? [noStaticTurn(), publicWithoutAssets(), hashedAssets()] : [noStaticTurn(), hashedAssets(), missingAssets404()],
+  plugins: mode === "prod" ? [noStaticTurn(), publicWithoutAssets(), hashedAssets()] : [noStaticTurn(), hashedAssets(), missingAssets404(), securityHeaders()],
   server: {
     host: "0.0.0.0",
     port: 8000,

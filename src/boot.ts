@@ -3,6 +3,7 @@
 // ?lobby=web = simple table lobby (LobbyScreen, test utility).
 // ?play (or #play) skips straight to the map with local bots; ?manual shows the old token login form.
 import "./assetBoot.ts"; // first: the production asset map hooks (no-op without VITE_ASSET_BASE)
+import { installClientIntegrity, isTampered } from "./security/clientIntegrity.ts";
 import "./net/errorRing.ts"; // last 20 console errors for the bug report (/bug)
 import { LobbyScreen, respawnEquipFor, type LobbyScreenOptions } from "./ui/lobbyScreen.ts";
 import type { LandingWatchTarget } from "./ui/accountScreen.ts";
@@ -27,6 +28,21 @@ import { installPwa } from "./pwa/install.ts";
 import { jsonOnce } from "./jsonOnce.ts";
 import { getSettings } from "./gameplay/settings.ts";
 import { initMobileSendButton } from "./mobileSendButton.ts";
+
+// [security] anti-tamper: kunci fungsi native (WebSocket/fetch/RAF/DOM). Diinstal setelah assetBoot selesai
+// (modul itu menunggu asset map di top-level), jadi versi fetch/XHR terbungkus milik game yang dikunci, dan
+// putuskan sesi battle bila script asing (extension/console) terdeteksi memanipulasi halaman.
+installClientIntegrity((e) => {
+  console.error("[integrity] client tamper detected:", e.reason, e.detail);
+  try {
+    activeNet?.dispose();
+  } catch {
+    /* sesi sudah mati */
+  }
+  const hud = document.getElementById("hud");
+  if (hud) hud.textContent = "Client integrity violation - match terminated.";
+});
+let activeNet: PbBattleNet | null = null;
 
 installAssetCache(); // prod only: service worker + persistent storage + "browser keeps no cache" warning
 installPwa(); // prod only: /sw.js (page + asset cache, PWA) in a build without VITE_ASSET_BASE
@@ -151,6 +167,9 @@ function playLocal(screen?: LobbyScreenLike, map?: MapId, allWeapons?: boolean, 
 /** Room battle went live: load the room's map with the Match UDP adapter; ENDBATTLE / kick / leave -> back to the room. */
 function playBattle(screen: LobbyScreenLike, net: PbBattleNet, room: RoomClient): void {
   if (busy) return;
+  // [security] tamper sudah terdeteksi sesi ini: jangan mulai battle dari client yang dimanipulasi.
+  if (isTampered()) { console.error("[integrity] battle refused: client tamper detected earlier"); return; }
+  activeNet = net; // handler tamper di atas memutus net ini bila manipulasi terdeteksi mid-match
   busy = true;
   screen.hide();
   const slot = net.link.session.slot;
@@ -173,6 +192,7 @@ function playBattle(screen: LobbyScreenLike, net: PbBattleNet, room: RoomClient)
     if (room.game.conn.onClose !== prevCloseRef.fn) room.game.conn.onClose = prevCloseRef.fn;
     handle?.stop();
     handle = null;
+    activeNet = null;
     busy = false;
     hideBattleLoading();
     // [guest] a Watch-only session: the battle is over, so out to the landing page (full reload), never back to the room/lobby.

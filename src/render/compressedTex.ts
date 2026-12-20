@@ -21,7 +21,10 @@ const noDds = new Set<string>();
  * (assets/weapons/fx/, 74 PNG, 0 DDS) - so probing it is a guaranteed 404 per texture in the console. [2026-11-19 disk
  * audit; a folder added to one of those roots needs no code change, a new DDS root does] */
 const DDS_ROOTS = ["/assets/chars/", "/assets/weapons/models/", "/assets/maps/"];
-const ddsRoot = (url: string): boolean => DDS_ROOTS.some((r) => url.includes(r));
+/** Folder char yang terbukti (audit disk) TIDAK memublikasikan kembaran .dds diffuse-nya — hanya spec.dds;
+ *  mem-probe diffuse-nya hanya menghasilkan 404 per URL. 190 folder char lain memang punya diff.dds. */
+const DDS_PNG_ONLY = ["/assets/chars/rebel_viperred_kopassus/"];
+const ddsRoot = (url: string): boolean => DDS_ROOTS.some((r) => url.includes(r)) && !DDS_PNG_ONLY.some((r) => url.includes(r));
 
 /** Call once per renderer. sRGB maps need the s3tc_srgb extension too (PB shader materials sample raw, the rest decode sRGB). */
 export function setCompressedTextureSupport(renderer: THREE.WebGLRenderer): void {

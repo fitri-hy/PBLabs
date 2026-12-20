@@ -1381,8 +1381,10 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
           ? modes.map((md) => `<span class="pb-land-badge">${esc(md)}</span>`).join("")
           : `<span class="pb-land-badge">Unknown</span>`;
         const img = (m.pack ?? m.name) ? `/assets/ui/cross-hud/radar/${encodeURIComponent(m.pack ?? m.name)}.png` : "";
-        return `<button type="button" class="pb-land-mcard" data-map="${esc(m.id)}" aria-pressed="false">${img ? `<span class="pb-land-mthumb-wrap"><img class="pb-land-mthumb" src="${esc(img)}" alt="${esc(m.name)}" loading="lazy" onerror="this.remove()" /></span>` : ""}<span class="pb-land-mbody"><span class="pb-land-mname">${esc(m.name)}</span><span class="pb-land-badges">${badges}</span></span></button>`;
+        return `<button type="button" class="pb-land-mcard" data-map="${esc(m.id)}" aria-pressed="false">${img ? `<span class="pb-land-mthumb-wrap"><img class="pb-land-mthumb" src="${esc(img)}" alt="${esc(m.name)}" loading="lazy" /></span>` : ""}<span class="pb-land-mbody"><span class="pb-land-mname">${esc(m.name)}</span><span class="pb-land-badges">${badges}</span></span></button>`;
       }).join("");
+      // [csp] dulu onerror="this.remove()" inline — script-src-attr memblokirnya; listener terdaftar setara.
+      box.querySelectorAll(".pb-land-mthumb-wrap").forEach((w) => w.addEventListener("error", () => w.remove(), true));
       box.querySelectorAll<HTMLButtonElement>(".pb-land-mcard").forEach((btn) => {
         btn.addEventListener("click", () => {
           box.querySelectorAll(".pb-land-mcard").forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -1606,7 +1608,12 @@ export function showAccountScreen(onDirectBattle?: (net: import("../net/battle.t
       weaponPreview?.dispose();
       weaponPreview = null;
     };
-    const origRemove = overlay.remove.bind(overlay);
-    (overlay as HTMLElement).remove = () => { landCleanup(); origRemove(); };
+    // [security] dulu overlay.remove di-override per instance untuk menjalankan landCleanup; prototype
+    // sekarang dibekukan oleh clientIntegrity (remove jadi read-only). Observer ini menggantikannya:
+    // begitu overlay keluar dari dokumen, cleanup yang sama berjalan sekali.
+    const overlayObserver = new MutationObserver(() => {
+      if (!overlay.isConnected) { overlayObserver.disconnect(); landCleanup(); }
+    });
+    overlayObserver.observe(document.body, { childList: true });
   });
 }

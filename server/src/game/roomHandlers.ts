@@ -75,6 +75,11 @@ const RESPAWN_CUTS = [["Respawn100", 1], ["Respawn50", 0.5], ["Respawn30", 0.3],
 const RESPAWN_SLACK_MS = 1500, TIMER_SLACK_S = 3, MIN_LIFE_MS = 1000;
 /** CharaDeath (Plugin.Core/Enums/CharaDeath.cs): UNK .. MEDICAL_KIT */
 const CHARA_DEATH_MAX = 10;
+/** [web] hard caps for a client-declared DEATH_REQ: the packet is dropped (one strike) when a frag's killer->victim
+ * distance is impossible on any PB map, one packet carries more frags than a piercing/mass kill can produce, or the
+ * killer slot's accepted kills inside the trailing second pass a rate no weapon reaches. The headshot flag itself is
+ * NOT capped here: it stays heuristic territory (gmDetector) so honest aim is never punished. */
+const MAX_KILL_DIST_M = 350, MAX_FRAGS_PER_PACKET = 8, KILL_RATE_WINDOW_MS = 1000, MAX_KILLS_PER_WINDOW = 6;
 
 function respawnMs(r: RoomModel, s: SlotModel): number {
   const fx = r.svc.getAccount(s.playerId)?.effects ?? 0n;
@@ -120,6 +125,21 @@ function matchWeapons(r: RoomModel): Set<number> {
   return out;
 }
 
+/** [web] finite-coordinate + range gate for one frag: the killer/victim positions ride in the packet itself
+ * (rp.FragInfo: k.x/y/z vs f.x/y/z), so this only rejects impossible reports, never honest lag. */
+function killRangeError(k: rp.FragInfo, f: rp.FragInfo["frags"][number]): string | null {
+  if (![k.x, k.y, k.z, f.x, f.y, f.z].every(Number.isFinite)) return `DEATH_REQ non-finite position (victim slot ${f.victim})`;
+  const d = Math.hypot(f.x - k.x, f.y - k.y, f.z - k.z);
+  return d > MAX_KILL_DIST_M ? `DEATH_REQ victim slot ${f.victim} ${Math.round(d)} m from the killer` : null;
+}
+
+/** [web] trailing-window kill-rate gate for one killer slot; prunes stale timestamps in place */
+function killRateError(ks: SlotModel): string | null {
+  const now = Date.now();
+  ks.validKillAt = ks.validKillAt.filter((t) => now - t < KILL_RATE_WINDOW_MS);
+  return ks.validKillAt.length >= MAX_KILLS_PER_WINDOW ? `DEATH_REQ kill rate: ${ks.validKillAt.length} accepted kills in ${KILL_RATE_WINDOW_MS} ms` : null;
+}
+
 /**why a DEATH_REQ is refused, or null. The killer is the sender's own fighting slot in every room (honest clients report only
  * their own kills: an AI kill never comes as DEATH_REQ), each victim a live fighter of the other team (or the killer itself) with no
  * more deaths than its time in battle allows. Victims already dead are left to the caller (skipped). The weapon is not a reason:
@@ -135,10 +155,17 @@ function deathReqError(r: RoomModel, p: Account, ks: SlotModel, k: rp.FragInfo):
   } else if (!isBotSeat(r, p, ks) && ks.id !== p.slotId) {
     return `DEATH_REQ for killer slot ${k.killerIdx}`;
   }
+  // [web] battle guard: one packet can only carry a piercing/mass kill's worth of frags, and no killer slot
+  // sustains more than MAX_KILLS_PER_WINDOW accepted kills inside the trailing second
+  if (k.frags.length > MAX_FRAGS_PER_PACKET || k.killsCount > MAX_FRAGS_PER_PACKET) return `DEATH_REQ ${Math.max(k.frags.length, k.killsCount)} frags in one packet`;
+  const rateBad = killRateError(ks);
+  if (rateBad) return rateBad;
   for (const f of k.frags) {
     const v = r.getSlot(f.victim);
     const botVictim = isBotSeat(r, p, v);
     if (v && !botVictim && v.deathState & DeadEnum.Dead) continue;
+    const rangeBad = killRangeError(k, f);
+    if (rangeBad) return rangeBad;
     if (!botVictim && (!v || v.state !== SlotState.BATTLE || v.playerId === 0n || v.specGM || v.spectator)) return `DEATH_REQ victim slot ${f.victim} not fighting`;
     if (v && v.id !== ks.id && r.roomType !== RoomCondition.FreeForAll && v.team === ks.team) return `DEATH_REQ victim slot ${f.victim} on the killer's team`;
     if (v && !botVictim) {
@@ -814,7 +841,7 @@ export function handleDeath(c: GameClient, rd: PacketReader): void {
   //(the C# only checked the killer slot, and not in AI rooms: `!bot && ...`)
   const bad = deathReqError(r, p, ks, k);
   if (bad) return strike(c, r, me, bad);
-  let score = 0;
+  let score = 0, countedKills = 0;
   const weaponClass = Math.trunc(k.weapon / 100000);
   for (const f of k.frags) {
     const v = r.getSlot(f.victim);
@@ -842,12 +869,12 @@ export function handleDeath(c: GameClient, rd: PacketReader): void {
     if (r.roomType !== RoomCondition.FreeForAll) {
       if (ks.team !== v.team) {
         score += killScore(f.killFlag);
-        ks.allKills++;
+        ks.allKills++; countedKills++;
         if (ks.deathState === DeadEnum.Alive) ks.killsOnLife++;
         if (v.team === Team.FR) { r.frDeaths++; r.ctKills++; } else { r.ctDeaths++; r.frKills++; }
         if (r.isDinoMode("DE")) { if (ks.team === Team.FR) r.frDino += 4; else r.ctDino += 4; }
       }
-    } else { ks.allKills++; if (ks.deathState === DeadEnum.Alive) ks.killsOnLife++; }
+    } else { ks.allKills++; countedKills++; if (ks.deathState === DeadEnum.Alive) ks.killsOnLife++; }
     v.lastKillState = 0; v.killsOnLife = 0; v.passSequence = 0; v.repeatLastState = false;
     if (botVictim) { v.botDeaths++; v.botDeathAt = Date.now(); }
     else { v.deathState = DeadEnum.Dead; v.deathAt = Date.now(); }
@@ -860,6 +887,8 @@ export function handleDeath(c: GameClient, rd: PacketReader): void {
     }
     if (dt === 3) ks.allHeadshots++;
   }
+  // [web] battle guard: timestamp the kills this packet actually scored, for the trailing-window rate cap
+  if (countedKills) ks.validKillAt.push(...Array.from({ length: countedKills }, () => Date.now()));
   if (!bot) {
     ks.score += score;
     // a weapon no slot of the match has equipped counts the kill but earns no weapon mission. Not refused: honest clients report

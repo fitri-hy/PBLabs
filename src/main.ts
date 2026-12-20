@@ -504,8 +504,12 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
     perfTick(t1 - t0, t2 - t1, t3 - t2);
   }
 
-  (window as unknown as { __pb?: Game }).__pb = game;
-  (window as unknown as { __pbR?: THREE.WebGLRenderer }).__pbR = renderer;
+  // [security] window.__pb/__pbR mengekspos objek Game yang bisa dimanipulasi script asing
+  // (teleport, infinite ammo, dst. via console). Tanpa ?debug=1 tidak dipasang sama sekali.
+  if (new URLSearchParams(location.search).has("debug")) {
+    (window as unknown as { __pb?: Game }).__pb = game;
+    (window as unknown as { __pbR?: THREE.WebGLRenderer }).__pbR = renderer;
+  }
 
   animate();
 

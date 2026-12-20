@@ -71,6 +71,9 @@ export interface MatchConfig {
   checkLoadout: boolean;
   /** (c) hits of one weapon over its own fire rate (+ FIRE_RATE_SLACK) are dropped */
   fireRateCap: boolean;
+  /** (d) PosRotation held to a max horizontal/vertical speed between two records of one slot;
+   *  a teleport/speed/fly record is not relayed (host-exempt, see checkMove) */
+  moveGuard: boolean;
   /** hard rejections (a) / (b) / a record for another slot within STRIKE_WINDOW_MS before the guest is dropped; 0 = never */
   strikeLimit: number;
   useMaxAmmoInDrop: boolean;
@@ -92,6 +95,7 @@ export const DEFAULT_CONFIG: MatchConfig = {
   antiScript: true,
   checkLoadout: true,
   fireRateCap: true,
+  moveGuard: true,
   strikeLimit: 30,
   useMaxAmmoInDrop: false,
   maxDropWpnCount: 25,
@@ -120,6 +124,12 @@ const FIRE_WINDOW_MS = 1000;
 /** [RECRIADO] strikes older than this are forgotten; one log line per slot and reason every WARN_EVERY_MS */
 const STRIKE_WINDOW_MS = 60000;
 const WARN_EVERY_MS = 5000;
+/** [web] movement guard (PosRotation): legit PB run is ~6.5 m/s (src/game/game.ts), sprint/kit titles and lag
+ *  jitter stay far below these caps; a spawn (respawnSync) or a fresh registration re-anchors the first record. */
+const MOVE_MAX_H_SPEED = 12; // m/s horizontal
+const MOVE_MAX_V_SPEED = 8; // m/s vertical (jump apex/fall are well under; fly scripts are not)
+const MOVE_SLACK_M = 2.5; // flat tolerance for half-precision + interpolation jitter, independent of dt
+const MOVE_STALE_MS = 1500; // a gap this long re-anchors (tab frozen / host takeover), never a strike
 
 // ------------------------------------------------------------------ static data (CharaHealth.xml, MapStructure.xml)
 
@@ -315,6 +325,9 @@ export class PlayerModel {
   defuseDuration = 0;
   c4Time = 0;
   position: Half3 = { ...HALF0 };
+  /** [web] movement guard: last accepted PosRotation (half bits) + its receive time; null = re-anchor on next record */
+  moveAnchor: Half3 | null = null;
+  moveAnchorAt = 0;
   /** the IPEndPoint: the peer id this slot registered from */
   client: string | null = null;
   /** restore() brought this slot back from a host handoff: its next 65 (the guest re-registering on the new host) keeps
@@ -364,6 +377,8 @@ export class PlayerModel {
     this.c4First = 0;
     this.c4Time = 0;
     this.position = { ...HALF0 };
+    this.moveAnchor = null;
+    this.moveAnchorAt = 0;
     this.life = 100;
     this.maxLife = 100;
     this.ping = 5;
@@ -907,9 +922,17 @@ export class MatchCore {
     if (has(A.flag, Ev.PosRotation)) {
       num1 += Ev.PosRotation;
       const camX = C.uh(), camY = C.uh(), area = C.uh(), rz = C.uh(), rx = C.uh(), ry = C.uh();
-      if (player) player.position = { x: rx, y: ry, z: rz };
-      A.flag = (A.flag | Ev.SoundPosRotation) >>> 0;
-      S.writeH(camX).writeH(camY).writeH(area).writeH(rz).writeH(rx).writeH(ry);
+      // [web] movement guard: a record the slot could not have walked to is not relayed; the guard's flag bit is
+      // stripped below by clearing PosRotation from num1's accounting (num1 stays honest: see the flag check).
+      const posOk = !player || this.checkMove(room, player, packet, { x: rx, y: ry, z: rz });
+      if (!posOk) {
+        num1 -= Ev.PosRotation;
+        A.flag = (A.flag & ~Ev.PosRotation) >>> 0;
+      } else {
+        if (player) player.position = { x: rx, y: ry, z: rz };
+        A.flag = (A.flag | Ev.SoundPosRotation) >>> 0;
+        S.writeH(camX).writeH(camY).writeH(area).writeH(rz).writeH(rx).writeH(ry);
+      }
     }
     if (has(A.flag, Ev.SoundPosRotation)) {
       num1 += Ev.SoundPosRotation;
@@ -1283,6 +1306,28 @@ export class MatchCore {
   // passes (b) loadout -> (a) damage / range -> (c) fire rate before it is relayed or applied; a failing hit is dropped and
   // logged, a hard failure ((a), (b), a record for another slot) is a strike. The leader's own hits pass the same checks.
 
+  /** [web] movement guard for one PosRotation: false = do not relay this record (and a strike when hard).
+   *  The host's own link is never checked (it simulates the AI seats; a cheating leader is a GM-visible trust
+   *  problem the strike system cannot fix by dropping the referee). dt <= 0 (same-ms burst) re-anchors. */
+  private checkMove(room: RoomModel, player: PlayerModel, pk: PacketModel, pos: Half3): boolean {
+    if (!this.cfg.moveGuard || !player || this.hostPeer?.(pk.peer)) { if (player) { player.moveAnchor = pos; player.moveAnchorAt = pk.receiveDate; } return true; }
+    const now = pk.receiveDate;
+    const prev = player.moveAnchor;
+    if (!prev || now - player.moveAnchorAt > MOVE_STALE_MS || now <= player.moveAnchorAt) {
+      player.moveAnchor = pos; player.moveAnchorAt = now;
+      return true;
+    }
+    const dt = (now - player.moveAnchorAt) / 1000;
+    const [ax, ay, az] = vec(prev), [bx, by, bz] = vec(pos);
+    const h = Math.hypot(bx - ax, bz - az), v = Math.abs(by - ay);
+    if (h <= MOVE_MAX_H_SPEED * dt + MOVE_SLACK_M && v <= MOVE_MAX_V_SPEED * dt + MOVE_SLACK_M) {
+      player.moveAnchor = pos; player.moveAnchorAt = now;
+      return true;
+    }
+    this.reject(room, pk, "move", `slot ${player.slot} moved ${h.toFixed(1)} m horizontal / ${v.toFixed(1)} m vertical in ${dt.toFixed(2)} s`, true);
+    return false;
+  }
+
   /**for one HitData: false = drop it. `propBreak`: the same record breaks a prop (its blast may ride these hits) */
   private screenHit(room: RoomModel, player: PlayerModel, pk: PacketModel, hit: HitDataInfo, propBreak: boolean): boolean {
     if (this.noEffectObject(room, hit.hitIndex, hit.objectId)) return true; // a web prop break (battle.ts PROP_ID_BASE): cosmetic
@@ -1552,6 +1597,7 @@ export class MatchCore {
     player.respawnByServer = s.respawnCount;
     player.integrity = false;
     player.dead = false;
+    player.moveAnchor = null; // [web] a spawn teleports by design: the next record re-anchors, it is not a move violation
     if (s.round > room.serverRound) room.serverRound = s.round;
     const full = s.type === 0 || s.type === 2;
     if (full) {

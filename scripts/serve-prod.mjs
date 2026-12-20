@@ -86,6 +86,33 @@ const MIME = {
   ".webm": "video/webm",
 };
 
+/** Hardening against script injection / clickjacking: the bundle is same-origin only (scripts stay 'self',
+ * workers/blobs for the match core + Rapier WASM, ws/wss same-origin for /tcp + /signal). `wasm-unsafe-eval`
+ * is required by @dimforge/rapier3d-compat; there is no 'unsafe-inline'/'unsafe-eval' for JS anywhere else. */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' blob: 'wasm-unsafe-eval'",
+  "worker-src 'self' blob:",
+  "child-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob: data:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' ws: wss: blob: data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": CSP,
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+};
+
 const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".webmanifest", ".txt", ".svg"]);
 const zCache = new Map(); // `${file}|${enc}|${mtimeMs}` -> Buffer
 
@@ -128,7 +155,7 @@ async function send(req, res, file, pathname) {
     ETag: etag,
     "Last-Modified": st.mtime.toUTCString(),
     "Accept-Ranges": "bytes",
-    "X-Content-Type-Options": "nosniff",
+    ...SECURITY_HEADERS,
   };
 
   if (req.headers["if-none-match"] === etag) {
@@ -193,7 +220,7 @@ const server = createServer(async (req, res) => {
     const pathname = new URL(req.url || "/", "http://x").pathname;
 
     if (pathname === "/healthz") {
-      res.writeHead(200, { "Content-Type": "text/plain" });
+      res.writeHead(200, { "Content-Type": "text/plain", ...SECURITY_HEADERS });
       return res.end("ok");
     }
 

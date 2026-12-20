@@ -52,6 +52,18 @@ function deathReq(killer: number, victim: number, weapon = WEAPON, hitspot = 0x1
   w.writeC(victim).writeC(Math.trunc(weapon / 100000)).writeC(hitspot).writeH(0).writeC(0).writeT(0).writeT(0).writeT(0).writeC(killer).writeB(new Uint8Array(4));
   return new PacketReader(w.toBytes());
 }
+/** DEATH_REQ with explicit killer/victim x positions (range + finite-coordinate gate) */
+function deathReqAt(killer: number, victim: number, kx: number, vx: number): PacketReader {
+  const w = new PacketWriter(64).writeC(0).writeC(1).writeC(killer).writeD(WEAPON).writeT(kx).writeT(0).writeT(0).writeC(0).writeC(0);
+  w.writeC(victim).writeC(1).writeC(0x10).writeH(0).writeC(0).writeT(vx).writeT(0).writeT(0).writeC(killer).writeB(new Uint8Array(4));
+  return new PacketReader(w.toBytes());
+}
+/** DEATH_REQ carrying many frags at once (per-packet frag cap) */
+function deathReqMulti(killer: number, victims: number[]): PacketReader {
+  const w = new PacketWriter(256).writeC(0).writeC(victims.length).writeC(killer).writeD(WEAPON).writeT(0).writeT(0).writeT(0).writeC(0).writeC(0);
+  for (const victim of victims) w.writeC(victim).writeC(1).writeC(0x10).writeH(0).writeC(0).writeT(0).writeT(0).writeT(0).writeC(killer).writeB(new Uint8Array(4));
+  return new PacketReader(w.toBytes());
+}
 const timerSync = (time: number, round = 1) => new PacketReader(new PacketWriter().writeD(time).writeT(0).writeC(round).writeC(5).writeC(0).writeH(30).toBytes());
 const respawnReq = () => new PacketReader(new Uint8Array(160));
 
@@ -190,6 +202,51 @@ test("a death type past CharaDeath is echoed as DEFAULT, a headshot stays a head
   handleDeath(w.clients[1], deathReq(1, 0, WEAPON, 0x30));
   assert.equal(hitspotOf(w.ops(5136)[0].bytes), 0x30);
   assert.equal(w.r.slots[1].allHeadshots, 1);
+  done(w);
+});
+
+test("DEATH_REQ with an impossible killer-victim distance is refused", () => {
+  const w = world();
+  handleDeath(w.clients[0], deathReqAt(0, 1, 0, 1000));
+  assert.equal(w.ops(5136).length, 0);
+  assert.equal(w.r.slots[1].deathState, DeadEnum.Alive);
+  assert.equal(w.r.slots[0].strikes, 1);
+  handleDeath(w.clients[0], deathReqAt(0, 1, 0, 25));
+  assert.equal(w.ops(5136).length, 2, "a plausible range still counts");
+  assert.equal(w.r.slots[1].allDeaths, 1);
+  done(w);
+});
+
+test("DEATH_REQ with a non-finite killer position is refused", () => {
+  const w = world();
+  handleDeath(w.clients[0], deathReqAt(0, 1, Number.NaN, 0));
+  assert.equal(w.ops(5136).length, 0);
+  assert.equal(w.r.slots[0].strikes, 1);
+  done(w);
+});
+
+test("DEATH_REQ with more frags than one packet can carry is refused whole", () => {
+  const w = world(10);
+  handleDeath(w.clients[0], deathReqMulti(0, [1, 2, 3, 4, 5, 6, 7, 8, 9]));
+  assert.equal(w.ops(5136).length, 0);
+  assert.equal(w.r.slots[1].deathState, DeadEnum.Alive);
+  assert.equal(w.r.slots[0].strikes, 1);
+  done(w);
+});
+
+test("the 7th accepted kill inside one second is refused until the window slides", () => {
+  const w = world();
+  const v = w.r.slots[1];
+  for (let i = 0; i < 6; i++) { handleDeath(w.clients[0], deathReq(0, 1)); v.deathState = DeadEnum.Alive; }
+  assert.equal(v.allDeaths, 6);
+  assert.equal(w.ops(5136).length, 12);
+  handleDeath(w.clients[0], deathReq(0, 1));
+  assert.equal(w.ops(5136).length, 12, "7th kill in the window refused");
+  assert.equal(v.allDeaths, 6);
+  assert.equal(w.r.slots[0].strikes, 1);
+  mock.timers.tick(1001);
+  handleDeath(w.clients[0], deathReq(0, 1));
+  assert.equal(v.allDeaths, 7);
   done(w);
 });
 

@@ -64,6 +64,9 @@ export class Input {
     window.addEventListener(
       "keydown",
       (e) => {
+        // [security] event sintetis (dispatchEvent dari extension/aimbot/triggerbot) selalu
+        // isTrusted=false; input hardware asli pengguna selalu true. Tolak tanpa jejak.
+        if (!e.isTrusted) return;
         if (this.chatOpen) return;
 
         const blocked = this.watchOnly && e.code !== "Space";
@@ -92,6 +95,7 @@ export class Input {
     window.addEventListener(
       "keyup",
       (e) => {
+        if (!e.isTrusted) return; // [security] lihat keydown
         this.down.delete(e.code);
       },
       { signal }
@@ -126,6 +130,7 @@ export class Input {
     document.addEventListener(
       "mousemove",
       (e) => {
+        if (!e.isTrusted) return; // [security] aim sintetis tidak boleh menggerakkan kamera
         if (e.movementX || e.movementY) {
           this.activity = true;
         }
@@ -145,6 +150,7 @@ export class Input {
     document.addEventListener(
       "mousedown",
       (e) => {
+        if (!e.isTrusted) return; // [security] triggerbot/rapid-fire sintetis ditolak
         this.activity = true;
 
         if (!this.pointerLocked || this.chatOpen) return;
@@ -162,6 +168,7 @@ export class Input {
     document.addEventListener(
       "mouseup",
       (e) => {
+        if (!e.isTrusted) return; // [security] lihat mousedown
         this.mouse.delete(e.button);
       },
       { signal }
@@ -182,6 +189,7 @@ export class Input {
     document.addEventListener(
       "wheel",
       (e) => {
+        if (!e.isTrusted) return; // [security] wheel sintetis ditolak
         this.activity = true;
 
         if (this.pointerLocked && !this.chatOpen && !this.watchOnly) {

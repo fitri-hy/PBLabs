@@ -61,6 +61,52 @@ test("a C# C->S datagram through register, respawn, damage and relay", () => {
   assert.equal(game.length, 0, "no death yet");
 });
 
+test("movement guard: a teleport record is not relayed, an honest step is", () => {
+  const sent: { peer: string; data: Uint8Array }[] = [];
+  let now = 1_000_000;
+  const core = new MatchCore({ send: (peer, data) => sent.push({ peer, data }) }, { now: () => now, config: SERVER_MATCH });
+  core.receive("a", buildHandshake(65, 0, 1, KEY));
+  core.receive("b", buildHandshake(65, 1, 2, KEY));
+  for (const [slot, acc] of [[0, 1], [1, 2]]) core.respawnSync({ ...KEY, startTick: now - 5000, type: 0, round: 1, slot, respawnCount: 1, accountId: acc, charaId: 602002 });
+  const at = (x: number, z: number) => buildGameData({ slot: 0, time: 1, round: 0, respawn: 1, roundNumber: 0, accountId: 1, unk1: 0 },
+    encodeUserAction(0, { posRot: { x, y: 0, z, yaw: 0, pitch: 0, area: 0 } }), KEY);
+  const posOf = (d: Uint8Array) => decodeActions(decodeServerGameData(d)!.actions).find((a) => a.slot === 0)?.posRot;
+  core.receive("a", at(0, 0)); // spawn anchor: always accepted
+  sent.length = 0;
+  now += 100;
+  core.receive("a", at(0.6, 0)); // 6 m/s honest run
+  const honest = posOf(sent[sent.length - 1].data)!;
+  assert.ok(Math.abs(honest.x - 0.6) < 0.01 && honest.z === 0, "honest step relayed");
+  sent.length = 0;
+  now += 100;
+  core.receive("a", at(60, 0)); // teleport: 59.5 m in 0.1 s
+  assert.equal(posOf(sent[sent.length - 1].data), undefined, "teleport record stripped");
+  sent.length = 0;
+  now += 100;
+  core.receive("a", at(1.2, 0)); // back near the anchor: accepted again
+  assert.ok(posOf(sent[sent.length - 1].data));
+});
+
+test("movement guard: the first record after a respawn re-anchors (spawn jump is legal)", () => {
+  const sent: { peer: string; data: Uint8Array }[] = [];
+  let now = 1_000_000;
+  const core = new MatchCore({ send: (peer, data) => sent.push({ peer, data }) }, { now: () => now, config: SERVER_MATCH });
+  core.receive("a", buildHandshake(65, 0, 1, KEY));
+  core.receive("b", buildHandshake(65, 1, 2, KEY));
+  for (const [slot, acc] of [[0, 1], [1, 2]]) core.respawnSync({ ...KEY, startTick: now - 5000, type: 0, round: 1, slot, respawnCount: 1, accountId: acc, charaId: 602002 });
+  const at = (x: number, z: number) => buildGameData({ slot: 0, time: 1, round: 0, respawn: 1, roundNumber: 0, accountId: 1, unk1: 0 },
+    encodeUserAction(0, { posRot: { x, y: 0, z, yaw: 0, pitch: 0, area: 0 } }), KEY);
+  const posOf = (d: Uint8Array) => decodeActions(decodeServerGameData(d)!.actions).find((a) => a.slot === 0)?.posRot;
+  core.receive("a", at(0, 0));
+  now += 100;
+  core.receive("a", at(0.6, 0));
+  core.respawnSync({ ...KEY, startTick: now - 5000, type: 2, round: 1, slot: 0, respawnCount: 2, accountId: 1, charaId: 602002 });
+  sent.length = 0;
+  now += 50;
+  core.receive("a", at(80, 40)); // spawn point far away: legal, re-anchor
+  assert.ok(posOf(sent[sent.length - 1].data));
+});
+
 test("ping is echoed, unregister frees the slot, a wrong UDP version is refused", () => {
   const sent: { peer: string; data: Uint8Array }[] = [];
   const core = new MatchCore({ send: (peer, data) => sent.push({ peer, data }) });

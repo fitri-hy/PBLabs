@@ -102,6 +102,9 @@ export class SlotModel {
   respawnTimer: ReturnType<typeof setTimeout> | null = null;
   strikes = 0;
   guardLogAt = 0;
+  /** [web] battle guard: timestamps of this killer slot's accepted kills in the trailing
+   *  1 s window (rate cap in deathReqError); pruned on every DEATH_REQ check */
+  validKillAt: number[] = [];
 
   constructor(id: number) {
     this.id = id;
@@ -130,7 +133,7 @@ export class SlotModel {
     this.spectator = false; this.watcher = false; this.repeatLastState = false; this.missionsCompleted = false;
     this.firstRespawn = true; this.missions = null; this.itemUsages = [];
     if (this.respawnTimer) clearTimeout(this.respawnTimer);
-    this.respawnTimer = null; this.deathAt = 0; this.strikes = 0;
+    this.respawnTimer = null; this.deathAt = 0; this.strikes = 0; this.validKillAt = [];
     this.ar = [0, 0]; this.smg = [0, 0]; this.sr = [0, 0]; this.sg = [0, 0]; this.mg = [0, 0];
   }
 
