@@ -54,6 +54,8 @@ export class CrossShowroom implements PreviewStage {
   private look: CameraLook = 0;
   /** COD staging offset along the camera-right ground axis (preview.ts charaShiftFor: channels / lobby / room). */
   private charaShift = 0;
+  /** user drag turn (radians): an offset of the exe's camera-follow yaw, added in frame() (preview.ts bindTurn) */
+  private turnYaw = 0;
   private lightAsked = false;
 
   constructor() {
@@ -102,6 +104,19 @@ export class CrossShowroom implements PreviewStage {
     this.charaShift = shift;
   }
 
+  /** Turn the character / weapon left or right by `d` radians (the stage background's drag, preview.ts bindTurn).
+   *  The exe has no such control [RECRIADO]: it is kept as an offset of OnUpdate's camera-follow yaw (0x5084d9), so
+   *  the camera move, the Idle/Left/Right look change and a model swap keep their own facing and the turn survives
+   *  them. frame() re-aims the holder every frame, which is why the yaw lives here instead of on the holder. */
+  turn(d: number): void {
+    this.turnYaw += d;
+  }
+
+  /** a newly shown model starts from the exe's facing again (preview.ts paint) */
+  resetTurn(): void {
+    this.turnYaw = 0;
+  }
+
   frame(dt: number, camera: THREE.PerspectiveCamera, holder: THREE.Object3D): void {
     // the match leaves its map's lighting behind: put the showroom's back
     if (pbLighting()?.map !== "showroom" && !this.lightAsked) {
@@ -144,6 +159,6 @@ export class CrossShowroom implements PreviewStage {
     else fwd.set(0, 0, -1);
     const pos = CHARA_POS.clone().addScaledVector(right, this.charaShift).addScaledVector(fwd, CHARA_BACK);
     holder.position.copy(pos);
-    holder.rotation.set(0, Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z) + CHARA_YAW_OFFSET, 0);
+    holder.rotation.set(0, Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z) + CHARA_YAW_OFFSET + this.turnYaw, 0);
   }
 }

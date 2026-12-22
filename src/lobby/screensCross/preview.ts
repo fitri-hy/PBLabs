@@ -1,7 +1,8 @@
 // Background of the Cross lobby pages: the CReadyBg showroom (showroom.ts) with the player's character in it, drawn by the
 // 2017 lobby's ItemPreview (screens/preview3d.ts) on one full-stage canvas under every window. The character / weapon is
 // the one the Lobby2017 controller picks for the page (Lobby2017.showroom: team character, equipped primary, the inspected
-// player in the room, the selected shop weapon...).
+// player in the room, the selected shop weapon...). The empty stage background drags: press it and pull left / right to
+// turn the character / weapon (CrossShowroom.turn; presses on windows / panels / menus are above it and keep working).
 import { loadCharaAsset } from "../assetLoader.ts";
 import type { Lobby2017 } from "../core/controller.ts";
 import type { Page } from "../core/model.ts";
@@ -71,6 +72,10 @@ export class CrossPreview {
   private showroom = new CrossShowroom();
   private view: ItemPreview;
   private ro: ResizeObserver;
+  /** pointer x while the player drags the stage background to turn the character (null = not dragging) */
+  private dragX: number | null = null;
+  /** the model the turn was last reset for: a new item starts from the exe's facing again */
+  private shown: string | null = null;
 
   /** `design`: the stage's design element. The canvas goes into the stage itself (the whole window), under the stretched
    * design box: fixed vertical FOV, aspect of the window (showroom.ts FOV_DEG), as the exe's viewer */
@@ -85,6 +90,46 @@ export class CrossPreview {
     this.ro.observe(host);
     fit();
     void this.view.show(0, true).catch(() => {});
+    this.bindTurn(design);
+  }
+
+  /** Turn the character / weapon left - right by dragging the empty stage background, like the standalone preview's
+   *  hold-and-drag (preview3d.ts). The design box sits over the canvas and takes the press on its empty areas (its
+   *  decorative pieces are pointer-transparent), so the listener lives here and only acts when the target IS the
+   *  background: presses inside windows / panels / menus bubble up with their own target and are ignored.
+   *  The showroom owns the yaw (CrossShowroom.turn): its frame() re-aims the holder at the camera every frame, so a
+   *  rotation written on the holder directly would not survive the next frame. Same 0.012 rad/px as preview3d. */
+  private bindTurn(design: HTMLElement): void {
+    const move = (e: PointerEvent) => {
+      if (this.dragX === null) return;
+      this.showroom.turn((e.clientX - this.dragX) * 0.012);
+      this.dragX = e.clientX;
+    };
+    const release = () => {
+      if (this.dragX === null) return;
+      this.dragX = null;
+      design.style.cursor = "";
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+    };
+    // grab cursor only over the background itself: over a control its own cursor (or the default) stays
+    const hover = (e: PointerEvent) => {
+      const c = this.dragX !== null ? "grabbing" : (e.target === design || e.target === this.view.el ? "grab" : "");
+      if (design.style.cursor !== c) design.style.cursor = c;
+    };
+    design.addEventListener("pointermove", hover);
+    design.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return; // left button only
+      const t = e.target;
+      if (t !== design && t !== this.view.el) return; // a window / panel / menu press: not ours
+      this.dragX = e.clientX;
+      design.style.cursor = "grabbing";
+      // window-level move/up: a drag leaves the background (and the view is re-laid out) mid-drag
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+    });
   }
 
   paint(): void {
@@ -101,6 +146,9 @@ export class CrossPreview {
     const s = c.page === "profile" ? c.session : null;
     const itemId = s ? s.player.teamCharas().red : pv.itemId;
     const weaponId = s ? s.player.weaponLoadout().primary : pv.weaponId;
+    // a model the player has not seen yet starts from the exe's facing: the turn given to the old one does not carry over
+    const key = `${itemId}:${weaponId}`;
+    if (this.shown !== key) { this.shown = key; this.showroom.resetTurn(); }
     void this.view.show(itemId, true, weaponId).catch(() => {});
   }
 
