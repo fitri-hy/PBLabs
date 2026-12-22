@@ -44,13 +44,14 @@ export const MAIN_BUTTONS = {
   back: "i3UIButton9", options: "i3UIButton12", exit: "i3UIButton8",
 } as const;
 
-export type ChatTab = "all" | "team" | "whisper";
+export type ChatTab = "all" | "team" | "clan" | "whisper";
 /** one line of the chat log, already formatted ("nick: text") with its colour; `nick` = sender of the line (right-click target
  *  of the Cross chat), undefined on Server / system lines */
 export interface ChatRow { text: string; color: RGBA; nick?: string }
 
-/** Chat tab -> control id. Original tab names: STR_TBL_CHAT_CHANNEL_TYPE_ALL / _TEAM / _WHISPER; the clan tab stays hidden */
-export const CHAT_TABS: Record<ChatTab, string> = { all: "i3UITab_CW_01", team: "i3UITab0_CW_01", whisper: "i3UITab2_CW_01" };
+/** Chat tab -> control id. Original tab names: STR_TBL_CHAT_CHANNEL_TYPE_ALL / _TEAM / _WHISPER; clan = i3UITab1, the
+ *  pack's hidden clan tab, wired to the CLAN tab of the chat box (the value is an internal round-trip id, not sent) */
+export const CHAT_TABS: Record<ChatTab, string> = { all: "i3UITab_CW_01", team: "i3UITab0_CW_01", clan: "i3UITab1_CW_01", whisper: "i3UITab2_CW_01" };
 /** line colours [RECRIADO]: the exe's own palette of the chat modes is not decoded; team / whisper follow the original hint texts
  * (STBL_IDX_CHATMESSAGE_HELP2 team = 98,180,253, HELP3 whisper = 237,86,250) */
 export const CHAT_COLOR = {

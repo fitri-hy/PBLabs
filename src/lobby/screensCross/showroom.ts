@@ -33,6 +33,8 @@ export const FOV = 0.6021386;
 export const FOV_DEG = THREE.MathUtils.radToDeg(FOV);
 /** _CreateViewChara SetPos (0xb34d00) */
 export const CHARA_POS = new THREE.Vector3(0.453, 0, 0);
+/** COD restage: the character stands this far further from the camera (world units, along the flattened camera-forward axis), on every page */
+export const CHARA_BACK = 0.5;
 /** OnUpdate: yaw = atan2(cam - chara) + 0.65 (double 0xb34cf8); i3 theta = three rotation.y [INFERIDO] */
 export const CHARA_YAW_OFFSET = 0.65;
 /** animation index -> look it ends at (Camera_Idle, IdleToLeft, IdleToRight, LeftToIdle, LeftToRight, RightToIdle, RightToLeft) */
@@ -50,6 +52,8 @@ export class CrossShowroom implements PreviewStage {
   private anim = 0;
   private time = 0;
   private look: CameraLook = 0;
+  /** COD staging offset along the camera-right ground axis (preview.ts charaShiftFor: channels / lobby / room). */
+  private charaShift = 0;
   private lightAsked = false;
 
   constructor() {
@@ -89,6 +93,15 @@ export class CrossShowroom implements PreviewStage {
     this.look = look;
   }
 
+  /**
+   * COD restage offset for the holder only. The camera animation, FOV and
+   * showroom room remain exactly as exported; the character is shifted along
+   * the current camera-right ground direction for the active screen.
+   */
+  setCharaShift(shift: number): void {
+    this.charaShift = shift;
+  }
+
   frame(dt: number, camera: THREE.PerspectiveCamera, holder: THREE.Object3D): void {
     // the match leaves its map's lighting behind: put the showroom's back
     if (pbLighting()?.map !== "showroom" && !this.lightAsked) {
@@ -117,7 +130,20 @@ export class CrossShowroom implements PreviewStage {
       camera.far = c.far;
       camera.updateProjectionMatrix();
     }
-    holder.position.copy(CHARA_POS);
-    holder.rotation.set(0, Math.atan2(camera.position.x - CHARA_POS.x, camera.position.z - CHARA_POS.z) + CHARA_YAW_OFFSET, 0);
+    // Flatten the camera quaternion's right vector onto the floor. This is
+    // the direction the Idle camera calls screen-right; using it keeps the
+    // character glued to the showroom floor (y = 0) at any shift.
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+    right.y = 0;
+    if (right.lengthSq() > 1e-8) right.normalize();
+    else right.set(1, 0, 0);
+    // Flattened camera-forward (away from the lens): same floor-glued trick as `right`
+    const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+    fwd.y = 0;
+    if (fwd.lengthSq() > 1e-8) fwd.normalize();
+    else fwd.set(0, 0, -1);
+    const pos = CHARA_POS.clone().addScaledVector(right, this.charaShift).addScaledVector(fwd, CHARA_BACK);
+    holder.position.copy(pos);
+    holder.rotation.set(0, Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z) + CHARA_YAW_OFFSET, 0);
   }
 }

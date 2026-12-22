@@ -17,13 +17,16 @@ import { nameItemKind, useNameItem } from "../itemNamePopups.ts";
 import { effectItemKind, useEffectItem } from "../itemEffectPopups.ts";
 import { charaDescription } from "../charaDescription.ts";
 import {
-  SlotGrid, WeaponDetail, askRepair, buildWindows, paintDurability, repairCost, rightAlign, setTab, loadPack, onClick, pageGui, paintStats, setIcon, statTexts, weaponStats,
+  SlotGrid, WeaponDetail, askRepair, buildWindows, paintDurability, repairCost, rightAlign, loadPack, onClick, pageGui, paintStats, setIcon, statTexts, weaponStats,
   type PageCtx, type Texts,
 } from "./common.ts";
 
 /** control -> STR of cross-ui-map.json (ivInvenWin / ivEquipmentWin / ivCharacterWin, confidence str:exe); the
  * equipment row keys are set by 0x8431d0 (STR_INVEN_PRIMARY..SPECIAL_WEAPON on this+0xac..0xdc) */
 const TEXTS: Texts = {
+  // the skinned tabs / leave / delete buttons are drawn without pack art, so they need their own label
+  ivInvenWeaponTab: ["STBL_IDX_SHOP_TAB_WEAPON", "Weapon"], ivInvenCharaTab: ["STBL_IDX_SHOP_TAB_CHARA", "Character"], ivInvenItemTab: ["STBL_IDX_SHOP_TAB_ITEM", "Item"],
+  ivInvenLeave: ["STR_POPUP_LEAVE", "Leave"], ivItemDelete: ["STR_POPUP_DELETE_ITEM", "Delete Item"],
   ivEquipmentCaption: ["STR_INVEN_USED_EQUIP", "Used Equipment"], ivCharacterCaption: ["STR_INVEN_USED_CHARA", "Character in Use"],
   ivRedTypeKey: ["STR_INVEN_RED_CHARA", "Rebel Character"], ivBlueTypeKey: ["STR_INVEN_BLUE_CHARA", "CT-Force Character"],
   ivHeadKey: ["STR_INVEN_HEAD", "Head"], ivBeretKey: ["STR_INVEN_BERET", "Beret"],
@@ -71,6 +74,10 @@ const FILTERS: Record<ItemTab, [string, ItemFilter][]> = {
   chara: [["ivAllCharacter", "all"], ["ivTypeCharacter", "chara"], ["ivHeadCharacter", "head"], ["ivBeretCharacter", "beret"]],
   item: [["ivItemGroupAll", "all"], ["ivItemGroupMaintenance", "maintenance"], ["ivItemGroupExpendable", "expendable"]],
 };
+const FILTER_NAMES = new Set<string>(Object.values(FILTERS).flatMap((l) => l.map(([n]) => n)));
+/** same window place / width as the shop (shop.ts SHOP_X, TARGET_W) */
+const WIN_X = 8;
+const WIN_W = 650;
 /** the equipment window's rows: [row prefix, slot]; 0x8431d0 aligns the key left / middle and the value right / middle,
  * both in GUI colour 2 */
 const EQUIP_ROWS: [string, number][] = [["ivPrimary", EquipSlot.Primary], ["ivSecondary", EquipSlot.Secondary], ["ivMelee", EquipSlot.Melee], ["ivThrowing", EquipSlot.Throw], ["ivItem", EquipSlot.Special]];
@@ -135,6 +142,8 @@ export class InvenPage {
     const gui = (this.gui = pageGui(ctx, TEXTS));
     buildWindows(gui, ctx, root, ["ivEquipmentWin", "ivCharacterWin", "ivInvenWin"]);
     for (const n of HIDDEN) gui.hide(n);
+    this.widen(); // before the grids / skin: they read the node places
+    this.skin(root);
     const c = ctx.ctl;
     const items = () => (c.session ? inventoryItems(c.session.player, c.menu) : []);
     const sel = (k: number) => items()[k]?.objectId === c.menu.selected;
@@ -177,6 +186,182 @@ export class InvenPage {
       this.repaints.push(gui.button(b, () => { const it = this.selected(); if (it) askRepair(ctx, it); },
         () => { const it = this.selected(), s = c.session; return !!it && !!s && !c.busy && (repairCost(s, it)?.damage ?? 0) > 0; }));
     }
+  }
+
+  /** Same window as the shop: 650 wide at the left edge. Wide parts stretch, right-side parts follow the edge, the item
+   * cards fill the new width; the equipment / character window goes to the bottom right so the 3D character stays visible. */
+  private widen(): void {
+    const g = this.gui, win = g.get("ivInvenWin");
+    if (!win) return;
+    const oldW = win.node.w, DW = WIN_W - oldW;
+    const put = (name: string, x: number, w?: number): void => {
+      const b = g.get(name);
+      if (!b) return;
+      b.node.x = x; b.el.style.left = `${x}px`;
+      if (w !== undefined) { b.node.w = w; b.el.style.width = `${w}px`; }
+    };
+    const walk = (n: GNode): void => {
+      for (const c of n.children ?? []) {
+        if (/Slot\d+$/.test(c.name) || /Tab$/.test(c.name) || FILTER_NAMES.has(c.name)) continue;
+        if (c.w >= oldW * 0.7) {
+          put(c.name, c.x, c.w + DW);
+          // scroll bar pieces of a list (nameless, at its right edge)
+          for (const ch of Array.from(g.get(c.name)?.el.children ?? []) as HTMLElement[]) {
+            const left = parseFloat(ch.style.left);
+            if (!ch.dataset.name && left >= oldW * 0.7) ch.style.left = `${left + DW}px`;
+          }
+          walk(c);
+        } else if (c.x >= oldW * 0.55) put(c.name, c.x + DW);
+      }
+    };
+    walk(win.node);
+    put("ivInvenWin", WIN_X, WIN_W);
+
+    // the list / info frames still end short of the header: stretch them (and what hugs their right edge) to the window
+    const list = g.get("ivWeaponList");
+    let edge = 0;
+    for (let el: HTMLElement | null = list?.el ?? null; el && el !== win.el; el = el.parentElement) edge += parseFloat(el.style.left) || 0;
+    const grow = list ? WIN_W - 11 - (edge + list.node.w) : 0;
+    if (list && grow > 0) {
+      const right = edge + list.node.w;
+      const stretch = (n: GNode, x0: number): void => {
+        for (const c of n.children ?? []) {
+          if (/Slot\d+$/.test(c.name) || /Tab$/.test(c.name) || FILTER_NAMES.has(c.name)) continue;
+          const x = x0 + c.x, end = x + c.w;
+          if (c.w >= 200 && Math.abs(end - right) <= 30) {
+            put(c.name, c.x, c.w + grow);
+            for (const ch of Array.from(g.get(c.name)?.el.children ?? []) as HTMLElement[]) {
+              const left = parseFloat(ch.style.left);
+              if (!ch.dataset.name && left >= c.w - 60) ch.style.left = `${left + grow}px`;
+            }
+          } else if (c.w < 200 && x > right / 2 && Math.abs(end - right) <= 60) { put(c.name, c.x + grow); continue; }
+          stretch(c, x);
+        }
+      };
+      stretch(win.node, 0);
+    }
+
+    const lay = (prefix: string, count: number, cols: number, gap: number): void => {
+      const first = g.get(`${prefix}1`);
+      if (!first) return;
+      const listW = parseFloat(first.el.parentElement?.style.width ?? "") || WIN_W;
+      const W = Math.floor((Math.min(listW, WIN_W) - 34 - gap * (cols - 1)) / cols), dW = W - first.node.w;
+      for (let i = 1; i <= count; i++) {
+        const b = g.get(`${prefix}${i}`);
+        if (!b) continue;
+        put(`${prefix}${i}`, 5 + ((i - 1) % cols) * (W + gap), W);
+        for (const c of b.node.children ?? []) {
+          const a = c.txt?.align?.[0];
+          if (/Dummy\d+$/.test(c.name)) put(c.name, c.x + Math.round(dW / 2));
+          else if (a === 2 || /Used/.test(c.name)) put(c.name, c.x + dW);
+          else if (a === 1) put(c.name, c.x, c.w + dW);
+        }
+      }
+    };
+    lay("ivWeaponSlot", 8, 2, 8);
+    lay("ivCharacterSlot", 9, 3, 6);
+    lay("ivItemSlot", 9, 3, 6);
+
+    // the window node can be wider than the card drawn in it: place by the card itself (union of its controls)
+    const extent = (n: GNode, x: number, y: number): [number, number] => (n.children ?? []).reduce<[number, number]>((m, c) => {
+      const inner = c.w >= 1000 ? extent(c, x + c.x, y + c.y) : [x + c.x + c.w, y + c.y + c.h];
+      return [Math.max(m[0], inner[0]!), Math.max(m[1], inner[1]!)];
+    }, [0, 0]);
+    const bottom = win.node.y + win.node.h;
+    for (const name of ["ivEquipmentWin", "ivCharacterWin"]) {
+      const b = g.get(name);
+      if (!b) continue;
+      let [right, low] = b.node.w < 1000 ? [b.node.w, b.node.h] : extent(b.node, 0, 0);
+      right ||= b.node.w; low ||= b.node.h;
+      // offset of the parents inside the 1024 stage
+      let px = 0, py = 0;
+      for (let p = b.el.parentElement; p; p = p.parentElement) { px += parseFloat(p.style.left) || 0; py += parseFloat(p.style.top) || 0; }
+      put(name, 1024 - WIN_X - right - px);
+      b.el.style.top = `${(name === "ivEquipmentWin" ? win.node.y : bottom - low) - py}px`;
+    }
+  }
+
+  /** Shrinks the card drawn in a side window toward its right edge (bottom, or top with `toTop`). Applied to the window's children with the
+   * `scale` property (not `transform` on the window, which had no visible effect) */
+  private shrink(name: string, k: number, toTop = false): void {
+    const kids = Array.from(this.gui.get(name)?.el.children ?? []) as HTMLElement[];
+    const box = kids.filter((el) => !el.classList.contains("iv-side-plate")).map((el) => ({ el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight })).filter((b) => b.w < 1000);
+    const right = Math.max(...box.map((b) => b.x + b.w)), low = Math.max(...box.map((b) => b.y + b.h));
+    if (!(right > 0 && low > 0)) return; // hidden: nothing to measure
+    // dark plate behind the card only, scaled with it
+    const host = this.gui.get(name)!.el;
+    let plate = kids.find((el) => el.classList.contains("iv-side-plate"));
+    if (!plate) { plate = document.createElement("div"); plate.className = "iv-side-plate"; host.insertBefore(plate, host.firstChild); }
+    const left = Math.min(...box.map((b) => b.x)), top = Math.min(...box.map((b) => b.y));
+    plate.style.cssText = `position:absolute;pointer-events:none;box-sizing:border-box;left:${left}px;top:${top}px;width:${right - left}px;height:${low - top}px;background:rgba(12,17,23,.88);border:1px solid #243040`;
+    box.push({ el: plate, x: left, y: top, w: right - left, h: low - top });
+    for (const b of box) {
+      b.el.style.transformOrigin = `${right - b.x}px ${(toTop ? top : low) - b.y}px`;
+      b.el.style.setProperty("scale", `${k}`);
+    }
+  }
+
+  /** The shop's look (ShopPage.skin): lb-* plate / header / buttons / tabs from app.ts, dark cards for the item slots */
+  private skin(root: GNode): void {
+    const g = this.gui;
+    const tabs = new Set<string>([...Object.values(TAB_BUTTON), ...FILTER_NAMES]);
+    const primary = new Set<string>(Object.values(ACTION));
+    const flat = (n: GNode): void => { for (const s of g.get(n.name)?.shapes ?? []) s.style.display = "none"; };
+    const strip = (n: GNode): void => { const b = g.get(n.name); if (b) { for (const s of b.shapes) s.remove(); b.shapes = []; b.states = []; } };
+    const cls = (n: GNode, ...c: string[]): void => { g.get(n.name)?.el.classList.add(...c); };
+    const walk = (n: GNode): void => {
+      const name = n.name;
+      if (n.cls === "EditBox" && /Caption$/.test(name)) { flat(n); cls(n, "lb-skin-head"); }
+      else if (tabs.has(name)) { strip(n); cls(n, "lb-chat-tab"); }
+      else if (n.cls === "Button" && (n.tpl === "OverTab" || /^ivItemGroup/.test(name))) g.hide(name);
+      else if (n.cls === "Button" && n.w >= 40 && n.h >= 18 && !/Slot|Scroll|Arrow|Thumb|Check|Radio|Combo|Tab/i.test(name)) {
+        strip(n);
+        cls(n, "lb-btn");
+        if (!primary.has(name)) cls(n, "lb-btn-ghost");
+      }
+      else if (/Separate/.test(name)) { flat(n); cls(n, "cm-sep"); }
+      else if (n.cls === "Static" && n.tpl === "Frame") { flat(n); cls(n, "lb-skin-frame"); }
+      for (const c of n.children ?? []) walk(c);
+    };
+    const find = (n: GNode, name: string): GNode | undefined => {
+      if (n.name === name) return n;
+      for (const c of n.children ?? []) { const f = find(c, name); if (f) return f; }
+      return undefined;
+    };
+    for (const w of ["ivEquipmentWin", "ivCharacterWin", "ivInvenWin"]) {
+      const n = find(root, w);
+      if (!n) continue;
+      flat(n);
+      if (w === "ivInvenWin") cls(n, "lb-skin-root");
+      walk(n);
+    }
+    // the dead tab beside "View All" of the Item tab (same as the shop)
+    const all = g.get("ivItemGroupAll")?.el;
+    for (const el of Array.from(all?.parentElement?.children ?? []) as HTMLElement[]) {
+      if (el.style.top === all!.style.top && el.style.height === all!.style.height && !FILTER_NAMES.has(el.dataset.name ?? "")) el.style.display = "none";
+    }
+    if (document.head.querySelector("style[data-inven-skin]")) return;
+    const st = document.createElement("style");
+    st.dataset.invenSkin = "";
+    const FONT = "'Barlow','Segoe UI',Arial,Helvetica,sans-serif";
+    const slots = [...WEAPON_SLOTS, ...CHARA_SLOTS, ...ITEM_SLOTS].map((n) => `[data-name="${n}"]`);
+    const each = (f: (s: string) => string) => slots.map(f).join(",");
+    st.textContent = `[data-name="ivEquipmentWin"],[data-name="ivCharacterWin"]{background:none !important;border:none !important;box-shadow:none !important;backdrop-filter:none !important}`
+      + `[data-name="ivEquipmentWin"]::before,[data-name="ivEquipmentWin"]::after,[data-name="ivCharacterWin"]::before,[data-name="ivCharacterWin"]::after{display:none !important}`
+      + ".cm-sep{background:linear-gradient(90deg,transparent,#4cc3ff55 18%,#4cc3ff55 82%,transparent) !important;height:1px !important;border:none !important}"
+      + `${each((s) => `${s} > :not([data-name]):not(.op-text)`)}{display:none !important}`
+      + `${each((s) => s)}{background:linear-gradient(90deg,rgba(26,38,54,.92),rgba(14,22,32,.88)) !important;border:1px solid #243040 !important;box-sizing:border-box !important;cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}`
+      + `${each((s) => `${s}:hover`)}{border-color:#4cc3ff !important}`
+      + `${each((s) => `${s}.on`)}{background:linear-gradient(90deg,#1c3550,#121e2e) !important;border:1px solid #4cc3ff !important;border-left:3px solid #7ad3ff !important;box-shadow:0 0 12px rgba(76,195,255,.3)}`
+      + `${each((s) => `${s} .op-text`)}{font-family:${FONT} !important;font-weight:800 !important;color:#e8edf3 !important}`
+      + `[data-name="ivWeaponDummy"],[data-name="ivCharacterInfoDummy"],[data-name="ivItemDetailInfoDummy"]{filter:drop-shadow(0 8px 10px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(76,195,255,.28))}`
+      + ["Damage", "Rapid", "HitRate", "VertRecoil", "HorzRecoil", "Speed"].map((p) =>
+        `[data-name="iv${p}Bar"] > :not([data-name]),[data-name="iv${p}Gage"] > :not([data-name]){display:none !important}`
+        + `[data-name="iv${p}Bar"]{background:#0c1117 !important;border:1px solid #243040;box-sizing:border-box;border-radius:2px}`
+        + `[data-name="iv${p}Gage"]{background:linear-gradient(180deg,#8fd8ff,#4cc3ff 45%,#1e7fc4) !important;border-radius:1px;box-shadow:0 0 6px rgba(76,195,255,.45)}`).join("")
+      + `[data-name="ivInvenWin"] [data-name$="Key"] .op-text{color:#8a99ad !important;font-family:${FONT} !important;font-weight:800 !important}`
+      + `[data-name="ivInvenWin"] [data-name$="InfoValue"] .op-text,[data-name="ivWeaponValue"] .op-text{color:#eaf4ff !important;font-family:${FONT} !important;font-weight:900 !important}`;
+    document.head.appendChild(st);
   }
 
   private selected(): InventoryItem | undefined {
@@ -255,9 +440,11 @@ export class InvenPage {
     gui.show("ivCharacterWin", tab === "chara");
     for (const t of Object.keys(TAB_BUTTON) as ItemTab[]) {
       gui.show(SECTION[t], t === tab);
-      setTab(gui, TAB_BUTTON[t], t === tab);
-      for (const [btn, f] of FILTERS[t]) gui.setState(btn, t === tab && f === ui.filter ? 2 : 0);
+      gui.get(TAB_BUTTON[t])?.el.classList.toggle("on", t === tab);
+      for (const [btn, f] of FILTERS[t]) gui.get(btn)?.el.classList.toggle("on", t === tab && f === ui.filter);
     }
+    this.shrink("ivEquipmentWin", 0.55, true);
+    this.shrink("ivCharacterWin", 0.65);
     // equipped weapons / characters
     const eq = p.equipPairs(), team = p.teamCharas();
     for (const [row, slot] of EQUIP_ROWS) {
@@ -278,6 +465,7 @@ export class InvenPage {
     grid.names.forEach((_, i) => {
       const k = grid.at(i), it = k === null ? undefined : list[k], parts = SLOT_PARTS[tab](i + 1);
       for (const h of parts.hide) gui.hide(h);
+      gui.get(grid.names[i])?.el.classList.toggle("on", !!it && it.objectId === ui.selected);
       gui.setText(parts.value, it ? itemName(it.itemId).name : "");
       gui.setText(parts.term, it && !equipped(it) ? termText(itemTerm(it)) : "");
       setIcon(gui, parts.dummy, it?.itemId ?? 0);

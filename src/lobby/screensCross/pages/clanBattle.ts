@@ -8,11 +8,13 @@ import { ClanWarClient, ClanWarErr, type ClanWarEvent, type TeamInfo, type TeamR
 import type { ClanDetail } from "../../../net/clanClient.ts";
 import type { GNode, I3Gui } from "../../ui/i3Gui.ts";
 import { buildWindows, nickCss, onClick, pageGui, type PageCtx, type Texts } from "./common.ts";
+import { ensureButtonText, skinClan } from "./clanSkin.ts";
 import { paintLeaderRank, paintRankIcon } from "../rankIconView.ts";
 
-/** MakeTeam rows (clanBattlePhase, 6 slots) and team list rows (7). The MakeTeam pitch is [INFERIDO]: the six rows are authored at
- *  one place inside a 437 px list, so each row is moved down by one pitch (6 x 72 fits). */
-const MAKE_ROWS = 6, MAKE_PITCH = 72, LIST_ROWS = 7, SEATS = 8;
+/** MakeTeam rows (clanBattlePhase, 6 slots) and team list rows (7). The pack already spreads the six MakeTeam slots at a
+ *  72 px pitch inside the 444 px list frame (Slot1..6 at y 8..368): no row is moved here — a pitch added on top of the
+ *  authored place doubled the spacing, put row 4 on the Back button and pushed rows 5/6 past the window. */
+const MAKE_ROWS = 6, LIST_ROWS = 7, SEATS = 8;
 /** team list row height: the Bg columns are 27 px apart, the first at y 27 */
 const LIST_PITCH = 27;
 /** CHANGE_OPERATION cuts at 64; the team chat is 60 (2384 type 7) */
@@ -69,6 +71,9 @@ const LOBBY_TEXTS: Texts = {
   clanBattleLobbyTeamListSearchStatic: ["STBL_IDX_CLAN_BATTLE_SEARCHING", "Search Clan"],
   clanBattleLobbyTeamListInfoStatic: ["STBL_IDX_CLAN_BATTLE_TEAM_INFO", "Team Information"],
   clanBattleLobbyTeamListViewAll: ["STBL_IDX_CLAN_VIEW_ALL", "View All"],
+  clanBattleLobbyTeamListQuickButton: ["STBL_IDX_CLAN_BATTLE_QUICK", "Quick Match"],
+  clanBattleLobbyTeamListLeaveButton: ["STBL_IDX_CLAN_BATTLE_LEAVE", "Leave Team"],
+  clanBattleLobbyTeamListSearchButton: ["STBL_IDX_CLAN_BATTLE_SEARCHING", "Search"],
   clanBattleLobbyClanInfoTeamLeaderStatic: ["STBL_IDX_CLAN_BATTLE_TEAM_LEADER", "Team Leader:"],
   clanBattleLobbyClanInfoNameStatic: ["STBL_IDX_CLAN_NAME", "Clan Name :"],
   clanBattleLobbyClanInfoMasterStatic: ["STBL_IDX_CLAN_MASTER", "Master"],
@@ -109,25 +114,25 @@ export class ClanBattle {
   constructor(private ctx: PageCtx, private phase: I3Gui, root: GNode, private detailOf: () => ClanDetail | null) {
     this.lobby = pageGui(ctx, LOBBY_TEXTS);
     buildWindows(this.lobby, ctx, root, ["ClanBattleLobby"]);
+    skinClan(this.lobby, root, ["ClanBattleLobby"]);
     // the step covers the whole design: it passes the pointer through, its windows take it (pointer-events is inherited)
     this.lobby.get("ClanBattleLobby")!.el.style.pointerEvents = "none";
     for (const w of ["clanBattleLobbyMyTeamWin", "clanBattleLobbyTeamListWin"]) this.lobby.get(w)!.el.style.pointerEvents = "auto";
-    this.placeRows();
     this.wire();
   }
 
-  /** the MakeTeam rows share one place in the file: row i moves down by (i - 1) pitches */
-  private placeRows(): void {
-    for (let i = 1; i <= MAKE_ROWS; i++) {
-      for (const k of [...MAKE_SHOWN, ...MAKE_HIDDEN]) {
-        const b = this.phase.get(`clanBattleMakeTeam${k}${i}`);
-        if (b) b.el.style.top = `${b.node.y + (i - 1) * MAKE_PITCH}px`;
-      }
-    }
-  }
-
   private button(gui: I3Gui, name: string, fn: () => void, on: () => boolean = () => true): void {
-    this.repaints.push(gui.button(name, fn, on));
+    ensureButtonText(gui, name);
+    const offBtn = gui.button(name, fn, on);
+    this.repaints.push(() => {
+      offBtn();
+      ensureButtonText(gui, name);
+      const el = gui.get(name)?.el;
+      if (el) {
+        el.classList.add("cl-btn");
+        el.classList.toggle("is-disabled", !on());
+      }
+    });
   }
 
   private wire(): void {
@@ -378,6 +383,7 @@ export class ClanBattle {
     for (const [label, fn] of items) {
       const row = document.createElement("div");
       row.textContent = label;
+      row.className = "cl-drop-item";
       row.style.cssText = "position:relative;height:22px;line-height:22px;padding:0 6px;color:#fff;font:12px Arial,sans-serif;background:#1d2a3a;cursor:pointer;white-space:nowrap;";
       row.addEventListener("click", (e) => { e.stopPropagation(); this.drop = null; fn(); this.draw(); });
       el.appendChild(row);
@@ -392,6 +398,7 @@ export class ClanBattle {
   paintPhase(): void {
     const p = this.phase;
     p.setText("clanBattleMakeTeamCombo", versus(this.capacity));
+    ensureButtonText(p, "clanBattleMakeTeamComboButton", `${versus(this.capacity)} ▾`);
     this.paintDrop(p, "clanBattleMakeTeamComboPopup", this.drop === "make", this.organizations((n) => { this.capacity = n; }));
     for (const r of this.repaints) r();
     const max = Math.max(0, this.teams.length - MAKE_ROWS);
@@ -417,6 +424,8 @@ export class ClanBattle {
     // my team
     const cap = r?.capacity ?? this.capacity;
     l.setText("clanBattleLobbyMyTeamTypeCombo", r ? versus(cap) : "");
+    ensureButtonText(l, "clanBattleLobbyMyTeamTypeComboButton", r ? `${versus(cap)} ▾` : `${versus(this.capacity)} ▾`);
+    l.setText("clanBattleLobbyTeamListQuickButton", this.queued ? this.str("STBL_IDX_CLAN_BATTLE_CANCEL", "Cancel Match") : this.str("STBL_IDX_CLAN_BATTLE_QUICK", "Quick Match"));
     l.show("clanBattleLobbyMyTeamTypeStatic", true);
     this.paintDrop(l, "clanBattleLobbyMyTeamTypeComboPopup", this.drop === "type", this.organizations((n) => void this.setMaxPer(n)));
     if (this.nameBox) {

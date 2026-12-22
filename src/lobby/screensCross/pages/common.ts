@@ -4,6 +4,7 @@
 import { jsonOnce } from "../../../jsonOnce.ts";
 import { UI_BASE } from "../../ui/assets.ts";
 import { I3Gui, type GNode } from "../../ui/i3Gui.ts";
+import { SKIN_FILTER, STAGE_TINT, relayoutElements } from "../../ui/novaSkin.ts";
 import { crossIcons, loadCrossIcons, paintIcon } from "../../screens/icons.ts";
 import type { Lobby2017 } from "../../core/controller.ts";
 import type { WeaponDb } from "../../../weapons/data.ts";
@@ -46,6 +47,8 @@ export function pageGui(ctx: PageCtx, texts: Texts): I3Gui {
   const caption = (n: GNode) => /Caption$/.test(n.name);
   return new I3Gui({
     base: BASE,
+    skinFilter: SKIN_FILTER,
+    stageTint: STAGE_TINT,
     text: (n) => { const t = texts[n.name]; return t ? ctx.str(t[0], t[1]) : undefined; },
     caption,
     centred: (n) => n.cls === "Button" || caption(n),
@@ -58,7 +61,8 @@ export function buildWindows(gui: I3Gui, ctx: PageCtx, root: GNode, names: strin
   for (const name of names) {
     const f = locate(root, name);
     if (!f) { console.warn(`[cross] no ${name}`); continue; }
-    const el = gui.build(f.node, ctx.layer, f.ox, f.oy);
+    const el = gui.build(f.node, ctx.layer, f.ox, f.oy, { tintWindow: true });
+    relayoutElements(ctx.layer, [name]);
     el.style.display = "none"; // the page paint shows it: no flash of every page window on load
     out.push(el);
   }

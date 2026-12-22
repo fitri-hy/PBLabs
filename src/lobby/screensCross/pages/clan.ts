@@ -8,7 +8,8 @@
 import { ClanClient, type ClanDetail, type ClanEvent, type ClanJoinRequest, type ClanMemberRow, type ClanStatus } from "../../../net/clanClient.ts";
 import { jsonOnce } from "../../../jsonOnce.ts";
 import type { GNode, I3Gui } from "../../ui/i3Gui.ts";
-import { BASE, buildWindows, locate, loadPack, nickCss, onClick, pageGui, setTab, type PageCtx, type Texts } from "./common.ts";
+import { BASE, buildWindows, locate, loadPack, nickCss, onClick, pageGui, type PageCtx, type Texts } from "./common.ts";
+import { ensureButtonText, markTab, skinClan } from "./clanSkin.ts";
 import { MAIN_BUTTONS } from "../../core/model.ts";
 import { CLAN_ACCESS, MEMBER_ACTIONS, canManage, clanDate, failText, isLeader, presence, type ClanOp, type MemberActionDef } from "../clanRules.ts";
 import { ClanBrowser, type BrowseNames } from "./clanBrowser.ts";
@@ -79,9 +80,19 @@ const TEXTS: Texts = {
   clanNonMemberClanExpStatic: ["STBL_IDX_CLAN_EXP", "Experience:"], clanNonMemberClanOrderStatic: ["STBL_IDX_CLAN_ORDER", "Level :"],
   clanNonMemberAddressStatic: ["STBL_IDX_CLAN_AZIT", "Forum :"],
   clanClanListCaption: ["STBL_IDX_CLAN_CLAN", "Clan"], clanClanListViewAll: ["STBL_IDX_CLAN_VIEW_ALL", "View All"],
+  clanClanListTab: ["STBL_IDX_CLAN_CLAN", "Clan"],
   clanClanListHeadRank: ["STBL_IDX_CLAN_HEADER_RANK", "Level"], clanClanListHeadClanName: ["STBL_IDX_CLAN_HEADER_NAME", "Clan Name"],
   clanClanListHeadEntryDay: ["STBL_IDX_CLAN_HEADER_ENTRY", "Creation Date"], clanClanListHeadEntryMember: ["STBL_IDX_CLAN_HEADER_PERSON", "Members"],
   clanUserListHeadTitle: ["STBL_IDX_CLAN_HEADER_USER_LIST", "Connected User List"],
+  clanInfoTab: ["STBL_IDX_CLAN_INFORMATION", "Info"],
+  clanBattleTab: ["STBL_IDX_CLAN_BATTLE", "Battle"],
+  clanSearchTab: ["STBL_IDX_CLAN_FINDING", "Search"],
+  clanManagementTab: ["STBL_IDX_CLAN_MANAGEMENT", "Management"],
+  clanUserListTab: ["STBL_IDX_CLAN_HEADER_USER_LIST", "Users"],
+  clanClanListLeaveButton: ["STBL_IDX_CLAN_BUTTON_CLOSE", "Back"],
+  clanMemberLeaveButton: ["STBL_IDX_CLAN_BUTTON_CLOSE", "Back"],
+  clanManagementInstructionButton: ["STBL_IDX_CLAN_CHOOSING", "Action ▾"],
+  clanSubscriptionInstructionButton: ["STBL_IDX_CLAN_CHOOSING", "Action ▾"],
 };
 /** popups (UI_Project_Popup): caption / label / button texts */
 const POP_TEXTS: Texts = {
@@ -181,6 +192,8 @@ export class ClanPage {
     this.pop = pageGui(ctx, POP_TEXTS);
     buildWindows(this.gui, ctx, root, WINDOWS);
     buildWindows(this.pop, ctx, popRoot, POPUPS);
+    skinClan(this.gui, root, WINDOWS);
+    skinClan(this.pop, popRoot, POPUPS);
     { const names: string[] = []; const walk = (n: GNode): void => { names.push(n.name); n.children?.forEach(walk); }; walk(root); registerControls(names); }
     for (const w of WINDOWS) this.hideMatching(this.gui, root, w, HIDDEN);
     for (const p of POPUPS) this.hideMatching(this.pop, popRoot, p, POP_HIDDEN);
@@ -209,7 +222,17 @@ export class ClanPage {
 
   /** a button whose state sprite the paint refreshes (`on` false = greyed) */
   private button(gui: I3Gui, name: string, fn: () => void, on: () => boolean = () => true): void {
-    this.repaints.push(gui.button(name, fn, on));
+    ensureButtonText(gui, name);
+    const offBtn = gui.button(name, fn, on);
+    this.repaints.push(() => {
+      offBtn();
+      ensureButtonText(gui, name);
+      const el = gui.get(name)?.el;
+      if (el) {
+        if (!el.classList.contains("cl-tab")) el.classList.add("cl-btn");
+        el.classList.toggle("is-disabled", !on());
+      }
+    });
   }
 
   /** one-time wiring of every control (the handlers read the state when they run) */
@@ -766,10 +789,10 @@ export class ClanPage {
 
   private paintMember(): void {
     const g = this.gui, d = this.detail;
-    setTab(g, "clanInfoTab", this.tab === "info");
-    setTab(g, "clanSearchTab", this.tab === "search");
-    setTab(g, "clanManagementTab", this.tab === "management");
-    setTab(g, "clanBattleTab", this.tab === "battle");
+    markTab(g, "clanInfoTab", this.tab === "info");
+    markTab(g, "clanSearchTab", this.tab === "search");
+    markTab(g, "clanManagementTab", this.tab === "management");
+    markTab(g, "clanBattleTab", this.tab === "battle");
     g.show("clanInfoPhase", this.tab === "info");
     g.show("clanSearchPhase", this.tab === "search");
     g.show("clanManagementPhase", this.tab === "management");
@@ -815,10 +838,10 @@ export class ClanPage {
 
   private paintManagement(): void {
     const g = this.gui;
-    setTab(g, "clanManagementWritingBoard", this.sub === "writing");
-    setTab(g, "clanManagementMember", this.sub === "member");
-    setTab(g, "clanManagementSubscription", this.sub === "subscription");
-    setTab(g, "clanManagementOthers", this.sub === "others");
+    markTab(g, "clanManagementWritingBoard", this.sub === "writing");
+    markTab(g, "clanManagementMember", this.sub === "member");
+    markTab(g, "clanManagementSubscription", this.sub === "subscription");
+    markTab(g, "clanManagementOthers", this.sub === "others");
     g.show("clanManagementWritingBoardPhase", this.sub === "writing");
     g.show("clanManagementMemberPhase", this.sub === "member");
     g.show("clanManagementSubscriptionPhase", this.sub === "subscription");
@@ -883,6 +906,7 @@ export class ClanPage {
     for (const [label, fn] of items) {
       const row = document.createElement("div");
       row.textContent = label;
+      row.className = "cl-drop-item";
       row.style.cssText = "position:relative;height:22px;line-height:22px;padding:0 6px;color:#fff;font:12px Arial,sans-serif;background:#1d2a3a;cursor:pointer;white-space:nowrap;";
       row.addEventListener("click", (e) => { e.stopPropagation(); this.dropdown = null; fn(); this.draw(); });
       el.appendChild(row);

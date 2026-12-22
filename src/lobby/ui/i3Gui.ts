@@ -145,11 +145,15 @@ export function relayout(imgs0: Img[], w: number, h: number): Img[] {
 }
 
 /** shapes: every sprite of the control in file order (the pieces of one picture, or the state sprites) */
-export interface Built { el: HTMLElement; node: GNode; states: HTMLElement[]; shapes: HTMLElement[]; tick?: HTMLElement }
+export interface Built { el: HTMLElement; node: GNode; states: HTMLElement[]; shapes: HTMLElement[]; tick?: HTMLElement; box?: HTMLElement }
 
 export interface I3GuiOptions {
   /** folder holding atlas/<tex>.png */
   base: string;
+  /** re-skin: CSS filter over every atlas sprite (original art, new colours) */
+  skinFilter?: string;
+  /** re-skin: backdrop tint over the design stage (rgba, or "" = none) */
+  stageTint?: string;
   /** atlas texture name as written by the exporter -> file name (default: the name itself) */
   atlas?: (tex: string) => string;
   /** background-size of every atlas (the classic Option atlases are 512x512); omitted = the PNG's own size */
@@ -198,6 +202,7 @@ export class I3Gui {
     // no image-rendering: the D3D9 client samples its UI LINEAR (bilinear), so a stretched piece is smoothed too
     d.style.cssText = `position:absolute;left:${dx}px;top:${dy}px;width:${sw}px;height:${sh}px;pointer-events:none;`
       + `background:url(${this.o.base}/atlas/${file}.png) ${-u}px ${-v}px${size ? `/${size}px ${size}px` : ""} no-repeat;`
+      + (this.o.skinFilter ? `filter:${this.o.skinFilter};` : "")
       + (scaled || flip ? `transform-origin:0 0;transform:translate(${fx ? dw : 0}px,${fy ? dh : 0}px) scale(${fx ? -kx : kx},${fy ? -ky : ky});` : "");
     parent.appendChild(d);
     return d;
@@ -262,17 +267,25 @@ export class I3Gui {
   }
 
   /** builds `n` and its children under `parent` (ox / oy shift the top node only) */
-  build(n: GNode, parent: HTMLElement, ox = 0, oy = 0): HTMLElement {
+  build(n: GNode, parent: HTMLElement, ox = 0, oy = 0, opts?: { tintWindow?: boolean }): HTMLElement {
     const el = document.createElement("div");
     el.dataset.name = n.name;
     el.style.cssText = `position:absolute;left:${n.x + ox}px;top:${n.y + oy}px;width:${n.w}px;height:${n.h}px;`;
+    // Tint is owned by the explicit top-level build caller, not by node geometry. Children built recursively
+    // omit tintWindow, so only the requested window receives the smoked-glass layer.
+    if (opts?.tintWindow && this.o.stageTint) {
+      const tint = document.createElement("div");
+      tint.className = "i3-tint";
+      tint.style.cssText = `position:absolute;inset:-6px;pointer-events:none;background:${this.o.stageTint};`;
+      el.appendChild(tint);
+    }
     const imgs = n.images ?? [];
     const built: Built = { el, node: n, states: [], shapes: [] };
     if (n.tpl === "Check" && imgs.length >= 5) {
       // checkbox: images 0..3 = the box (normal / over / ...), 4 = the tick (offset 1,2), shown while set. The 13-image copies
       // (chkObserver, CheckRandomMap, rr*TeamBalanceYes2) carry 8 stale entries before or after the box: the box is the first full
       // 13x13 cell, the tick the last image
-      this.sprite(el, imgs.find((im) => im[5] === n.w && im[6] === n.h) ?? imgs[0]);
+      built.box = this.sprite(el, imgs.find((im) => im[5] === n.w && im[6] === n.h) ?? imgs[0]);
       built.tick = this.sprite(el, imgs[imgs.length - 1]);
       built.tick.style.display = "none";
     } else if (imgs.length && n.tpl !== "Null") {
@@ -395,6 +408,7 @@ export class I3Gui {
   paintCheck(name: string, on: boolean): void {
     const b = this.byName.get(name);
     if (b?.tick) b.tick.style.display = on ? "" : "none";
+    if (b) b.el.classList.toggle("lb-check-on", on);
   }
 
   /** over sprite (state 1) while the pointer is on it, `base` otherwise; `live` = the control takes the pointer (default: not the disabled state 3) */

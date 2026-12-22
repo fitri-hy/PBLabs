@@ -17,11 +17,12 @@ import { jsonOnce } from "../../jsonOnce.ts";
 import { Stage } from "../ui/LayoutRenderer.ts";
 import { UI_BASE } from "../ui/assets.ts";
 import { I3Gui, TEXT_FONT, cloneNode, guiFont, renameTree, type GNode, type Img } from "../ui/i3Gui.ts";
+import { DESIGN_H, DESIGN_W, RECORD_COD, SKIN_FILTER, STAGE_BACKDROP, STAGE_TINT, buildCodChrome, codTransform, relayoutWindows } from "../ui/novaSkin.ts";
 import type { PlayerStore } from "../state/PlayerStore.ts";
 import type { MissionClient } from "../../net/missionClient.ts";
 import type { MapId } from "../../config.ts";
 import { AI_COUNT_MAX, AI_LEVEL_MAX, Lobby2017, modeGroups, modeStageChoices, randomDefaultMaps, stageChoices } from "../core/controller.ts";
-import { CHAT_TABS, sortRooms, stageName, type Page } from "../core/model.ts";
+import { CHAT_TABS, MAIN_BUTTONS, sortRooms, stageName, type Page } from "../core/model.ts";
 import { DEFAULT_KILLTIME, ROOM_MODES, conditionText, defaultKillTimeOf, killsText, modeIndex, modeLabel, modeText, roundsText, stepKillTime, timeText } from "../core/roomModes.ts";
 import { DEFAULT_WATCH, STAGE_PASSWORD, STAGE_RANDOM_MAP, WATCH, randomMapIds, randomMapMask, weaponChecksOf, weaponsFlagOf, type WeaponChecks } from "../core/roomRules.ts";
 import { WIRE_SLOT } from "../core/slotBadge.ts";
@@ -31,6 +32,7 @@ import { CrossPages } from "./pages/index.ts";
 import { nickCss, setIcon } from "./pages/common.ts";
 import { CROSS_SLIDE_WINDOWS, CrossStage, type CrossPhase, type CrossStep, type CrossTarget } from "./slide.ts";
 import { LiveNowPanel } from "./liveNowPanel.ts";
+import { ServerChannelPanels } from "./serverChannelPanels.ts";
 import { AI_GRADE_KEYS, CHAT_TAB, CLOCK_MODES, CROSS_CLICK, CROSS_HIDDEN, CROSS_PACKS, CROSS_SOUND, CROSS_TEXT, CROSS_WINDOWS, LEVEL_ICON, MAP_SHAPE, PC_CAFE_SHAPE, RECORD_WIN, ROOM_SELECT_SOUND, ROUND_WIN_MODES, SORT_COLUMN, LIST_MODE, SERVER_CARDS, infoMode, SERVER_CARD_COLS, SERVER_CARD_COLOR, SERVER_KIND, SERVER_TABS, SERVER_TAB_TEXT, type ServerTab, ANNOUNCE_SPEED, GAUGE_LEVELS, expBar, gaugeState, SPECIAL_WAR, STAGE_SHAPE, modeTag } from "./crossMap.ts";
 import { mapFromRoomMapId, mapIndexEntry } from "../../config.ts";
 import { NICK_COLORS } from "../../game/battleChatModel.ts";
@@ -45,8 +47,94 @@ import { CMC, CMC_TEXT, canClanInvite, lobbyMenuItems, roomMenuItems } from "./c
 /** channels shown in the channel list (user choice 2026-10-12: the first one only) */
 const VISIBLE_CHANNELS = 11;
 const BASE = `${UI_BASE}/cross`;
+/** the band between the NOTICE strip (mbAnnounceBar, 0..34) and the bottom HUD (mbMenuBarBody, from 721) */
+const BAR_TOP = 34, BAR_BOTTOM = 721;
+/** lobby buttons drawn in code (no atlas art), same look as the server/channel panels' .sc-btn (serverChannelPanels.ts) */
+const lbSvg = (inner: string): string => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const LB_ICON: Record<string, string> = {
+  left: lbSvg(`<path d="m15 18-6-6 6-6"/>`),
+  right: lbSvg(`<path d="m9 18 6-6-6-6"/>`),
+  up: lbSvg(`<path d="m18 15-6-6-6 6"/>`),
+  down: lbSvg(`<path d="m6 9 6 6 6-6"/>`),
+  enter: lbSvg(`<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>`),
+  refresh: lbSvg(`<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>`),
+  server: lbSvg(`<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>`),
+  plus: lbSvg(`<path d="M5 12h14"/><path d="M12 5v14"/>`),
+  bolt: lbSvg(`<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>`),
+  target: lbSvg(`<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>`),
+  star: lbSvg(`<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`),
+  check: lbSvg(`<path d="M20 6 9 17l-5-5"/>`),
+  x: lbSvg(`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`),
+  play: lbSvg(`<polygon points="6 3 20 12 6 21 6 3"/>`),
+  stop: lbSvg(`<rect x="5" y="5" width="14" height="14" rx="2"/>`),
+  settings: lbSvg(`<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>`),
+  userPlus: lbSvg(`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>`),
+  search: lbSvg(`<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`),
+  swap: lbSvg(`<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>`),
+  info: lbSvg(`<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`),
+  leave: lbSvg(`<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`),
+  lock: lbSvg(`<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`),
+  chat: lbSvg(`<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`),
+  shield: lbSvg(`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>`),
+  ban: lbSvg(`<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>`),
+  dice: lbSvg(`<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/>`),
+};
+/** gap between the buttons of one group (design px) */
+const BTN_GAP = 4;
+/** the room list's action row: left group and right group, in on-screen order */
+const LB_ROW_LEFT = ["lbServer", "lbRefresh", "lbCreate", "lbEnter"];
+const LB_ROW_RIGHT = ["lbDino", "lbSpecialWar", "lbQuickStart"]; // Quick Start is the rightmost; hidden Dino takes no slot
+/** icon + tone of a button by its control name: the exact table first, then keywords of the name (Cancel before Start/Ready: "rrCancelReady" is a cancel) */
+function iconFor(name: string): [string, boolean] {
+  const t = LB_BTN[name];
+  if (t) return t;
+  if (/Cancel|Close|No$/i.test(name)) return ["x", false];
+  if (/Confirm|OK$|Yes$/i.test(name)) return ["check", true];
+  if (/Start/i.test(name)) return ["play", true];
+  if (/Ready/i.test(name)) return ["check", true];
+  if (/Invite/i.test(name)) return ["userPlus", false];
+  if (/Option|Setting/i.test(name)) return ["settings", false];
+  if (/Change|Swap/i.test(name)) return ["swap", false];
+  if (/Search|Find/i.test(name)) return ["search", false];
+  if (/Random/i.test(name)) return ["dice", false];
+  if (/Password|Key|Lock/i.test(name)) return ["lock", false];
+  if (/Join|Enter/i.test(name)) return ["enter", true];
+  if (/Info|Detail/i.test(name)) return ["info", false];
+  if (/Refresh|Reload/i.test(name)) return ["refresh", false];
+  if (/Create|Add/i.test(name)) return ["plus", false];
+  if (/Leave|Exit|Logout/i.test(name)) return ["leave", false];
+  if (/Back|Prev/i.test(name)) return ["left", false];
+  return ["star", false];
+}
+/** label of a lobby button whose control carries no text in the layout (CROSS_TEXT): same upper-case style as BACK / REFRESH / CONNECT */
+const LB_LABEL: Record<string, string> = {
+  lbEnter: "Enter", lbQuickStart: "Quick Start", lbCreate: "Create", lbRefresh: "Refresh", lbServer: "Server", lbSpecialWar: "Special War", lbDino: "Dino",
+};
+/** label of a ready-room button whose control carries no text in the layout (Ready / Start / Invite / Change team / Exit) */
+function roomLabel(name: string): string {
+  if (/^rr(Cancel)(Ready|Start)/i.test(name)) return "Cancel";
+  if (/^rrReady$/i.test(name)) return "Ready";
+  if (/^rrStart$/i.test(name)) return "Start";
+  if (/^rrInvite$/i.test(name)) return "Invite";
+  if (/^rrChange$/i.test(name)) return "Change Team";
+  if (/^rr(Exit|Leave|Out|Quit|Close)/i.test(name)) return "Exit";
+  return "";
+}
+/** ready-room action row, primary (Ready / Start and their cancels) goes to the far right */
+const RR_PRIMARY = ["rrStart", "rrCancelStart", "rrReady", "rrCancelReady"];
+/** Ready / Start (+ cancels) and Exit are drawn this many design px further left */
+const RR_START_SHIFT = 25;
+/** control name -> [icon, primary (cyan) instead of ghost (steel)] */
+const LB_BTN: Record<string, [string, boolean]> = {
+  lbEnter: ["enter", true], lbQuickStart: ["bolt", true], lbCreate: ["plus", false], lbRefresh: ["refresh", false],
+  lbServer: ["server", false], lbSpecialWar: ["target", false], lbDino: ["star", false],
+};
 /** row pitch of ctList (the context menu's list template is not decoded) [INFERIDO] */
 const CTX_ROW_H = 16;
+/** icon of each context menu command (CMC order) */
+const CTX_ICON: Record<number, string> = { 0: "star", 1: "leave", 2: "info", 3: "chat", 4: "userPlus", 5: "search", 6: "userPlus", 7: "ban", 8: "shield", 9: "info", 10: "search" };
+/** design width of the restyled menu (room for icon + label) */
+const CTX_W = 132;
 /** Opções avançadas (rrAdvencedWin): the owner's copy of the rules until Confirmar / Cancelar */
 interface AdvState { weapons: WeaponChecks; limit: boolean; balance: number; watch: number }
 /** rrInviteWin rows (rrInviteCheck1..8) */
@@ -117,6 +205,10 @@ export class LobbyScreenCross {
   private stage: Stage;
   readonly ctl: Lobby2017;
   private gui: I3Gui | null = null;
+  /** replaces one pack CheckBox by the CSS box (skinLobbyPanels sets it; used for the RandomMapWin popup checks too) */
+  private makeCssCheck: ((n: GNode) => void) | null = null;
+  /** control name -> tick/untick handler queued by wireCreate (its label child included), run by fireCssCheck */
+  private cssCheckHits = new Map<string, () => void>();
   private strings: Record<string, string> = {};
   private repaints: (() => void)[] = [];
   /** mbCommunity alarm frame (true = sprite state 3) and its timer */
@@ -124,6 +216,15 @@ export class LobbyScreenCross {
   private commBlink: ReturnType<typeof setInterval> | undefined;
   /** "Live Now" strip on the lobby page (liveNowPanel.ts): live matches from /api/live, Watch enters as a spectator */
   private liveNow: LiveNowPanel | null = null;
+  /** dark veil behind the open create-room modal (built once in build, shown by paint while c.create) */
+  private createBackdrop: HTMLDivElement | null = null;
+  /** veil behind the ready room modals (rrAdvencedWin / rrInviteWin) */
+  private roomBackdrop: HTMLDivElement | null = null;
+  /** veil behind the notice modal (cxMsgWin) */
+  private msgBackdrop: HTMLDivElement | null = null;
+  /** custom DOM panels for the two pre-lobby phases (serverChannelPanels.ts): same data-name roots and slide
+   *  groups as the pack windows ssServerListWin / ssServerWin, plain CSS geometry instead of atlas sprites */
+  private scPanels: ServerChannelPanels | null = null;
   /** GET_ROOMINFOADD of the picked lobby room (2567 / 2568) and the room id of the request in flight (-1 = none) */
   private roomAdd: RoomInfoAdd | null = null;
   private roomAddFor = -1;
@@ -189,7 +290,7 @@ export class LobbyScreenCross {
   /** right-click menu open now (null = closed) */
   private ctx: { nick: string; items: number[]; slot: number } | null = null;
   /** the exe's one shared menu state (CContextMenu at [holder+0x369c]): the target and items the last list builder
-   * (lobby row, room slot, friend row) left. Closing does not clear it, and a chat right-click shows it again. */
+   *  (lobby row, room slot, friend row) left. Closing does not clear it, and a chat right-click shows it again. */
   private menu: { nick: string; items: number[]; slot: number } | null = null;
   private ctxRows: HTMLElement[] = [];
   /** UserInfoPopup: the nick it shows, null = closed */
@@ -295,16 +396,883 @@ export class LobbyScreenCross {
   }
 
   private textOf(name: string): string | undefined {
+    if (name === "lbUserListWinCaption") return "Player List"; // was "Waiting List"
     const t = CROSS_TEXT[name];
     // the exe's colour markup ({col:...}) of the notice texts is dropped (the layout text has no colour run here)
     return t ? this.str(t[0], t[1]).replace(/\{col:[^}]*\}|\{\/col\}/g, "") : undefined;
   }
 
   // ---- building ---------------------------------------------------------------------------------------------------
+  private passThroughAnnounceCover(): void {
+    const el = this.gui?.get("mbAnnounceBarCover")?.el;
+    // total custom chrome: the cover redrew the pack atlas bar (incl. the title art beside the
+    // notice text) over the skinned plate — hide it whole, not just pointer-through. The NOTICE
+    // chip sits on top of the plate (see skinMenuBar), so hiding the cover can no longer be what
+    // clipped the marquee; clipping is set on mbAnnounceBar itself there.
+    if (el) { el.style.pointerEvents = "none"; el.style.display = "none"; }
+  }
+
+  /** MenuBar chrome, rebuilt as total custom DOM (like serverChannelPanels.ts), no pack assets at
+   *  all: the pack atlas sprites of every MenuBar element are hidden and replaced by CSS plates,
+   *  SVG icons and labels on the FPS gunmetal/blue language — clipped corners, blue hairlines. This
+   *  covers the whole bar: the announcement strip at the very top (mbAnnounceBar, 1024x34, above the
+   *  server/channel panels, incl. its NOTICE title label) and the bottom HUD (mbMenuBarBody at y=721:
+   *  player info card, separators, exp track, and the icon buttons clan/profile/inventory/shop/
+   *  community/option/exit). Text colours are set on the dark plates in paint() (nick name keeps its
+   *  nick colour, gold = #ffd24a, cash = #7ad3ff, notice text = #ffe9a8). The ticker slide
+   *  (startAnnounce), the exp gage pieces and every click wiring (CROSS_CLICK buttons, mbCommunity)
+   *  stay untouched; rank/nation/e-sports state marks keep their art (they are icons, not chrome).
+   *  Idempotent: guarded by the data-skin marker. */
+  private skinMenuBar(): void {
+    const gui = this.gui;
+    if (!gui) return;
+    // square (kotak penuh) background for the top/bottom bars only — no clip-path pangkas, no rounding
+    const plateCss = "position:absolute;inset:0;pointer-events:none;"
+      + "background:linear-gradient(180deg,#31465f,#182635 52%,#0d141e);border-bottom:2px solid #4cc3ff;"
+      + "box-shadow:inset 0 1px 0 rgba(180,220,255,.22),inset 0 -8px 16px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.5);";
+    const skin = (name: string, css: string, tag?: string): HTMLElement | null => {
+      const b = gui.get(name);
+      if (!b || b.el.dataset.skin) return b?.el ?? null;
+      b.el.dataset.skin = "1";
+      const plate = document.createElement("div");
+      plate.dataset.skinPlate = "";
+      plate.style.cssText = css;
+      b.el.insertBefore(plate, b.el.firstChild);
+      if (tag) {
+        const t = document.createElement("div");
+        t.dataset.skinPlate = "";
+        t.textContent = tag;
+        t.style.cssText = "position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;padding:0 14px 0 18px;pointer-events:none;"
+          + "font:800 9px 'Barlow','Segoe UI',Arial,Helvetica,sans-serif;letter-spacing:2px;color:#7ad3ff;text-shadow:0 1px 3px rgba(0,0,0,.8);"
+          + "border-right:1px solid rgba(76,195,255,.35);background:linear-gradient(90deg,rgba(19,30,44,.85),rgba(19,30,44,0));";
+        b.el.insertBefore(t, plate.nextSibling);
+      }
+      for (const s of b.shapes) s.style.display = "none";
+      return b.el;
+    };
+    // announcement ticker (top strip, above the panels) — total custom DOM: the plate, the NOTICE
+    // title chip and the notice text colour are all ours now (the pack title art beside the text is
+    // hidden with the rest of the atlas, and the cover sibling is hidden whole above)
+    skin("mbAnnounceBar", plateCss, "NOTICE");
+    gui.setColor("mbAnnounce", "#ffe9a8");
+    // marquee must disappear exactly at the NOTICE chip's vertical border (layout notice): the
+    // per-frame clip in startAnnounce() measures the chip live and cuts there; here only the
+    // bar overflow is set so text entering from the right edge is clipped by the bar itself
+    const annBar = gui.get("mbAnnounceBar");
+    if (annBar && !annBar.el.dataset.clipMarquee) {
+      annBar.el.dataset.clipMarquee = "1";
+      annBar.el.style.overflow = "hidden";
+    }
+    // bottom HUD body + player info card. The body's 2px top border is the full-width line the menu
+    // buttons (clan / inventory / shop / ...) hang under — it must stay visible all the way to the far
+    // left and never be covered by the player card, so: the body is raised above the card, and the
+    // card starts 2px below the bar top (its top edge sits under the border, not over it)
+    const bodyEl = skin("mbMenuBarBody", "position:absolute;inset:0;pointer-events:none;"
+      + "background:linear-gradient(180deg,#2b3d55,#141f2c 52%,#0c1219);border-top:2px solid #4cc3ff;"
+      + "box-shadow:inset 0 1px 0 rgba(180,220,255,.18),inset 0 -10px 20px rgba(0,0,0,.55),0 -4px 14px rgba(0,0,0,.5);");
+    if (bodyEl) { bodyEl.style.zIndex = "3"; }
+    const infoEl = skin("mbInfoBar", "position:absolute;inset:0;pointer-events:none;"
+      + "background:linear-gradient(180deg,#1a2432,#0d131b 55%,#0a0f16);box-shadow:inset 0 1px 0 rgba(138,180,220,.16),inset 0 -4px 10px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.45);");
+    if (infoEl) { infoEl.style.zIndex = "1"; }
+    // player card flush to the far left (full kiri): the pack puts mbInfoBar at x=14, so pull the card
+    // and every child inside it 14px left — plate, nickname, separators, exp and cash/point all move
+    // together, no padding or margin left between the card and the screen edge; the rank icon alone
+    // keeps a 20px left padding
+    const info = gui.get("mbInfoBar");
+    if (info && !info.el.dataset.flushLeft) {
+      info.el.dataset.flushLeft = "1";
+      info.node.x = 0;
+      info.el.style.left = "0px";
+      info.el.style.margin = "0";
+      info.el.style.padding = "0";
+      // card height (exp / rank / gold / cash) 2px shorter AND started 2px lower, so the top border
+      // of the menu bar stays uncovered from the left edge all the way to the right buttons
+      info.node.h = Math.max(1, info.node.h - 2);
+      info.el.style.height = `${info.node.h}px`;
+      info.node.y = 2;
+      info.el.style.top = "2px";
+      const shift = (n: string, dx: number) => {
+        const b = gui.get(n);
+        if (!b) return;
+        b.node.x += dx;
+        b.el.style.left = `${b.node.x}px`;
+        b.el.style.margin = "0";
+        b.el.style.padding = "0";
+      };
+      for (const n of ["mbSeparate1", "mbSeparate2", "mbRankMark", "mbNickname", "mbExp", "mbExpBar", "mbExpText", "mbPinoKey", "mbPinoValue", "mbNcCoinKey", "mbNcCoinValue", "mbESport", "mbNation"]) shift(n, -14);
+      // rank icon: 20px padding on the left; the nickname column moves with it (+20) so the icon
+      // never overlaps the username — trimmed at the separator instead of running under it
+      const rank = gui.get("mbRankMark");
+      if (rank) { rank.node.x += 20; rank.el.style.left = `${rank.node.x}px`; }
+      const nick = gui.get("mbNickname");
+      if (nick) {
+        nick.node.x += 20;
+        nick.el.style.left = `${nick.node.x}px`;
+        const sep1 = gui.get("mbSeparate1");
+        if (sep1 && nick.node.w > 0) {
+          nick.node.w = Math.max(40, sep1.node.x - nick.node.x);
+          nick.el.style.width = `${nick.node.w}px`;
+        }
+      }
+    }
+    // separators + exp track (the gage pieces stay: they are the fill)
+    for (const sep of ["mbSeparate1", "mbSeparate2"]) {
+      const b = gui.get(sep);
+      if (!b) continue;
+      for (const s of b.shapes) s.style.display = "none";
+      const d = document.createElement("div");
+      d.dataset.skinPlate = "";
+      d.style.cssText = "position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(76,195,255,.1),#4cc3ff 45%,rgba(76,195,255,.1));box-shadow:0 0 6px rgba(76,195,255,.4);";
+      b.el.insertBefore(d, b.el.firstChild);
+    }
+    const expBar = gui.get("mbExpBar");
+    if (expBar && !expBar.el.dataset.skin) {
+      expBar.el.dataset.skin = "1";
+      for (const s of expBar.shapes) s.style.display = "none";
+      const track = document.createElement("div");
+      track.dataset.skinPlate = "";
+      track.style.cssText = "position:absolute;inset:0;pointer-events:none;border:1px solid #3a4a60;"
+        + "background:repeating-linear-gradient(90deg,#0c1117 0 6px,#172334 6px 8px);box-shadow:inset 0 1px 3px rgba(0,0,0,.8);";
+      expBar.el.insertBefore(track, expBar.el.firstChild);
+      // fill: a width-% div over the track, sized in paintExp from the player's current exp
+      const fillEl = document.createElement("div");
+      fillEl.dataset.mbExpFill = "";
+      fillEl.style.cssText = "position:absolute;left:0;top:0;bottom:0;width:0%;pointer-events:none;"
+        + "background:linear-gradient(180deg,#8fd8ff,#4cc3ff 45%,#1e7fc4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 8px rgba(76,195,255,.55);transition:width .25s ease;";
+      expBar.el.appendChild(fillEl);
+    }
+    // icon buttons: same FPS button language as the server/channel panels (gunmetal plate, blue on
+    // hover/press, clipped corners) with an SVG glyph; the pack button art is hidden. Hover/press still
+    // run through I3Gui.button()/setState() — the states only toggle sprite visibility, so the plate
+    // carries the hover styling via CSS :hover on the control element itself.
+    const svg = (inner: string): string => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+    const MENU_ICONS: Record<string, string> = {
+      mbClan: svg(`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>`),
+      mbProfile: svg(`<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`),
+      mbInventory: svg(`<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`),
+      mbShop: svg(`<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>`),
+      mbCommunity: svg(`<path d="M16 21a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v1a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H3"/><path d="M16 3a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2"/><path d="M9 16a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H3"/><path d="M15 8a2 2 0 0 1-2-2V5"/><path d="M9 8a2 2 0 0 1 2-2V5"/><path d="M3 8a2 2 0 0 1 2-2h1"/><circle cx="12" cy="12" r="10"/>`),
+      mbOption: svg(`<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>`),
+      mbExit: svg(`<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`),
+    };
+    const btnCss = ".mb-skin{display:flex;align-items:center;justify-content:center;color:#cfe2f2;background:linear-gradient(180deg,#26364a,#131c28 52%,#0d141e);"
+      + "border:1px solid #3a4a60;border-radius:2px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);"
+      + "box-shadow:inset 0 1px 0 rgba(138,180,220,.18),inset 0 -4px 10px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.45);transition:background .1s,color .1s,border-color .1s,box-shadow .1s;}"
+      + ".mb-skin:hover{background:linear-gradient(180deg,#31465f,#182635 52%,#101926);border-color:#4cc3ff;color:#fff;box-shadow:inset 0 1px 0 rgba(138,180,220,.22),inset 0 -4px 10px rgba(0,0,0,.5),0 0 0 1px rgba(76,195,255,.12),0 0 16px rgba(76,195,255,.3),0 6px 14px rgba(0,0,0,.45);}"
+      + ".mb-skin:active{background:linear-gradient(180deg,#182635,#0d141e 55%,#0a0f16);box-shadow:inset 0 2px 10px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.5);}"
+      + ".mb-skin svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));}"
+      // disabled (I3Gui state 3): the button repaint sets opacity .38 / saturate .4 inline
+      + ".mb-skin-off{opacity:.38 !important;filter:saturate(.4) !important;pointer-events:none !important;}"
+      // mbCommunity friend-request alarm (was sprite state 3 blink): red glow blink while commFrame
+      + ".mb-skin-alarm{animation:mbAlarm 0.5s steps(2,start) infinite;}"
+      + "@keyframes mbAlarm{0%{box-shadow:inset 0 1px 0 rgba(138,180,220,.18),inset 0 -4px 10px rgba(0,0,0,.55),0 0 18px rgba(255,107,107,.8),0 4px 10px rgba(0,0,0,.45);color:#ffb3b3;}50%{box-shadow:inset 0 1px 0 rgba(138,180,220,.18),inset 0 -4px 10px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.45);color:#cfe2f2;}}";
+    const btnStyle = document.createElement("style");
+    btnStyle.dataset.menuBarSkin = "";
+    btnStyle.textContent = btnCss;
+    this.stage.design.appendChild(btnStyle);
+    for (const [name, icon] of Object.entries(MENU_ICONS)) {
+      const b = gui.get(name);
+      if (!b || b.el.dataset.skin) continue;
+      b.el.dataset.skin = "1";
+      b.el.classList.add("mb-skin");
+      b.el.innerHTML = `<span style="display:inline-flex;flex:none;align-items:center;justify-content:center;pointer-events:none">${icon}</span>`;
+      b.shapes = []; b.states = [];
+      // disabled look (I3Gui state 3 has no sprite left to show): class-driven, toggled by the repaint below
+      if (typeof b.el.classList.toggle === "function") b.el.classList.toggle("mb-skin-off", false);
+    }
+  }
+
+  /** Lobby panels (lbRoomWin / lbInfoWin / lbUserListWin) in the server/channel language, drawn INSIDE each
+   *  pack window's own geometry: the windows keep their internal layout, control names and wiring — only the
+   *  chrome is repainted (tint plate + 38 px header bar on the caption, the list frame given the .sc-frame
+   *  look, the action buttons the .sc-btn-ghost look). No absolute plates over the windows (the old inline
+   *  block did that and double-offset every panel) and no invented control names: the info rows are the pack's
+   *  own lbMapKey/lbMapValue pairs (CROSS_TEXT labels, paintLobby values), so they stay wired. Text (.op-text)
+   *  is never filtered or recoloured here. Idempotent: data-skin marker. */
+  private skinLobbyPanels(): void {
+    const gui = this.gui;
+    if (!gui) return;
+    const FONT = "'Barlow','Segoe UI',Arial,Helvetica,sans-serif";
+    const style = document.createElement("style");
+    style.dataset.lobbySkin = "";
+    style.textContent = `
+.lb-skin-root{background:linear-gradient(180deg,rgba(18,25,34,.97),rgba(12,17,23,.98) 58%,rgba(15,21,29,.97)) !important;
+  border:1px solid #3a4a60 !important;border-top:2px solid #2b3a4e !important;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.12),inset 0 -18px 34px rgba(0,0,0,.42),0 18px 44px rgba(0,0,0,.72) !important}
+.lb-skin-head{background:linear-gradient(180deg,#31465f,#182635 52%,#0d141e) !important;border-bottom:2px solid #4cc3ff !important;
+  box-shadow:inset 0 1px 0 rgba(180,220,255,.22),inset 0 -6px 14px rgba(0,0,0,.5),inset 4px 0 0 #4cc3ff !important}
+.lb-skin-head .op-text{color:#eaf4ff !important;font-family:${FONT} !important;font-weight:900 !important;letter-spacing:2.2px !important;text-transform:uppercase !important}
+.lb-skin-frame{background:linear-gradient(180deg,rgba(12,17,23,.88),rgba(9,14,20,.62)) !important;border:1px solid #243040 !important;padding:0 !important}
+/* no padding anywhere on the table's card chain (lbRoomFrame -> lbListFrame/lbListBg/lbList -> rows):
+   the pack's frame padding was pushing the row cards inward so they missed the topbar's edges */
+[data-name="lbRoomFrame"],[data-name="lbListFrame"],[data-name="lbList"]{padding:0 !important;margin:0 !important}
+[data-name="lbListBg"]{padding:0 !important;margin:0 !important}
+[data-name="lbSelect"],[data-name="lbFocus"],[data-name^="lbColumn"],[data-name^="lbSlot"]{padding:0 !important;margin:0 !important}
+/* buttons: twin of .sc-btn / .sc-btn-ghost (serverChannelPanels.ts), drawn in CSS + SVG, no atlas sprite */
+.lb-btn{display:flex !important;align-items:center;justify-content:center;gap:8px;box-sizing:border-box !important;border:1px solid #7ad3ff;border-radius:2px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  background:linear-gradient(180deg,#8fd8ff,#4cc3ff 48%,#1c6ea8 52%,#2f9bd8) !important;color:#06121c;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 10px rgba(6,18,28,.32),0 0 16px rgba(76,195,255,.3),0 6px 14px rgba(0,0,0,.5);
+  transition:transform .1s,background .1s,border-color .1s,box-shadow .1s,filter .1s}
+.lb-btn:hover{background:linear-gradient(180deg,#b3e6ff,#62caff 48%,#2593d4 52%,#45b6f0) !important;border-color:#b3e6ff;transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 10px rgba(6,18,28,.3),0 0 22px rgba(76,195,255,.45),0 8px 16px rgba(0,0,0,.5)}
+.lb-btn:active{transform:translateY(1px);background:linear-gradient(180deg,#4cc3ff,#2f9bd8 55%,#1c6ea8) !important;box-shadow:inset 0 2px 10px rgba(6,18,28,.5),0 2px 6px rgba(0,0,0,.55)}
+.lb-btn.lb-btn-ghost{background:linear-gradient(180deg,#26364a,#131c28 52%,#0d141e) !important;color:#cfe2f2;border-color:#3a4a60;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.18),inset 0 -4px 10px rgba(0,0,0,.55),0 5px 12px rgba(0,0,0,.45)}
+.lb-btn.lb-btn-ghost:hover{background:linear-gradient(180deg,#31465f,#182635 52%,#101926) !important;border-color:#4cc3ff;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.22),inset 0 -4px 10px rgba(0,0,0,.5),0 0 16px rgba(76,195,255,.22),0 6px 14px rgba(0,0,0,.45)}
+.lb-btn.lb-btn-ghost:active{background:linear-gradient(180deg,#182635,#0d141e 55%,#0a0f16) !important;box-shadow:inset 0 2px 10px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.5)}
+/* .lb-btn forces display:flex !important, which would beat the inline display:none of gui.hide / gui.show (Dino, Start / Cancel start, Ready / Cancel ready) */
+.lb-btn[style*="display: none"],[data-name="lbDino"]{display:none !important}
+.lb-btn.lb-btn-off{opacity:.38 !important;cursor:default;filter:saturate(.35) brightness(.8) !important}
+.lb-btn .op-text{position:static !important;inset:auto !important;width:auto !important;height:auto !important;display:block !important;flex:none;line-height:1 !important;
+  color:inherit !important;font-family:${FONT} !important;font-weight:900 !important;font-size:11px !important;letter-spacing:1.4px !important;text-transform:uppercase !important;white-space:nowrap}
+.lb-btn .lb-btn-ic{display:inline-flex;flex:none;pointer-events:none}
+.lb-btn.lb-btn-sm{clip-path:none;gap:0}
+.lb-btn.lb-btn-sm .lb-btn-ic svg{width:12px;height:12px}
+/* the named lobby action row (Server / Refresh / Create / Enter / Special War / Quick Start): the pack boxes
+   are 42-81 px wide — too narrow for icon + label side by side — so the SVG stacks above the label and only
+   the label's width is budgeted by the fit in skinButton (their icon is never dropped) */
+.lb-btn.lb-btn-v{flex-direction:column;gap:3px}
+.lb-btn.lb-btn-v .lb-btn-ic svg{width:15px;height:15px}
+.lb-btn .lb-btn-ic svg{display:block;width:16px;height:16px;filter:drop-shadow(0 1px 1px rgba(255,255,255,.25))}
+[data-name="lbSelect"],[data-name="lbFocus"]{background:linear-gradient(90deg,#1c3550,#121e2e) !important;border:1px solid #4cc3ff !important;border-left:3px solid #7ad3ff !important}
+[data-name="lbUserListSlotSelect"],[data-name="lbUserListSlotFocus"]{background:linear-gradient(90deg,#1c3550,#121e2e) !important;border:1px solid #4cc3ff !important}
+/* room list + waiting list as plain rows: no card chrome — no border, no padding — so the table sits flush
+   inside its frame (the look is the flat rows of the server/channel lists, not the boxed .sc-crow cards).
+   The frame keeps its own 1px edge (lb-skin-frame) and the selected row keeps its accent (lbSelect above). */
+.lb-skin-row{background:linear-gradient(90deg,rgba(26,38,54,.92),rgba(14,22,32,.88)) !important;border:none !important;box-sizing:border-box !important;padding:0 !important;transition:background .1s}
+.lb-skin-row:hover{background:linear-gradient(90deg,rgba(34,52,74,.95),rgba(18,30,44,.92)) !important}
+/* column heads of the room table: plain, borderless — the head row is flush with the table below it (no gap,
+   no plate border), the .op-text keeps its blue steel label so the columns still read as a header */
+.lb-skin-th{background:transparent !important;border:none !important;box-shadow:none !important;box-sizing:border-box !important;padding:0 !important}
+.lb-skin-th .op-text{color:#7ad3ff !important;font-family:${FONT} !important;font-weight:800 !important;letter-spacing:1px !important;text-transform:uppercase !important}
+/* the head plate (lbColumnHead) and the per-row column separators are pack sprites: off — the head captions
+   themselves stay (lbHeadFrame is their parent, never hidden): the topbar of the room list is plain text rows */
+[data-name="lbColumnHead"],[data-name^="lbHeadSeparate"],[data-name^="lbColumnSeparate"]{display:none !important}
+/* head captions dempet: the columns touch each other — no gap between neighbouring head columns */
+[data-name="lbHeadFrame"]{padding:0 !important}
+[data-name^="lbIdxCaption"],[data-name^="lbModeCaption"],[data-name^="lbMapCaption"],[data-name^="lbTitleCaption"],[data-name^="lbStateCaption"],[data-name^="lbPersonCaption"],[data-name^="lbPingCaption"]{margin:0 !important;padding:0 !important}
+.lb-skin-row .op-text,[data-name^="lbSlot"] .op-text{font-family:${FONT} !important;font-weight:800 !important;color:#e8edf3}
+[data-name^="lbSlotIdx"] .op-text{color:#7ad3ff !important}
+[data-name^="lbSlotPerson"] .op-text{color:#8a99ad !important}
+/* chat tabs (lbChatTab1..3: All / Clan / PM): code-drawn tabs in the server-panel language (.sc-tab of
+   serverChannelPanels.ts) — dark plate, clipped corner, cyan when active. The pack's 2 state sprites are
+   dropped by the skin below; paintChat toggles their .on class instead of setState (states are gone). */
+.lb-chat-tab{display:flex !important;align-items:center;justify-content:center;box-sizing:border-box;
+  border:1px solid #2b3a4e;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  background:linear-gradient(180deg,#1a2432,#0d131b 55%,#0a0f16);color:#8a99ad;cursor:pointer;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.14),inset 0 -3px 8px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.5);
+  transition:background .12s,color .12s,border-color .12s,transform .12s}
+.lb-chat-tab:hover{background:linear-gradient(180deg,#24344a,#111a26 55%,#0c1219);color:#e8edf3;border-color:#4cc3ff}
+.lb-chat-tab:active{transform:translateY(1px)}
+.lb-chat-tab.on{background:linear-gradient(180deg,#2f9bd8,#1c6ea8 55%,#144a73);border-color:#7ad3ff;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(6,18,28,.35),0 0 12px rgba(76,195,255,.35)}
+.lb-chat-tab .op-text{color:inherit !important;font:800 10px ${FONT} !important;letter-spacing:1.2px !important;
+  text-transform:uppercase !important;text-shadow:0 1px 2px rgba(0,0,0,.6) !important}
+/* header rows — lobby [Room List] + [server - channel], room [room name] + [server - channel]: one
+   space-between flex line built by syncHeaderRow; the !important rules beat the inline layoutText sets */
+.lb-head-row{display:flex !important;flex-direction:row !important;justify-content:space-between !important;
+  align-items:center !important;text-align:left !important;left:0 !important;padding-left:18px !important}
+.lb-head-row>[data-cap-item]{flex:0 1 auto !important;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;text-align:left !important}
+.lb-head-row>[data-srv-item]{flex:none !important;white-space:nowrap;text-align:right !important;padding-right:10px !important}
+/* ready room in the lobby's language: team panels as the room's table frames — neutral plate with a team
+   accent down the left edge; slot row plates (the pack ships no row element: rrRedSlotN is a 24x2 anchor
+   whose content kids hang at negative offsets); the selection/focus bars in the lobby's selection style,
+   team-hued; the separators off so the rows read as one continuous list (like the lobby's plain table) */
+.lb-team-red{border-left:3px solid #e05a63 !important}
+.lb-team-blue{border-left:3px solid #5aa9e0 !important}
+.lb-slot-plate{position:absolute;box-sizing:border-box;pointer-events:none;
+  background:linear-gradient(90deg,rgba(26,38,54,.92),rgba(14,22,32,.88))}
+[data-name="rrRedSelect"],[data-name="rrRedFocus"]{background:linear-gradient(90deg,#3f1a20,#2a1015) !important;
+  border:1px solid #ff6b6b !important;border-left:3px solid #ff9b9b !important;box-sizing:border-box !important}
+[data-name="rrBlueSelect"],[data-name="rrBlueFocus"]{background:linear-gradient(90deg,#1c3550,#121e2e) !important;
+  border:1px solid #4cc3ff !important;border-left:3px solid #7ad3ff !important;box-sizing:border-box !important}
+[data-name="rrRedHeadSeparate"],[data-name="rrBlueHeadSeparate"],[data-name^="rrRedSeparate"],[data-name^="rrBlueSeparate"],
+[data-name="rrRedClose"],[data-name="rrBlueClose"]{display:none !important}
+/* create-room modal content: same language as the lobby tables. Value/edit fields get the dark field plate
+   (the lbCreate*Value / rrCreate*Value boxes, map box); section headers (…Key at 15-17 px) get the blue steel
+   label; checkbox rows (…Key beside a 13x13 box) get the readable row label; the pack's thin Separates turn
+   into 1 px hairlines; the weapon/observer frame (opFrame) gets the .lb-skin-frame plate. Checkboxes
+   themselves are CSS boxes (box sprite hidden; paintCheck toggles .lb-check-on for the tick). */
+.lb-create-field{background:linear-gradient(180deg,#0d131b,#131c28 55%,#182635) !important;border:1px solid #243040 !important;box-sizing:border-box !important;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.10),inset 0 -2px 6px rgba(0,0,0,.45) !important;padding:0 !important}
+.lb-create-field:focus-within{border-color:#4cc3ff !important;box-shadow:inset 0 1px 0 rgba(138,180,220,.10),0 0 0 1px rgba(76,195,255,.45),0 0 10px rgba(76,195,255,.35) !important}
+.lb-create-field .op-text{color:#e8edf3 !important;font-family:${FONT} !important;font-weight:700 !important;padding-left:6px !important}
+.lb-create-label .op-text{color:#7ad3ff !important;font-family:${FONT} !important;font-weight:800 !important;letter-spacing:.8px !important;text-transform:uppercase !important}
+.lb-create-check-label .op-text{color:#cfe2f2 !important;font-family:${FONT} !important;font-weight:700 !important}
+[data-name="lbCreateWinTopSeparate"],[data-name="lbCreateWinBottomSeparate"],[data-name="lbCreateSeparate2"]{background:linear-gradient(90deg,transparent,#4cc3ff55 18%,#4cc3ff55 82%,transparent) !important;
+  border:none !important;height:1px !important;box-sizing:border-box !important}
+[data-name="opFrame"]{background:linear-gradient(180deg,rgba(12,17,23,.88),rgba(9,14,20,.62)) !important;border:1px solid #243040 !important;box-sizing:border-box !important;padding:0 !important;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.08) !important}
+.lb-check-box{position:absolute;left:0;top:0;width:13px;height:13px;box-sizing:border-box;pointer-events:none;
+  border-radius:2px;background:linear-gradient(180deg,#232f42,#101825 55%,#0a0f16);border:1px solid #46586e;box-shadow:inset 0 1px 3px rgba(0,0,0,.65),0 1px 0 rgba(138,180,220,.12);transition:border-color .12s,background .12s,box-shadow .12s}
+.lb-check-on .lb-check-box{background:linear-gradient(180deg,#8fd8ff,#4cc3ff 48%,#1c6ea8 52%,#2f9bd8);border-color:#7ad3ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 8px rgba(76,195,255,.55)}
+.lb-check-box::after{content:"";position:absolute;left:3px;top:0px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg) scale(0);transition:transform .1s}
+.lb-check-on .lb-check-box::after{transform:rotate(42deg) scale(1)}
+.lb-check-root{cursor:pointer}
+.lb-check-root:hover .lb-check-box{border-color:#4cc3ff;box-shadow:inset 0 1px 3px rgba(0,0,0,.55),0 0 6px rgba(76,195,255,.4)}
+.lb-check-off{cursor:default !important;opacity:.55}
+.lb-check-off .lb-check-box{border-color:#2c3848 !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.65) !important}
+.lb-check-off:hover .lb-check-box{border-color:#2c3848 !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.65) !important}
+/* dimmed stage behind the open create-room modal: full-design dark veil, pointer-transparent */
+.lb-msg-text .op-text{color:#e8edf3 !important;font-family:${FONT} !important;font-weight:700 !important}
+.lb-create-backdrop{position:absolute;inset:0;background:rgba(4,8,13,.68);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);pointer-events:none;z-index:0}
+/* special-war modal (lbSpecialWarWin): the same window chrome + full-width header as the other modals; the mode
+   rows are cards in the lobby's language — pack row art off (plate, arrow, text frames), title + description on a
+   dark plate with a cyan chevron, hover/press like .lb-btn-ghost. An unavailable mode is a dimmed, pointer-dead
+   card (.sw-off: no click listener anyway), the Empty stamps are gone and the right column's empty slots become
+   dashed placeholders on the row grid. The row's texts and arrow are pointer-transparent so the plate takes the
+   hover + click everywhere. */
+.sw-row{position:relative;box-sizing:border-box;cursor:pointer;
+  background:linear-gradient(90deg,rgba(26,38,54,.92),rgba(14,22,32,.88));
+  border:1px solid #243040;border-left:3px solid #2b3a4e;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.12),0 3px 8px rgba(0,0,0,.4);
+  transition:background .12s,border-color .12s,box-shadow .12s,transform .12s}
+.sw-row:hover{background:linear-gradient(90deg,#1c3550,#121e2e);border-color:#4cc3ff;border-left-color:#7ad3ff;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.2),0 0 14px rgba(76,195,255,.28)}
+.sw-row:active{transform:translateY(1px)}
+.sw-row.sw-off,.sw-row.sw-off:hover{background:linear-gradient(90deg,rgba(20,27,37,.72),rgba(12,17,23,.68));
+  border-color:#1b2430;border-left-color:#232d3b;cursor:default;box-shadow:none;transform:none}
+.sw-off{opacity:.45 !important;pointer-events:none !important}
+.sw-empty{background:repeating-linear-gradient(135deg,rgba(36,48,64,.25) 0 8px,rgba(20,28,38,.25) 8px 16px) !important;
+  border:1px dashed #2b3a4e !important;box-shadow:none !important;cursor:default !important;pointer-events:none !important}
+[data-name^="lbSpecialWarButton"][data-name$="Description"],[data-name^="lbBtn"][data-name$="TitleDesc"],[data-name^="lbArrow"]{pointer-events:none !important}
+[data-name^="lbBtn"][data-name$="TitleDesc"] .op-text{color:#eaf4ff !important;font-family:${FONT} !important;font-weight:800 !important;
+  letter-spacing:.6px !important;text-transform:uppercase !important;text-shadow:0 1px 2px rgba(0,0,0,.65) !important}
+[data-name^="lbSpecialWarButton"][data-name$="Description"] .op-text{color:#8a99ad !important;font-family:${FONT} !important;
+  font-weight:600 !important;font-size:11px !important;line-height:1.3 !important;text-shadow:none !important}
+.sw-arrow{display:flex !important;align-items:center;justify-content:center}
+.sw-arrow .lb-btn-ic{display:inline-flex;color:#4cc3ff}
+.sw-arrow .lb-btn-ic svg{width:12px;height:12px;display:block}
+/* right-click context menu (ContextMenu / ctList): the lobby's dark plate, clipped corner, cyan accent, icon + label rows */
+.lb-ctx{background:linear-gradient(180deg,#1a2432,#0d131b 55%,#0a0f16) !important;border:1px solid #3a4a60 !important;border-top:2px solid #4cc3ff !important;box-sizing:border-box !important;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:0 !important;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.14),0 8px 18px rgba(0,0,0,.6)}
+.lb-ctx-row{display:flex !important;align-items:center;gap:8px;box-sizing:border-box;width:auto !important;right:4px;padding:0 8px;border-left:2px solid transparent;border-radius:1px;
+  font-family:${FONT} !important;font-weight:700 !important;letter-spacing:.3px;color:#cfe2f2 !important;text-shadow:none !important;transition:background .1s,border-color .1s,color .1s}
+.lb-ctx-row:hover{background:linear-gradient(90deg,#1c3550,#121e2e);border-left-color:#7ad3ff;color:#fff !important}
+.lb-ctx-row:active{background:linear-gradient(90deg,#2f9bd8,#1c6ea8)}
+.lb-ctx-row .lb-btn-ic{display:inline-flex;flex:none;pointer-events:none;color:#7ad3ff}
+.lb-ctx-row .lb-btn-ic svg{display:block;width:12px;height:12px}
+.lb-ctx-row:hover .lb-btn-ic{color:#fff}
+.lb-ctx-row>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}`;
+    this.stage.design.appendChild(style);
+    const panel = (root: string, caption: string, frame?: string, buttons?: string[]): void => {
+      const r = gui.get(root);
+      if (!r || r.el.dataset.skin) return;
+      r.el.dataset.skin = "1";
+      r.el.classList.add("lb-skin-root");
+      const cap = gui.get(caption);
+      if (cap) {
+        cap.el.classList.add("lb-skin-head");
+        const txt = cap.el.querySelector<HTMLElement>(":scope > .op-text");
+        if (txt) txt.style.cssText += ";display:flex;align-items:center;gap:10px;padding-left:18px";
+      }
+      if (frame) gui.get(frame)?.el.classList.add("lb-skin-frame");
+      for (const b of buttons ?? []) {
+        const btn = gui.get(b);
+        if (!btn) continue;
+        btn.el.classList.add("lb-skin-btn");
+        for (const s of btn.shapes) s.style.display = "none";
+      }
+    };
+    panel("lbRoomWin", "lbRoomWinCaption", "lbRoomFrame");
+    // header as one flex row, justify-content: space-between: [title] far left, [server - channel] far
+    // right — the same treatment for the lobby's [Room List] and the room's [room number + name]. Geometry
+    // only here (headerRow); the two items are built and filled on every paint by syncRoomHeader, which
+    // paintLobby / paintRoom both call after their setText.
+    this.headerRow("lbRoomWinCaption");
+    panel("lbInfoWin", "lbInfoWinCaption");
+    panel("lbUserListWin", "lbUserListWinCaption");
+    // create-room modal in the lobby's language too: same window chrome + header bar as the room list, and
+    // its content skinned like the lobby tables (dark .lb-create-field value boxes, blue steel section labels,
+    // readable checkbox-row labels, CSS checkboxes, hairline separators, opFrame as the shared frame plate).
+    // Walked once (dataset.createSkin guard): pack sprites of the fields / frame / checkboxes are hidden and
+    // detached-sprite checks keep paintCheck on the tick null (below), so no UI asset is drawn any more;
+    // paintCheck's class toggle (.lb-check-on) drives the CSS box, so checked state follows c.create.
+    // The RandomMapWin popup (its own pack window, not under lbCreateWin) gets the same treatment.
+    panel("lbCreateWin", "lbCreateWinCaption");
+    const makeCssCheck = (n: GNode): void => {
+      const b = gui.get(n.name);
+      if (!b) return;
+      for (const s of b.shapes) s.style.display = "none";
+      if (b.box) { b.box.style.display = "none"; b.box.remove(); b.box = undefined; }
+      if (b.tick) { b.tick.style.display = "none"; b.tick.remove(); b.tick = undefined; }
+      b.el.classList.add("lb-check-root");
+      if (!b.el.querySelector(":scope > .lb-check-box")) {
+        const box = document.createElement("div");
+        box.className = "lb-check-box";
+        box.dataset.cssCheck = "";
+        // fill the control's own rect (13x13 in lbCreateWin, 15x15 MapCheckN): the box hugs the pack slot
+        box.style.width = `${n.w}px`; box.style.height = `${n.h}px`;
+        b.el.insertBefore(box, b.el.firstChild);
+      }
+    };
+    this.makeCssCheck = makeCssCheck;
+    {
+      const win = gui.get("lbCreateWin");
+      if (win && !win.el.dataset.createSkin) {
+        win.el.dataset.createSkin = "1";
+        const walkCreate = (n: GNode): void => {
+          if (n.cls === "CheckBox") makeCssCheck(n);
+          else if (n.cls === "EditBox" && n.name !== "lbCreateWinCaption") {
+            const b = gui.get(n.name);
+            if (b) {
+              for (const s of b.shapes) s.style.display = "none";
+              const isValue = /Value$/.test(n.name) || n.name === "rrCreateMap";
+              b.el.classList.add(isValue ? "lb-create-field" : /PrimaryKey|SecondaryKey|MeleeKey|ThrowKey|RPG7Key|Observer.*Key|JoinYesKey|JoinNoKey|TeamBalanceYesKey|TeamBalanceNoKey|TeamBalanceYesKey2|RandomMap$/.test(n.name) ? "lb-create-check-label" : "lb-create-label");
+            }
+          } else if (n.name === "opFrame") {
+            const b = gui.get(n.name);
+            if (b) for (const s of b.shapes) s.style.display = "none";
+          }
+          for (const c of n.children ?? []) walkCreate(c);
+        };
+        walkCreate(win.node);
+      }
+    }
+    // RandomMapWin (its own popup window, not under lbCreateWin): its MapCheck0..39 get the same CSS boxes
+    {
+      const rmWin = gui.get("RandomMapWin");
+      if (rmWin && !rmWin.el.dataset.createSkin) {
+        rmWin.el.dataset.createSkin = "1";
+        const walkRm = (n: GNode): void => {
+          if (n.cls === "CheckBox") makeCssCheck(n);
+          for (const c of n.children ?? []) walkRm(c);
+        };
+        walkRm(rmWin.node);
+      }
+    }
+    // ready room modals (Opções avançadas rrAdvencedWin, Convidar rrInviteWin) in the create-room modal's language:
+    // same window chrome + header bar, dark value fields, blue steel section labels, readable checkbox rows, CSS
+    // checkboxes, hairline separators and the shared frame plate. Walked once per window (dataset.createSkin guard).
+    for (const wn of ["rrAdvencedWin", "rrInviteWin"]) {
+      const win = gui.get(wn);
+      if (!win || win.el.dataset.createSkin) continue;
+      win.el.dataset.createSkin = "1";
+      let capName = "";
+      const findCap = (n: GNode): void => { if (!capName && /Caption$/.test(n.name)) capName = n.name; for (const c of n.children ?? []) findCap(c); };
+      findCap(win.node);
+      panel(wn, capName);
+      const walkRoomModal = (n: GNode): void => {
+        const b = gui.get(n.name);
+        const isBox = n.cls === "CheckBox" || (n.cls === "Button" && n.w <= 20 && n.h <= 20 && /Limit|Balance|Observer|InviteCheck/i.test(n.name));
+        if (isBox) makeCssCheck(n);
+        else if (n.cls === "EditBox" && n.name !== capName && b) {
+          for (const s of b.shapes) s.style.display = "none";
+          const isValue = /Value$/.test(n.name);
+          b.el.classList.add(isValue ? "lb-create-field" : /Nickname|Limit|Observer|TeamBalance|Join|Check/i.test(n.name) ? "lb-create-check-label" : "lb-create-label");
+        } else if (/Separate/.test(n.name) && b) {
+          for (const s of b.shapes) s.style.display = "none";
+          b.el.style.background = "linear-gradient(90deg,transparent,#4cc3ff55 18%,#4cc3ff55 82%,transparent)";
+          b.el.style.height = "1px";
+        } else if (n.name === "opFrame" && b) for (const s of b.shapes) s.style.display = "none";
+        for (const c of n.children ?? []) walkRoomModal(c);
+      };
+      walkRoomModal(win.node);
+    }
+    // special-war modal (lbSpecialWarWin) in the same language: window chrome + a full-width header bar (the pack
+    // caption is a 430 px centred box), the mode rows as cards (pack row art off: plate / arrow / text frames
+    // dropped, title + description + chevron on the dark plate), unavailable modes as dimmed pointer-dead cards
+    // instead of the Empty stamp, and the right column's empty slots as dashed placeholders on the row grid.
+    // wireSpecialWar keeps the clicks: its texts and arrow are pointer-transparent, so hover + click land on the plate.
+    panel("lbSpecialWarWin", "lbSpecialWarCaption");
+    {
+      const win = gui.get("lbSpecialWarWin");
+      if (win && !win.el.dataset.swSkin) {
+        win.el.dataset.swSkin = "1";
+        const cap = gui.get("lbSpecialWarCaption");
+        if (cap) {
+          cap.node.x = 0; cap.node.y = 0; cap.node.w = win.node.w; cap.node.h = 50;
+          cap.el.style.left = "0"; cap.el.style.top = "0";
+          cap.el.style.width = `${win.node.w}px`; cap.el.style.height = "50px";
+          const txt = cap.el.querySelector<HTMLElement>(":scope > .op-text");
+          if (txt) { txt.style.top = "0"; txt.style.height = "50px"; }
+        }
+        for (const row of SPECIAL_WAR) {
+          const plate = gui.get(row.ctl[0]);
+          if (plate) {
+            for (const s of plate.shapes) s.remove();
+            plate.shapes = []; plate.states = [];
+            plate.el.classList.add("sw-row");
+            if (!row.mode) plate.el.classList.add("sw-off");
+          }
+          const arrow = gui.get(row.ctl[3]);
+          if (arrow) {
+            for (const s of arrow.shapes) s.remove();
+            arrow.shapes = []; arrow.states = [];
+            arrow.el.classList.add("sw-arrow");
+            if (!arrow.el.querySelector(".lb-btn-ic")) {
+              const i = document.createElement("span");
+              i.className = "lb-btn-ic";
+              i.innerHTML = LB_ICON.right;
+              arrow.el.appendChild(i);
+            }
+            if (!row.mode) arrow.el.classList.add("sw-off");
+          }
+          for (const t of [row.ctl[1], row.ctl[2]]) {
+            const b = gui.get(t);
+            if (!b) continue;
+            for (const s of b.shapes) s.style.display = "none";
+            if (!row.mode) b.el.classList.add("sw-off");
+          }
+          gui.hide(row.empty); // the Empty stamp is pack art: the card carries the state now (wireSpecialWar keeps it hidden)
+        }
+        // the right column's three empty slots: dashed placeholders on the row grid (their EmptyMark stamps are off)
+        for (const [name, y] of [["SpecialEmpty_Dummy1", 299], ["SpecialEmpty_Dummy2", 375], ["SpecialEmpty_Dummy3", 451]] as [string, number][]) {
+          const b = gui.get(name);
+          if (!b) continue;
+          for (const s of b.shapes) s.style.display = "none";
+          b.node.x = 484; b.node.y = y; b.node.w = 375; b.node.h = 60;
+          b.el.style.left = "484px"; b.el.style.top = `${y}px`;
+          b.el.style.width = "375px"; b.el.style.height = "60px";
+          b.el.classList.add("sw-row", "sw-empty");
+        }
+      }
+    }
+    // ---- ready room (rrRoomWin) in the lobby's language: window chrome + header bar + chat frame ----
+    panel("rrRoomWin", "rrRoomCaption", "rrInfoFrame");
+    panel("rrRecordWin", "rrRecordCaption");
+    this.headerRow("rrRoomCaption");
+    // team panels as the room's table frames: pack art off (card-style), neutral .lb-skin-frame plate with
+    // a team accent down the left edge, then one row plate per slot (the pack ships no row element:
+    // rrRedSlotN is a 24x2 anchor whose content kids hang at negative offsets) — the plates go under the
+    // select bars and the content (inserted after the hidden bg sprites, before every built child).
+    for (const team of ["rrRed", "rrBlue"]) {
+      const b = gui.get(team);
+      if (!b || b.el.dataset.skinTeam) continue;
+      b.el.dataset.skinTeam = "1";
+      for (const s of b.shapes) s.style.display = "none";
+      b.el.classList.add("lb-skin-frame", team === "rrRed" ? "lb-team-red" : "lb-team-blue");
+      const ref = b.el.children[b.shapes.length] ?? null;
+      for (let k = 0; k < 8; k++) {
+        const plate = document.createElement("div");
+        plate.className = "lb-slot-plate";
+        plate.style.cssText = `left:5px;top:${10 + k * 24}px;width:278px;height:22px`;
+        b.el.insertBefore(plate, ref);
+      }
+      // slot anchors keep their content kids; only their separator art goes (no row class: the anchor is 24x2)
+      for (let k = 1; k <= 8; k++) {
+        const a = gui.get(`${team}Slot${k}`);
+        if (a) for (const s of a.shapes) s.style.display = "none";
+      }
+      // select / focus bars: pack art off so the team-hued selection style paints instead
+      for (const n of [`${team}Select`, `${team}Focus`]) {
+        const bar = gui.get(n);
+        if (bar) for (const s of bar.shapes) s.style.display = "none";
+      }
+    }
+    // room chat tabs (All / Team / Clan / PM): same plates as the lobby's
+    for (let k = 1; k <= 4; k++) {
+      const b = gui.get(`rrChatTab${k}`);
+      if (!b || b.el.dataset.skinTab) continue;
+      b.el.dataset.skinTab = "1";
+      for (const s of b.states) s.remove();
+      b.states = []; b.shapes = [];
+      b.el.classList.add("lb-chat-tab");
+    }
+    // table rows -> cards (lbColumnN: the 10 room rows every 33 px; lbUserListSlotN: the 8 waiting-list rows every 25 px).
+    // The pack art of a row is hidden; texts, icons and click wiring stay untouched.
+    const card = (name: string, cls: string): void => {
+      const b = gui.get(name);
+      if (!b || b.el.dataset.skinRow) return;
+      b.el.dataset.skinRow = "1";
+      b.el.classList.add(cls);
+      for (const s of b.shapes) s.style.display = "none";
+    };
+    for (let i = 1; i <= ROOM_ROWS; i++) card(`lbColumn${i}`, "lb-skin-row");
+    for (let i = 1; i <= USER_ROWS; i++) card(`lbUserListSlot${i}`, "lb-skin-row");
+    for (const name of Object.keys(SORT_COLUMN)) card(name, "lb-skin-th");
+    // chat tabs (lbChatTab1..3: All / Clan / PM): the pack's 2 state sprites are dropped — the CSS plates
+    // above (.lb-chat-tab) are the tab now, and paintChat toggles their .on class (setState would find no
+    // states left on them). lbChatTab4 stays in CROSS_HIDDEN and is never skinned.
+    for (let k = 1; k <= 3; k++) {
+      const b = gui.get(`lbChatTab${k}`);
+      if (!b || b.el.dataset.skinTab) continue;
+      b.el.dataset.skinTab = "1";
+      for (const s of b.states) s.remove();
+      b.states = []; b.shapes = [];
+      b.el.classList.add("lb-chat-tab");
+    }
+    // plain head topbar: the pack head plate is off (CSS above), the head captions STAY visible — only their
+    // side-by-side spacing is removed: each head column is pulled left flush against the previous one, so the
+    // topbar reads as one tight row with no gaps (and no border/padding on the captions, .lb-skin-th above).
+    // Positions are the pack layout's own: captions laid out left to right in SORT_COLUMN order, each x re-based
+    // on the previous column's right edge. Idempotent: the plainHead marker guards a second skin pass.
+    // The table below is then stretched to the topbar's exact extent — lbListBg is the room list's body plate
+    // (the other lbListBg, in lbInfoWin, is the waiting list and stays): its left edge moves to the first head
+    // column's x and its width to the last column's right edge, and every row plate (lbSelect/lbFocus,
+    // lbColumnN, lbSlotN) follows, so the table's edges line up with the topbar (… | Room list name) above it.
+    if (!this.stage.design.querySelector('[data-plain-head]')) {
+      const plainHead = document.createElement("span");
+      plainHead.dataset.plainHead = "";
+      plainHead.hidden = true;
+      this.stage.design.appendChild(plainHead);
+      const cols = Object.keys(SORT_COLUMN).map((n) => gui.get(n)).filter((b): b is NonNullable<typeof b> => !!b && b.node.w > 0);
+      if (cols.length) {
+        let edge = cols[0].node.x;
+        let started = false;
+        for (const b of cols) {
+          if (started) { b.node.x = edge; b.el.style.left = `${edge}px`; b.el.style.margin = "0"; b.el.style.padding = "0"; }
+          else started = true;
+          edge = b.node.x + b.node.w;
+        }
+        const headL = cols[0].node.x, headW = edge - headL;
+        // body plate of the room list only: the lbListBg whose parent frame is lbListFrame (lbInfoWin's has none)
+        const roomFrame = gui.get("lbRoomFrame");
+        const listFrame = roomFrame?.node.children?.find((c) => c.name === "lbListFrame");
+        const listBgName = listFrame?.children?.find((c) => c.name === "lbListBg")?.name;
+        const setW = (name: string, x: number, w: number): void => {
+          const b = gui.get(name);
+          if (!b) return;
+          b.node.x = x; b.node.w = w;
+          b.el.style.left = `${x}px`; b.el.style.width = `${w}px`;
+          b.el.style.margin = "0"; b.el.style.padding = "0";
+          // ancestors between the frame and this plate: no padding/margin there either, or the row
+          // cards sit inset from the frame edge and miss the topbar (the pack pads lbListFrame/lbList)
+          if (name === listBgName) for (const anc of ["lbListFrame", "lbList"]) { const a = gui.get(anc); if (a) { a.el.style.padding = "0"; a.el.style.margin = "0"; } }
+        };
+        if (listBgName) setW(listBgName, headL, headW);
+        for (const name of ["lbSelect", "lbFocus"]) setW(name, 0, headW);
+        for (let i = 1; i <= ROOM_ROWS; i++) {
+          setW(`lbColumn${i}`, 0, headW);
+          setW(`lbSlot${i}`, 0, headW);
+        }
+      }
+    }
+    // every text button of the lobby windows (room list actions, create room, special war, join password) -> code-drawn button.
+    // Small controls (scroll arrows, combo arrows, check boxes), list rows and the special-war cards keep their own art.
+    for (const n of Object.keys(LB_BTN)) this.skinButton(n); // Server / Enter / Refresh / Create (...): always, whatever the control class or size
+    this.arrangeLobbyButtons(); // Server / Refresh / Create / Enter at the left, Quick Start / Special War / Dino at the right
+    this.sizeRoomButtons(); // widen the room action row so SVG + text fit side by side (before skinButton budgets the label)
+    const skip = new Set<string>([...Object.keys(SORT_COLUMN), ...SPECIAL_WAR.flatMap((r) => [...r.ctl, r.empty]), ...LB_ROW_LEFT, ...LB_ROW_RIGHT]);
+    const walk = (n: GNode): void => {
+      const group: GNode[] = [];
+      for (const c of n.children ?? []) {
+        if (c.cls === "Button" && !skip.has(c.name) && !/Check|Radio|Scroll|^lbColumn|^lbUserList|^lbList|^lbSlot|^lbSelect|^lbFocus/i.test(c.name)) {
+          if (c.w >= 56 && c.h >= 22) { this.skinButton(c.name); group.push(c); }
+          else if (/Arrow|Prev|Next|Up|Down|Left|Right|Combo|Inc|Dec|Plus|Minus/i.test(c.name)) this.skinArrow(c.name);
+        }
+      }
+      // the named lobby buttons (LB_BTN) are skinned above whatever their size: they belong to their group too
+      for (const c of n.children ?? []) if (LB_BTN[c.name] && !skip.has(c.name) && !group.includes(c)) group.push(c);
+      this.spaceButtons(group, BTN_GAP);
+      for (const c of n.children ?? []) walk(c);
+    };
+    for (const w of ["lbRoomWin", "lbInfoWin", "lbUserListWin", "lbCreateWin", "lbSpecialWarWin", "lbJoinWin", "rrRoomWin", "rrAdvencedWin", "rrInviteWin"]) { const r = gui.get(w); if (r) walk(r.node); }
+    this.arrangeRoomButtons(); // Invite / Change Team / Exit packed from the left of the row, Ready (Start) at the far right
+  }
+
+  /** the ready room's action row: the Buttons that share the y of Ready / Start (direct siblings under the same parent) */
+  private roomRow(): { all: GNode[]; primary: GNode[]; rest: GNode[] } | null {
+    const root = this.gui?.get("rrRoomWin")?.node;
+    if (!root) return null;
+    let parent: GNode | null = null;
+    const find = (n: GNode): void => {
+      if (parent) return;
+      if ((n.children ?? []).some((c) => RR_PRIMARY.includes(c.name))) { parent = n; return; }
+      for (const c of n.children ?? []) find(c);
+    };
+    find(root);
+    const par = parent as GNode | null;
+    if (!par) return null;
+    const kids = par.children ?? [];
+    const ref = kids.find((c) => RR_PRIMARY.includes(c.name))!;
+    const all = kids.filter((c) => c.cls === "Button" && Math.abs(c.y - ref.y) <= 2 && c.w >= 40 && !/Arrow|Check|Scroll|Combo/i.test(c.name));
+    const primary = all.filter((c) => RR_PRIMARY.includes(c.name));
+    return { all, primary, rest: all.filter((c) => !RR_PRIMARY.includes(c.name)) };
+  }
+
+  /** width each room action button needs for icon + label side by side (type 10 px, same budget as skinButton) */
+  private sizeRoomButtons(): void {
+    const gui = this.gui, row = this.roomRow();
+    if (!gui) return;
+    // Invite / Change Team may sit outside the Ready row (rrInfo children, small pack boxes the walk would leave unskinned): size + skin them here
+    const extra = ["rrInvite", "rrChange"].flatMap((n) => { const b = gui.get(n); return b ? [b.node] : []; });
+    const nodes = [...new Set([...(row?.all ?? []), ...extra])];
+    for (const n of nodes) {
+      const label = roomLabel(n.name);
+      if (!label) continue;
+      const need = Math.ceil([...label].length * (10 * 0.64 + 1.2) + 22 + 24);
+      const b = gui.get(n.name);
+      if (n.w < need) { n.w = need; if (b) b.el.style.width = `${need}px`; }
+      if (n.h < 22) { n.h = 22; if (b) b.el.style.height = "22px"; }
+    }
+    for (const n of extra) this.skinButton(n.name); // SVG + label even when the pack box was too small for the walk
+  }
+
+  /** Invite / Change Team / Exit keep their order from the row's left edge; Ready / Start (+ cancels, one slot) sit at the far right */
+  private arrangeRoomButtons(): void {
+    const gui = this.gui, row = this.roomRow();
+    if (!gui || !row || !row.primary.length) return;
+    const minX = Math.min(...row.all.map((b) => b.x));
+    const pw = Math.max(...row.primary.map((b) => b.w));
+    const restW = row.rest.reduce((t, b) => t + b.w + BTN_GAP, 0);
+    // the row's original right edge, grown if the widened buttons no longer fit
+    const maxX = Math.max(...row.all.map((b) => b.x + b.w), minX + restW + pw);
+    const put = (b: GNode, x: number): void => { b.x = x; const el = gui.get(b.name)?.el; if (el) el.style.left = `${x}px`; };
+    // Ready / Start and their cancels share one slot: same x and same width
+    for (const b of row.primary) {
+      b.w = pw;
+      const el = gui.get(b.name)?.el;
+      if (el) el.style.width = `${pw}px`;
+      put(b, maxX - pw - RR_START_SHIFT);
+    }
+    let x = minX;
+    for (const b of [...row.rest].sort((a, c) => a.x - c.x)) { put(b, x - (/^rr(Exit|Leave|Out|Quit|Close)/i.test(b.name) ? RR_START_SHIFT : 0)); x += b.w + BTN_GAP; }
+  }
+
+  /**
+   * The room list's action row: Server, Refresh, Create, Enter packed from the left edge of the row, Quick Start, Special War, Dino
+   * packed against its right edge (in that order, so Dino ends the row), BTN_GAP between neighbours. The edges are the row's original
+   * extent (leftmost x / rightmost x + w of these buttons in the pack layout) and every button keeps its size; they share the row's
+   * top. A button hidden by CROSS_HIDDEN (Dino) takes no slot: the visible ones end flush at the right edge. Direct sets, idempotent.
+   */
+  private arrangeLobbyButtons(): void {
+    const gui = this.gui;
+    if (!gui) return;
+    const get = (names: string[]) => names.flatMap((n) => { const b = gui.get(n); return b ? [b] : []; });
+    const left = get(LB_ROW_LEFT), right = get(LB_ROW_RIGHT).filter((b) => b.el.style.display !== "none");
+    const all = get([...LB_ROW_LEFT, ...LB_ROW_RIGHT]);
+    if (!all.length) return;
+    const minX = Math.min(...all.map((b) => b.node.x)), maxX = Math.max(...all.map((b) => b.node.x + b.node.w)), top = Math.min(...all.map((b) => b.node.y));
+    const put = (b: (typeof all)[number], x: number): void => {
+      b.node.x = x; b.node.y = top;
+      b.el.style.left = `${x}px`; b.el.style.top = `${top}px`;
+    };
+    let x = minX;
+    for (const b of left) { put(b, x); x += b.node.w + BTN_GAP; }
+    x = maxX;
+    for (const b of [...right].reverse()) { x -= b.node.w; put(b, x); x -= BTN_GAP; }
+  }
+
+  /**
+   * Button groups at a fixed gap: the sibling buttons that share a row (same y) are chained left to right, the ones that share a
+   * column (same x) top to bottom, each starting where the previous one ends + `gap`. The first button of the chain keeps its place
+   * and every button keeps its own size. Alternates drawn on the same spot (rrStart / rrCancelStart, rrReady / rrCancelReady: only
+   * one is shown at a time) share one slot of the chain. Positions are direct sets on node + element, so it is idempotent.
+   */
+  private spaceButtons(nodes: GNode[], gap: number): void {
+    const gui = this.gui;
+    if (!gui || nodes.length < 2) return;
+    const chain = (axis: "x" | "y"): void => {
+      const size = axis === "x" ? "w" : "h", cross = axis === "x" ? "y" : "x", css = axis === "x" ? "left" : "top";
+      const used = new Set<GNode>();
+      for (const a of nodes) {
+        if (used.has(a)) continue;
+        const row = nodes.filter((b) => !used.has(b) && Math.abs(b[cross] - a[cross]) <= 2).sort((p, q) => p[axis] - q[axis]);
+        if (row.length < 2) continue;
+        // slots: buttons on the same spot (within 2 px) are one slot
+        const slots: GNode[][] = [];
+        for (const b of row) {
+          const last = slots[slots.length - 1];
+          if (last && Math.abs(last[0][axis] - b[axis]) <= 2) last.push(b); else slots.push([b]);
+        }
+        if (slots.length < 2) continue;
+        let pos = slots[0][0][axis];
+        for (const s of slots) {
+          for (const b of s) {
+            b[axis] = pos;
+            const el = gui.get(b.name)?.el;
+            if (el) el.style[css] = `${pos}px`;
+            used.add(b);
+          }
+          pos += Math.max(...s.map((b) => b[size])) + gap;
+        }
+      }
+    };
+    chain("x");
+    chain("y");
+  }
+
+  /**
+   * A button drawn in code, the twin of the server/channel panels' .sc-btn: the pack sprites of the control are removed (not just
+   * hidden: I3Gui's hover / press states would show them again), the label stays the control's own text (.op-text, so the
+   * localized string and setText keep working), an SVG icon goes in front of it, and the click wiring (gui.button over
+   * CROSS_CLICK / enabled()) is untouched: only the look changes. Idempotent.
+   */
+  private skinButton(name: string, track = true): void {
+    const b = this.gui?.get(name);
+    if (!b || b.el.dataset.skinBtn) return;
+    b.el.dataset.skinBtn = "1";
+    for (const s of b.shapes) s.remove();
+    b.shapes = []; b.states = [];
+    const [icon, primary] = iconFor(name);
+    // the named lobby action row (LB_BTN): its SVG stacks above the label (.lb-btn-v) instead of sitting
+    // beside it — the pack boxes are 42-81 px wide, too narrow for both side by side — so the fit below
+    // budgets only the label's width and never drops their icon
+    const stack = LB_BTN[name] !== undefined;
+    b.el.classList.add("lb-btn");
+    if (stack) b.el.classList.add("lb-btn-v");
+    if (!primary) b.el.classList.add("lb-btn-ghost");
+    if (icon) {
+      const i = document.createElement("span");
+      i.className = "lb-btn-ic";
+      i.innerHTML = LB_ICON[icon] ?? "";
+      b.el.insertBefore(i, b.el.firstChild);
+    }
+    // label: the control's own text when the layout has one, otherwise ours (the room list's Enter / Refresh / Server / Create ship none)
+    const op = b.el.querySelector<HTMLElement>(":scope > .op-text");
+    let label = (op?.textContent ?? "").trim();
+    if (!label) {
+      label = LB_LABEL[name] ?? roomLabel(name);
+      if (label) {
+        const t = document.createElement("span");
+        t.className = "op-text";
+        t.textContent = label;
+        b.el.appendChild(t);
+      }
+    }
+    // fit: the pack boxes are narrow, so step the type size down (11 -> 8 px) and, last, drop the icon until the label fits the box
+    const ic = b.el.querySelector<HTMLElement>(":scope > .lb-btn-ic");
+    const text = b.el.querySelector<HTMLElement>(":scope > .op-text");
+    if (label && text && b.node.w > 0) {
+      if (stack) {
+        // stacked icon above the label: only the label's width is budgeted, the icon is never dropped,
+        // and the type may step down to 6 px so "Refresh" fits a 42 px box
+        const fitsV = (fs: number) => [...label].length * (fs * 0.64 + 1.2) <= b.node.w - 6;
+        let fs = 11;
+        while (!fitsV(fs) && fs > 6) fs--;
+        text.style.setProperty("font-size", `${fs}px`, "important");
+        if (fs < 11) text.style.setProperty("letter-spacing", "0.6px", "important");
+      } else {
+        const fits = (fs: number, withIcon: boolean) => [...label].length * (fs * 0.64 + 1.2) <= b.node.w - 22 - (withIcon && ic ? 24 : 0);
+        let fs = 11, withIcon = true;
+        while (!fits(fs, withIcon) && fs > 8) fs--;
+        if (!fits(fs, withIcon) && ic) { withIcon = false; fs = 11; while (!fits(fs, false) && fs > 8) fs--; }
+        text.style.setProperty("font-size", `${fs}px`, "important");
+        if (fs < 11) text.style.setProperty("letter-spacing", "0.6px", "important");
+        if (!withIcon && ic) ic.style.display = "none";
+      }
+    }
+    if (track) this.repaints.push(() => b.el.classList.toggle("lb-btn-off", !this.enabled(name)));
+  }
+
+  /** a small arrow / stepper control (map combo, kills / time steppers, ...): same code-drawn plate, a chevron SVG instead of its atlas art */
+  private skinArrow(name: string): void {
+    const b = this.gui?.get(name);
+    if (!b || b.el.dataset.skinBtn) return;
+    b.el.dataset.skinBtn = "1";
+    for (const s of b.shapes) s.remove();
+    b.shapes = []; b.states = [];
+    const dir = /Up/i.test(name) ? "up" : /Down|Combo/i.test(name) ? "down" : /Left|Prev|Dec|Minus/i.test(name) ? "left" : "right";
+    b.el.classList.add("lb-btn", "lb-btn-ghost", "lb-btn-sm");
+    const i = document.createElement("span");
+    i.className = "lb-btn-ic";
+    i.innerHTML = LB_ICON[dir];
+    b.el.insertBefore(i, b.el.firstChild);
+    this.repaints.push(() => b.el.classList.toggle("lb-btn-off", !this.enabled(name)));
+  }
+
   private build(packs: Record<string, Pack>): void {
     const caption = (n: GNode) => /(WinCaption|^ssServerCaption|^rrRoomCaption|^lbJoinCaption|^cxMsgCaption)$/.test(n.name);
     const gui = (this.gui = new I3Gui({
       base: BASE,
+      skinFilter: SKIN_FILTER,
+      stageTint: STAGE_TINT,
       text: (n) => this.textOf(n.name),
       caption,
       centred: (n) => n.cls === "Button" || caption(n) || /Caption$/.test(n.name) || /^lbSlot(Idx|Mode|Map|State|Person)\d+$|^ssSlotNumber\d+$|^ssServerSlotText\d+$|^cxMsgMessage$|^lbJoinMessage$/.test(n.name),
@@ -314,14 +1282,65 @@ export class LobbyScreenCross {
       if (!f) { console.warn(`[cross] ${w.pack}: no ${w.name}`); continue; }
       let node = f.node;
       if (w.as) { node = cloneNode(node); renameTree(node, w.name.replace(/Win$/, ""), w.as.replace(/Win$/, "")); }
-      gui.build(node, this.stage.design, f.ox, f.oy);
+      gui.build(node, this.stage.design, f.ox, f.oy, { tintWindow: true });
     }
+    buildCodChrome(this.stage.design); // thin top/bottom COD chrome under every window (novaSkin.ts)
+    // dimmed veil BEHIND the create-room modal: inserted immediately before lbCreateWin (built earlier in
+    // CROSS_WINDOWS), so it paints over the stage and the lobby but under the modal itself; paint() shows
+    // it while c.create. (Appended last it would sit on top of the modal — the dark-cover bug.)
+    const bd = document.createElement("div");
+    bd.className = "lb-create-backdrop";
+    bd.style.display = "none";
+    const createEl = gui.get("lbCreateWin")?.el;
+    if (createEl?.parentElement) createEl.parentElement.insertBefore(bd, createEl);
+    else this.stage.design.appendChild(bd);
+    this.createBackdrop = bd;
+    // the same veil for the ready room modals: inserted before whichever of the two is built first
+    const rbd = document.createElement("div");
+    rbd.className = "lb-create-backdrop";
+    rbd.style.display = "none";
+    const advEl = gui.get("rrAdvencedWin")?.el, invEl = gui.get("rrInviteWin")?.el;
+    const firstEl = advEl && invEl ? (advEl.compareDocumentPosition(invEl) & Node.DOCUMENT_POSITION_FOLLOWING ? advEl : invEl) : advEl ?? invEl;
+    if (firstEl?.parentElement) firstEl.parentElement.insertBefore(rbd, firstEl);
+    else this.stage.design.appendChild(rbd);
+    this.roomBackdrop = rbd;
+    relayoutWindows(gui);
+    // custom DOM panels for the two pre-lobby phases (serverChannelPanels.ts): same data-name roots and slide
+    // groups as the pack windows, plain CSS instead of stretched atlas sprites. Created after the pack windows
+    // so they sit on top; paint() drives their visibility and contents.
+    this.scPanels = new ServerChannelPanels(this.stage.design, {
+      selectServer: (k) => { const i = this.tabServers()[this.serverTop + k]; if (i !== undefined && this.ctl.servers[i]?.online) this.ctl.listSelect("channels", i); },
+      enterServer: (k) => { const i = this.tabServers()[this.serverTop + k]; if (i !== undefined) this.enterServer(i); },
+      hoverServerCard: (k) => { this.cardHover = k; this.paint(); },
+      leaveServerCard: () => { this.cardHover = -1; this.paint(); },
+      serverTab: (n) => {
+        const tab = this.serverTabs()[n];
+        if (!tab || tab.key === this.serverTab) return;
+        this.serverTab = tab.key;
+        this.serverTop = 0;
+        this.ctl.chSelected = -1;
+        this.paint();
+      },
+      serverScroll: (d) => { const rows = Math.ceil(this.tabServers().length / 11); this.serverTop = Math.max(0, Math.min(Math.max(0, rows - 11), this.serverTop + d)); this.paint(); },
+      serverRefresh: () => this.ctl.click("list", "i3UIButtonComposed3"),
+      selectChannel: (i) => this.ctl.listSelect("channels", i),
+      activateChannel: (i) => this.ctl.listActivate("channels", i),
+      hoverChannel: (i) => { this.serverHover = i; this.paint(); },
+      leaveChannel: () => { this.serverHover = -1; this.paint(); },
+      channelEnter: () => this.ctl.click("list", "i3UIButtonComposed30"),
+      channelPrev: () => this.ctl.click("main", MAIN_BUTTONS.back),
+      channelRefresh: () => this.ctl.click("list", "i3UIButtonComposed3"),
+    });
+    this.passThroughAnnounceCover(); // mbAnnounceBarCover must not swallow clicks at the top of the windows
+    this.skinMenuBar(); // whole MenuBar (ticker + bottom HUD): FPS gunmetal/blue skin, pack chrome off
     for (const n of CROSS_HIDDEN) gui.hide(n);
+    gui.hide("lbDino"); // Dino button hidden (before skinLobbyPanels, so arrangeLobbyButtons gives it no slot)
     // "Live Now" strip (liveNowPanel.ts): live matches from /api/live at the free left edge of the lobby;
     // Watch goes through the controller (same server+channel direct, otherwise it reconnects there first).
     this.liveNow = new LiveNowPanel(this.stage.design, (t) => this.ctl.watchRoom(t));
-    this.layoutWaitingList();
+this.layoutWaitingList();
     this.layoutTeamRows();
+    this.skinLobbyPanels();
     gui.hide("rrCreateMapPopup");
     gui.hide("rrTrainingDifficultyPopup");
     gui.hide("RandomMapWin");
@@ -330,14 +1349,13 @@ export class LobbyScreenCross {
     gui.hide("UserInfoPopupButton1"); // no str / text in the exe's map (the lobby info has no second button) [INFERIDO]
     gui.button("UserInfoPopupButton2", () => { if (this.userInfo) void this.addFriend(this.userInfo); });
     gui.button("UserInfoPopupClose", () => this.closeUserInfo());
-    this.ctxRows = this.popupRows("ctList", CTX_ROW_H, 98, (i) => this.pickContext(i));
-    this.startAnnounce();
+    this.ctxRows = this.popupRows("ctList", CTX_ROW_H, CTX_W, (i) => this.pickContext(i));
+    this.skinContextMenu();
+this.startAnnounce();
     for (const [name, [p, c]] of Object.entries(CROSS_CLICK)) {
       const snd = CROSS_SOUND[name];
       this.repaints.push(gui.button(name, () => { if (snd) playUiSound(snd); this.ctl.click(p, c); }, () => this.enabled(name)));
     }
-    this.wireServers();
-    this.wireServerCards();
     this.wireLobby();
     this.wireCreate();
     this.wireSpecialWar();
@@ -346,7 +1364,7 @@ export class LobbyScreenCross {
     this.wireChat("rr");
     this.pages = new CrossPages(this.stage.design, gui.get("MenuBar")?.el, this.ctl, (k, f) => this.str(k, f), (nick) => void this.addFriend(nick), (nick) => this.inviteFriend(nick), (e, f, items) => this.openContext(e, f.nick, -1, items));
     const commBtn = gui.button("mbCommunity", () => { playUiSound(UI_CLICK_SELECT); this.stopCommunityAlarm(); this.pages?.openCommunity(); });
-    this.repaints.push(() => { commBtn(); if (this.commFrame) gui.setState("mbCommunity", 3); });
+    this.repaints.push(() => { commBtn(); gui.get("mbCommunity")?.el.classList.toggle("mb-skin-alarm", this.commFrame); });
     // recado ou pedido de amizade que chega ao vivo (a lista inicial do login não conta) liga o alarme
     let noteIds: Set<number> | null = null, reqNicks: Set<string> | null = null;
     noteList.subscribe(() => {
@@ -367,14 +1385,14 @@ export class LobbyScreenCross {
    * entre o sprite normal (state 0) e o state 3 do botão. */
   private startCommunityAlarm(): void {
     if (this.commBlink || this.pages?.communityOpen()) return;
-    this.commBlink = setInterval(() => { this.commFrame = !this.commFrame; this.gui?.setState("mbCommunity", this.commFrame ? 3 : 0); }, 250);
+    this.commBlink = setInterval(() => { this.commFrame = !this.commFrame; this.gui?.get("mbCommunity")?.el.classList.toggle("mb-skin-alarm", this.commFrame); }, 250);
   }
 
   private stopCommunityAlarm(): void {
     clearInterval(this.commBlink);
     this.commBlink = undefined;
     this.commFrame = false;
-    this.gui?.setState("mbCommunity", 0);
+    this.gui?.get("mbCommunity")?.el.classList.remove("mb-skin-alarm");
   }
 
   /** buttons greyed out (state 3) by the controller state */
@@ -396,18 +1414,6 @@ export class LobbyScreenCross {
     return Math.floor(((e.clientY - r.top) / k - y0) / rowH);
   }
 
-  private wireServers(): void {
-    const gui = this.gui!;
-    for (let i = 0; i < SERVER_ROWS; i++) {
-      const b = gui.get(`ssSlot${i + 1}`);
-      if (!b) continue;
-      b.el.style.cursor = "pointer";
-      b.el.addEventListener("click", () => this.ctl.listSelect("channels", i));
-      b.el.addEventListener("dblclick", () => this.ctl.listActivate("channels", i));
-      b.el.addEventListener("pointerenter", () => { this.serverHover = i; this.paint(); });
-      b.el.addEventListener("pointerleave", () => { if (this.serverHover === i) { this.serverHover = -1; this.paint(); } });
-    }
-  }
 
   /** servers of the open tab (index into ctl.servers) */
   private tabServers(): number[] {
@@ -415,48 +1421,8 @@ export class LobbyScreenCross {
     return this.ctl.servers.flatMap((sv, i) => (key === "all" || tabKeyOf(sv) === key ? [i] : []));
   }
 
-  /** TryEnterServer 0x820690: a closed server does nothing, a full one says USER_FULL, else the server's channels */
-  private enterServer(i: number): void {
-    const sv = this.ctl.servers[i];
-    if (!sv?.online || this.ctl.busy) return;
-    if (sv.maxPlayers > 0 && sv.players >= sv.maxPlayers) { this.ctl.say(this.str("STBL_IDX_EP_SERVER_USER_FULL_C", "Due to an excessive number of users on the server, it was not possible to connect."), true); return; }
-    this.ctl.listActivate("channels", i);
-  }
-
-  private wireServerCards(): void {
-    const gui = this.gui!;
-    for (let k = 0; k < SERVER_CARDS; k++) {
-      const b = gui.get(`ssServerSlot${k + 1}`);
-      if (!b) continue;
-      const at = () => this.tabServers()[this.serverTop * SERVER_CARD_COLS + k];
-      b.el.addEventListener("click", () => { const i = at(); if (i !== undefined && this.ctl.servers[i]?.online) this.ctl.listSelect("channels", i); });
-      b.el.addEventListener("dblclick", () => { const i = at(); if (i !== undefined) this.enterServer(i); });
-      b.el.addEventListener("pointerenter", () => { this.cardHover = k; this.paint(); });
-      b.el.addEventListener("pointerleave", () => { if (this.cardHover === k) { this.cardHover = -1; this.paint(); } });
-    }
-    SERVER_TABS.forEach((_, n) => {
-      const b = gui.get(`ssServer_Tab${n}`);
-      if (!b) return;
-      b.el.style.cursor = "pointer";
-      b.el.addEventListener("click", () => {
-        const tab = this.serverTabs()[n];
-        if (!tab || tab.key === this.serverTab) return;
-        this.serverTab = tab.key;
-        this.serverTop = 0;
-        this.ctl.chSelected = -1;
-        this.paint();
-      });
-    });
-    const rows = () => Math.ceil(this.tabServers().length / SERVER_CARD_COLS), shown = SERVER_CARDS / SERVER_CARD_COLS;
-    const scroll = gui.scrollList("ssServerListScrollList", (d) => { this.serverTop = Math.max(0, Math.min(rows() - shown, this.serverTop + d)); this.paint(); });
-    gui.get("ssServerListFrame")?.el.addEventListener("wheel", (e) => { e.preventDefault(); this.serverTop = Math.max(0, Math.min(rows() - shown, this.serverTop + Math.sign(e.deltaY))); this.paint(); }, { passive: false });
-    this.repaints.push(() => scroll(this.serverTop, rows(), shown));
-    this.repaints.push(gui.button("ssServer_Enter", () => this.enterServer(this.ctl.chSelected), () => !this.ctl.busy && !!this.ctl.servers[this.ctl.chSelected]?.online));
-    this.repaints.push(gui.button("ssServer_ListRefresh", () => this.ctl.click("list", "i3UIButtonComposed3"), () => !this.ctl.busy));
-  }
-
   /** tabs shown: "all", then the categories the central config asks for, then the kinds that still have a server, in
-   *  the ServerListTab order; at most 6, the GUI only has ssServer_Tab0..5. A row with a category is listed under it
+   *  the ServerListTab order; at most 6, the panel only has 6 tab slots. A row with a category is listed under it
    *  instead of under its kind's tab, which is how the servers on another VPS are kept apart from the entry ones. */
   private serverTabs(): { key: ServerTabKey; text: [string, string] }[] {
     const cats: string[] = [], kinds: string[] = [];
@@ -474,32 +1440,63 @@ export class LobbyScreenCross {
     return tabs.slice(0, 6);
   }
 
-  private paintServerCards(): void {
-    const gui = this.gui!, c = this.ctl, tabs = this.serverTabs();
+  /** TryEnterServer 0x820690: a closed server does nothing, a full one says USER_FULL, else the server's channels */
+  private enterServer(i: number): void {
+    const sv = this.ctl.servers[i];
+    if (!sv?.online || this.ctl.busy) return;
+    if (sv.maxPlayers > 0 && sv.players >= sv.maxPlayers) { this.ctl.say(this.str("STBL_IDX_EP_SERVER_USER_FULL_C", "Due to an excessive number of users on the server, it was not possible to connect."), true); return; }
+    this.ctl.listActivate("channels", i);
+  }
+
+  /** servers of the open tab into the custom panel (serverChannelPanels.ts): 11 roster rows, scrolled by row */
+  private paintServerPanel(): void {
+    const p = this.scPanels, c = this.ctl;
+    if (!p) return;
+    const tabs = this.serverTabs();
     if (!tabs.some((t) => t.key === this.serverTab)) this.serverTab = "all";
-    for (let n = 0; n < 6; n++) {
-      const t = tabs[n];
-      gui.show(`ssServer_Tab${n}`, !!t);
-      if (!t) continue;
-      gui.setText(`ssServer_Tab${n}`, this.str(...t.text));
-      gui.setState(`ssServer_Tab${n}`, t.key === this.serverTab ? 3 : 0);
-    }
-    const list = this.tabServers(), shown = SERVER_CARDS / SERVER_CARD_COLS;
-    this.serverTop = Math.max(0, Math.min(this.serverTop, Math.ceil(list.length / SERVER_CARD_COLS) - shown));
-    for (let k = 0; k < SERVER_CARDS; k++) {
-      const i = list[this.serverTop * SERVER_CARD_COLS + k], sv = i === undefined ? undefined : c.servers[i], n = k + 1;
-      gui.show(`ssServerSlot${n}`, !!sv);
-      if (!sv) continue;
-      const full = sv.maxPlayers > 0 && sv.players >= sv.maxPlayers, kind = SERVER_KIND[sv.type] ?? SERVER_KIND[0];
-      // system_servers.name overrides the classic "<kind> <index>" label; the card is narrow, so a long one is cut.
-      const label = (sv.name ?? "").trim() || `${this.str(...kind.name)} ${pad3(sv.index)}`;
-      gui.setText(`ssServerSlotText${n}`, label.length > 24 ? `${label.slice(0, 21)}...` : label);
-      gui.setColor(`ssServerSlotText${n}`, !sv.online ? SERVER_CARD_COLOR.closed : full ? SERVER_CARD_COLOR.full : SERVER_CARD_COLOR.normal);
-      gui.setState(`ssServerSlot${n}`, !sv.online ? 3 : i === c.chSelected ? 2 : this.cardHover === k ? 1 : 0);
-      gui.get(`ssServerSlot${n}`)!.el.style.cursor = sv.online ? "pointer" : "default";
-      gui.show(`ssServerSlotUserGage${n}`, sv.online);
-      if (sv.online) gui.setState(`ssServerSlotUserGage${n}`, gaugeState(sv.players, sv.maxPlayers, GAUGE_LEVELS.server));
-    }
+    const list = this.tabServers();
+    const maxTop = Math.max(0, list.length - 11);
+    this.serverTop = Math.max(0, Math.min(this.serverTop, maxTop));
+    p.setServer({
+      caption: this.textOf("ssServerCaption") ?? "",
+      tabs: tabs.map((t) => ({ text: this.str(...t.text), active: t.key === this.serverTab })),
+      rows: Array.from({ length: 11 }, (_, k) => {
+        const i = list[this.serverTop + k], sv = i === undefined ? undefined : c.servers[i];
+        if (!sv) return undefined as unknown as { label: string; color: string; players: number; max: number; online: boolean; selected: boolean };
+        const full = sv.maxPlayers > 0 && sv.players >= sv.maxPlayers, kind = SERVER_KIND[sv.type] ?? SERVER_KIND[0];
+        // system_servers.name overrides the classic "<kind> <index>" label; the roster row is wide, so no cut needed
+        const label = (sv.name ?? "").trim() || `${this.str(...kind.name)} ${pad3(sv.index)}`;
+        return {
+          label,
+          color: !sv.online ? SERVER_CARD_COLOR.closed : full ? SERVER_CARD_COLOR.full : SERVER_CARD_COLOR.normal,
+          players: sv.players, max: sv.maxPlayers, online: sv.online, selected: i === c.chSelected,
+        };
+      }).filter(Boolean),
+      top: this.serverTop,
+      total: list.length,
+      enterEnabled: !c.busy && !!c.servers[c.chSelected]?.online,
+      refreshEnabled: !c.busy,
+    });
+  }
+
+  /** channel list into the custom panel (serverChannelPanels.ts): the first 11 channels, as before */
+  private paintChannelPanel(): void {
+    const p = this.scPanels, c = this.ctl;
+    if (!p) return;
+    const rows = (c.channels?.channelPlayers ?? []).slice(0, VISIBLE_CHANNELS);
+    p.setChannel({
+      caption: c.chrome().serverLabel || (this.textOf("ssServerCaption") ?? ""),
+      rows: rows.map((n, i) => ({
+        num: pad3(i + 1),
+        name: this.str("STR_TBL_GUI_READYROOM_NORMAL_SERVER1", "%03d-Standard server").replace("%03d", pad3(i + 1)),
+        players: n, max: c.channels!.maxPerChannel,
+      })),
+      selected: c.chSelected,
+      hover: this.serverHover,
+      enterEnabled: !c.busy && rows.length > 0,
+      prevEnabled: !c.busy && c.servers.length > 1,
+      refreshEnabled: !c.busy,
+    });
   }
 
   private rooms() { return sortRooms(this.ctl.session?.lobby.roomList() ?? [], this.ctl.roomSort); }
@@ -575,9 +1572,11 @@ export class LobbyScreenCross {
     }
   }
 
-  /** lbSpecialWar / lbSpecialWarWin: the served rows trade their Empty art for button / description / title / arrow (see
-   *); a click on any of the four closes the window, plays PlaySound(4) (0x827a0e) and runs the row. The hover
-   * highlight of SetStateSpecialWarButton 0x827550 is not ported. */
+  /** lbSpecialWar / lbSpecialWarWin: every row shows its button / description / title / arrow — the card design is the
+   * .sw-row CSS of the skin pass in build; a click on any of the four of a SERVED row closes the window, plays
+   * PlaySound(4) (0x827a0e) and runs the row (the card takes the pointer: its texts / arrow are pointer-transparent).
+   * An unavailable mode is a dimmed .sw-off card with no listener, and the pack's Empty stamp stays hidden. The hover
+   * highlight of SetStateSpecialWarButton 0x827550 is the CSS :hover of .sw-row now. */
   private wireSpecialWar(): void {
     const gui = this.gui!, c = this.ctl;
     const open = (on: boolean, snd: string) => () => { playUiSound(snd); this.specialWar = on; this.paint(); };
@@ -586,9 +1585,9 @@ export class LobbyScreenCross {
     for (const row of SPECIAL_WAR) {
       gui.setText(row.ctl[1], this.str(...row.desc));
       gui.setText(row.ctl[2], this.str(...row.title));
-      gui.show(row.empty, !row.mode);
+      gui.show(row.empty, false); // the Empty stamp is pack art: the card carries the state (skin pass in build)
       for (const n of row.ctl) {
-        gui.show(n, !!row.mode);
+        gui.show(n, true); // every row renders; an unavailable mode is dimmed by .sw-off and has no listener below
         const b = gui.get(n);
         if (!b || !row.mode) continue;
         b.el.style.cursor = "pointer";
@@ -605,13 +1604,9 @@ export class LobbyScreenCross {
 
   private wireCreate(): void {
     const gui = this.gui!, c = this.ctl;
-    // [RECRIADO] user choice 2026-10-13: centred in the 1024x768 view. The Cross pack puts lbCreateWin at 292,207 (486x500) and the
-    // exe open handler 0x8325a0 does not move it, so the original sits low and right.
-    const win = gui.get("lbCreateWin");
-    if (win) {
-      win.el.style.left = `${win.node.x + ((1024 - win.node.w) >> 1) - 292}px`;
-      win.el.style.top = `${win.node.y + ((768 - win.node.h) >> 1) - 207}px`;
-    }
+    // Nova layout (novaSkin.ts): lbCreateWin is placed by relayoutWindows at build time (184,129), centred
+    // over the lobby panel field (8..847 x 38..721) instead of its Cross-pack place. No centring override here:
+    // wireCreate runs after relayoutWindows and would otherwise pull it back to the old exact-centre spot.
     this.inputs.title = gui.edit("lbCreateTitleValue", { maxLength: 30, onInput: (v) => c.input("roomName", v) });
     this.inputs.pwd = gui.edit("lbCreatePasswordValue", { maxLength: 4, onInput: (v) => c.input("roomPassword", v) });
     const mode = (d: number) => {
@@ -656,36 +1651,62 @@ export class LobbyScreenCross {
       }
     }
     const join = (on: boolean) => { if (c.create && c.create.limitEnter !== on) c.click("hit", "chk:inter"); };
+    // create-room checkboxes are CSS boxes now (makeCssCheck in skinLobbyPanels; the pack sprites are gone).
+    // wireCssCheck(name, hit) queues the tick handler: the box root AND its label child (the …Key EditBox
+    // inside the CheckBox node, which sits on top of the box in the DOM) both fire it, once per click.
+    // The handler checks the live state itself, so a repaint changing cr between paints needs no rewiring.
+    const wireCssCheck = (name: string, hit: () => void): void => {
+      const b = gui.get(name);
+      if (!b || b.el.dataset.cssWired) return;
+      b.el.dataset.cssWired = "1";
+      this.cssCheckHits.set(name, hit);
+      const fire = (e: Event) => { e.stopPropagation(); b.el.classList.contains("lb-check-off") ? undefined : hit(); };
+      b.el.addEventListener("click", fire);
+      // the label child (…Key / MapNameN / rrCreateRandomMap) rides inside the box root: a click on it
+      // bubbles to the root listener above, so it ticks too — no extra wiring needed for the label.
+      b.el.style.cursor = "pointer";
+    };
+    const hit = (p: string, c2: string) => () => { const cr = c.create; if (!cr || cr.busy) return; c.click(p, c2); };
+    wireCssCheck("lbPasswordCheck", hit("hit", "chk:pwd"));
+    wireCssCheck("rrCreateLimitPrimary", hit("hit", "chk:wMain"));
+    wireCssCheck("rrCreateLimitSecondary", hit("hit", "chk:wSub"));
+    wireCssCheck("rrCreateLimitThrow", hit("hit", "chk:wThrow"));
+    wireCssCheck("rrCreateLimitRPG7", hit("hit", "chk:wRpg"));
+    wireCssCheck("rrObserver1PV_Only", hit("hit", "chk:obsFirst"));
+    wireCssCheck("rrObserver3PV_Free", hit("hit", "chk:obsThird"));
+    wireCssCheck("rrObserver1PV_Free", hit("hit", "chk:obsOn"));
+    wireCssCheck("rrObserverEnemy_Free", hit("hit", "chk:obsEnemy"));
+    wireCssCheck("rrObserverEnemyHP_Free", hit("hit", "chk:obsHp"));
+    wireCssCheck("rrCreateTeamBalanceNo", hit("hit", "bal:0"));
+    wireCssCheck("rrCreateTeamBalanceYes", hit("hit", "bal:2"));
+    wireCssCheck("rrCreateTeamBalanceYes2", hit("hit", "bal:1"));
     // random map (0x838410): rrCheckRandomMap flips room-option bit 2 and checks every map of the mode, without opening the
     // popup; rrLobbyRandomMapButton (enabled while checked, 0x8387c6) opens RandomMapWin (0x8384b0 -> CPopupRandomMap). The
     // controller opens its popup on the toggle: the toggle here confirms it at once, the button reopens it with the picks.
-    gui.get("rrCheckRandomMap")?.el.addEventListener("click", (e) => {
-      e.stopPropagation();
+    wireCssCheck("rrCheckRandomMap", () => {
       const cr = c.create;
       if (!cr || cr.busy || ROOM_MODES[cr.mode].ai) return;
       c.click("hit", "chk:rand");
       if (c.create?.rm) c.click("hit", "rm:ok");
     });
-    // rrCreateRandomMap (EditBox id -1, child of the box, no code touches it, 0x82acda): topmost control under the pointer
-    // takes the click, so it does not reach the checkbox [INFERIDO from the i3Gui hit test]; its own sprite is transparent
-    gui.get("rrCreateRandomMap")?.el.addEventListener("click", (e) => e.stopPropagation());
     // [RECRIADO] the random-map row (checkbox + its "Mapa aleatório" button child) sits 3 px lower than the pack's y 207,
     // which leaves the labelled button touching the map combo above
     const rmRow = gui.get("rrCheckRandomMap")?.el;
     if (rmRow) rmRow.style.marginTop = "3px";
     const rmOpen = () => { const cr = c.create; if (cr?.randomMap && !cr.busy) { c.click("hit", "chk:rand"); c.click("hit", "chk:rand"); } };
     for (let i = 0; i < RANDOM_MAP_ROWS; i++) {
-      const b = gui.get(`MapCheck${i}`);
-      if (!b) continue;
-      b.el.style.cursor = "pointer";
-      b.el.addEventListener("click", (e) => { e.stopPropagation(); if (c.create?.rm) c.click("hit", `rm:${i}`); });
+      if (gui.get(`MapCheck${i}`)) wireCssCheck(`MapCheck${i}`, () => { if (c.create?.rm) c.click("hit", `rm:${i}`); });
     }
+    // join-limit / team-balance are exclusive pairs in the exe, but as CSS boxes they read as plain
+    // checkboxes: Yes/No and No/Rank/Count are wired like the others below (wireCssCheck) and the
+    // controller resolves the pair (chk:inter flips, bal:N sets), so clicking the label ticks too.
+    wireCssCheck("rrCreateLimitJoinYes", () => join(true));
+    wireCssCheck("rrCreateLimitJoinNo", () => join(false));
     this.repaints.push(
       gui.button("rrCreateModePrev", () => mode(-1)), gui.button("rrCreateModeNext", () => mode(1)),
       gui.button("rrCreateTypePrev", () => step("kills", -1)), gui.button("rrCreateTypeNext", () => step("kills", 1)),
       gui.button("rrCreateTimePrev", () => step("time", -1)), gui.button("rrCreateTimeNext", () => step("time", 1)),
       gui.button("rrCreateMapCombo", map),
-      gui.button("rrCreateLimitJoinYes", () => join(true)), gui.button("rrCreateLimitJoinNo", () => join(false)),
       // exe 0x8387e0 / 0x838830: setInputDisable only (never setControlState), so the sprite stays state 0 when unchecked
       gui.button("rrLobbyRandomMapButton", rmOpen, () => !!c.create?.randomMap && !c.create.busy, 0),
       gui.button("RandomMapConfirm", () => c.click("hit", "rm:ok")), gui.button("RandomMapCancel", () => c.click("hit", "rm:cancel")),
@@ -998,10 +2019,33 @@ export class LobbyScreenCross {
     const r = this.stage.design.getBoundingClientRect();
     this.ctx = this.menu = { nick, items, slot };
     this.fillRows(this.ctxRows, items.map((c) => this.str(CMC_TEXT[c][0], CMC_TEXT[c][1])), 0, -1);
-    win.el.style.left = `${Math.max(0, Math.min((e.clientX - r.left) * 1024 / r.width, 1024 - win.node.w))}px`;
-    win.el.style.top = `${Math.max(0, Math.min((e.clientY - r.top) * 768 / r.height, 768 - win.node.h))}px`;
+    // SVG icon in front of each label (fillRows wrote plain text)
+    this.ctxRows.forEach((d, i) => {
+      const c = items[i];
+      if (c === undefined) return;
+      const label = d.textContent ?? "", ic = document.createElement("span"), t = document.createElement("span");
+      ic.className = "lb-btn-ic"; ic.innerHTML = LB_ICON[CTX_ICON[c]] ?? "";
+      t.textContent = label;
+      d.replaceChildren(ic, t);
+    });
+    win.el.style.left = `${Math.max(0, Math.min((e.clientX - r.left) * DESIGN_W / r.width, DESIGN_W - win.node.w))}px`;
+    win.el.style.top = `${Math.max(0, Math.min((e.clientY - r.top) * DESIGN_H / r.height, DESIGN_H - win.node.h))}px`;
     gui.show("ContextMenu");
     document.addEventListener("pointerdown", this.ctxOutside, true);
+  }
+
+  /** the right-click menu in the lobby's language: pack art off, dark plate, wider box, rows as icon + label with a hover plate */
+  private skinContextMenu(): void {
+    const b = this.gui?.get("ContextMenu");
+    if (!b || b.el.dataset.skin) return;
+    b.el.dataset.skin = "1";
+    for (const s of b.shapes) s.style.display = "none";
+    const list = this.gui?.get("ctList");
+    if (list) for (const s of list.shapes) s.style.display = "none";
+    b.el.classList.add("lb-ctx");
+    b.node.w = CTX_W; b.el.style.width = `${CTX_W}px`;
+    if (list) { list.node.w = CTX_W; list.el.style.width = `${CTX_W}px`; }
+    for (const d of this.ctxRows) d.classList.add("lb-ctx-row");
   }
 
   private closeContext(): void {
@@ -1168,11 +2212,10 @@ export class LobbyScreenCross {
     const page: Page = c.page;
     const loading = c.loading ?? (c.loadingRooms && page === "lobby" && !c.roomScreen ? T.loadingRooms : null);
     const chrome = c.chrome();
-    // CPhaseServerList (server cards) until a server is picked, then CPhaseChannelList (ssServerWin).
+    // custom panels (serverChannelPanels.ts) until a server is picked, then the channel panel.
     // [guest] a Watch-only session auto-enters its server + channel (controller autoEnterPendingWatch) and never
-    // picks by hand: keep both windows hidden so the server list does not flash before the auto-enter lands.
-    gui.show("ssServerListWin", page === "channels" && !c.channels && !c.guestWatch);
-    gui.show("ssServerWin", page === "channels" && !!c.channels && !c.guestWatch);
+    // picks by hand: keep both panels hidden so the server list does not flash before the auto-enter lands.
+    this.scPanels?.setVisible(page === "channels" && !c.channels && !c.guestWatch, page === "channels" && !!c.channels && !c.guestWatch);
     for (const w of ["lbUserListWin", "lbRoomWin"]) gui.show(w, page === "lobby");
     this.liveNow?.setVisible(page === "lobby");
     // 0x836850: no room picked (this+0x698 == -1) -> 0x834450 clears the values and hides lbInfoWin (vf +0x110, 0 at 0x834594)
@@ -1191,6 +2234,8 @@ export class LobbyScreenCross {
     if (page === "room" && !this.wasRoom) this.recordShown = true;
     this.wasRoom = page === "room";
     gui.show("lbCreateWin", !!c.create);
+    if (this.createBackdrop) this.createBackdrop.style.display = c.create ? "" : "none"; // dark veil behind the modal
+    if (this.roomBackdrop) this.roomBackdrop.style.display = this.adv || this.inv ? "" : "none"; // same veil behind Options / Invite
     if (page !== "lobby" || c.create) this.specialWar = false;
     gui.show("lbSpecialWarWin", this.specialWar);
     gui.show("lbJoinWin", !!c.pwdPrompt);
@@ -1198,13 +2243,21 @@ export class LobbyScreenCross {
     gui.setText("mbNickname", chrome.nickname);
     // 0x81cde9: nick colour 0 -> colour 3 (the text attr's #000000), else 0x4ad850 SetTextColor(table 0xb210a4[nick colour])
     const myColor = c.player?.state.invItem?.nickColor ?? 0;
-    gui.setColor("mbNickname", myColor ? `rgb(${(NICK_COLORS[myColor] ?? NICK_COLORS[0]).join(",")})` : "");
+    gui.setColor("mbNickname", myColor ? `rgb(${(NICK_COLORS[myColor] ?? NICK_COLORS[0]).join(",")})` : "#e8edf3");
     this.paintExp(chrome.nickname ? Number(chrome.expText) || 0 : null, chrome.rank);
     gui.setText("mbPinoValue", chrome.gold.toLocaleString("pt-BR"));
     gui.setText("mbNcCoinValue", chrome.cash.toLocaleString("pt-BR"));
     gui.setText("mbAnnounce", c.log.at(-1) ?? "");
+    // MenuBar text colours on the custom dark plates (pack texts were black on light art)
+    gui.setColor("mbExp", "#8a99ad");
+    gui.setColor("mbExpText", "#cfe2f2");
+    gui.setColor("mbPinoKey", "#93a5bc");
+    gui.setColor("mbPinoValue", "#ffe873");
+    gui.setColor("mbNcCoinKey", "#93a5bc");
+    gui.setColor("mbNcCoinValue", "#8fdcff");
+    gui.setColor("mbAnnounce", "#ffe9a8");
     this.rankIcon("mbRankMark", chrome.nickname ? chrome.rank : null);
-    if (page === "channels") { if (c.channels) this.paintServers(); else this.paintServerCards(); }
+    if (page === "channels") { if (c.channels) this.paintChannelPanel(); else this.paintServerPanel(); }
     if (page === "lobby") this.paintLobby();
     if (page === "room") this.paintRoom();
     if (page === "lobby" || page === "room") this.paintChat(page === "lobby" ? "lb" : "rr");
@@ -1252,8 +2305,15 @@ export class LobbyScreenCross {
       for (const el of els) if (this.slideHidden.delete(el)) el.style.display = "";
       if (k !== here) { for (const el of this.slideShown.get(k) ?? []) el.style.display = ""; }
       else this.slideShown.set(k, els.filter((el) => el.style.display !== "none"));
-      const d = g.axis === "x" ? s.x : s.y, tr = d ? `translate${g.axis.toUpperCase()}(${d}px)` : "";
-      for (const el of els) if (el.style.transform !== tr) el.style.transform = tr;
+      // the channel panel is restaged hard-left with the server table: it slides in from the left
+      // and back out to the left, so its x offset runs negative (every other phase keeps +offset).
+      // the lobby and room panels, like the channel panel, enter sliding left -> right and leave right -> left (offset negative, x axis)
+      const fromLeft = k === "lobby" || k === "room";
+      const d = k === "channels" ? -s.x : fromLeft ? -(g.axis === "x" ? s.x : s.y) : g.axis === "x" ? s.x : s.y;
+      const axis = fromLeft ? "x" : g.axis;
+      // the COD layout scale (novaSkin.ts codTransform) rides along with the slide offset: a scaled
+      // rail window keeps its scale while it slides in/out instead of jumping to full size mid-animation
+      for (const el of els) { const tr = codTransform(el.dataset.name ?? "", axis, d); if (el.style.transform !== tr) el.style.transform = tr; }
     }
     if (this.slideLoop) return;
     this.slideLoop = true;
@@ -1293,6 +2353,18 @@ export class LobbyScreenCross {
     gui.show("mbExpBar", !!e && !e.note);
     const pieces = Array.from(gui.get("mbExpGage")?.el.children ?? []).filter((c) => !c.classList.contains("op-text")) as HTMLElement[];
     pieces.forEach((p, i) => (p.style.display = e && i < e.shapes ? "" : "none"));
+    // custom DOM fill (the pack gage pieces are atlas crops): width = the exp percentage, same
+    // 0..100 the mbExp text shows, so the bar fills exactly as much as the player's current exp
+    const fill = gui.get("mbExpBar")?.el.querySelector<HTMLElement>("[data-mb-exp-fill]");
+    if (fill) {
+      const pct = !e || e.note ? 0 : Math.max(0, Math.min(100, e.shapes * 5));
+      fill.style.width = `${pct}%`;
+    }
+    // exp text centred over the bar (mbExpText/mbExp share the bar's column in the pack)
+    for (const n of ["mbExpText", "mbExp"]) {
+      const t = gui.get(n)?.el.querySelector<HTMLElement>(":scope > .op-text");
+      if (t) t.style.textAlign = "center";
+    }
   }
 
   /** mbAnnounce flow (ANNOUNCE_SPEED): the EditBox slides left from the view's right edge until its text is out, then again */
@@ -1312,28 +2384,30 @@ export class LobbyScreenCross {
       x -= dt * ANNOUNCE_SPEED;
       if (x < -w) x = view;
       b.el.style.left = `${x}px`;
+      // marquee clip at the NOTICE chip's vertical border: the sliding text is cut exactly when
+      // its right (leading) edge reaches that border — nothing is drawn left of it, not even a
+      // glyph tail. The text paints from the element's left edge (x) to x + w (width in the same
+      // design px the range measured), so the left inset is chipEdge - x while the text still
+      // crosses the border, and once x + w <= chipEdge the text has fully passed: hide it whole
+      // and wrap back to the right edge. Chip width: text "NOTICE" at 9px/800 with 2px tracking is
+      // ~48px + padding 18/14 + the 1px right border = ~81 design px; measured live from the chip
+      // element so the cut always lands on its border, whatever the stage scale.
+      const bar = this.gui?.get("mbAnnounceBar")?.el;
+      const chipEl = bar?.querySelector<HTMLElement>("[data-skin-plate]:not(:first-child)");
+      let chipEdge = 81;
+      if (bar && chipEl) {
+        const barRect = bar.getBoundingClientRect(), chipRect = chipEl.getBoundingClientRect();
+        const scale = barRect.width / 1024 || 1;
+        chipEdge = (chipRect.right - barRect.left) / scale;
+      }
+      const passed = x + w <= chipEdge;
+      b.el.style.clipPath = passed ? "inset(0 100% 0 0)" : `inset(0 0 0 ${Math.max(0, chipEdge - x)}px)`;
+      if (passed) x = view;
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
 
-  private paintServers(): void {
-    const gui = this.gui!, c = this.ctl;
-    // channel list only: the servers are the cards of ssServerListWin (paintServerCards)
-    // only the first channel of each server is listed (user choice 2026-10-12): the protocol still carries the 11 channels a
-    // server needs (2400 / 2333), the others are just not drawn
-    const rows = (c.channels?.channelPlayers ?? []).slice(0, VISIBLE_CHANNELS).map((n, i) => ({ num: i + 1, name: this.str("STR_TBL_GUI_READYROOM_NORMAL_SERVER1", "%03d-Standard server").replace("%03d", pad3(i + 1)), players: n, max: c.channels!.maxPerChannel, online: true }));
-    gui.setText("ssServerCaption", c.chrome().serverLabel || (this.textOf("ssServerCaption") ?? ""));
-    for (let i = 0; i < SERVER_ROWS; i++) {
-      const r = rows[i], k = i + 1;
-      gui.setText(`ssSlotNumber${k}`, r ? String(r.num) : "");
-      gui.setText(`ssSlotServer${k}`, r?.name ?? "");
-      gui.show(`ssSlotUserGage${k}`, !!r?.online);
-      if (r?.online) gui.setState(`ssSlotUserGage${k}`, gaugeState(r.players, r.max, GAUGE_LEVELS.channel));
-    }
-    this.place("ssSelect", c.chSelected < rows.length ? c.chSelected * SERVER_ROW_H : null);
-    this.place("ssFocus", this.serverHover >= 0 && this.serverHover < rows.length ? this.serverHover * SERVER_ROW_H : null);
-  }
 
   /** moves a highlight bar to `top` (design px inside its parent), hidden on null */
   private place(name: string, top: number | null): void {
@@ -1343,10 +2417,62 @@ export class LobbyScreenCross {
     if (top !== null) b.el.style.top = `${top}px`;
   }
 
+  /** One header caption as a space-between flex row: title far left, [server - channel] far right. Geometry
+   *  only (box + the hidden source box); the two items are built and filled by syncHeaderRow on every paint.
+   *  Idempotent per caption: the headRow marker guards a second skin pass. */
+  private headerRow(capName: string): void {
+    const gui = this.gui;
+    if (!gui) return;
+    const cap = gui.get(capName), srv = gui.get("lbRoomServerInfo");
+    const win = gui.get(capName === "rrRoomCaption" ? "rrRoomWin" : "lbRoomWin");
+    if (!cap || !win || cap.el.dataset.headRow) return;
+    cap.el.dataset.headRow = "1";
+    cap.node.x = 9; cap.node.w = Math.max(60, win.node.w - 18);
+    cap.el.style.left = "9px"; cap.el.style.width = `${cap.node.w}px`;
+    cap.el.style.margin = "0"; cap.el.style.padding = "0";
+    // the source box itself must not render: hidden whole (its text is only the paint's source, mirrored
+    // into the header row) — left visible it draws [server - channel] at x=25, on top of the title
+    if (srv) srv.el.style.display = "none";
+  }
+
+  /** Rebuilds one header caption's two flex items from scratch — layoutText overwrites the caption .op-text's
+   *  textContent whenever the caption is laid out again (it detects "not ours any more" via textContent !==
+   *  dataset.laid, which wrapped child spans always trip), so a one-time wrap in the skin pass — or only
+   *  mirroring into existing items — loses the spans on the very next caption layout. Sources: the caption's
+   *  own paint string (dataset.raw) and lbRoomServerInfo's text; that source box stays display:none.
+   *  No-op until the caption has its .op-text (the first setText creates it for captions without pack text). */
+  private syncHeaderRow(capName: string): void {
+    const gui = this.gui;
+    if (!gui) return;
+    const capTxt = gui.get(capName)?.el.querySelector<HTMLElement>(":scope > .op-text");
+    const srvTxt = gui.get("lbRoomServerInfo")?.el.querySelector<HTMLElement>(":scope > .op-text");
+    if (!capTxt || !srvTxt) return;
+    capTxt.classList.add("lb-head-row");
+    const leftText = capTxt.dataset.raw ?? capTxt.textContent ?? "";
+    const srvText = srvTxt.textContent ?? "";
+    capTxt.textContent = "";
+    const left = document.createElement("span");
+    left.dataset.capItem = "";
+    left.textContent = leftText;
+    const right = document.createElement("span");
+    right.dataset.srvItem = "";
+    right.textContent = srvText;
+    capTxt.appendChild(left);
+    capTxt.appendChild(right);
+  }
+
+  /** both space-between headers: the lobby's [Room List] and the room's [room number + name] — paintLobby /
+   *  paintRoom call this right after their setText */
+  private syncRoomHeader(): void {
+    this.syncHeaderRow("lbRoomWinCaption");
+    this.syncHeaderRow("rrRoomCaption");
+  }
+
   private paintLobby(): void {
     const gui = this.gui!, c = this.ctl, rooms = this.rooms();
     this.roomTop = Math.max(0, Math.min(this.roomTop, rooms.length - ROOM_ROWS));
     gui.setText("lbRoomServerInfo", c.chrome().serverLabel);
+    this.syncRoomHeader();
     for (let i = 0; i < ROOM_ROWS; i++) {
       const r = rooms[this.roomTop + i], k = i + 1, waiting = r?.state === 1;
       gui.setText(`lbSlotIdx${k}`, r ? pad3(r.roomId + 1) : "");
@@ -1480,7 +2606,15 @@ export class LobbyScreenCross {
     const shown = rows.slice(Math.max(0, end - n), end);
     this.lines(`${p}TextBox`, shown.map((r) => ({ text: r.text, color: `rgb(${r.color[0]},${r.color[1]},${r.color[2]})` })), false, true);
     const tabs: Record<string, string> = CHAT_TAB[p];
-    for (let k = 1; k <= 4; k++) gui.setState(`${p}ChatTab${k}`, tabs[k] && c.chatTab === tabs[k] ? 1 : 0);
+    for (let k = 1; k <= 4; k++) {
+      const on = !!tabs[k] && c.chatTab === tabs[k];
+      const b = gui.get(`${p}ChatTab${k}`);
+      if (!b) continue;
+      // skinned lobby tabs carry no state sprites any more: their selected look is the .on class;
+      // the ready-room tabs keep the pack art and its states
+      if (b.el.dataset.skinTab) b.el.classList.toggle("on", on);
+      else gui.setState(`${p}ChatTab${k}`, on ? 1 : 0);
+    }
   }
 
   private paintCreate(): void {
@@ -1514,6 +2648,15 @@ export class LobbyScreenCross {
     // while the random map is on the map combo is hidden (0x8387c6)
     gui.paintCheck("rrCheckRandomMap", cr.randomMap);
     gui.show("rrCreateMapCombo", !cr.randomMap);
+    // CSS checkboxes are locked (".lb-check-off": no pointer, dimmed) where the exe locks them:
+    // special-weapon modes lock every weapon box (the lock icons show it), AI rooms lock the balance
+    // trio and the random-map box — the controller ignores those hits, the look now matches.
+    const cssOff = (name: string, off: boolean) => gui.get(name)?.el.classList.toggle("lb-check-off", off);
+    for (const n of ["rrCreateLimitPrimary", "rrCreateLimitSecondary", "rrCreateLimitThrow", "rrCreateLimitRPG7"]) cssOff(n, !!md.special || cr.busy);
+    cssOff("rrCreateLimitMelee", true);
+    cssOff("rrCheckRandomMap", !!md.ai || cr.busy);
+    for (const n of ["rrCreateTeamBalanceNo", "rrCreateTeamBalanceYes", "rrCreateTeamBalanceYes2"]) cssOff(n, !!md.ai || cr.busy);
+    for (const n of ["rrCreateLimitJoinYes", "rrCreateLimitJoinNo", "rrObserver1PV_Only", "rrObserver3PV_Free", "rrObserver1PV_Free", "rrObserverEnemy_Free", "rrObserverEnemyHP_Free", "lbPasswordCheck"]) cssOff(n, cr.busy);
     // RandomMapWin (OnOpenPopup 0x8b11d0): MapCheck i + MapName i (stage name) for the mode's maps, the rest hidden
     const rm = cr.rm;
     gui.show("RandomMapWin", !!rm);
@@ -1536,6 +2679,9 @@ export class LobbyScreenCross {
     ];
     for (const [n, on] of checks) gui.paintCheck(n, on);
     for (const n of ["Primary", "Secondary", "Melee", "Throw", "RPG7"]) gui.show(`rrCreateLimit${n}_Lock`, !!md.special || n === "Melee");
+    // 3PV free cannot be ticked while 1PV-only is on (controller guard): show it locked, like the exe:
+    // ObsTPS_2 clears and locks "3ª pessoa livre" (SetLockObserver3PV).
+    cssOff("rrObserver3PV_Free", cr.busy || (cr.watch & WATCH.FIRST_ONLY) !== 0);
   }
 
   /** rrAdvencedWin checkboxes from the owner's copy; the weapon boxes and their locks (rrLimit*Lock) follow the mode */
@@ -1589,6 +2735,7 @@ export class LobbyScreenCross {
     const gui = this.gui!, c = this.ctl, rs = c.roomScreen, r = rs?.room, info = r?.room;
     if (!r) return;
     gui.setText("rrRoomCaption", info ? `${pad3(info.roomId + 1)}  ${info.name}` : "");
+    this.syncRoomHeader();
     gui.show("rrKey", ((info?.opts?.flag ?? 0) & STAGE_PASSWORD) !== 0);
     // GM observer: chkObserver (id 1247, notify 0x7c43dc) + editObserver STR_TBL_GUI_OBSERVER (0x7d2d15); the web shows it to a GM who
     // is not the leader, as the 2017 CkGMObserver, and READY then goes out with mode 2 (controller) [INFERIDO: the exe's show rule]
@@ -1736,7 +2883,7 @@ export class LobbyScreenCross {
     const gui = this.gui!, c = this.ctl, r = c.roomScreen?.room;
     if (!r) return;
     const win = gui.get("rrRecordWin");
-    if (win) win.el.style.top = `${this.recordShown ? RECORD_WIN.shownY : RECORD_WIN.foldedY}px`;
+    if (win) win.el.style.top = `${this.recordShown ? RECORD_COD.shownY : RECORD_COD.foldedY}px`; // COD fold places (novaSkin.ts); RECORD_WIN keeps the exe fold on the 2017 shell
     gui.setText("rrRecordCaption", this.recordShown ? this.str("STR_TBL_GUI_READY_DETAIL_INFO1", "< Detailed information >") : this.str("STR_TBL_GUI_READY_DETAIL_INFO2", "< Detailed information >"));
     const ins = c.inspect, mine = r.slots[r.mySlot], chrome = c.chrome(), my = c.player?.state.record ?? null, myClan = this.slotClan(r.mySlot);
     const who = ins
@@ -1804,6 +2951,7 @@ export class LobbyScreenCross {
     if (key === this.msgKey) return;
     this.msgKey = key;
     gui.get("cxMsgWin")?.el.remove();
+    this.msgBackdrop?.remove(); this.msgBackdrop = null;
     if (text === null) return;
     const f = guiFont(10, 400), lines = text.split("\n");
     const tw = Math.max(...lines.map((l) => [...l].reduce((a, ch) => a + f.w(ch), 0))), th = f.lineH * lines.length;
@@ -1828,15 +2976,42 @@ export class LobbyScreenCross {
         ...(buttons === "none" ? [] : buttons === "ok" ? [button("cxMsgConfirm", cx - 30)] : [button("cxMsgConfirm", cx - 65), button("cxMsgCancel", cx + 5)]),
       ],
     };
-    gui.build(win, this.stage.design, Math.trunc((1024 - win.w) / 2), Math.trunc((768 - win.h) / 2));
+    gui.build(win, this.stage.design, Math.trunc((1024 - win.w) / 2), Math.trunc((BAR_TOP + BAR_BOTTOM - win.h) / 2)); // centred between the top and bottom bar
     gui.setText("cxMsgCaption", this.textOf("cxMsgCaption") ?? "");
     gui.setText("cxMsgMessage", text);
+    this.skinMessageBox();
     for (const name of ["cxMsgConfirm", "cxMsgCancel"]) {
       if (!gui.get(name)) continue;
       gui.setText(name, this.textOf(name) ?? "");
       const [pl, ctl] = CROSS_CLICK[name], snd = CROSS_SOUND[name];
       gui.button(name, () => { if (snd) playUiSound(snd); this.ctl.click(pl, ctl); });
+      this.skinButton(name, false); // same code-drawn button as the lobby's (the pack art of the box buttons is dropped)
+      gui.get(name)?.el.querySelector(":scope > .lb-btn-ic")?.remove(); // closing buttons: text only
     }
+  }
+
+  /** the notice modal in the lobby's language: dark plate + header bar + hairline separator + readable text, veil behind it */
+  private skinMessageBox(): void {
+    const gui = this.gui!, win = gui.get("cxMsgWin");
+    if (!win) return;
+    for (const s of win.shapes) s.style.display = "none";
+    win.el.classList.add("lb-skin-root");
+    const cap = gui.get("cxMsgCaption");
+    if (cap) {
+      for (const sh of cap.shapes) sh.style.display = "none";
+      cap.node.h = 40; cap.el.style.height = "40px";
+      cap.el.classList.add("lb-skin-head");
+    }
+    const sep = gui.get("cxMsgSeparate");
+    if (sep) {
+      for (const sh of sep.shapes) sh.style.display = "none";
+      sep.el.style.cssText += ";height:1px;background:linear-gradient(90deg,transparent,#4cc3ff55 18%,#4cc3ff55 82%,transparent)";
+    }
+    gui.get("cxMsgMessage")?.el.classList.add("lb-msg-text");
+    const bd = document.createElement("div");
+    bd.className = "lb-create-backdrop";
+    win.el.parentElement?.insertBefore(bd, win.el);
+    this.msgBackdrop = bd;
   }
 
   /** PlayerStore of the Game session (inventory + equipped loadout), null outside a channel. */

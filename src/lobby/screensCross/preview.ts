@@ -11,7 +11,30 @@ import { CrossShowroom, type CameraLook } from "./showroom.ts";
 
 /** CStageReady::ChangeStep 0x5135d0: no step (servers, lobby, room) = Idle (0x513a04), profile = Left (0x513a87);
  * CStepInventory (0x842604) and CStepShop (0x84d697) ask Right */
-const LOOK: Record<Page, CameraLook> = { channels: 0, lobby: 0, room: 0, inventory: 2, shop: 2, profile: 1, clan: 0 };
+const LOOK: Record<Page, CameraLook> = { channels: 0, lobby: 0, room: 0, inventory: 0 /* staged like the shop */, shop: 0 /* the shop stages him like the lobby (idle look + charaShiftFor), not the exe's Right look */, profile: 0, clan: 0 };
+
+/**
+ * COD staging of the character (novaSkin.ts/app.ts): the panels own the left of the screen, so he stands on the RIGHT.
+ *  - server list / channel list: the panel (8..548) fills the left field, so he stands just right of it (2.5).
+ *  - lobby: the room list (8..592) and the info / waiting-list column (600..859) fill most of the screen, so he stands
+ *    further right, in the free field (x ~859..1024) under the Quick Live card (4.2). The number is the same showroom
+ *    unit as the channel's 2.5 (setCharaShift): raise it to push him further right, lower it to bring him back.
+ *  - room: the teams panel (8..592) takes the lobby room-list slot and the detailed-information card sits at the
+ *    bottom of the right column (632..1016), so he stands at the same 2.5 between the two.
+ * Every other page keeps the original holder position.
+ */
+const CHARA_SHIFT_CHANNELS = 2.5;
+const CHARA_SHIFT_LOBBY = 2.5;
+const CHARA_SHIFT_ROOM = 2.5;
+/** shop: same stand as the lobby (right side of the screen, panels on the left) */
+const CHARA_SHIFT_SHOP = CHARA_SHIFT_LOBBY;
+function charaShiftFor(ctl: Lobby2017): number {
+  if (ctl.page === "channels") return CHARA_SHIFT_CHANNELS;
+  if (ctl.page === "lobby") return CHARA_SHIFT_LOBBY;
+  if (ctl.page === "room") return CHARA_SHIFT_ROOM;
+  if (ctl.page === "shop" || ctl.page === "inventory" || ctl.page === "profile") return CHARA_SHIFT_SHOP;
+  return 0;
+}
 
 // Background fetch of the models a shop / inventory grid shows, before the player clicks one: the preview loads the clicked
 // model only on click (showroom.ts / preview3d.ts show), so the first click waited for the download. Each grid paint replaces
@@ -67,6 +90,7 @@ export class CrossPreview {
   paint(): void {
     const c = this.ctl;
     this.showroom.setLook(LOOK[c.page]);
+    this.showroom.setCharaShift(charaShiftFor(c));
     if (c.loading) return; // the character on screen stays until the page has loaded
     // no character before a channel is entered (the server list has no preview3d overlay) [INFERIDO]
     // the room shows its character on the 2017 MapInfo scene's "chara" tab only: the Cross room always has it

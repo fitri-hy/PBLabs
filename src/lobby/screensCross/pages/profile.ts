@@ -18,9 +18,14 @@ import { CARDS_PER_SET, TASKS_PER_CARD, emptyMissionState } from "../../../net/m
 import { itemName } from "../../state/itemNames.ts";
 import { TEXT_FONT } from "../../ui/i3Gui.ts";
 import { LEVEL_ICON } from "../crossMap.ts";
-import { BASE, buildWindows, loadPack, nickCss, onClick, pageGui, setIcon, setTab, type PageCtx, type Texts } from "./common.ts";
+import { BASE, buildWindows, loadPack, nickCss, onClick, pageGui, setIcon, type PageCtx, type Texts } from "./common.ts";
 
 const TEXTS: Texts = {
+  // labels the skinned tabs / buttons need (drawn without pack art)
+  prProfileCaption: ["STR_TBL_DESIGNATION_TREE", "Titles"],
+  prChallengeTab: ["STR_TBL_PROFILE_CHALLENGE_CARD_TEXT1", "Missions"],
+  prDesignationTab: ["STR_TBL_DESIGNATION_TREE", "Titles"],
+  prLeave: ["STR_POPUP_LEAVE", "Leave"],
   Designation_Tree_Category_Key: ["STR_TBL_DESIGNATION_TREE", "Title Tree"],
   // the 4 badge rows of the picked title: set once at init (0xa6fa50..0xa6fade), never cleared
   prDesigzationNeedKey0: ["STR_TBL_PROFILE_RIBBON_TEXT2", "Ribbon"], prDesigzationNeedKey1: ["STR_TBL_PROFILE_ENSIGN_TEXT2", "Ensign"],
@@ -56,11 +61,16 @@ const TEXTS: Texts = {
 const HIDDEN = [
   "prCardInfoWin2", "prDesigzationChangeBG", "prCardBuyOne", "prCardShopOneDummy", "prciFinalPrizeItemImage2",
   "prciSupplyMedalMedalImage0", ...[1, 2, 3].map((i) => `prciSupplyMedalRibbonImage${i}`),
-  "prDesigzationMyInfo_Target_Combo", "prDesigzationMyInfo_Who_Combo","prDesigzationDeatailCategory", "Designation_Tree_Event_Category", // event titles: not in the tree data
+  "prDesigzationMyInfo_Target_Combo", "prDesigzationMyInfo_Who_Combo", "prDesigzationDeatailCategory", "Designation_Tree_Event_Category", // event titles: not in the tree data
   ...Array.from({ length: 6 }, (_, i) => `Designation_Tree_Option_Slot${i + 1}`),
 ];
 
 const WINDOWS = ["prProfileWin", "prCardShopWin", "prCardInfoWin", "prCardComplateWin"];
+const CAPTION_RE = new RegExp("Caption$");
+const KEY_RE = new RegExp("Key$");
+const SEPARATE_RE = new RegExp("Separate");
+const STYLE_TAG_RE = new RegExp("\\{col:[^}]*\\}|\\{\\/col\\}", "g");
+const NEWLINE_RE = new RegExp("\\\\n", "g");
 /** Designation_Tree_Slot1..44 (0xa6f47b: 0x2c) */
 const TREE_SLOTS = 0x2c;
 /** tree slot N (1..44) -> title id: CStepProfile_Designation links Designation_Tree_Slot%d to the CDesignationSet entry N-1
@@ -114,6 +124,7 @@ export class ProfilePage {
     const gui = (this.gui = pageGui(ctx, TEXTS));
     buildWindows(gui, ctx, root, WINDOWS);
     for (const n of HIDDEN) gui.hide(n);
+    this.skin(root);
     // the title's 4 required-badge images, set once at init (0xa6f940..0xa6f98b): ribbon, ensign, medal(1), master(0x13)
     BADGE_ART.forEach((a, i) => this.art(`prDesignation_NeedBadgeImage${i}`, a));
     const c = ctx.ctl;
@@ -145,6 +156,81 @@ export class ProfilePage {
     for (let i = 1; i <= TASKS_PER_CARD; i++) this.wrap(`prCslotNotice${i}`);
     this.wrap("prCardShopNotice");
     this.wrap("prCardComplateDescription");
+  }
+
+  /** The shop's look (ShopPage.skin): lb-* plate / header / tabs / buttons from app.ts, window at the left edge. The title
+   * tree, equip and card slots keep their pack art (their states are driven by paint) */
+  private skin(root: GNode): void {
+    const g = this.gui;
+    const tabs = new Set(["prChallengeTab", "prDesignationTab"]);
+    const buttons = new Set(["prLeave", "prDesigzationGetButton", "prCardInfo", "prCardBuyAll", "prCardDeleteAll",
+      "prCardShopConfirm", "prCardShopCancel", "prciConfirm", "prCardComplateConfirm"]);
+    const primary = new Set(["prDesigzationGetButton", "prCardBuyAll", "prCardShopConfirm", "prciConfirm", "prCardComplateConfirm"]);
+    const flat = (n: GNode): void => {
+      for (const s of g.get(n.name)?.shapes ?? []) {
+        if (!s.matches(".op-text") && !s.querySelector(".op-text")) s.style.display = "none";
+      }
+    };
+    const strip = (n: GNode): void => {
+      const b = g.get(n.name);
+      if (b) {
+        for (const s of b.shapes) {
+          if (!s.matches(".op-text") && !s.querySelector(".op-text")) s.remove();
+        }
+        b.shapes = [];
+        b.states = [];
+      }
+    };
+    const cls = (n: GNode, ...c: string[]): void => { g.get(n.name)?.el.classList.add(...c); };
+    const walk = (n: GNode): void => {
+      if (CAPTION_RE.test(n.name)) {
+        flat(n);
+        cls(n, "lb-skin-head", "pr-head");
+        g.get(n.name)?.el.style.setProperty("display", "flex", "important");
+      } else if (tabs.has(n.name)) {
+        strip(n);
+        cls(n, "lb-chat-tab");
+      } else if (buttons.has(n.name)) {
+        strip(n);
+        cls(n, "lb-btn");
+        if (!primary.has(n.name)) cls(n, "lb-btn-ghost");
+      } else if (SEPARATE_RE.test(n.name)) {
+        flat(n);
+        cls(n, "pr-sep");
+      } else if (n.cls === "Static" && n.tpl === "Frame") {
+        flat(n);
+        cls(n, "lb-skin-frame");
+      }
+      for (const c of n.children ?? []) walk(c);
+    };
+    const find = (n: GNode, name: string): GNode | undefined => {
+      if (n.name === name) return n;
+      for (const c of n.children ?? []) { const f = find(c, name); if (f) return f; }
+      return undefined;
+    };
+    for (const w of WINDOWS) {
+      const n = find(root, w);
+      if (!n) continue;
+      // plate: the window itself when it is a real panel, else its biggest non-control child
+      const plate = n.w < 1000 ? n : [...(n.children ?? [])].filter((c) => c.cls !== "Button" && c.cls !== "EditBox" && c.w > 0 && c.w < 1000).sort((a, b) => b.w * b.h - a.w * a.h)[0];
+      if (plate) {
+        flat(plate); cls(plate, "lb-skin-root");
+        const el = g.get(plate.name)?.el;
+        if (plate !== n) el?.parentElement?.insertBefore(el, el.parentElement.firstChild);
+      }
+      walk(n);
+    }
+    // same place as the shop window, so the character stands free on the right
+    const win = g.get("prProfileWin");
+    if (win && win.node.w < 1000) { win.node.x = 8; win.el.style.left = "8px"; }
+    if (document.head.querySelector("style[data-pr-skin]")) return;
+    const st = document.createElement("style");
+    st.dataset.prSkin = "";
+    st.textContent = ".pr-sep{background:linear-gradient(90deg,transparent,rgba(76,195,255,.35) 18%,rgba(76,195,255,.35) 82%,transparent) !important;height:1px !important;border:none !important}"
+      + ".pr-head{display:flex !important;align-items:center !important;justify-content:flex-start !important;padding:0 10px !important;z-index:3 !important;box-sizing:border-box !important}"
+      + ".pr-head .op-text{position:static !important;display:flex !important;align-items:center !important;width:100% !important;height:100% !important;color:#f3f8ff !important;font-family:'Barlow','Segoe UI',Arial,sans-serif !important;font-size:13px !important;font-weight:700 !important;letter-spacing:.35px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}"
+      + `[data-name="prProfileWin"] [data-name$="Key"] .op-text{color:#8a99ad !important;font-family:'Barlow','Segoe UI',Arial,sans-serif !important;font-weight:800 !important}`;
+    document.head.appendChild(st);
   }
 
   private state() { return this.ctx.ctl.titles?.state ?? emptyTitleState(); }
@@ -221,10 +307,15 @@ export class ProfilePage {
     gui.show("prCardShopWin", mission && c.mission.popup?.kind === "buy");
     gui.show("prCardInfoWin", mission && c.mission.popup?.kind === "detail");
     if (!on) return;
-    // ChangeTab 0x869470: the challenge tab titles the frame, the designation tab leaves it empty
-    gui.setText("prProfileCaption", mission ? this.ctx.str("STR_TBL_PROFILE_CHALLENGE_CARD_TEXT1", "Missions") : "");
-    setTab(gui, "prChallengeTab", mission);
-    setTab(gui, "prDesignationTab", !mission);
+    gui.setText(
+      "prProfileCaption",
+      mission
+        ? this.ctx.str("STR_TBL_PROFILE_CHALLENGE_CARD_TEXT1", "Missions")
+        : this.ctx.str("STR_TBL_DESIGNATION_TREE", "Titles"),
+    );
+    gui.show("prProfileCaption", true);
+    gui.get("prChallengeTab")?.el.classList.toggle("on", mission);
+    gui.get("prDesignationTab")?.el.classList.toggle("on", !mission);
     gui.show("prChallengeSect", mission);
     gui.show("prDesigzationSect", !mission);
     if (mission) this.paintMission();
@@ -235,6 +326,8 @@ export class ProfilePage {
   private paintDesignation(): void {
     const c = this.ctx.ctl, gui = this.gui;
     const st = this.state(), sel = c.profile.selected, def = titleDef(sel), chrome = c.chrome();
+    gui.show("Designation_Tree_Category_Key", true);
+    gui.setText("Designation_Tree_Category_Key", this.ctx.str("STR_TBL_DESIGNATION_TREE", "Title Tree"));
     for (let n = 1; n <= TREE_SLOTS; n++) {
       const id = nodeTitle(n);
       gui.setState(`Designation_Tree_Slot${n}`, id === sel ? 2 : 0);
@@ -367,7 +460,7 @@ export class ProfilePage {
     gui.show("prCardComplateWin", !!d && c.page !== "room");
     if (!d) return;
     gui.setText("prCardComplateName", `${d.exp}   ${d.point}`);
-    gui.setText("prCardComplateDescription", d.items.length ? this.ctx.str("STR_TBL_PROFILE_REWARD_ITEM_MESSAGE", "").replace(/\{col:[^}]*\}|\{\/col\}/g, "").replace(/\\n/g, "\n") : "");
+    gui.setText("prCardComplateDescription", d.items.length ? this.ctx.str("STR_TBL_PROFILE_REWARD_ITEM_MESSAGE", "").replace(STYLE_TAG_RE, "").replace(NEWLINE_RE, "\n") : "");
     setIcon(gui, "prCardComplateDummy", d.items[0] ?? 0);
   }
 }

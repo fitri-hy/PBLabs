@@ -426,7 +426,8 @@ export class Lobby2017 {
 
 
   private onChatLine(l: ChatLine): void {
-    if (l.kind === "clan") return; // clan lines go to the clan page (ClanClient) and the battle chat, not the lobby log
+    // clan lines (855) join the lobby log too: the CLAN tab of the chat box reads them here (they were
+    // dropped while the web lobby had no clan tab and the clan page owned them)
     this.lines.push(l);
     if (this.lines.length > 100) this.lines.splice(0, this.lines.length - 100);
     if (this.page === "lobby" || this.page === "room") this.draw();
@@ -1792,7 +1793,7 @@ export class Lobby2017 {
 
   // ------------------------------------------------------------------------------------------ chat
 
-  /** The log lines of the active tab: Geral = general + server + whispers, Time = team only, Sussurro = whispers only (also read by screensCross/app.ts). */
+  /** The log lines of the active tab: Geral = everything but team (incl. clan lines), Time = team only, Clã = clan only, Sussurro = whispers only (also read by screensCross/app.ts). */
   chatRows(): ChatRow[] {
     const tab = this.page === "room" || this.chatTab !== "team" ? this.chatTab : "all";
     const out: ChatRow[] = [];
@@ -1827,6 +1828,11 @@ export class Lobby2017 {
     if (this.chatTab === "whisper") {
       if (!chat.lastWhisper) { this.say(T.chatNoWhisper); return false; }
       return chat.whisper(chat.lastWhisper, t);
+    }
+    if (this.chatTab === "clan") {
+      // the server drops a clan line from a clanless player silently (handleClanChat: p.clanId <= 0 -> return), so say it here
+      if (!this.player?.state.profile?.clanId) { this.say(T.chatNoClan); return false; }
+      return chat.sendClan(t);
     }
     return chat.send(this.chatTab === "team" && inRoom ? ChatType.TEAM : general, t);
   }

@@ -33,30 +33,33 @@ const POLL_MS = 8_000;
 const MAX_SHOWN = 8;
 
 const ICON = {
-  lock: `<svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor" style="flex:none"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 0 1 6 0v2H9z"/></svg>`,
-  play: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>`,
-  full: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>`,
-  dot: `<svg viewBox="0 0 8 8" width="8" height="8" style="flex:none"><circle cx="4" cy="4" r="4" fill="#ff4040"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" width="7" height="7" fill="currentColor" style="flex:none"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 0 1 6 0v2H9z"/></svg>`,
+  play: `<svg viewBox="0 0 24 24" width="8" height="8" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>`,
+  full: `<svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>`,
+  dot: `<svg viewBox="0 0 8 8" width="6" height="6" style="flex:none"><circle cx="4" cy="4" r="4" fill="#ff4040"/></svg>`,
+  led: `<span style="display:inline-block;width:5px;height:5px;flex:none;background:#4cc3ff;box-shadow:0 0 5px rgba(76,195,255,.8)"></span>`,
 };
 
+// Posisi (.ln: right/top) dan lebar (160px) tetap; hanya isi (font, padding, ikon, tombol) yang diperkecil.
 const CSS = `
-.ln{position:absolute;left:8px;top:46px;width:160px;max-height:668px;display:none;flex-direction:column;
-  background:rgba(8,12,16,.88);border:1px solid #3a4a56;color:#dbe6ee;font:11px Arial,Helvetica,sans-serif;
-  box-shadow:0 2px 10px rgba(0,0,0,.6);z-index:20}
-.ln-head{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#141d24;border-bottom:1px solid #3a4a56;
-  font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase}
-.ln-list{overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:5px}
-.ln-card{border:1px solid #2b3944;background:#10181f;padding:4px 5px;display:flex;flex-direction:column;gap:2px}
-.ln-row{display:flex;align-items:center;gap:4px;min-width:0}
-.ln-name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-weight:bold;font-size:11px;
-  display:flex;align-items:center;gap:3px}
+.ln{position:absolute;right:0px;top:34px;width:160px;max-height:664px;display:none;flex-direction:column;border-radius:0;
+  background:linear-gradient(180deg,rgba(18,25,34,.82),rgba(12,17,23,.86) 58%,rgba(15,21,29,.84));border:1px solid #3a4a60;border-top:2px solid #2b3a4e;color:#e8edf3;font:8px 'Barlow','Segoe UI',Arial,Helvetica,sans-serif;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.12),inset 0 -18px 34px rgba(0,0,0,.42),0 18px 44px rgba(0,0,0,.72);z-index:20}
+.ln-head{display:flex;align-items:center;gap:4px;padding:3px 5px;background:linear-gradient(180deg,#31465f,#182635 52%,#0d141e);border-bottom:1px solid #4cc3ff;
+  font-size:8px;font-weight:900;letter-spacing:1.4px;color:#eaf4ff;text-transform:uppercase}
+.ln-list{overflow-y:auto;padding:3px;display:flex;flex-direction:column;gap:3px}
+.ln-card{border:1px solid #243040;border-left:2px solid #243040;background:linear-gradient(90deg,#121922,#0c1117);padding:2px 3px;display:flex;flex-direction:column;gap:1px}
+.ln-row{display:flex;align-items:center;gap:3px;min-width:0}
+.ln-name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-weight:bold;font-size:8px;line-height:1.2;
+  display:flex;align-items:center;gap:2px}
 .ln-name span{overflow:hidden;text-overflow:ellipsis}
-.ln-sub{font-size:10px;color:#8fa5b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ln-btn{flex:none;width:22px;height:18px;padding:0;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;border:1px solid #4a6070;background:#7a1f1f;color:#fff}
+.ln-sub{font-size:7px;line-height:1.2;color:#8fa5b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln-btn{flex:none;width:16px;height:12px;padding:0;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:1px solid #3a4a60;background:linear-gradient(180deg,#26364a,#131c28 52%,#0d141e);color:#cfe2f2}
+.ln-btn:hover{border-color:#4cc3ff;color:#fff}
 .ln-btn:disabled{background:#2b3944;color:#8fa5b5;cursor:default}
-.ln-empty{color:#8fa5b5;font-size:10px;padding:4px 2px}
-.ln-foot{padding:5px 8px;border-top:1px solid #3a4a56;color:#8fa5b5;font-size:10px;white-space:nowrap}
+.ln-empty{color:#8a99ad;font-size:7px;padding:2px 1px}
+.ln-foot{padding:3px 5px;border-top:1px solid #3a4a56;color:#8a99ad;font-size:7px;white-space:nowrap}
 `;
 
 /** Skor tim: skor eksplisit dari feed, kalau tidak ada pakai rounds, lalu kills. */
@@ -68,7 +71,9 @@ function teamScore(r: LiveNowRoom, fr: boolean): number {
 
 const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Strip "Live Now" (koordinat desain 1024x768): kiri lbRoomWin, di bawah menu bar. */
+/** Strip "Live Now" (koordinat desain 1024x768): panel biru gunmetal di celah tengah lobi — sejajar origin panel
+ *  server/channel (top y=38), tepat di kanan panel Room List (berakhir x=548) dan di kiri kolom kartu info
+ *  (mulai x=770); karakter showroom tetap terlihat di belakangnya lewat plate semi-transparan. */
 export class LiveNowPanel {
   private root = document.createElement("div");
   private listEl = document.createElement("div");
@@ -150,7 +155,7 @@ export class LiveNowPanel {
             );
             return `<div class="ln-card" title="${tip}">
               <div class="ln-row">
-                <span class="ln-name">${ICON.dot}<span>${name}</span>${r.hasPassword ? ICON.lock : ""}</span>
+                <span class="ln-name">${ICON.led}<span>${name}</span>${r.hasPassword ? ICON.lock : ""}</span>
                 <button type="button" class="ln-btn" data-i="${i}" aria-label="${r.watchFree ? "Watch" : "Full"}" ${r.watchFree ? "" : "disabled"}>${r.watchFree ? ICON.play : ICON.full}</button>
               </div>
               <div class="ln-sub"><b style="color:#ffb04d">FR ${teamScore(r, true)}</b> – <b style="color:#7db4ff">${teamScore(r, false)} CT</b> · ${r.players}p · ${r.watchers}w</div>

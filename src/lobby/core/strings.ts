@@ -62,6 +62,7 @@ const K = {
   chatBlockUsage: [null, "Use /block <nickname> or /unblock <nickname>."],
   chatNoWhisper: [null, "Select a player from the list (PM) or use /w <nickname> <text>."],
   chatNoTeam: [null, "Team chat is only available inside the room."],
+  chatNoClan: [null, "You are not in a clan."],
   chatOffline: [null, "Disconnected from the chat server."],
 } as const satisfies Record<string, Entry>;
 

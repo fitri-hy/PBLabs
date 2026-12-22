@@ -31,7 +31,7 @@ function ensureStyles(): void {
   const style = document.createElement("style");
   style.id = STYLE_ID;
   style.textContent = `
-    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;800;900&display=swap');
 
     .pb-acc {
       --pb-bg: #0c1117;
@@ -827,6 +827,60 @@ function ensureStyles(): void {
     @media (prefers-reduced-motion: reduce) {
       .pb-acc__panel { animation: none; }
       .pb-account-btn, .pb-acc__field { transition: none; }
+    }
+    /* ===== Lobby skin: login / register form only (app.ts .lb-skin-* / .lb-btn) ===== */
+    .pb-acc .pb-acc__panel { font-family: 'Barlow', 'Segoe UI', Arial, sans-serif; background: linear-gradient(180deg, rgba(18,25,34,.94), rgba(12,17,23,.96)); border-left: 1px solid var(--pb-line); }
+    .pb-acc .pb-acc__brand-name, .pb-acc .pb-acc__brand-mark { font-family: 'Barlow', sans-serif; font-weight: 900; }
+
+    /* header bar (.lb-skin-head) */
+    .pb-acc .pb-acc__heading {
+      display: flex; align-items: center; min-height: 38px; padding: 0 16px; margin-bottom: 10px;
+      font: 900 14px 'Barlow', sans-serif; letter-spacing: 2.2px; text-transform: uppercase; color: #eaf4ff;
+      background: linear-gradient(180deg, #31465f, #182635 52%, #0d141e);
+      border-bottom: 2px solid var(--pb-accent);
+      box-shadow: inset 0 1px 0 rgba(180,220,255,.22), inset 0 -6px 14px rgba(0,0,0,.5), inset 4px 0 0 var(--pb-accent);
+    }
+
+    /* mode tabs (.lb-chat-tab) */
+    .pb-acc .pb-acc__tabs { gap: 4px; border-bottom: 0; margin-bottom: 12px; }
+    .pb-acc .pb-acc__tab {
+      height: 42px; min-height: 42px; padding: 0; text-align: center; color: var(--pb-muted);
+      font: 800 15px 'Barlow', sans-serif; letter-spacing: 1.4px; text-transform: uppercase;
+      border: 1px solid #2b3a4e; background: linear-gradient(180deg, #1a2432, #0d131b 55%, #0a0f16);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+    .pb-acc .pb-acc__tab:hover { color: var(--pb-text); border-color: var(--pb-accent); }
+    .pb-acc .pb-acc__tab[aria-selected="true"] { color: #fff; border-color: #7ad3ff; background: linear-gradient(180deg, #2f9bd8, #1c6ea8 55%, #144a73); }
+    .pb-acc .pb-acc__tab[aria-selected="true"]::after { display: none; }
+
+    /* fields (.lb-create-field) */
+    .pb-acc .pb-acc__label { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #7ad3ff; }
+    .pb-acc .pb-acc__field { background: linear-gradient(180deg, #0d131b, #131c28 55%, #182635); box-shadow: inset 0 1px 0 rgba(138,180,220,.1), inset 0 -2px 6px rgba(0,0,0,.45); }
+    .pb-acc .pb-acc__field:focus-within { border-color: var(--pb-accent); }
+
+    /* buttons (.lb-btn) */
+    .pb-acc .pb-account-btn {
+      border: 1px solid #7ad3ff; border-radius: 2px; color: #06121c;
+      background: linear-gradient(180deg, #8fd8ff, #4cc3ff 48%, #1c6ea8 52%, #2f9bd8);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -4px 10px rgba(6,18,28,.32);
+    }
+    .pb-acc .pb-account-btn { font: 900 17px 'Barlow', sans-serif; letter-spacing: 1.4px; }
+    .pb-acc .pb-account-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #b3e6ff, #62caff 48%, #2593d4 52%, #45b6f0); color: #06121c;
+    }
+    .pb-acc .pb-account-btn--install {
+      color: #cfe2f2; border-color: #3a4a60; background: linear-gradient(180deg, #26364a, #131c28 52%, #0d141e);
+    }
+    .pb-acc .pb-account-btn--install:hover:not(:disabled) {
+      color: #fff; border-color: var(--pb-accent); background: linear-gradient(180deg, #31465f, #182635 52%, #101926);
+    }
+    /* clip-path would cut an outside focus ring */
+    .pb-acc .pb-account-btn:focus-visible, .pb-acc .pb-acc__tab:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+    /* desktop: straight panel edge like the lobby panels, no slanted cut */
+    @media (min-width: 900px) and (min-height: 561px) {
+      .pb-acc .pb-acc__panel { clip-path: none; padding-left: 40px; padding-right: 40px; }
     }
   `;
   document.head.appendChild(style);

@@ -49,6 +49,8 @@ import { NOTE_HIDDEN, NOTE_TEXTS, NotesPage } from "./notes.ts";
 
 const WINDOW = "cmCommunityWin";
 const NICK_POPUP = "cmNicknameWin";
+/** top of the bottom bar (mbMenuBarBody, app.ts BAR_BOTTOM): the window must end above it */
+const BAR_BOTTOM = 721;
 const ROWS = 8;
 const ROW_H = 30;
 /** the window's controls with no web equivalent (see the header): hidden, never placeholders. The Msg. tab's controls are in notes.ts */
@@ -58,10 +60,15 @@ const HIDDEN = [
 ];
 
 const TEXTS: Texts = {
+  // the tab buttons wired in wire() (cmContactTab / cmNoteTab) had no text; cmNoteTab is placed before the spread so NOTE_TEXTS wins if it defines it
+  cmNoteTab: ["STR_POPUP_NOTE", "Msg."],
   ...NOTE_TEXTS,
   cmCommunityCaption: ["STR_POPUP_COMMUNITY", "Community"],
+  cmContactTab: ["STR_POPUP_FRIEND", "Friends"],
   cmFriendTab: ["STR_POPUP_FRIEND", "Friends"],
   cmBlockTab: ["STR_POPUP_BLOCK", "Block"],
+  // the third sub-tab of the friends section (UI_Project_Popup.json: cmClanTab at x122, right of cmBlockTab) had no text
+  cmClanTab: ["STR_POPUP_CLAN", "Clan"],
   cmContactListName: ["STR_POPUP_NAME", "Name"],
   // the exe's text map says STR_POPUP_RIGHT_HANDED here (a wrong key); the list's state column is STR_POPUP_STATE [INFERIDO]
   cmContactListState: ["STR_POPUP_STATE", "Status"],
@@ -87,6 +94,19 @@ const TEXTS: Texts = {
   cmNicknameCancel: ["STR_POPUP_CANCEL", "Cancel"],
 };
 
+/** buttons drawn cyan (primary); every other button is the steel ghost one */
+const PRIMARY = new Set(["cmAdd", "cmProfile", "cmNicknameConfirm", "cmUserDetailInfoPopupMsgConfirm"]);
+const SKIN_FONT = "'Barlow','Segoe UI',Arial,Helvetica,sans-serif";
+/** extras on top of the lobby's lb-* classes (app.ts skinLobbyPanels), which are global CSS of the same page */
+const SKIN_CSS = `
+.cm-key .op-text{color:#7ad3ff !important;font-family:${SKIN_FONT} !important;font-weight:800 !important;letter-spacing:.8px !important;text-transform:uppercase !important}
+.cm-text .op-text{color:#e8edf3 !important;font-family:${SKIN_FONT} !important;font-weight:700 !important}
+.cm-msg .op-text{color:#e8edf3 !important;font-family:${SKIN_FONT} !important;font-weight:700 !important}
+.cm-sep{background:linear-gradient(90deg,transparent,#4cc3ff55 18%,#4cc3ff55 82%,transparent) !important;height:1px !important;border:none !important}
+.cm-select{background:linear-gradient(90deg,rgba(28,53,80,.45),rgba(18,30,46,.3)) !important;border:1px solid #4cc3ff !important;border-left:3px solid #7ad3ff !important;box-sizing:border-box !important}
+.cm-btn .op-text{letter-spacing:.8px !important;font-size:10px !important}
+.cm-backdrop{position:absolute;inset:0;background:rgba(4,8,13,.68);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);pointer-events:none}`;
+
 interface Row { f: Friend; idx: number }
 type Msg = { kind: "accept" | "refuse" | "delete"; idx: number; nick: string };
 
@@ -108,6 +128,8 @@ export class CommunityPage {
   private nickMode: "add" | "find" = "add";
   private nickBox: HTMLInputElement | null = null;
   private repaints: (() => void)[] = [];
+  /** veils behind the two popups (nick, confirm) */
+  private veils: { el: HTMLElement; on: () => boolean }[] = [];
 
   static async create(ctx: PageCtx, addFriend: (nick: string) => void, inviteFriend: (nick: string) => void, openMenu: OpenMenu): Promise<CommunityPage> {
     const popRoot = await jsonOnce<{ root: GNode }>(`${BASE}/UI_Project_Popup.json`);
@@ -118,6 +140,10 @@ export class CommunityPage {
     const g = (this.gui = pageGui(ctx, TEXTS));
     buildWindows(g, ctx, root, [WINDOW, NICK_POPUP]);
     this.hideMatching(root);
+    this.skin(root);
+    // the window (y 271, h 453 in UI_Project_Popup.json) ends at 724 and runs 3 px under the bottom bar (mbMenuBarBody starts at 721):
+    // pull it up so its bottom edge sits right on top of the bar
+    this.dock();
     // the window root covers the design (pointer passes through in clan.ts); the page's own panels take the pointer
     const win = g.get(WINDOW)?.el;
     if (win) win.style.pointerEvents = "none";
@@ -130,6 +156,38 @@ export class CommunityPage {
     this.notes = new NotesPage(ctx, g, (text, ok) => this.askNote(text, ok));
     this.wire();
     friendList.subscribe(() => this.ctx.ctl.draw());
+  }
+
+  /** puts the window's bottom edge exactly on top of the bottom bar (BAR_BOTTOM), whatever place the layout / relayout gave it;
+   * called at build and on every paint so a later reposition cannot undo it */
+  private dock(): void {
+    const w = this.gui.get(WINDOW);
+    if (!w) return;
+    const top = BAR_BOTTOM - w.node.h;
+    w.node.y = top;
+    w.el.style.top = `${top}px`;
+  }
+
+  /** previous z-index of everything raise() touched */
+  private raised = new Map<HTMLElement, string>();
+
+  /** puts the window (and its nick popup) above every other page while open. The page's wrapper layers are raised too:
+   * a z-index on the window alone cannot leave its parent's stacking context */
+  private raise(on: boolean): void {
+    for (const [el, z] of this.raised) el.style.zIndex = z;
+    this.raised.clear();
+    const win = this.gui.get(WINDOW)?.el;
+    if (!on || !win) return;
+    const els: HTMLElement[] = [];
+    for (let el: HTMLElement | null = win; el && el !== document.body; el = el.parentElement) els.push(el);
+    const popup = this.gui.get(NICK_POPUP)?.el;
+    if (popup) els.push(popup);
+    // only the veils beside the window: the confirm popup's veil lives inside it and would cover its own popup
+    els.push(...this.veils.map((v) => v.el).filter((v) => v.parentElement === win.parentElement));
+    for (const el of els) {
+      this.raised.set(el, el.style.zIndex);
+      el.style.zIndex = "1000";
+    }
   }
 
   /** mbCommunity: opens the window (the close buttons shut it) */
@@ -166,6 +224,70 @@ export class CommunityPage {
 
   private button(name: string, fn: () => void, on: () => boolean = () => true): void {
     this.repaints.push(this.gui.button(name, fn, on));
+    this.repaints.push(() => this.gui.get(name)?.el.classList.toggle("lb-btn-off", !on())); // the pack's disabled sprite is gone
+  }
+
+  /**
+   * The window in the lobby's language, drawn at the pack's own rects (app.ts skinLobbyPanels classes): plate + header bar, text-only
+   * buttons (no icons), the tabs as the chat tabs, dark fields, blue key labels, hairline separators, a veil behind each popup.
+   * Pack art is hidden / dropped; texts, ids and wiring are untouched.
+   */
+  private skin(root: GNode): void {
+    const g = this.gui;
+    if (!document.head.querySelector("style[data-cm-skin]")) {
+      const st = document.createElement("style");
+      st.dataset.cmSkin = "";
+      st.textContent = SKIN_CSS;
+      document.head.appendChild(st);
+    }
+    const flat = (n: GNode): void => { const b = g.get(n.name); if (b) for (const s of b.shapes) s.style.display = "none"; };
+    const strip = (n: GNode): void => { const b = g.get(n.name); if (b) { for (const s of b.shapes) s.remove(); b.shapes = []; b.states = []; } };
+    const cls = (n: GNode, ...c: string[]): void => { g.get(n.name)?.el.classList.add(...c); };
+    const walk = (n: GNode): void => {
+      const name = n.name;
+      if (n.cls === "EditBox" && /Caption$/.test(name)) { flat(n); cls(n, "lb-skin-head"); }
+      else if (/Tab$/.test(name) && n.cls === "Button") { strip(n); cls(n, "lb-chat-tab"); }
+      else if (n.cls === "Button" && n.w >= 40 && n.h >= 18 && !/Slot|Scroll|Arrow|Thumb|Check|Radio/i.test(name)) {
+        strip(n);
+        cls(n, "lb-btn", "cm-btn");
+        if (!PRIMARY.has(name)) cls(n, "lb-btn-ghost");
+      }
+      else if (/Separate/.test(name)) { flat(n); cls(n, "cm-sep"); }
+      else if (name === "cmContactSelect") { flat(n); cls(n, "cm-select"); }
+      else if (/ListFrame$/.test(name)) { flat(n); cls(n, "lb-skin-frame"); }
+      else if (n.cls === "EditBox" && /(Value|Input)$/.test(name)) { flat(n); cls(n, "lb-create-field"); }
+      else if (n.cls === "EditBox" && /(Key|ListName|ListState)$/.test(name)) cls(n, "cm-key");
+      else if (n.cls === "EditBox" && /Message$/.test(name)) cls(n, "cm-msg");
+      else if (n.cls === "EditBox" && /^cmContactSlot(Nick|State)\d+$/.test(name)) cls(n, "cm-text");
+      for (const c of n.children ?? []) walk(c);
+    };
+    // plate: the window root when it is a real panel, else its biggest non-control child (the root of cmCommunityWin spans the design)
+    const plateOf = (n: GNode): GNode | null => {
+      if (n.w < 1000) return n;
+      return [...(n.children ?? [])].filter((c) => c.cls !== "Button" && c.cls !== "EditBox" && c.w * c.h > 0 && c.w < 1000).sort((a, b) => b.w * b.h - a.w * a.h)[0] ?? null;
+    };
+    for (const w of [WINDOW, NICK_POPUP, "cmUserDetailInfoPopupMsg"]) {
+      const f = locate(root, w);
+      if (!f) continue;
+      const plate = plateOf(f.node);
+      if (plate) {
+        flat(plate); cls(plate, "lb-skin-root");
+        // the plate goes under its siblings: an opaque plate later in the DOM than the labels would cover their text
+        const pel = g.get(plate.name)?.el;
+        if (pel?.parentElement && plate !== f.node) pel.parentElement.insertBefore(pel, pel.parentElement.firstChild);
+      }
+      walk(f.node);
+      if (w !== WINDOW) {
+        const el = g.get(w)?.el;
+        if (el?.parentElement) {
+          const veil = document.createElement("div");
+          veil.className = "cm-backdrop";
+          veil.style.display = "none";
+          el.parentElement.insertBefore(veil, el);
+          this.veils.push({ el: veil, on: () => w === NICK_POPUP ? this.nickOn : !!this.msg || !!this.noteAsk });
+        }
+      }
+    }
   }
 
   private wire(): void {
@@ -366,7 +488,9 @@ export class CommunityPage {
   paint(): void {
     const g = this.gui;
     g.show(WINDOW, this.opened);
+    this.raise(this.opened);
     if (!this.opened) return;
+    this.dock();
     const rows = this.rows();
     this.top = Math.min(this.top, Math.max(0, rows.length - ROWS));
     for (let i = 0; i < ROWS; i++) {
@@ -414,5 +538,9 @@ export class CommunityPage {
     }
     g.show(NICK_POPUP, this.nickOn);
     for (const fn of this.repaints) fn();
+    // tabs: the open section lights up (the Block tab never does); the popups dim what is behind them
+    g.get("cmContactTab")?.el.classList.toggle("on", this.tab === "contacts");
+    g.get("cmNoteTab")?.el.classList.toggle("on", this.tab === "notes");
+    for (const v of this.veils) v.el.style.display = v.on() ? "" : "none";
   }
 }

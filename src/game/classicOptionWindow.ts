@@ -162,6 +162,60 @@ const LOBBY_LABEL: Record<LobbyUi, string> = { cross: "Cross" };
 /** [RECRIADO] restart note + Recarregar button under the lobby combo (y inside the tab), shown while the saved lobby differs from this load's */
 const LOBBY_NOTE_Y = 166, LOBBY_RELOAD_Y = 206; // under the lobby UI row (y 119; the kill banner row above it was removed)
 
+/** ---- skin: the lobby's language (dark plate, cyan accent, code-drawn controls) over the pack layout, same geometry ---- */
+const SKIN_FONT = "'Barlow','Segoe UI',Arial,Helvetica,sans-serif";
+const svgIcon = (inner: string): string => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const SKIN_ICON = {
+  check: svgIcon(`<path d="M20 6 9 17l-5-5"/>`),
+  x: svgIcon(`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`),
+  reset: svgIcon(`<path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 3v6h6"/>`),
+  refresh: svgIcon(`<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>`),
+  left: svgIcon(`<path d="m15 18-6-6 6-6"/>`),
+  right: svgIcon(`<path d="m9 18 6-6-6-6"/>`),
+  down: svgIcon(`<path d="m6 9 6 6 6-6"/>`),
+};
+const SKIN_CSS = `
+.opw-root{background:linear-gradient(180deg,rgba(18,25,34,.97),rgba(12,17,23,.98) 58%,rgba(15,21,29,.97)) !important;border:1px solid #3a4a60 !important;border-top:2px solid #2b3a4e !important;box-sizing:border-box !important;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.12),inset 0 -18px 34px rgba(0,0,0,.42),0 18px 44px rgba(0,0,0,.72) !important}
+.opw-head{background:linear-gradient(180deg,#31465f,#182635 52%,#0d141e) !important;border-bottom:2px solid #4cc3ff !important;box-sizing:border-box !important;
+  box-shadow:inset 0 1px 0 rgba(180,220,255,.22),inset 0 -6px 14px rgba(0,0,0,.5),inset 4px 0 0 #4cc3ff !important}
+.opw-head .op-text{color:#eaf4ff !important;font-family:${SKIN_FONT} !important;font-weight:900 !important;letter-spacing:2.2px !important;text-transform:uppercase !important}
+.opw-frame{background:linear-gradient(180deg,rgba(12,17,23,.88),rgba(9,14,20,.62)) !important;border:1px solid #243040 !important;box-sizing:border-box !important;box-shadow:inset 0 1px 0 rgba(138,180,220,.08) !important}
+.opw-root .op-text{font-family:${SKIN_FONT} !important}
+.opw-label .op-text{color:#cfe2f2 !important;font-weight:700 !important}
+.opw-sep{background:linear-gradient(90deg,transparent,#4cc3ff55 18%,#4cc3ff55 82%,transparent) !important;height:1px !important;border:none !important}
+.opw-tab{display:flex !important;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #2b3a4e;cursor:pointer;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);background:linear-gradient(180deg,#1a2432,#0d131b 55%,#0a0f16);color:#8a99ad;
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.14),inset 0 -3px 8px rgba(0,0,0,.55);transition:background .12s,color .12s,border-color .12s}
+.opw-tab:hover{background:linear-gradient(180deg,#24344a,#111a26 55%,#0c1219);color:#e8edf3;border-color:#4cc3ff}
+.opw-tab.opw-on{background:linear-gradient(180deg,#2f9bd8,#1c6ea8 55%,#144a73);border-color:#7ad3ff;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(6,18,28,.35),0 0 12px rgba(76,195,255,.35)}
+.opw-tab .op-text{position:static !important;inset:auto !important;width:auto !important;height:auto !important;color:inherit !important;font-weight:800 !important;font-size:11px !important;letter-spacing:1.2px !important;text-transform:uppercase !important;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6) !important}
+.opw-btn{display:flex !important;align-items:center;justify-content:center;gap:8px;box-sizing:border-box !important;border:1px solid #3a4a60;cursor:pointer;color:#cfe2f2;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:linear-gradient(180deg,#26364a,#131c28 52%,#0d141e);
+  box-shadow:inset 0 1px 0 rgba(138,180,220,.18),inset 0 -4px 10px rgba(0,0,0,.55);transition:background .1s,border-color .1s,color .1s}
+.opw-btn:hover{background:linear-gradient(180deg,#31465f,#182635 52%,#101926);border-color:#4cc3ff;color:#fff}
+.opw-btn:active{background:linear-gradient(180deg,#182635,#0d141e 55%,#0a0f16)}
+.opw-btn.opw-primary{border-color:#7ad3ff;color:#06121c;background:linear-gradient(180deg,#8fd8ff,#4cc3ff 48%,#1c6ea8 52%,#2f9bd8);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 10px rgba(6,18,28,.32),0 0 16px rgba(76,195,255,.3)}
+.opw-btn.opw-primary:hover{background:linear-gradient(180deg,#b3e6ff,#62caff 48%,#2593d4 52%,#45b6f0);border-color:#b3e6ff}
+.opw-btn.opw-sm{clip-path:none;gap:0;border-radius:2px}
+.opw-btn .op-text{position:static !important;inset:auto !important;width:auto !important;height:auto !important;display:block !important;line-height:1 !important;color:inherit !important;font-weight:900 !important;font-size:11px !important;letter-spacing:1.4px !important;text-transform:uppercase !important;white-space:nowrap;text-shadow:none !important}
+.opw-ic{display:inline-flex;flex:none;pointer-events:none}.opw-ic svg{display:block;width:14px;height:14px}.opw-sm .opw-ic svg{width:12px;height:12px}
+.opw-field{background:linear-gradient(180deg,#0d131b,#131c28 55%,#182635) !important;border:1px solid #243040 !important;box-sizing:border-box !important;box-shadow:inset 0 1px 0 rgba(138,180,220,.10),inset 0 -2px 6px rgba(0,0,0,.45) !important}
+.opw-field .op-text{color:#e8edf3 !important;font-weight:700 !important}
+.opw-popup{background:linear-gradient(180deg,#1a2432,#0d131b) !important;border:1px solid #4cc3ff !important;box-sizing:border-box !important;box-shadow:0 8px 18px rgba(0,0,0,.6) !important}
+.opw-popup>:not(.op-text){visibility:hidden}
+.opw-track{background:linear-gradient(180deg,#0d131b,#131c28 55%,#182635) !important;border:1px solid #243040 !important;box-sizing:border-box !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.6) !important}
+.opw-thumb{background:linear-gradient(180deg,#8fd8ff,#4cc3ff 48%,#1c6ea8 52%,#2f9bd8) !important;border:1px solid #7ad3ff !important;box-sizing:border-box !important;border-radius:2px;box-shadow:0 0 8px rgba(76,195,255,.55)}
+.opw-fill{background:linear-gradient(180deg,#8fd8ff,#4cc3ff 45%,#1e7fc4) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 8px rgba(76,195,255,.55)}
+.opw-fill>*{visibility:hidden}
+.opw-check-box{position:absolute;box-sizing:border-box;pointer-events:none;border-radius:2px;background:linear-gradient(180deg,#232f42,#101825 55%,#0a0f16);border:1px solid #46586e;box-shadow:inset 0 1px 3px rgba(0,0,0,.65);transition:border-color .12s,background .12s,box-shadow .12s}
+.opw-check-box::after{content:"";position:absolute;left:50%;top:46%;width:30%;height:58%;margin:-34% 0 0 -15%;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg) scale(0);transition:transform .1s}
+.opw-check-on>.opw-check-box{background:linear-gradient(180deg,#8fd8ff,#4cc3ff 48%,#1c6ea8 52%,#2f9bd8);border-color:#7ad3ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 8px rgba(76,195,255,.55)}
+.opw-check-on>.opw-check-box::after{transform:rotate(42deg) scale(1)}
+.opw-check-root:hover>.opw-check-box{border-color:#4cc3ff}
+.opw-radio{border-radius:50%;box-sizing:border-box;border:1px solid #46586e;background:linear-gradient(180deg,#232f42,#101825 55%,#0a0f16);box-shadow:inset 0 1px 3px rgba(0,0,0,.65);cursor:pointer}
+.opw-radio.opw-radio-on{border-color:#7ad3ff;background:radial-gradient(circle,#8fd8ff 0 34%,#101825 38%);box-shadow:0 0 8px rgba(76,195,255,.55)}`;
+
 /** Áudio restacked over the hidden output-device row (its separator is dropped, the second one moves up) */
 function restackSound(root: GNode): void {
   const sect = find(root, "opSoundSect");
@@ -260,6 +314,7 @@ export class ClassicOptionWindow {
     this.build(tree, this.stage.design, WIN_X - tree.x, WIN_Y - tree.y);
     for (const n of HIDDEN) this.hide(n);
     for (const [n, y] of Object.entries(MOVE_Y)) { const b = this.byName.get(n); if (b) b.el.style.top = `${y}px`; }
+    this.skin();
     this.wire();
   }
 
@@ -282,7 +337,10 @@ export class ClassicOptionWindow {
   // ---- drawing (lobby/ui/i3Gui.ts) -------------------------------------------------------------------------------
   private build(n: GNode, parent: HTMLElement, ox = 0, oy = 0): HTMLElement { return this.gui.build(n, parent, ox, oy); }
   private setText(name: string, s: string): void { this.gui.setText(name, s); }
-  private setState(name: string, i: number): void { this.gui.setState(name, i); }
+  private setState(name: string, i: number): void {
+    this.gui.setState(name, i);
+    if (/Radio\d$/.test(name)) this.byName.get(name)?.el.classList.toggle("opw-radio-on", i === 2);
+  }
   private hide(name: string): void { this.gui.hide(name); }
 
   // ---- behaviour --------------------------------------------------------------------------------------------------
@@ -303,6 +361,103 @@ export class ClassicOptionWindow {
     b.el.style.cursor = "pointer";
     b.el.addEventListener("pointerenter", () => this.setState(name, 1));
     b.el.addEventListener("pointerleave", () => this.setState(name, base));
+  }
+
+  /**
+   * The window in the lobby's language (app.ts skinLobbyPanels): pack art is made invisible (visibility, not removal, so the exe-style
+   * hover / state calls of wire() keep working on the same elements), then dark plate, header bar, code-drawn tabs / buttons /
+   * checkboxes / gauges / radios take its place at the pack's own rects. Behaviour is untouched.
+   */
+  private skin(): void {
+    const style = document.createElement("style");
+    style.textContent = SKIN_CSS;
+    this.stage.design.appendChild(style);
+    const get = (n: string): Built | undefined => this.byName.get(n);
+    const bare = (b: Built): void => {
+      for (const s of [...b.shapes, ...b.states]) s.style.visibility = "hidden";
+      for (const x of [b.box, b.tick]) if (x) x.style.visibility = "hidden";
+    };
+    const icon = (b: Built, svg: string): void => {
+      const i = document.createElement("span");
+      i.className = "opw-ic";
+      i.innerHTML = svg;
+      b.el.insertBefore(i, b.el.firstChild);
+    };
+    const root = get("opOptionWin");
+    if (root) { bare(root); root.el.classList.add("opw-root"); }
+    const cap = get("opOptionCaption");
+    if (cap) { bare(cap); cap.el.classList.add("opw-head"); }
+    const frame = get("opFrame");
+    if (frame) { bare(frame); frame.el.classList.add("opw-frame"); }
+    // the frame's own caption (section title) and every row label: readable on the dark plate
+    for (const [name, b] of this.byName) {
+      if (/Key$/.test(name) || name === "opFrameCaption") b.el.classList.add("opw-label");
+      if (/Separate\d*$/.test(name)) { bare(b); b.el.classList.add("opw-sep"); }
+    }
+    for (const tab of [...Object.keys(TABS), "opGfx"]) { const b = get(tab); if (b) { bare(b); b.el.classList.add("opw-tab"); } }
+    const button = (name: string, svg: string | null, primary = false): void => {
+      const b = get(name);
+      if (!b) return;
+      bare(b);
+      b.el.classList.add("opw-btn");
+      if (primary) b.el.classList.add("opw-primary");
+      if (svg) icon(b, svg);
+    };
+    button("opConfirm", null, true); // closing buttons: text only
+    button("opCancel", null);
+    button("opInit", null);
+    button("opInterfaceReload", SKIN_ICON.refresh, true);
+    const arrow = (name: string, svg: string): void => {
+      const b = get(name);
+      if (!b) return;
+      bare(b);
+      b.el.classList.add("opw-btn", "opw-sm");
+      icon(b, svg);
+    };
+    // combos: dark field + chevron button + dropdown plate
+    for (const base of ["opVideoResolution", "opInterfaceRadar"]) {
+      const combo = get(`${base}Combo`), pop = get(`${base}Popup`);
+      if (combo) { bare(combo); combo.el.classList.add("opw-field"); }
+      arrow(`${base}Button`, SKIN_ICON.down);
+      if (pop) pop.el.classList.add("opw-popup");
+    }
+    // gauges (brightness / mouse / aim / fov): dark track, cyan thumb, chevron arrows, number box as a field
+    for (const g of GAUGES) {
+      const track = get(g.track), thumb = get(g.thumb), val = get(g.value);
+      if (track) { bare(track); track.el.classList.add("opw-track"); }
+      if (thumb) { bare(thumb); thumb.el.classList.add("opw-thumb"); }
+      if (val) { bare(val); val.el.classList.add("opw-field"); }
+      arrow(g.prev, SKIN_ICON.left);
+      arrow(g.next, SKIN_ICON.right);
+    }
+    // volume rows: the bar that fills, its arrows and number box (the track art, when the layout names one, goes dark too)
+    for (const v of VOLUMES) {
+      const gage = get(`${v.row}Gage`), val = get(`${v.row}Value`);
+      if (gage) { bare(gage); gage.el.classList.add("opw-fill"); }
+      for (const t of ["GageBg", "Bg", "Track"]) { const b = get(`${v.row}${t}`); if (b) { bare(b); b.el.classList.add("opw-track"); } }
+      if (val) { bare(val); val.el.classList.add("opw-field"); }
+      arrow(`${v.row}Prev`, SKIN_ICON.left);
+      arrow(`${v.row}Next`, SKIN_ICON.right);
+    }
+    // crosshair type: frames as fields, radios as round plates (opw-radio-on follows setState 2)
+    for (const [n] of CROSSHAIR_RADIOS) {
+      const f = get(`opPlayCrosshairType${n}`), r = get(`opPlayCrosshairRadio${n}`);
+      if (f) { bare(f); f.el.classList.add("opw-field"); }
+      if (r) { bare(r); r.el.classList.add("opw-radio"); }
+    }
+    // checkboxes: CSS box at the pack box's own rect (13x13 fallback), tick drawn by the class that paintCheck sets
+    for (const name of [...CHECKS.map((c) => c.box), ...VOLUMES.map((v) => v.row), "opVideoWindowMode"]) {
+      const b = get(name);
+      if (!b || b.el.querySelector(":scope > .opw-check-box")) continue;
+      const src = b.box?.style;
+      bare(b);
+      b.el.classList.add("opw-check-root");
+      const box = document.createElement("div");
+      box.className = "opw-check-box";
+      box.style.left = src?.left || "0px"; box.style.top = src?.top || "0px";
+      box.style.width = src?.width || "13px"; box.style.height = src?.height || "13px";
+      b.el.insertBefore(box, b.el.firstChild);
+    }
   }
 
   private wire(): void {
@@ -463,7 +618,10 @@ export class ClassicOptionWindow {
   }
 
   /** checkbox art: the box is always drawn, the tick (5th image) while set */
-  private paintCheck(name: string, on: boolean): void { this.gui.paintCheck(name, on); }
+  private paintCheck(name: string, on: boolean): void {
+    this.gui.paintCheck(name, on);
+    this.byName.get(name)?.el.classList.toggle("opw-check-on", on);
+  }
 
   private wireWindowMode(): void {
     const b = this.byName.get("opVideoWindowMode");
@@ -559,6 +717,7 @@ export class ClassicOptionWindow {
       const s = this.byName.get(sect);
       if (s) s.el.style.display = t === tab ? "" : "none";
       this.setState(t, t === tab ? 1 : 0);
+      this.byName.get(t)?.el.classList.toggle("opw-on", t === tab);
     }
     // the frame's caption (section title) is the tab's own name
     const label = TEXT[tab];

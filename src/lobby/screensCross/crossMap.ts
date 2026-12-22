@@ -14,8 +14,7 @@ export const CROSS_PACKS = ["UI_Project", "UI_Project_ServerList", "UI_Project_L
  * (CMessageBox::Create 0x753c90), app.ts messageBox() does the same.
  */
 export const CROSS_WINDOWS: { pack: (typeof CROSS_PACKS)[number]; name: string; as?: string }[] = [
-  { pack: "UI_Project_ServerList", name: "ssServerListWin" },
-  { pack: "UI_Project_ServerList", name: "ssServerWin" },
+  // ssServerListWin / ssServerWin are no longer pack windows: serverChannelPanels.ts draws them as custom DOM
   { pack: "UI_Project_Lobby", name: "lbInfoWin" },
   { pack: "UI_Project_Lobby", name: "lbUserListWin" },
   { pack: "UI_Project_Lobby", name: "lbRoomWin" },
@@ -112,7 +111,7 @@ export const CROSS_TEXT: Record<string, [key: string, fallback: string]> = {
   rrObserver1PV_OnlyKey: ["STR_TBL_GUI_READY_OBSERVER_LIMIT5", "Block 3rd Person"], rrObserver3PV_FreeKey: ["STR_TBL_GUI_READY_OBSERVER_LIMIT1", "Free 3rd Person"],
   rrObserver1PV_FreeKey: ["STR_TBL_GUI_READY_OBSERVER_LIMIT2", "Free Camera"], rrObserverEnemy_FreeKey: ["STR_TBL_GUI_READY_OBSERVER_LIMIT3", "View Enemy Team"],
   rrObserverEnemyHP_FreeKey: ["STR_TBL_GUI_READY_OBSERVER_LIMIT4", "View Enemy HP"],
-  rrCreateLimitJoinKey: ["STR_TBL_GUI_READY_LIMIT_JOINING", "Block Room with Ongoing Match?"],
+  rrCreateLimitJoinKey: ["STR_TBL_GUI_READY_LIMIT_JOINING", "Block Entry During Match"],
   rrCreateLimitJoinYesKey: ["STR_TBL_GUI_READY_BEING", "Yes"], rrCreateLimitJoinNoKey: ["STR_TBL_GUI_READY_NONE", "No"],
   rrCreateTeamBalanceKey: ["STR_TBL_GUI_READY_TEAM_BALANCE", "Balance Team"],
   rrCreateTeamBalanceNoKey: ["STR_TBL_GUI_READY_TEAM_BALANCE_OFF", "Off"], rrCreateTeamBalanceYesKey: ["STR_TBL_GUI_READY_TEAM_BALANCE_SKILLED", "Rank"],
@@ -151,7 +150,7 @@ export const CROSS_TEXT: Record<string, [key: string, fallback: string]> = {
   rrLimitPrimaryKey: ["STR_TBL_GUI_READY_PRIMARY_WEAPON", "Primary Weapon"], rrLimitSecondaryKey: ["STR_TBL_GUI_READY_SECONDRY_WEAPON", "Secondary Weapon"],
   rrLimitMeleeKey: ["STR_TBL_GUI_READY_MELLE_WEAPON", "Melee Weapon"], rrLimitThrowKey: ["STR_TBL_GUI_READY_THROW_WEAPON", "Throwing"],
   rrLimitRPG7Key: ["STR_TBL_GUI_READY_RPG7_WEAPON", "RPG7"],
-  rrLimitJoinKey: ["STR_TBL_GUI_READY_LIMIT_JOINING", "Block Room with Ongoing Match?"],
+  rrLimitJoinKey: ["STR_TBL_GUI_READY_LIMIT_JOINING", "Block Entry During Match"],
   rrLimitJoinYesKey: ["STR_TBL_GUI_READY_BEING", "Yes"], rrLimitJoinNoKey: ["STR_TBL_GUI_READY_NONE", "No"],
   rrTeamBalanceKey: ["STR_TBL_GUI_READY_TEAM_BALANCE", "Balance Team"],
   rrTeamBalanceYesKey2: ["STR_TBL_GUI_READY_TEAM_BALANCE_PERSON", "Count"], rrTeamBalanceYesKey: ["STR_TBL_GUI_READY_TEAM_BALANCE_SKILLED", "Rank"],
@@ -229,11 +228,11 @@ export const SORT_COLUMN: Record<string, string> = {
   lbIdxCaption: "idx", lbModeCaption: "mode", lbMapCaption: "stage", lbTitleCaption: "name", lbStateCaption: "state", lbPersonCaption: "member", lbPingCaption: "ping",
 };
 
-/** chat tab N -> controller tab, per page (see CROSS_TEXT). The clan tab (lobby 2, ready room 3) is drawn with its text but
- * does nothing: the web has no clan chat. */
+/** chat tab N -> controller tab, per page (see CROSS_TEXT). Wired now (2026-12-21): the clan tab (lb 2, rr 3) was
+ *  drawn with its text but did nothing — the controller keeps clan lines in the log and sends them (see ChatTab). */
 export const CHAT_TAB = {
-  lb: { 1: "all", 3: "whisper" },
-  rr: { 1: "all", 2: "team", 4: "whisper" },
+  lb: { 1: "all", 2: "clan", 3: "whisper" },
+  rr: { 1: "all", 2: "team", 3: "clan", 4: "whisper" },
 } as const;
 
 /** Cross control -> controller click (placement, control name of the 2017 scenes) */
