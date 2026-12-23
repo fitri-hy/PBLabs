@@ -35,10 +35,10 @@ check("no room mode with Rule 192 / 224 (Hardcore has no map)", !ROOM_MODES.some
 
 // ---- HeadHunter and Chaos share stage 0 / type 4: the rule tells them apart
 check("modeIndex(0, 4, 32) = HeadHunter", modeText(ROOM_MODES[modeIndex(0, 4, 32)]) === "HeadHunter");
-check("modeIndex(0, 4, 80) = Chaos", modeText(ROOM_MODES[modeIndex(0, 4, 80)]) === "Caos");
+check("modeIndex(0, 4, 80) = Chaos", modeText(ROOM_MODES[modeIndex(0, 4, 80)]) === "Chaos");
 check("modeIndex(96, 8, 128) = Bomb Sniper", ROOM_MODES[modeIndex(96, 8, 128)].text === "modeBombSniper");
 check("modeIndex(96, 4, 0) still = Deathmatch Sniper", ROOM_MODES[modeIndex(96, 4, 0)].text === "modeSniper");
-check("modeLabel(32, 0) / modeLabel(80, 0) name the two modes", modeLabel(32, 0) === "HeadHunter" && modeLabel(80, 0) === "Caos");
+check("modeLabel(32, 0) / modeLabel(80, 0) name the two modes", modeLabel(32, 0) === "HeadHunter" && modeLabel(80, 0) === "Chaos");
 
 // ---- rotation: the same maps the server's getMapLimit accepts for the rule (DB mode 8 / 15)
 check("HeadHunter rotation = 10 maps of mode 8", JSON.stringify(HEADHUNTER_MAP_IDS) === "[1,2,4,5,7,9,10,23,29,67]");
@@ -56,7 +56,7 @@ check("HeadHunter lists only maps of its rotation", cr().maps.every((m) => HEADH
 check("HeadHunter keeps the 50 kills / 7 min default (not rounds)", cr().killTime === DEFAULT_KILLTIME);
 ctl.create = null;
 ctl.specialWar("modeChaos");
-check("specialWar(Chaos) switches the create window to Chaos", modeText(ROOM_MODES[cr().mode]) === "Caos", modeText(ROOM_MODES[cr().mode]));
+check("specialWar(Chaos) switches the create window to Chaos", modeText(ROOM_MODES[cr().mode]) === "Chaos", modeText(ROOM_MODES[cr().mode]));
 check("Chaos lists only maps of its rotation", cr().maps.every((m) => CHAOS_MAP_IDS.includes(m.mapId)), JSON.stringify(cr().maps.map((m) => m.mapId)));
 ctl.specialWar("modeBombKnife");
 check("Bomb Knife switches to rounds with the bomb list (no rotation narrowing)", ROOM_MODES[cr().mode].rounds === true && JSON.stringify(cr().maps.map((m) => m.mapId)) === JSON.stringify(stageChoices(true).map((m) => m.mapId)));
@@ -65,9 +65,9 @@ check("the Bomb variant rotation = the plain Bomb list", JSON.stringify(modeStag
 
 // ---- Custom Mode combo: specials after the Deathmatch presets (existing picks keep their index)
 const special = modeGroups(cr()).special.map((i) => modeText(ROOM_MODES[i]));
-check("special combo = Sniper, Shotgun, Faca, HeadHunter, Caos, then the bomb variants",
-  JSON.stringify(special) === JSON.stringify(["Modo Sniper", "Shotgun", "Modo Faca", "HeadHunter", "Caos", "Destruição Sniper", "Destruição Shotgun", "Destruição Faca", "Sabotagem Sniper", "Sabotagem Shotgun", "Sabotagem Faca"]), JSON.stringify(special));
-check("normal list = Deathmatch, Challenge, Destruição, Sabotagem, Defesa", JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))) === '["Deathmatch","Challenge","Destruição","Sabotagem","Defesa"]');
+check("special combo = Sniper, Shotgun, Knife, HeadHunter, Chaos, then the bomb variants",
+  JSON.stringify(special) === JSON.stringify(["Sniper Mode", "Shotgun Mode", "Knife Mode", "HeadHunter", "Chaos", "Destruction Sniper", "Destruction Shotgun", "Destruction Knife", "Sabotage Sniper", "Sabotage Shotgun", "Sabotage Knife"]), JSON.stringify(special));
+check("normal list = Deathmatch, Challenge, Die Hard, Destruction, Sabotage, Defense", JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))) === '["Deathmatch","Challenge","Die Hard","Destruction","Sabotage","Defense"]');
 
 // ---- Cross special-war window: the HeadHunter and Chaos rows are live buttons now
 const rowOf = (m: string) => SPECIAL_WAR.find((r) => r.mode === m);
@@ -85,6 +85,21 @@ ctl.specialWar("modeTutorial");
 check("specialWar(Tutorial) opens the create window on Tutorial", !!ctl.create && modeText(ROOM_MODES[cr().mode]) === "Tutorial", modeText(ROOM_MODES[cr().mode]));
 check("Tutorial stays on its Special War mode list", modeGroups(cr()).normal.includes(cr().mode), JSON.stringify(modeGroups(cr()).normal));
 check("SPECIAL_WAR Tutorial row opens modeTutorial", rowOf("modeTutorial") !== undefined);
+
+// ---- Die Hard (Rules.xml Mode 17 "DEATHMATCH_AID": Rule 0, StageOptions 4, Conditions 4): the lbSpecialWarWin "Die
+// Hard" row, live since 2026-12-23. IsBotMode stage family (2 Challenge / 4 DieHard / 6 Infection): the server's
+// roomModel.isBotMode and the client's roomClient.isBotRoom already treat stage 4 as a bot room.
+const dh = ROOM_MODES[byText("modeDiehard")];
+check("Die Hard = Rule 0, stage 4, type 4, AI", dh.rule === 0 && dh.stage === 4 && dh.roomType === 4 && !!dh.ai, JSON.stringify(dh));
+check("modeIndex(4, 4, 0) = Die Hard", ROOM_MODES[modeIndex(4, 4, 0)].text === "modeDiehard");
+check("modeLabel(0, 4, 4) names the Die Hard mode", modeLabel(0, 4, 4) === "Die Hard", modeLabel(0, 4, 4));
+check("SPECIAL_WAR Die Hard row opens modeDiehard", rowOf("modeDiehard") !== undefined);
+ctl.create = null;
+ctl.specialWar("modeDiehard");
+check("specialWar(Die Hard) opens the create window on Die Hard", !!ctl.create && modeText(ROOM_MODES[cr().mode]) === "Die Hard", modeText(ROOM_MODES[cr().mode]));
+check("Die Hard keeps the 50 kills / 7 min default (not rounds)", cr().killTime === DEFAULT_KILLTIME, String(cr().killTime));
+check("Die Hard lists the ordinary Deathmatch maps", JSON.stringify(cr().maps.map((m) => m.mapId)) === JSON.stringify(stageChoices().map((m) => m.mapId)), JSON.stringify(cr().maps.map((m) => m.mapId)));
+check("Die Hard is in the normal Mode combo", modeGroups(cr()).normal.includes(cr().mode), JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))));
 
 console.log(fails ? `\n${fails} FAIL` : "\nall pass");
 process.exit(fails ? 1 : 0);

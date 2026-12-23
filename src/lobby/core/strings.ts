@@ -31,6 +31,9 @@ const K = {
   modeKnife: [null, "Knife Mode"],
   // AI room: server Rules.xml Mode 16 "DEATHMATCH_AIC" = Rule 0, StageOptions 2 (AI), Conditions 4
   modeBots: ["STR_TBL_GUI_LOBBY_TRANING_TEXT", "Challenge"],
+  // Die Hard: server Rules.xml Mode 17 "DEATHMATCH_AID" = Rule 0, StageOptions 4 (DieHard), Conditions 4. No Cross STR
+  // for the mode name (STR_TBL_GUI_LOBBY_TRANING2_* is absent from the string table) [INFERIDO fallback]
+  modeDiehard: [null, "Die Hard"],
   modeHeadHunter: ["STR_TBL_GUI_LOBBY_HEADHUNTERMODE_TITLE", "HeadHunter"],
   modeChaos: ["STR_TBL_GUI_LOBBY_CHAOS_TITLE", "Chaos"],
   // Tutorial (Rules.xml Mode 10, Conditions 40): the lbSpecialWarWin "Beginner Guide" row

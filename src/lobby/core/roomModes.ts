@@ -6,7 +6,7 @@
 import { T } from "./strings.ts";
 
 type ModeText =
-  | "deathmatch" | "modeSniper" | "modeShotgun" | "modeKnife" | "modeHeadHunter" | "modeChaos" | "modeBots" | "modeBomb"
+  | "deathmatch" | "modeSniper" | "modeShotgun" | "modeKnife" | "modeHeadHunter" | "modeChaos" | "modeBots" | "modeDiehard" | "modeBomb"
   | "modeBombSniper" | "modeBombShotgun" | "modeBombKnife" | "modeDestroy" | "modeDestroySniper" | "modeDestroyShotgun" | "modeDestroyKnife" | "modeDefence"
   | "modeAnnihilation" | "modeAce" | "modeTutorial";
 
@@ -61,6 +61,11 @@ export const ROOM_MODES: RoomMode[] = [
   { text: "modeHeadHunter", rule: 32, stage: 0, roomType: 4, weaponsFlag: 0x1ff, special: true, mapIds: HEADHUNTER_MAP_IDS },
   { text: "modeChaos", rule: 80, stage: 0, roomType: 4, weaponsFlag: 0x1ff, special: true, mapIds: CHAOS_MAP_IDS },
   { text: "modeBots", rule: 0, stage: 2, roomType: 4, weaponsFlag: 0x1ff, ai: true },
+  // Die Hard (Rules.xml Mode 17 "DEATHMATCH_AID" = Rule 0, StageOptions 4 (DieHard), Conditions 4; db/init system_map_rules
+  // seq 16): the AI deathmatch of the lbSpecialWarWin "Die Hard" row. Same IsBotMode stage family as Challenge (2) and
+  // Infection (6): server roomModel.isBotMode and roomClient.isBotRoom already treat stage 4 as a bot room, so it creates,
+  // lists and plays like Challenge (8 slots, AiCount / AiLevel bytes of ROOM_CREATE_REQ).
+  { text: "modeDiehard", rule: 0, stage: 4, roomType: 4, weaponsFlag: 0x1ff, ai: true },
   // Tutorial (Rules.xml Mode 10, Rule 0, StageOptions 0, Conditions 40): map 57 only, one seat, no bomb round and no
   // opponent to wait for (server handleReady starts it straight away). The Special War window's row opens the create
   // window on it; it is left out of the ordinary Mode combo (crossMap.ts SPECIAL_WAR / controller openCreate).
