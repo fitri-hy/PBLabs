@@ -121,7 +121,7 @@ export class AmbientAudio {
   private madness: MadnessSchedule | null;
   private token = 0;
 
-  /** `madness`: the match is a Madness one (the web has no such mode yet: game.ts passes false) */
+  /** `madness`: the match is a Zombie Mode / Madness one (room stage 6: game.ts passes `stage === 6`) */
   constructor(private scene: THREE.Scene, private listener: THREE.AudioListener, private base: string, madness = false) {
     this.madness = madness ? new MadnessSchedule() : null;
   }

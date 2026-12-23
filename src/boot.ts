@@ -256,6 +256,7 @@ function playBattle(screen: LobbyScreenLike, net: PbBattleNet, room: RoomClient)
       stageType: (room.room?.roomType ?? 4) >> 2,
       // HeadHunter / Chaos: the room rule decides the damage of every hit (damage.ts ruleDamage)
       room: room.room ? { rule: room.room.rule, roomType: room.room.roomType } : undefined,
+      stage: room.room?.stage,
       clanMatch: isClanMatch(screen, room),
       map: mapFromRoomMapId(room.room?.mapId ?? 4),
       localTeam: (slot % 2) as 0 | 1,
@@ -365,6 +366,8 @@ async function prepareBattle(screen: LobbyScreenLike, room: RoomClient): Promise
     ],
     local: { chara: localChara, team, weapons: localWeapons },
     bomb: room.room?.roomType === ROOM_BOMB,
+    // Zombie Mode / Madness (stage 6): preload the announcer clips with the map ambient (audio3d preloadAmbient)
+    madness: room.room?.stage === 6,
   };
   const [m] = await Promise.all([import("./main.ts"), loadMapIndex()]);
   try {

@@ -6,7 +6,7 @@
 import { T } from "./strings.ts";
 
 type ModeText =
-  | "deathmatch" | "modeSniper" | "modeShotgun" | "modeKnife" | "modeHeadHunter" | "modeChaos" | "modeBots" | "modeDiehard" | "modeBomb"
+  | "deathmatch" | "modeSniper" | "modeShotgun" | "modeKnife" | "modeHeadHunter" | "modeChaos" | "modeBots" | "modeDiehard" | "modeMadness" | "modeBomb"
   | "modeBombSniper" | "modeBombShotgun" | "modeBombKnife" | "modeDestroy" | "modeDestroySniper" | "modeDestroyShotgun" | "modeDestroyKnife" | "modeDefence"
   | "modeAnnihilation" | "modeAce" | "modeTutorial";
 
@@ -66,6 +66,11 @@ export const ROOM_MODES: RoomMode[] = [
   // Infection (6): server roomModel.isBotMode and roomClient.isBotRoom already treat stage 4 as a bot room, so it creates,
   // lists and plays like Challenge (8 slots, AiCount / AiLevel bytes of ROOM_CREATE_REQ).
   { text: "modeDiehard", rule: 0, stage: 4, roomType: 4, weaponsFlag: 0x1ff, ai: true },
+  // Zombie Mode / Madness (Rules.xml Mode 18 "DEATHMATCH_AIM" = Rule 0, StageOptions 6 (Infection), Conditions 4;
+  // db/init system_map_rules seq 17): the lbSpecialWarWin "Zombie Mode" row ("Match against the Infected"). Third
+  // IsBotMode stage (2 Challenge / 4 DieHard / 6 Infection): server roomModel.isBotMode and roomClient.isBotRoom
+  // already treat stage 6 as a bot room; the Madness ambient announcer (audio3d.ts MadnessSchedule) switches on for it.
+  { text: "modeMadness", rule: 0, stage: 6, roomType: 4, weaponsFlag: 0x1ff, ai: true },
   // Tutorial (Rules.xml Mode 10, Rule 0, StageOptions 0, Conditions 40): map 57 only, one seat, no bomb round and no
   // opponent to wait for (server handleReady starts it straight away). The Special War window's row opens the create
   // window on it; it is left out of the ordinary Mode combo (crossMap.ts SPECIAL_WAR / controller openCreate).

@@ -25,7 +25,7 @@ import { warmScene } from "./render/warmup";
 import { TEST_EQUIPPED } from "./game/testLoadout";
 import { BOT_WEAPON } from "./game/weaponAdapter";
 
-export interface StartGameOptions extends Pick<GameDeps, "net" | "localTeam" | "localName" | "localRank" | "match" | "onMatchEnd" | "respawnInventory" | "localChara" | "itemEffects" | "botCount" | "botSkill" | "botAllies" | "missions" | "missionPanel" | "clanMatch" | "stageType" | "room"> {
+export interface StartGameOptions extends Pick<GameDeps, "net" | "localTeam" | "localName" | "localRank" | "match" | "onMatchEnd" | "respawnInventory" | "localChara" | "itemEffects" | "botCount" | "botSkill" | "botAllies" | "missions" | "missionPanel" | "clanMatch" | "stageType" | "stage" | "room"> {
   map?: MapId;
   onLeave?: (reason?: "away") => void;
 }
@@ -410,6 +410,7 @@ export async function startGame(opts: StartGameOptions = {}): Promise<GameHandle
       missions: opts.missions,
       missionPanel: opts.missionPanel,
       stageType: opts.stageType,
+      stage: opts.stage,
       room: opts.room,
       clanMatch: opts.clanMatch
     });

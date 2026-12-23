@@ -193,10 +193,10 @@ export const CROSS_TEXT: Record<string, [key: string, fallback: string]> = {
  * description (+0x800) / title (+0x804) strings of the switch 0x82e5e9 and leaves every row as its Empty art (Empty shown, the
  * other four hidden, 0x82e8e2..0x82ea41). `mode` = the entry of the rows the web serves (their Empty gives way to
  * the row); `name` = the room title of the rows that create the room at once (SetEvent(113)), the others open lbCreateWin on
- * that mode. Zumbi (Madness) stays Empty: the server has no such room. Tutorial and Die Hard are served too
- * (2026-12-23): Tutorial = Rules.xml Mode 10 / Conditions 40 (roomType 40), map 57, one seat (roomModes.ts
- * modeTutorial); Die Hard = Rules.xml Mode 17 "DEATHMATCH_AID" / Conditions 4 (roomType 4), stage 4 IsBotMode
- * (roomModes.ts modeDiehard).
+ * that mode. Tutorial, Die Hard and Zombie Mode are served too (2026-12-23): Tutorial = Rules.xml Mode 10 /
+ * Conditions 40 (roomType 40), map 57, one seat (roomModes.ts modeTutorial); Die Hard = Rules.xml Mode 17
+ * "DEATHMATCH_AID" / Conditions 4 and Zombie Mode (Madness) = Rules.xml Mode 18 "DEATHMATCH_AIM" / Conditions 4,
+ * stages 4 / 6 of the IsBotMode family (roomModes.ts modeDiehard / modeMadness). No row stays Empty anymore.
  */
 export const SPECIAL_WAR: { ctl: [btn: string, desc: string, title: string, arrow: string]; empty: string; desc: [string, string]; title: [string, string]; mode?: string; name?: [string, string] }[] = [
   // 0x8315a0(0): name TRAINING_ROOM_TITLE, setEnemyAiCount(8), setCurrentDifficultyLevel(1), SetEvent(113)
@@ -219,7 +219,7 @@ export const SPECIAL_WAR: { ctl: [btn: string, desc: string, title: string, arro
   { ctl: ["SpecialWarTutorialButton", "lbSpecialWarButtonTutorialDescription", "lbBtnTutorialTitleDesc", "lbArrowTutorial"], empty: "SpecialWarTutorialEmpty",
     desc: ["STR_TBL_GUI_LOBBY_SPECIAL_WAR_TUTORIAL_BUTTON_DESCRIPTION", "Beginner Guide"], title: ["STR_TBL_GUI_LOBBY_TUTORIALMODE_TITLE", "Tutorial"], mode: "modeTutorial" },
   { ctl: ["lbSpecialWarButtonMadness", "lbSpecialWarButtonMadnessDescription", "lbBtnMadnessTitleDesc", "lbArrowMadness"], empty: "SpecialWarMadneeEmpty",
-    desc: ["STR_TBL_GUI_LOBBY_MADNESS_DESCRIPTION", "Match against the Infected"], title: ["STR_TBL_GUI_LOBBY_MADNESS_TEXT", "Zombie Mode"] },
+    desc: ["STR_TBL_GUI_LOBBY_MADNESS_DESCRIPTION", "Match against the Infected"], title: ["STR_TBL_GUI_LOBBY_MADNESS_TEXT", "Zombie Mode"], mode: "modeMadness" },
   { ctl: ["lbSpecialWarButtonDieHard", "lbSpecialWarButtonDieHardDescription", "lbBtnDiehardTitleDesc", "lbArrowDieHard"], empty: "SpecialWarDiehardEmpty",
     desc: ["STR_TBL_GUI_LOBBY_TRANING2_DESCRIPTION", "Match against AI"], title: ["STR_TBL_GUI_LOBBY_TRANING2_TEXT", "Die Hard"], mode: "modeDiehard" },
   { ctl: ["SpecialWarChaosButton", "lbSpecialWarButtonChaosDescription", "lbBtnChaosTitleDesc", "lbArrowChaos"], empty: "SpecialWarChaosEmpty",

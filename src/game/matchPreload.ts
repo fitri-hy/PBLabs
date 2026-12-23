@@ -45,6 +45,8 @@ export interface MatchSet {
   local: { chara?: number | null; team: Team; weapons: number[] };
   /** bomb mode: the C4 model and clips, bombsites.json (BombVisual / Game.initBomb) */
   bomb?: boolean;
+  /** Zombie Mode / Madness (room stage 6): preload the announcer clips with the map ambient (audio3d) */
+  madness?: boolean;
 }
 
 /** held so the scope textures stay decoded until the first zoom draws them */
@@ -136,7 +138,7 @@ export async function preloadMatch(set: MatchSet): Promise<WarmSet> {
       if (name) for (const g of await preloadHeadgear(name, c.equip)) pb(g.clone(true));
     }),
     preloadCharSfx(),
-    preloadAmbient("/assets", CurrentMap),
+    preloadAmbient("/assets", CurrentMap, set.madness === true),
     preloadHudArt(ids, CurrentMap),
     preloadBattleUi(localDefs),
     preloadScopes(defs),

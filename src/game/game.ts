@@ -133,6 +133,9 @@ export interface GameDeps {
   clanMatch?: boolean;
   /** The room's stage type (roomType >> 2): the mission HUD's Y0 (crossScore.ts stageY0). Default 0. */
   stageType?: number;
+  /** The room's StageOptions (RoomModel.stage): 6 = Zombie Mode / Madness, which switches the ambient announcer
+   *  clips on (audio3d.ts MadnessSchedule). Default none (no madness). */
+  stage?: number;
   /** The room's rule and type (boot.ts, room info): HeadHunter / Chaos damage. Default none (no rule). */
   room?: RoomRule;
 }
@@ -615,8 +618,8 @@ export class Game implements BotHost {
     const pbw = g.pbWeapons();
     if (pbw) {
       g.charSfx = new CharSfx(d.scene, pbw.audio.listener);
-      // map ambient zones (pb-extract-tools export-ambient2017.mjs); Madness clips off: the web has no Madness mode yet
-      g.ambient = new AmbientAudio(d.scene, pbw.audio.listener, "/assets", false);
+      // map ambient zones (pb-extract-tools export-ambient2017.mjs); Madness clips on for stage 6 (Zombie Mode, audio3d)
+      g.ambient = new AmbientAudio(d.scene, pbw.audio.listener, "/assets", d.stage === 6);
       void g.ambient.loadMap(CurrentMap);
     }
     console.info(`[game] weapons: ${ws.source}, spawns: ${g.spawns.length} (red ${g.spawns.filter((s) => s.team === 0).length})`);

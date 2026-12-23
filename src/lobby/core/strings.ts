@@ -34,6 +34,9 @@ const K = {
   // Die Hard: server Rules.xml Mode 17 "DEATHMATCH_AID" = Rule 0, StageOptions 4 (DieHard), Conditions 4. No Cross STR
   // for the mode name (STR_TBL_GUI_LOBBY_TRANING2_* is absent from the string table) [INFERIDO fallback]
   modeDiehard: [null, "Die Hard"],
+  // Zombie Mode / Madness: server Rules.xml Mode 18 "DEATHMATCH_AIM" = Rule 0, StageOptions 6 (Infection), Conditions 4.
+  // The row's STR_TBL_GUI_LOBBY_MADNESS_* keys are absent from the string table [INFERIDO fallback]
+  modeMadness: ["STR_TBL_GUI_LOBBY_MADNESS_TEXT", "Zombie Mode"],
   modeHeadHunter: ["STR_TBL_GUI_LOBBY_HEADHUNTERMODE_TITLE", "HeadHunter"],
   modeChaos: ["STR_TBL_GUI_LOBBY_CHAOS_TITLE", "Chaos"],
   // Tutorial (Rules.xml Mode 10, Conditions 40): the lbSpecialWarWin "Beginner Guide" row

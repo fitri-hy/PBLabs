@@ -67,7 +67,7 @@ check("the Bomb variant rotation = the plain Bomb list", JSON.stringify(modeStag
 const special = modeGroups(cr()).special.map((i) => modeText(ROOM_MODES[i]));
 check("special combo = Sniper, Shotgun, Knife, HeadHunter, Chaos, then the bomb variants",
   JSON.stringify(special) === JSON.stringify(["Sniper Mode", "Shotgun Mode", "Knife Mode", "HeadHunter", "Chaos", "Destruction Sniper", "Destruction Shotgun", "Destruction Knife", "Sabotage Sniper", "Sabotage Shotgun", "Sabotage Knife"]), JSON.stringify(special));
-check("normal list = Deathmatch, Challenge, Die Hard, Destruction, Sabotage, Defense", JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))) === '["Deathmatch","Challenge","Die Hard","Destruction","Sabotage","Defense"]');
+check("normal list = Deathmatch, Challenge, Die Hard, Zombie Mode, Destruction, Sabotage, Defense", JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))) === '["Deathmatch","Challenge","Die Hard","Zombie Mode","Destruction","Sabotage","Defense"]');
 
 // ---- Cross special-war window: the HeadHunter and Chaos rows are live buttons now
 const rowOf = (m: string) => SPECIAL_WAR.find((r) => r.mode === m);
@@ -100,6 +100,22 @@ check("specialWar(Die Hard) opens the create window on Die Hard", !!ctl.create &
 check("Die Hard keeps the 50 kills / 7 min default (not rounds)", cr().killTime === DEFAULT_KILLTIME, String(cr().killTime));
 check("Die Hard lists the ordinary Deathmatch maps", JSON.stringify(cr().maps.map((m) => m.mapId)) === JSON.stringify(stageChoices().map((m) => m.mapId)), JSON.stringify(cr().maps.map((m) => m.mapId)));
 check("Die Hard is in the normal Mode combo", modeGroups(cr()).normal.includes(cr().mode), JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))));
+
+// ---- Zombie Mode / Madness (Rules.xml Mode 18 "DEATHMATCH_AIM": Rule 0, StageOptions 6, Conditions 4): the
+// lbSpecialWarWin "Zombie Mode" row ("Match against the Infected"), live since 2026-12-23. Third IsBotMode stage
+// (2 Challenge / 4 DieHard / 6 Infection): roomModel.isBotMode / roomClient.isBotRoom treat stage 6 as a bot room,
+// and the Madness ambient announcer (audio3d MadnessSchedule) switches on for it (game.ts d.stage === 6).
+const mad = ROOM_MODES[byText("modeMadness")];
+check("Zombie Mode = Rule 0, stage 6, type 4, AI", mad.rule === 0 && mad.stage === 6 && mad.roomType === 4 && !!mad.ai, JSON.stringify(mad));
+check("modeIndex(6, 4, 0) = Zombie Mode", ROOM_MODES[modeIndex(6, 4, 0)].text === "modeMadness");
+check("modeLabel(0, 6, 4) names the Zombie Mode", modeLabel(0, 6, 4) === "Zombie Mode", modeLabel(0, 6, 4));
+check("SPECIAL_WAR Zombie Mode row opens modeMadness", rowOf("modeMadness") !== undefined);
+ctl.create = null;
+ctl.specialWar("modeMadness");
+check("specialWar(Zombie Mode) opens the create window on Zombie Mode", !!ctl.create && modeText(ROOM_MODES[cr().mode]) === "Zombie Mode", modeText(ROOM_MODES[cr().mode]));
+check("Zombie Mode keeps the 50 kills / 7 min default (not rounds)", cr().killTime === DEFAULT_KILLTIME, String(cr().killTime));
+check("Zombie Mode lists the ordinary Deathmatch maps", JSON.stringify(cr().maps.map((m) => m.mapId)) === JSON.stringify(stageChoices().map((m) => m.mapId)), JSON.stringify(cr().maps.map((m) => m.mapId)));
+check("Zombie Mode is in the normal Mode combo", modeGroups(cr()).normal.includes(cr().mode), JSON.stringify(modeGroups(cr()).normal.map((i) => modeText(ROOM_MODES[i]))));
 
 console.log(fails ? `\n${fails} FAIL` : "\nall pass");
 process.exit(fails ? 1 : 0);
