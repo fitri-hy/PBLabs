@@ -25,6 +25,8 @@ const LOBBY_LIGHT_MAP = "nstation";
 const IDLE_CLIPS = ["ui_idle", "idle", "pistol_idle", "Low_Stand_Idle"];
 /** Standing body box used for framing (the bind pose is a T-pose, its bounds are 1.13 m wide). */
 const BODY_H = 1.82;
+/** How much of the preview a loose weapon fills: raise for bigger, lower for more margin. */
+const WEAPON_FILL = 0.95;
 
 /**
  * Character family whose own UI clips the original showroom plays (pb-extract-tools export-ui-idle.mjs): each Chara/<Folder> of the
@@ -52,13 +54,17 @@ export interface PreviewStage {
   frame(dt: number, camera: THREE.PerspectiveCamera, holder: THREE.Object3D): void;
 }
 
+/** default primary (K-2) held by the characters of the inven / shop pictures [INFERIDO: item id of the usual PB server
+ * default loadout, check it against system_shop / weapons.json] */
+export const DEFAULT_WEAPON_ID = 100003004;
+
 const _feet = new THREE.Vector3();
-let lightingAsked = false;
+let lightingLoad: Promise<unknown> | null = null;
 /** Match lighting is whatever the last map set; with none loaded (fresh lobby) borrow a real stage's, once. */
 async function ensureLobbyLighting(): Promise<void> {
-  if (lightingAsked || pbLighting()) return;
-  lightingAsked = true;
-  await loadPbLighting(`/assets/maps/${LOBBY_LIGHT_MAP}/lighting.json`);
+  if (pbLighting()) return;
+  lightingLoad ??= Promise.resolve(loadPbLighting(`/assets/maps/${LOBBY_LIGHT_MAP}/lighting.json`)).catch(() => {});
+  await lightingLoad;
 }
 
 export class ItemPreview {
@@ -72,6 +78,8 @@ export class ItemPreview {
   private room: { stand: THREE.AnimationAction; variants: THREE.AnimationAction[]; cur: THREE.AnimationAction; wait: number } | null = null;
   private clock = new THREE.Clock();
   private spin = true;
+  /** frame a character as a bust shot — head to shoulders — instead of the full body (the inven / shop info card) */
+  private bust = false;
   /** pointer x while the player drags the model around (null = not dragging) */
   private dragX: number | null = null;
   private dragY = 0;
@@ -175,11 +183,61 @@ export class ItemPreview {
     }
   }
 
+  /** Frame a character as a BUST shot — face to shoulders — instead of the full body: the inven /
+   *  shop character pictures. Re-aims a character already on screen; set it before show() for a new one. */
+  setBust(on: boolean): void {
+    if (this.bust === on) return;
+    this.bust = on;
+    if (!this.stage && this.current?.chara) this.aimChara();
+  }
+
+  /** Camera aim of the character: the full body as always, or (bust) face to shoulders — centre 1.58 m,
+   *  frame ≈1.30..1.86 m. [RECRIADO] */
+  private aimChara(): void {
+    // GLB faces +Z, feet at y = 0: camera in front; bust: the head and the shoulders fill the vertical field
+    const fov = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const halfH = this.bust ? 0.25 : BODY_H / 2 + 0.06;
+    const halfW = this.bust ? 0.26 : 0.42;
+    const dist = Math.max(halfH / Math.tan(fov), halfW / (Math.tan(fov) * this.camera.aspect)) + (this.bust ? 0.12 : 0.3);
+    // full body: aim a little below the body centre (it sits high in the panel, clear of the nickname bar under it)
+    this.camera.position.set(0, this.bust ? 1.6 : BODY_H * 0.48, dist);
+    this.camera.lookAt(0, this.bust ? 1.58 : BODY_H * 0.46, 0);
+  }
+
+  /** Camera aim of a loose item (weapon): side view, the longest axis across the screen horizontal, centred on the
+   *  model. Recomputed from the holder's bounds, so a still at another aspect frames it like the live view. */
+  private aimWeapon(): void {
+    const size = new THREE.Box3().setFromObject(this.holder).getSize(new THREE.Vector3());
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    // show() centres the model on the origin: fit its real width and height (not the longest axis on both),
+    // so a long, flat weapon fills the panel. WEAPON_FILL = share of the panel it may take (1 = edge to edge)
+    const halfW = size.x / 2 || 0.5, halfH = size.y / 2 || 0.5;
+    const dist = Math.max(halfH / tan, halfW / (tan * this.camera.aspect)) / WEAPON_FILL + size.z / 2;
+    this.camera.position.set(0, dist * 0.06, dist);
+    this.camera.lookAt(0, 0, 0);
+  }
+
+  /** One still frame of the shown item as a PNG data URL (w, h in design px, rendered at 2x); null = no model.
+   *  Works on a detached canvas: render and read back in the same task. */
+  snapshot(w: number, h: number): string | null {
+    const r = this.renderer, cur = this.current;
+    if (!r || this.el.hidden || !cur) return null;
+    r.setPixelRatio(1);
+    r.setSize(w * 2, h * 2, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    if (cur.chara) { this.aimChara(); this.mtl.update(_feet, 1); } // light-volume colour of the PB chara shader
+    else this.aimWeapon();
+    r.render(this.scene, this.camera);
+    return this.el.toDataURL("image/png");
+  }
+
   /** `weaponId` (chara only): the equipped primary, held like the match does (WeaponPointDummyRight). Settles once the
    * model has drawn its first frame (and a character's showroom idle is set up): the heavy part (WebGL upload, shader
    * compile, clip parsing) is over, so a page can wait for it before showing. */
   async show(itemId: number, chara: boolean, weaponId = 0): Promise<void> {
-    const eq = chara ? equipOf?.(itemId) : undefined;
+    // the inven / shop pictures (bust) show the character alone: no equipped or selected head / mask / beret
+    const eq = chara && !this.bust ? equipOf?.(itemId) : undefined;
     const ek = equipKey(eq);
     if (this.current?.itemId === itemId && this.current.chara === chara && this.current.weaponId === weaponId && this.current.equip === ek) return;
     const prev = this.current;
@@ -235,13 +293,7 @@ export class ItemPreview {
         o.updateMatrixWorld(true);
         const pelvis = o.getObjectByName("Pelvis") ?? o.getObjectByName("Root");
         if (pelvis && !this.stage) { const p = pelvis.getWorldPosition(new THREE.Vector3()); o.position.x -= p.x; o.position.z -= p.z; }
-        // GLB faces +Z, feet at y = 0: camera in front, whole body in the vertical (or horizontal) field
-        const fov = THREE.MathUtils.degToRad(this.camera.fov / 2);
-        const halfW = 0.42, halfH = BODY_H / 2 + 0.06;
-        const dist = Math.max(halfH / Math.tan(fov), halfW / (Math.tan(fov) * this.camera.aspect)) + 0.3;
-        // aim a little below the body centre: the body sits high in the panel, clear of the nickname bar under it
-        this.camera.position.set(0, BODY_H * 0.48, dist);
-        this.camera.lookAt(0, BODY_H * 0.46, 0);
+        this.aimChara();
         // the idle pose already turns the body to the left of the screen: turn it back towards the viewer's right
         // [RECRIADO] (the showroom camera of CReadyBg is not ported)
         this.holder.rotation.y = 0.45;
@@ -296,9 +348,7 @@ export class ItemPreview {
         const spinner = new THREE.Group();
         spinner.add(pivot);
         swap(spinner);
-        const r = Math.max(size.x, size.y, size.z) || 1;
-        this.camera.position.set(0, r * 0.15, r * 1.9);
-        this.camera.lookAt(0, 0, 0);
+        this.aimWeapon(); // side view like the shop, framed for the panel's aspect
         this.spin = false; // stays still: only the user turns it
         this.free = true;
       }
@@ -407,3 +457,41 @@ export class ItemPreview {
     this.el.remove();
   }
 }
+
+// ---- still pictures of items (inven / shop cards) ----
+// One hidden viewer renders them one after another: a live viewer per card would run out of WebGL contexts (~16).
+let thumber: ItemPreview | null = null;
+let thumbQueue: Promise<unknown> = Promise.resolve();
+const thumbs = new Map<string, Promise<string | null>>();
+
+/** cache key of a character picture: changes with the texture setting and the size */
+export const charaThumbKey = (itemId: number, w: number, h: number): string =>
+  `${itemId}/${charaLod()}/${w}x${h}`;
+
+/** cache key of a weapon picture: weapons have no texture-LOD variant, only the size */
+export const weaponThumbKey = (itemId: number, w: number, h: number): string => `${itemId}/weapon/${w}x${h}`;
+
+/** one queued still of `itemId` (chara = bust shot holding the default weapon, weapon = its side view); the icon
+ *  stands in while it renders; null = no model / no WebGL */
+function itemThumb(key: string, itemId: number, chara: boolean, w: number, h: number): Promise<string | null> {
+  let out = thumbs.get(key);
+  if (!out) {
+    const job = thumbQueue.then(async () => {
+      await ensureLobbyLighting();
+      if (!thumber) thumber = new ItemPreview(w, h);
+      thumber.setBust(chara); // re-frames a character already shown; a weapon ignores it
+      await thumber.show(itemId, chara, chara ? DEFAULT_WEAPON_ID : 0);
+      return thumber.snapshot(w, h);
+    }).catch((e) => { console.warn(`[preview3d] thumb ${itemId}`, e); return null; });
+    thumbQueue = job;
+    thumbs.set(key, (out = job));
+  }
+  return out;
+}
+
+export const charaThumb = (itemId: number, w: number, h: number): Promise<string | null> =>
+  itemThumb(charaThumbKey(itemId, w, h), itemId, true, w, h);
+
+/** a weapon's still picture (the Cross Weapon-tab slots / cards) */
+export const weaponThumb = (itemId: number, w: number, h: number): Promise<string | null> =>
+  itemThumb(weaponThumbKey(itemId, w, h), itemId, false, w, h);

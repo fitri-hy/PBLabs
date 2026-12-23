@@ -16,8 +16,9 @@ import { applyClanMark, checkClanMark, clanMarkPicker, isClanMarkItem } from "..
 import { nameItemKind, useNameItem } from "../itemNamePopups.ts";
 import { effectItemKind, useEffectItem } from "../itemEffectPopups.ts";
 import { charaDescription } from "../charaDescription.ts";
+import { setCharaDescription } from "./charaBadges.ts";
 import {
-  SlotGrid, WeaponDetail, askRepair, buildWindows, paintDurability, repairCost, rightAlign, loadPack, onClick, pageGui, paintStats, setIcon, statTexts, weaponStats,
+  ItemCard, SlotGrid, WeaponDetail, askRepair, buildWindows, paintDurability, repairCost, rightAlign, loadPack, onClick, pageGui, paintStats, setItemIcon, setIcon, statTexts, weaponStats,
   type PageCtx, type Texts,
 } from "./common.ts";
 
@@ -40,7 +41,7 @@ const TEXTS: Texts = {
   ivItemGroupMaintenance: ["STR_INVEN_MAINTENANCE_ITEM", "Durab."], ivItemGroupExpendable: ["STR_INVEN_EXPENDABLES", "Consumable"],
   ivCharacterTermKey: ["STR_INVEN_REMAIN_TERM", "Remaining Time"], ivItemDetailTermKey: ["STR_INVEN_REMAIN_TERM", "Remaining Time"],
   ...statTexts("iv", "STR_INVEN_BULLETS", "STR_INVEN_WEAPON_RANGE"),
-  ivInvenWeaponInfoDetail: ["STR_INVEN_DETAIL_INFO", "Details"], ivCharacterDetail: ["STR_INVEN_DETAIL_INFO", "Details"],
+  ivInvenWeaponInfoDetail: ["STR_INVEN_DETAIL_INFO", "Details"],
   // ivInvenWeaponRepair's map entry carries several STR (the exe relabels it): Reparar is the one the chara button uses
   ivInvenWeaponRepair: ["STR_INVEN_DO_REPAIR", "Repair"], ivInvenCharaRepair: ["STR_INVEN_DO_REPAIR", "Repair"],
 };
@@ -50,6 +51,7 @@ const TEXTS: Texts = {
 const HIDDEN = [
   "ivDinoTypeSlot", "ivCharacterSeparate6", "ivInvenWeaponInfoAuth", "ivWeaponInfoExtension",
   "ivCharacterAuth", "ivCharacterRemove", "ivCharacterTypeCombo",
+  "ivCharacterDetail", // no Details on the character card (the exe leaves it greyed with an empty handler)
 ];
 
 /** GUI colour table index 2 (0x791000, read by 0x7913c0) */
@@ -129,6 +131,8 @@ export class InvenPage {
   private gui: I3Gui;
   private grids: Record<ItemTab, SlotGrid>;
   private view = "";
+  /** the 3D preview of an info card (common.ts ItemCard): one per tab that has one (Weapon / Character) */
+  private cards: Partial<Record<"weapon" | "chara", ItemCard>> = {};
   private repaints: (() => void)[] = [];
   private detail: WeaponDetail;
 
@@ -178,10 +182,6 @@ export class InvenPage {
     gui.button("ivInvenLeave", () => c.click("main", MAIN_BUTTONS.back));
     // Detalhes (ivInvenWeaponInfoDetail 0x842fb0): the selected weapon in weExtensionWin
     this.repaints.push(gui.button("ivInvenWeaponInfoDetail", () => { const it = this.selected(); if (it) detail.open(it.itemId); }, () => { const it = this.selected(); return !!it && !!weaponStats(it.itemId, () => c.draw()); }));
-    // Detalhes of the character info (ivCharacterDetail): its handler 0x846ef0 is an empty body, and the init (0x847f52)
-    // shows it with setInputDisable(1) + caption colour 2 that nothing turns back on, so it stays a greyed button
-    this.repaints.push(gui.button("ivCharacterDetail", () => {}, () => false));
-    gui.setColor("ivCharacterDetail", GUI_COLOR_2);
     for (const b of Object.values(REPAIR)) {
       this.repaints.push(gui.button(b, () => { const it = this.selected(); if (it) askRepair(ctx, it); },
         () => { const it = this.selected(), s = c.session; return !!it && !!s && !c.busy && (repairCost(s, it)?.damage ?? 0) > 0; }));
@@ -241,11 +241,27 @@ export class InvenPage {
       stretch(win.node, 0);
     }
 
-    const lay = (prefix: string, count: number, cols: number, gap: number): void => {
+    // x of an element inside the window (from the styles: the windows are still display:none, offsetLeft would be 0)
+    const xOf = (el: HTMLElement | null): number => {
+      let x = 0;
+      for (; el && el !== win.el; el = el.parentElement) x += parseFloat(el.style.left) || 0;
+      return x;
+    };
+    const lay = (prefix: string, count: number, cols: number, gap: number, listName: string): void => {
       const first = g.get(`${prefix}1`);
       if (!first) return;
       const listW = parseFloat(first.el.parentElement?.style.width ?? "") || WIN_W;
       const W = Math.floor((Math.min(listW, WIN_W) - 34 - gap * (cols - 1)) / cols), dW = W - first.node.w;
+      // the list's scroll bar (its narrow nameless pieces at the right edge) sits right of the cards, on top of them;
+      // the cards keep their size
+      const lb = g.get(listName);
+      const bar = (Array.from(lb?.el.children ?? []) as HTMLElement[]).filter((el) => !el.dataset.name && !el.classList.contains("op-text")
+        && (parseFloat(el.style.left) || 0) >= lb!.node.w * 0.7 && (parseFloat(el.style.width) || 0) < 40);
+      if (bar.length) {
+        const end = xOf(first.el.parentElement) + 5 + cols * W + (cols - 1) * gap - xOf(lb!.el); // cards' right edge, list x
+        const push = Math.max(0, end + 4 - Math.min(...bar.map((el) => parseFloat(el.style.left) || 0)));
+        for (const el of bar) { el.style.left = `${(parseFloat(el.style.left) || 0) + push}px`; el.style.zIndex = "5"; }
+      }
       for (let i = 1; i <= count; i++) {
         const b = g.get(`${prefix}${i}`);
         if (!b) continue;
@@ -258,9 +274,9 @@ export class InvenPage {
         }
       }
     };
-    lay("ivWeaponSlot", 8, 2, 8);
-    lay("ivCharacterSlot", 9, 3, 6);
-    lay("ivItemSlot", 9, 3, 6);
+    lay("ivWeaponSlot", 8, 2, 8, "ivWeaponList");
+    lay("ivCharacterSlot", 9, 3, 6, "ivCharacterList");
+    lay("ivItemSlot", 9, 3, 6, "ivItemSlotList");
 
     // the window node can be wider than the card drawn in it: place by the card itself (union of its controls)
     const extent = (n: GNode, x: number, y: number): [number, number] => (n.children ?? []).reduce<[number, number]>((m, c) => {
@@ -430,7 +446,7 @@ export class InvenPage {
     const on = c.page === "inventory" && !!s;
     for (const w of ["ivEquipmentWin", "ivCharacterWin", "ivInvenWin"]) gui.show(w, on);
     this.detail.paint(on);
-    if (!on) { this.view = ""; return; }
+    if (!on) { this.view = ""; for (const card of Object.values(this.cards)) card?.dispose(); this.cards = {}; return; }
     const p = s.player, tab = ui.tab;
     // a new tab / filter starts at the top of the list
     const view = `${tab}/${ui.filter}/${ui.search}`;
@@ -438,6 +454,7 @@ export class InvenPage {
     // tab handlers 0x8427c0 (weapon: equipment on, character off), 0x8469b0 (character: the reverse), 0x84b590 (item: both off)
     gui.show("ivEquipmentWin", tab === "weapon");
     gui.show("ivCharacterWin", tab === "chara");
+    for (const t of ["weapon", "chara"] as const) if (tab !== t) this.cards[t]?.paint(0); // a viewer rests (render loop stops) outside its tab
     for (const t of Object.keys(TAB_BUTTON) as ItemTab[]) {
       gui.show(SECTION[t], t === tab);
       gui.get(TAB_BUTTON[t])?.el.classList.toggle("on", t === tab);
@@ -452,9 +469,9 @@ export class InvenPage {
       gui.setText(`${row}Value`, id ? itemName(id).name : "");
       for (const n of [`${row}Key`, `${row}Value`]) gui.setColor(n, GUI_COLOR_2);
       rightAlign(gui, `${row}Value`);
-      setIcon(gui, `${row}Slot`, id);
+      setItemIcon(gui, `${row}Slot`, id);
     }
-    for (const [row, id] of [["ivRedType", team.red], ["ivBlueType", team.blue], ["ivHead", eq[EquipSlot.Head]?.itemId ?? 0], ["ivBeret", eq[EquipSlot.Beret]?.itemId ?? 0]] as const) setIcon(gui, `${row}Dummy`, id);
+    for (const [row, id] of [["ivRedType", team.red], ["ivBlueType", team.blue], ["ivHead", eq[EquipSlot.Head]?.itemId ?? 0], ["ivBeret", eq[EquipSlot.Beret]?.itemId ?? 0]] as const) setItemIcon(gui, `${row}Dummy`, id);
     gui.setColor("ivRedTypeKey", ui.team === 0 ? "#ffd24a" : "#c9ced6");
     gui.setColor("ivBlueTypeKey", ui.team === 1 ? "#ffd24a" : "#c9ced6");
     // the grid of the open tab
@@ -468,7 +485,7 @@ export class InvenPage {
       gui.get(grid.names[i])?.el.classList.toggle("on", !!it && it.objectId === ui.selected);
       gui.setText(parts.value, it ? itemName(it.itemId).name : "");
       gui.setText(parts.term, it && !equipped(it) ? termText(itemTerm(it)) : "");
-      setIcon(gui, parts.dummy, it?.itemId ?? 0);
+      setItemIcon(gui, parts.dummy, it?.itemId ?? 0);
       // Used badge (main_ui_source02 463,0..53): 0 "Equipado", 1 "Sem Uso" (not activated yet), 2 "Usado"
       const badge = !it ? -1 : equipped(it) ? 0 : itemTerm(it).kind === "unused" ? 1 : -1;
       gui.show(parts.used, badge >= 0);
@@ -483,27 +500,33 @@ export class InvenPage {
       gui.setText("ivWeaponValue", name);
       gui.hide("ivWeaponKey");
       gui.setText("ivTerm", term);
-      setIcon(gui, "ivWeaponDummy", sel?.itemId ?? 0);
+      // Weapon tab: the info card shows the picked weapon as a live 3D side view (drag to turn), not the flat icon
+      (this.cards.weapon ??= new ItemCard(gui, "ivWeaponDummy", false)).paint(sel?.itemId ?? 0);
       paintStats(gui, "iv", sel ? weaponStats(sel.itemId, () => c.draw()) : null);
     } else {
       const pre = tab === "chara" ? "ivCharacter" : "ivItemDetail";
       gui.setText(`${pre}InfoValue`, name);
       gui.setText(`${pre}TermValue`, term);
       gui.show(`${pre}TermKey`, !!sel);
-      setIcon(gui, `${pre}InfoDummy`, sel?.itemId ?? 0);
+      // Character tab: the info card shows the picked character as a live 3D upper body with the default weapon, not the flat icon
+      if (tab === "chara") (this.cards.chara ??= new ItemCard(gui, `${pre}InfoDummy`, true)).paint(sel?.itemId ?? 0);
+      else setIcon(gui, `${pre}InfoDummy`, sel?.itemId ?? 0);
       // exe 0x849130: +0x5f4 <- CharaInfoDataBase::GetDescription (empty: no "Description" key in any client's Character.pef), then SetShow 1.
       // The Cross keeps it empty; charaDescription fills it with real pef numbers [RECRIADO]
       if (tab === "chara") {
-        gui.setText("ivCharacterDescription", sel ? charaDescription(sel.itemId, this.ctx.str) : "");
+        setCharaDescription(gui, "ivCharacterDescription", sel?.itemId ?? 0, sel ? charaDescription(sel.itemId, this.ctx.str) : "", () => c.draw());
         gui.show("ivCharacterDescription", !!sel);
-      } else gui.hide("ivItemDetailDescription");
+      } else {
+        setCharaDescription(gui, "ivItemDetailDescription", sel?.itemId ?? 0, "", () => c.draw());
+        gui.show("ivItemDetailDescription", !!sel);
+      }
     }
     gui.setText(ACTION[tab], d.actionLabel);
     // nothing picked (a filter / tab change sets +0x9c = -1 at 0x8462a0 / 0x8427c0, no auto-pick unlike the shop): the info
     // refreshes 0x845430 (weapon), 0x849130 (character), 0x84aaf0 (item) leave the frame up but hide its dummy, name,
     // term, Detalhes, equip and repair buttons, then return
     gui.show(ACTION[tab], !!sel);
-    gui.show(tab === "weapon" ? "ivInvenWeaponInfoDetail" : "ivCharacterDetail", !!sel);
+    gui.show("ivInvenWeaponInfoDetail", tab === "weapon" && !!sel);
     gui.show("ivItemDelete", tab === "item" && !!sel);
     for (const [t, b] of Object.entries(REPAIR)) gui.show(b, t === tab && !!sel && !!repairCost(s, sel));
     for (const f of this.repaints) f();

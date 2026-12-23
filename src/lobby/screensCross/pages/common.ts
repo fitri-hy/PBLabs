@@ -14,7 +14,9 @@ import type { InventoryItem } from "../../types.ts";
 import { itemName } from "../../state/itemNames.ts";
 import { PacketWriter } from "../../../net/packet.ts";
 import { NICK_COLORS } from "../../../game/battleChatModel.ts";
-import { ItemPreview } from "../../screens/preview3d.ts";
+import { ItemPreview, DEFAULT_WEAPON_ID, charaThumb, charaThumbKey, weaponThumb, weaponThumbKey } from "../../screens/preview3d.ts";
+import { equipSlotOf } from "../../state/itemInfo.ts";
+import { EquipSlot } from "../../types.ts";
 
 export const BASE = `${UI_BASE}/cross`;
 export type Str = (key: string, fallback: string) => string;
@@ -89,6 +91,51 @@ export function setIcon(gui: I3Gui, name: string, itemId: number): void {
   el.dataset.item = id;
   if (crossIcons()) paint();
   else void loadCrossIcons().then(paint);
+}
+
+const slotOf = (itemId: number): number | null => (itemId ? equipSlotOf(itemId) : null);
+const isChara = (itemId: number): boolean => slotOf(itemId) === EquipSlot.Chara;
+/** Primary..Special (equip slots 0..4): an item with a 3D weapon model */
+const isWeapon = (itemId: number): boolean => { const s = slotOf(itemId); return s !== null && s <= EquipSlot.Special; };
+
+/**
+ * Like setIcon, but a character shows as a 3D picture holding the default weapon and a weapon as a 3D picture of
+ * itself (preview3d charaThumb / weaponThumb): every image of the Weapon and Character tabs is a 3D render. The icon
+ * stands in while it renders and stays when there is no model / WebGL. Everything else (and 0) keeps the plain icon.
+ */
+export function setItemIcon(gui: I3Gui, name: string, itemId: number): void {
+  const b = gui.get(name);
+  if (!b) return;
+  let img = b.el.querySelector<HTMLImageElement>(":scope > .cx-3d");
+  const chara = isChara(itemId), weapon = !chara && isWeapon(itemId);
+  if (!chara && !weapon) {
+    if (img) { img.style.display = "none"; img.dataset.key = ""; }
+    setIcon(gui, name, itemId);
+    return;
+  }
+  if (!img) {
+    img = document.createElement("img");
+    img.className = "cx-3d";
+    img.alt = "";
+    img.draggable = false;
+    img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none;";
+    b.el.appendChild(img);
+  }
+  const el = img, key = chara ? charaThumbKey(itemId, b.node.w, b.node.h) : weaponThumbKey(itemId, b.node.w, b.node.h);
+  const ready = el.dataset.key === key && el.dataset.ready === "1";
+  el.style.display = ready ? "" : "none";
+  setIcon(gui, name, ready ? 0 : itemId);
+  if (el.dataset.key === key) return;
+  el.dataset.key = key;
+  el.dataset.ready = "";
+  const still = chara ? charaThumb(itemId, b.node.w, b.node.h) : weaponThumb(itemId, b.node.w, b.node.h);
+  void still.then((url) => {
+    if (!url || el.dataset.key !== key) return;
+    el.src = url;
+    el.dataset.ready = "1";
+    el.style.display = "";
+    setIcon(gui, name, 0);
+  });
 }
 
 /** clickable control: `fn` on click, `dbl` on double click */
@@ -299,6 +346,49 @@ export class WeaponDetail {
     setIcon(gui, "weImageDummy", !view || this.noModel === id ? id : 0);
     paintStats(gui, "we", weaponStats(id, () => this.ctx.ctl.draw()));
   }
+}
+
+/**
+ * The info card's picture (inven / shop, Weapon and Character tab): the picked item as a live 3D view inside the
+ * pack's own dummy — a character as a bust shot holding the default weapon (134x78), a weapon as its side view — drag
+ * to turn it (preview3d's hold-and-drag; setBust frames the character). It replaces the Cross icon while the model
+ * draws and keeps it as the fallback when the model / WebGL is missing (the same rule as WeaponDetail's viewer).
+ * paint(0) rests the viewer (its render loop stops); dispose() when the page goes.
+ */
+export class ItemCard {
+  private view: ItemPreview | null = null;
+  /** item whose model did not load (its icon stands in) */
+  private noModel = 0;
+  /** item the card shows now (0 = none): a load that finishes late must not paint over the next pick */
+  private want = 0;
+
+  constructor(private gui: I3Gui, private dummy: string, private chara: boolean) {}
+
+  /** `id` = 0 (nothing picked / another tab): the viewer hides and the icon stays off */
+  paint(id: number): void {
+    const gui = this.gui, box = gui.get(this.dummy);
+    // head / beret items of the character tab have no body model, and only weapons live on the weapon tab: plain icon
+    this.want = (this.chara ? isChara(id) : isWeapon(id)) ? id : 0;
+    if (!box || !this.want) {
+      void this.view?.show(0, this.chara).catch(() => {});
+      this.view?.el.remove(); // detached: the last frame cannot stay over the next item
+      setIcon(gui, this.dummy, id);
+      return;
+    }
+    if (!this.view) {
+      this.view = new ItemPreview(box.node.w, box.node.h);
+      this.view.el.style.left = this.view.el.style.top = "0";
+      this.view.setBust(this.chara); // face to shoulders (characters only)
+    }
+    const view = this.view;
+    if (view.el.parentElement !== box.el) box.el.appendChild(view.el); // inside the dummy: over its frame, under the texts built after it
+    void view.show(id, this.chara, this.chara ? DEFAULT_WEAPON_ID : 0).then(() => {
+      if (this.view === view && this.want === id && view.el.hidden) { this.noModel = id; setIcon(gui, this.dummy, id); }
+    }).catch(() => {});
+    setIcon(gui, this.dummy, this.noModel === id ? id : 0);
+  }
+
+  dispose(): void { this.view?.dispose(); this.view = null; }
 }
 
 // ---- repair (Durable items with a system_shop_repair row: count = durability, the match takes 1 per use) ----

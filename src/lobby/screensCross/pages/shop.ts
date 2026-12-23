@@ -11,9 +11,10 @@ import { priceIn, type ShopOffer } from "../../state/ShopStore.ts";
 import { countIsSeconds, itemTerm, type ItemFilter, type ItemTab } from "../../state/itemInfo.ts";
 import { prefetchModels } from "../preview.ts";
 import { charaDescription } from "../charaDescription.ts";
+import { setCharaDescription } from "./charaBadges.ts";
 import { itemName } from "../../state/itemNames.ts";
 import {
-  SlotGrid, WeaponDetail, askRepair, buildWindows, ownedRepairable, repairCost, rightAlign, locate, loadPack, onClick, pageGui, paintStats, setIcon,
+  ItemCard, SlotGrid, WeaponDetail, askRepair, buildWindows, ownedRepairable, repairCost, rightAlign, locate, loadPack, onClick, pageGui, paintStats, setItemIcon, setIcon,
   statTexts, weaponStats, type PageCtx, type Texts,
 } from "./common.ts";
 
@@ -133,6 +134,8 @@ export class ShopPage {
   private grids: Record<ItemTab, SlotGrid>;
   private detail: WeaponDetail;
   private view = "";
+  /** the 3D preview of an info card (common.ts ItemCard): one per tab that has one (Weapon / Character) */
+  private cards: Partial<Record<"weapon" | "chara", ItemCard>> = {};
   /** a new tab / filter still has to pick its first goods (the list may still be loading) */
   private pickFirst = false;
   private repaints: (() => void)[] = [];
@@ -338,6 +341,7 @@ export class ShopPage {
         + ".sh-backdrop{position:absolute;inset:0;background:rgba(4,8,13,.68);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);pointer-events:none}"
         // price option cards (skinPrices): a plate behind each radio / period / price row
         + `.sh-price-card{position:absolute;box-sizing:border-box;cursor:pointer;background:linear-gradient(90deg,rgba(26,38,54,.92),rgba(14,22,32,.88));border:1px solid #243040;transition:background .1s,border-color .1s,box-shadow .1s}`
+        + `.sh-price-card>*>.op-text{position:absolute !important;left:0 !important;top:0 !important;width:100% !important;height:100% !important;margin:0 !important;padding:0 !important;transform:none !important;display:block !important;line-height:20px !important;white-space:nowrap}`
         + `.sh-price-card:hover{background:linear-gradient(90deg,rgba(34,52,74,.95),rgba(18,30,44,.92));border-color:#4cc3ff}`
         + `.sh-price-card.on{background:linear-gradient(90deg,#1c3550,#121e2e);border:1px solid #4cc3ff;border-left:3px solid #7ad3ff;box-shadow:0 0 10px rgba(76,195,255,.28)}`
         + `[data-name*="GoodsDayValue"] .op-text,[data-name*="GoodsDayStatic"] .op-text,[data-name*="GoodsPointValue"] .op-text,[data-name*="GoodsPointStatic"] .op-text{font-family:${FONT} !important;font-weight:800 !important;color:#e8edf3 !important}`
@@ -413,12 +417,15 @@ export class ShopPage {
 
   /**
    * Price option rows of the goods frames (4 per frame: radio + period + price) as cards: the pack has no row element, so a plate
-   * is built behind each row from the union of its controls' rects (same parent frame), cyan when it is the picked option, and a
+   * is built at each radio's height and the row's controls move into it, cyan when it is the picked option, and a
    * click anywhere on the row picks it, as the radio does. Shown / marked in paint.
    */
   private skinPrices(): void {
     const g = this.gui, c = this.ctx.ctl;
+    const top = (el: HTMLElement | undefined) => parseFloat(el?.style.top ?? "") || 0;
     for (const goods of Object.values(GOODS)) {
+      // row spacing, read before any radio moves into its card (its top becomes 0 there)
+      const pitch = Math.abs(top(g.get(`${goods}Radio02`)?.el) - top(g.get(`${goods}Radio01`)?.el));
       for (let i = 0; i < MAX_OPTIONS; i++) {
         const n = `0${i + 1}`, radio = g.get(`${goods}Radio${n}`), parent = radio?.el.parentElement;
         const parts = ["Radio", "DayValue", "DayStatic", "PointValue", "PointStatic"].flatMap((p) => { const b = g.get(`${goods}${p}${n}`); return b ? [b] : []; });
@@ -427,15 +434,24 @@ export class ShopPage {
         for (const s of radio.shapes) s.remove();
         radio.shapes = []; radio.states = [];
         radio.el.classList.add("sh-radio");
-        // the card hugs its controls and never leaves the goods frame (the frame's own rect bounds it)
-        const frame = g.get(parent.dataset.name ?? "")?.node;
-        const lo = (v: number) => Math.max(2, v), hi = (v: number, max: number | undefined) => (max ? Math.min(max - 2, v) : v);
-        const x0 = lo(Math.min(...parts.map((b) => b.node.x)) - 4), y0 = lo(Math.min(...parts.map((b) => b.node.y)) - 2);
-        const x1 = hi(Math.max(...parts.map((b) => b.node.x + b.node.w)) + 4, frame?.w), y1 = hi(Math.max(...parts.map((b) => b.node.y + b.node.h)) + 2, frame?.h);
+        // the card IS the row: its controls move into it and are laid out by flex, so they cannot drift off it (their
+        // pack places differ from where they are drawn after the relayout)
+        const h = Math.max(17, Math.min(22, pitch ? pitch - 2 : 22));
+        const frameW = g.get(parent.dataset.name ?? "")?.node.w || parseFloat(parent.style.width) || 200;
+        const y = top(radio.el) + (parseFloat(radio.el.style.height) || 17) / 2 - h / 2;
         const plate = document.createElement("div");
         plate.className = "sh-price-card";
-        plate.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`;
-        parent.insertBefore(plate, parent.firstChild);
+        plate.style.cssText = `left:6px;top:${y}px;width:${frameW - 12}px;height:${h}px;display:flex;align-items:center;gap:3px;padding:0 4px;overflow:hidden`;
+        parent.appendChild(plate);
+        for (const b of parts) {
+          const name = b.el.dataset.name ?? "", isRadio = b === radio, price = name.includes("PointValue");
+          Object.assign(b.el.style, {
+            position: "relative", left: "0", top: "0", margin: "0",
+            height: isRadio ? "17px" : `${h - 2}px`, width: isRadio ? "17px" : `${b.node.w}px`,
+            flex: price ? "1 1 0" : "0 0 auto", minWidth: "0",
+          });
+          plate.appendChild(b.el);
+        }
         this.plates.set(`${goods}${n}`, plate);
         const select = () => this.pick(() => c.click("buy", `i3UIRadio_SBN_${n}`));
         plate.addEventListener("click", select);
@@ -528,7 +544,7 @@ export class ShopPage {
     if (!on || !c.buy) { this.confirm = false; this.gift = false; }
     gui.show("shopBuyPopup", on && this.confirm && !!c.buy);
     this.detail.paint(on);
-    if (!on) { this.view = ""; return; }
+    if (!on) { this.view = ""; for (const card of Object.values(this.cards)) card?.dispose(); this.cards = {}; return; }
     const tab = ui.tab;
     const view = `${tab}/${ui.filter}/${ui.search}`;
     if (view !== this.view) { this.view = view; this.pickFirst = true; for (const g of Object.values(this.grids)) g.top = 0; }
@@ -538,6 +554,7 @@ export class ShopPage {
       gui.get(TAB_BUTTON[t])?.el.classList.toggle("on", t === tab);
       for (const [btn, f] of FILTERS[t]) gui.get(btn)?.el.classList.toggle("on", t === tab && f === ui.filter);
     }
+    for (const t of ["weapon", "chara"] as const) if (tab !== t) this.cards[t]?.paint(0); // a viewer rests (render loop stops) outside its tab
     // the grid: name, the owned term / "Não possui", the currency labels
     const list = shopOffers(s.shop, ui, ownedPermanentCharas(s.player)), grid = this.grids[tab], inv = [...s.player.state.inventory.values()];
     // the shop never sits with nothing picked: the tab's OnEnter (vf 0x8, weapon 0xa663f0) and every filter change
@@ -563,7 +580,7 @@ export class ShopPage {
       } else { gui.setText(parts.term, termText(itemTerm(have))); gui.setColor(parts.term, COLOR.term); }
       const labels = o ? saleLabels(o, str) : [];
       parts.sale.forEach((n, j) => { gui.setText(n, labels[j]?.[0] ?? ""); if (labels[j]) gui.setColor(n, labels[j][1]); });
-      setIcon(gui, parts.dummy, o?.itemId ?? 0);
+      setItemIcon(gui, parts.dummy, o?.itemId ?? 0);
     });
     // info + goods frames of the selected offer
     const o = this.offer(), ch = o ? this.choice(o) : null, opt = o && ch ? o.options[ch.option] : undefined;
@@ -573,7 +590,8 @@ export class ShopPage {
       // 0xa68620 hides Detalhes / Preview / extension / bullet / range first and returns when nothing is picked (+0xd4 = 0)
       gui.show("shopWeaponInfoDetail", !!o);
       gui.setText("shopWeaponValue", name);
-      setIcon(gui, "shopWeaponDummy", o?.itemId ?? 0);
+      // the info card shows the picked weapon as a live 3D side view (drag to turn), not the flat icon
+      (this.cards.weapon ??= new ItemCard(gui, "shopWeaponDummy", false)).paint(o?.itemId ?? 0);
       // shopWeaponInfoTerm / InfoPurchase (+0x2c0 / 0x2c4) are linked (0xa66cde / 0xa66cfe) but CStepShop never writes them
       paintStats(gui, "shop", o ? weaponStats(o.itemId, () => c.draw()) : null);
       gui.get("shopWeaponGoodsCombo1")?.el.classList.toggle("on", ch?.currency === "gold");
@@ -581,12 +599,17 @@ export class ShopPage {
     } else {
       const pre = tab === "chara" ? "shopCharacter" : "shopItem";
       gui.setText(`${pre}InfoValue`, name);
-      setIcon(gui, `${pre}InfoDummy`, o?.itemId ?? 0);
+      // Character tab: the info card shows the picked character as a live 3D upper body with the default weapon, not the flat icon
+      if (tab === "chara") (this.cards.chara ??= new ItemCard(gui, `${pre}InfoDummy`, true)).paint(o?.itemId ?? 0);
+      else setIcon(gui, `${pre}InfoDummy`, o?.itemId ?? 0);
       if (tab === "chara") {
         gui.setText("shopCharacterTermValue", o && opt ? optionText(opt, o) : "");
         // [RECRIADO] o Cross deixa vazio: charaDescription monta com números reais do pef (ver charaDescription.ts)
-        gui.setText("shopCharacterDescription", o ? charaDescription(o.itemId, str) : "");
+        setCharaDescription(gui, "shopCharacterDescription", o?.itemId ?? 0, o ? charaDescription(o.itemId, str) : "", () => c.draw());
         gui.show("shopCharacterDescription", !!o);
+      } else {
+        setCharaDescription(gui, "shopItemDescription", o?.itemId ?? 0, "", () => c.draw());
+        gui.show("shopItemDescription", !!o);
       }
     }
     const g = GOODS[tab], have = ch ? (ch.currency === "gold" ? c.chrome().gold : c.chrome().cash) : 0;
@@ -609,7 +632,7 @@ export class ShopPage {
       const x = o?.options[i], n = `0${i + 1}`, price = x && ch ? priceIn(x, ch.currency) : 0;
       for (const part of ["Radio", "DayValue", "DayStatic", "PointValue", "PointStatic"]) gui.show(`${g}${part}${n}`, !!x);
       const plate = this.plates.get(`${g}${n}`);
-      if (plate) { plate.style.display = x ? "" : "none"; plate.classList.toggle("on", !!x && ch?.option === i); }
+      if (plate) { plate.style.display = x ? "flex" : "none"; plate.classList.toggle("on", !!x && ch?.option === i); }
       if (!x || !o) continue;
       const rad = gui.get(`${g}Radio${n}`)?.el; // radio drawn in code: .on = picked, .off = no price in this currency (disabled)
       rad?.classList.toggle("on", price > 0 && ch?.option === i);
@@ -633,7 +656,7 @@ export class ShopPage {
       gui.show("shopBuyItemInfo", tab === "item");
       const pre = tab === "weapon" ? "shopBuyWeapon" : tab === "chara" ? "shopBuyCharacter" : "shopBuyItem";
       gui.setText(`${pre}Value`, name);
-      setIcon(gui, `${pre}Dummy`, o.itemId);
+      setItemIcon(gui, `${pre}Dummy`, o.itemId);
       gui.setText("shopBuyUseSaleText", opt ? optionText(opt, o) : "");
       gui.setText("shopBuyPointValue", fmtInt(cost));
       gui.setText("shopBuyHavePointValue", fmtInt(have));
@@ -649,7 +672,7 @@ export class ShopPage {
       gui.show("shopGiftItemInfo", tab === "item");
       const pre = tab === "weapon" ? "shopGiftWeapon" : tab === "chara" ? "shopGiftCharacter" : "shopGiftItem";
       gui.setText(`${pre}Value`, name);
-      setIcon(gui, `${pre}Dummy`, o.itemId);
+      setItemIcon(gui, `${pre}Dummy`, o.itemId);
       gui.setText("shopGiftUseDaySaleText", opt ? optionText(opt, o) : "");
       gui.setText("shopGiftPointValue", fmtInt(cost));
       gui.setText("shopGiftHavePointValue", fmtInt(have));
