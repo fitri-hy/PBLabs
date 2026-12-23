@@ -37,6 +37,7 @@ const pm = popup();
 check("mode list = Deathmatch + Challenge + Destruição + Sabotagem + Defesa, Custom Mode combo = Sniper / Shotgun / Faca / HeadHunter / Caos / Destruição variants, Deathmatch marked", JSON.stringify(pm?.normal) === '["Deathmatch","Challenge","Destruição","Sabotagem","Defesa"]' && JSON.stringify(pm?.special) === '["Modo Sniper","Shotgun","Modo Faca","HeadHunter","Caos","Destruição Sniper","Destruição Shotgun","Destruição Faca","Sabotagem Sniper","Sabotagem Shotgun","Sabotagem Faca"]' && pm?.normalSel === 0 && pm?.specialSel === -1);
 ctl.click("hit", "opt:special"); ctl.click("hit", "pick:0");
 check("Custom Mode combo picks Sniper", ROOM_MODES[ctl.create!.mode].stage === 96 && popup()?.mode === "Modo Sniper" && popup()?.specialSel === 0 && popup()?.normalSel === -1, popup()?.mode);
+check("the ordinary Mode combo leaves Tutorial to the Special War window", !popup()?.normal.includes("Tutorial"), JSON.stringify(popup()?.normal));
 ctl.click("hit", "opt:kills"); ctl.click("hit", "pick:1");
 check("kills dropdown picks 80", KILLS[ctl.create!.killTime & 15] === 80, String(ctl.create!.killTime));
 ctl.click("hit", "opt:time"); ctl.click("hit", "pick:2");

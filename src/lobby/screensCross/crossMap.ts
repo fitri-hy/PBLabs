@@ -193,7 +193,8 @@ export const CROSS_TEXT: Record<string, [key: string, fallback: string]> = {
  * description (+0x800) / title (+0x804) strings of the switch 0x82e5e9 and leaves every row as its Empty art (Empty shown, the
  * other four hidden, 0x82e8e2..0x82ea41). `mode` = the entry of the rows the web serves (their Empty gives way to
  * the row); `name` = the room title of the rows that create the room at once (SetEvent(113)), the others open lbCreateWin on
- * that mode. HeadHunter, Tutorial, Zumbi, Duro de Matar and Caos stay Empty: the server has no such room.
+ * that mode. Zumbi and Duro de Matar stay Empty: the server has no such room. Tutorial is served too (2026-12-23):
+ * Rules.xml Mode 10 / Conditions 40 (roomType 40), map 57, one seat (roomModes.ts modeTutorial).
  */
 export const SPECIAL_WAR: { ctl: [btn: string, desc: string, title: string, arrow: string]; empty: string; desc: [string, string]; title: [string, string]; mode?: string; name?: [string, string] }[] = [
   // 0x8315a0(0): name TRAINING_ROOM_TITLE, setEnemyAiCount(8), setCurrentDifficultyLevel(1), SetEvent(113)
@@ -214,7 +215,7 @@ export const SPECIAL_WAR: { ctl: [btn: string, desc: string, title: string, arro
     desc: ["STR_TBL_GUI_LOBBY_SPECIAL_WAR_KNUCKLE_BUTTON_DESCRIPTION", "Come join the true fight club."], title: ["STR_TBL_GUI_LOBBY_KNUCKLEMODE_TITLE", "Brawl Mode"],
     mode: "modeKnife", name: ["STR_TBL_GUI_LOBBY_KNUCKLEMODE_ROOM_TITLE", "Fight Club"] },
   { ctl: ["SpecialWarTutorialButton", "lbSpecialWarButtonTutorialDescription", "lbBtnTutorialTitleDesc", "lbArrowTutorial"], empty: "SpecialWarTutorialEmpty",
-    desc: ["STR_TBL_GUI_LOBBY_SPECIAL_WAR_TUTORIAL_BUTTON_DESCRIPTION", "Beginner Guide"], title: ["STR_TBL_GUI_LOBBY_TUTORIALMODE_TITLE", "Tutorial"] },
+    desc: ["STR_TBL_GUI_LOBBY_SPECIAL_WAR_TUTORIAL_BUTTON_DESCRIPTION", "Beginner Guide"], title: ["STR_TBL_GUI_LOBBY_TUTORIALMODE_TITLE", "Tutorial"], mode: "modeTutorial" },
   { ctl: ["lbSpecialWarButtonMadness", "lbSpecialWarButtonMadnessDescription", "lbBtnMadnessTitleDesc", "lbArrowMadness"], empty: "SpecialWarMadneeEmpty",
     desc: ["STR_TBL_GUI_LOBBY_MADNESS_DESCRIPTION", "Match against the Infected"], title: ["STR_TBL_GUI_LOBBY_MADNESS_TEXT", "Zombie Mode"] },
   { ctl: ["lbSpecialWarButtonDieHard", "lbSpecialWarButtonDieHardDescription", "lbBtnDiehardTitleDesc", "lbArrowDieHard"], empty: "SpecialWarDiehardEmpty",
@@ -350,7 +351,7 @@ export const modeTag = (ai: boolean, roomType: number): number => (ai ? 4 : room
  * 7 -> mode title STBL_IDX_MODE_TYPE1 (0x790630, text not decoded here), the rest -> kills (0x790330).
  */
 export const infoMode = (roomType: number): number => (roomType === 11 ? 11 : Math.trunc(roomType / 4));
-export const CLOCK_MODES: readonly number[] = [1, 8, 13];
+export const CLOCK_MODES: readonly number[] = [1, 8, 10, 13];
 export const ROUND_WIN_MODES: readonly number[] = [2, 3, 4, 5, 6, 9];
 
 /** ready-room slot PC-cafe icon (%sPc%d, 4 shapes) by record byte +15, switch 0x7d05a0: 1 -> 0, 2 -> 1, 3 -> 2, 5..7 -> 3, else none */
@@ -420,6 +421,7 @@ export const LIST_MODE: Record<string, [string, string]> = {
   modeBots: ["STR_TBL_GUI_LOBBY_TRANING_TEXT", "Challenge"], modeSniper: ["STR_TBL_GUI_LOBBY_SNIPERMODE_TITLE", "Sniper Mode"],
   modeShotgun: ["STR_TBL_GUI_LOBBY_SHOTGUNMODE_TITLE", "Shotgun"], modeKnife: ["STR_TBL_GUI_LOBBY_KNUCKLEMODE_TITLE", "Brawl Mode"],
   modeAnnihilation: ["STR_HEADER_MODE_ANNIHILATION", "Annihilation"], modeAce: ["STR_HEADER_DO_TCH_DN_ACE_ATTACKER", "Ace Attacker"], // Ace [INFERIDO]
+  modeTutorial: ["STR_TBL_GUI_LOBBY_TUTORIALMODE_TITLE", "Tutorial"],
 };
 
 /**

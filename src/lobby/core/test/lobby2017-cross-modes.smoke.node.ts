@@ -10,7 +10,7 @@ g.location = { search: "", hash: "", hostname: "127.0.0.1", protocol: "http:", h
 g.fetch = () => Promise.resolve(new Response("", { status: 404 }));
 
 const { Lobby2017, modeGroups, modeStageChoices, stageChoices } = await import("../controller.ts");
-const { ROOM_MODES, CHAOS_MAP_IDS, HEADHUNTER_MAP_IDS, ANNIHILATION_MAP_IDS, ACE_MAP_IDS, modeIndex, modeLabel, modeText, DEFAULT_KILLTIME } = await import("../roomModes.ts");
+const { ROOM_MODES, CHAOS_MAP_IDS, HEADHUNTER_MAP_IDS, ANNIHILATION_MAP_IDS, ACE_MAP_IDS, TUTORIAL_MAP_IDS, modeIndex, modeLabel, modeText, DEFAULT_KILLTIME } = await import("../roomModes.ts");
 const { SPECIAL_WAR } = await import("../../screensCross/crossMap.ts");
 
 let fails = 0;
@@ -73,6 +73,18 @@ check("normal list = Deathmatch, Challenge, Destruição, Sabotagem, Defesa", JS
 const rowOf = (m: string) => SPECIAL_WAR.find((r) => r.mode === m);
 check("SPECIAL_WAR HeadHunter row opens modeHeadHunter", rowOf("modeHeadHunter") !== undefined);
 check("SPECIAL_WAR Chaos row opens modeChaos", rowOf("modeChaos") !== undefined);
+
+// ---- Tutorial (Rules.xml Mode 10 / Conditions 40): the lbSpecialWarWin "Beginner Guide" row, live since 2026-12-23
+const tut = ROOM_MODES[byText("modeTutorial")];
+check("Tutorial = Rule 0, stage 0, type 40, its own rotation",
+  tut.rule === 0 && tut.stage === 0 && tut.roomType === 40 && !!tut.tutorial && JSON.stringify(TUTORIAL_MAP_IDS) === "[57]", JSON.stringify(tut));
+check("modeIndex(0, 40, 0) = Tutorial", ROOM_MODES[modeIndex(0, 40, 0)].text === "modeTutorial");
+check("modeLabel(0, 0, 40) names the Tutorial mode", modeLabel(0, 0, 40) === "Tutorial", modeLabel(0, 0, 40));
+ctl.create = null;
+ctl.specialWar("modeTutorial");
+check("specialWar(Tutorial) opens the create window on Tutorial", !!ctl.create && modeText(ROOM_MODES[cr().mode]) === "Tutorial", modeText(ROOM_MODES[cr().mode]));
+check("Tutorial stays on its Special War mode list", modeGroups(cr()).normal.includes(cr().mode), JSON.stringify(modeGroups(cr()).normal));
+check("SPECIAL_WAR Tutorial row opens modeTutorial", rowOf("modeTutorial") !== undefined);
 
 console.log(fails ? `\n${fails} FAIL` : "\nall pass");
 process.exit(fails ? 1 : 0);

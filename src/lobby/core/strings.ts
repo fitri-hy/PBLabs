@@ -33,6 +33,8 @@ const K = {
   modeBots: ["STR_TBL_GUI_LOBBY_TRANING_TEXT", "Challenge"],
   modeHeadHunter: ["STR_TBL_GUI_LOBBY_HEADHUNTERMODE_TITLE", "HeadHunter"],
   modeChaos: ["STR_TBL_GUI_LOBBY_CHAOS_TITLE", "Chaos"],
+  // Tutorial (Rules.xml Mode 10, Conditions 40): the lbSpecialWarWin "Beginner Guide" row
+  modeTutorial: ["STR_TBL_GUI_LOBBY_TUTORIALMODE_TITLE", "Tutorial"],
   modeBomb: ["STR_HEADER_MODE_EXPLOSION", "Destruction"],
   // Bomb Mission with a special weapon: no Cross string for the variant (STBL_IDX_GAMEMODE_BOMB_SR / _SG / _KCL) [RECRIADO]
   modeBombSniper: [null, "Destruction Sniper"],

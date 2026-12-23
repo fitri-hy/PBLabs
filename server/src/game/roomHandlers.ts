@@ -280,7 +280,8 @@ export function handleJoinRoom(c: GameClient, rd: PacketReader): void {
   if (p.guestWatch && !watcher) return c.session.send(rp.joinRoomAck(0x80001004, null, null));
   const r = ch.getRoom(roomId);
   if (!r || !r.getLeader()) return c.session.send(rp.joinRoomAck(0x80001004, null, null));
-  if (r.roomType === RoomCondition.Tutorial) return c.session.send(rp.joinRoomAck(0x8000107c, null, null));
+  // A Tutorial room (roomType 40) joins like any other: RoomModel.SetSlotCount keeps it at one seat, so a second player is
+  // refused by AddPlayer (0x80001003, room full) below. [the exe refused the join outright with 0x8000107c]
   // C# also had `&& Field1 != 1`: one byte of the request skipped the password for anyone. The web client always sends 0 and the server
   // cannot tell an invite from a forged packet, so it is dropped [desvio do C#,]
   if (r.password.length && pwd !== r.password && p.rank !== 53 && !p.isGM()) return c.session.send(rp.joinRoomAck(0x80001005, null, null));

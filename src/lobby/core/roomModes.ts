@@ -8,7 +8,7 @@ import { T } from "./strings.ts";
 type ModeText =
   | "deathmatch" | "modeSniper" | "modeShotgun" | "modeKnife" | "modeHeadHunter" | "modeChaos" | "modeBots" | "modeBomb"
   | "modeBombSniper" | "modeBombShotgun" | "modeBombKnife" | "modeDestroy" | "modeDestroySniper" | "modeDestroyShotgun" | "modeDestroyKnife" | "modeDefence"
-  | "modeAnnihilation" | "modeAce";
+  | "modeAnnihilation" | "modeAce" | "modeTutorial";
 
 export interface RoomMode {
   /** key of T (strings.ts), resolved at draw time: T's getters see pt-BR.json only once it has loaded */
@@ -29,6 +29,9 @@ export interface RoomMode {
   defence?: true;
   /** special-weapon battle: a btnSpecial button of the ModeSelect scene (특수무기전 block), not the Normal list */
   special?: true;
+  /** Tutorial (roomType 40, Rules.xml Mode 10 / STBL_IDX_GAMEMODE_TUTORIAL): a solo room on the Tutorial map. Offered by
+   * the lbSpecialWarWin row only (crossMap.ts SPECIAL_WAR), never by the ordinary Mode combo of the create window. */
+  tutorial?: true;
 }
 
 /** Rotation of Rule 32 (HeadHunter, Rules.xml Mode 8) and Rule 80 (Chaos, Mode 15): the server's system_map_matches after
@@ -40,6 +43,9 @@ export const CHAOS_MAP_IDS: readonly number[] = [1, 2, 4, 7, 9, 10, 20, 23, 42, 
 export const ANNIHILATION_MAP_IDS: readonly number[] = [1, 2, 4, 9, 10, 18, 20, 28, 34, 41, 42, 65];
 /** Rotation of Rule 128 Conditions 32 (Ace = Rules.xml Mode 55): the one map, Drain Tunnel 108 (system_map_matches, mode 55) */
 export const ACE_MAP_IDS: readonly number[] = [108];
+/** Rotation of Rule 0 Conditions 40 (Tutorial = Rules.xml Mode 10): the one map, Tutorial 57 (system_map_matches seq 94,
+ * map_limit 1 = the solo seat RoomModel.SetSlotCount forces on a Tutorial room). */
+export const TUTORIAL_MAP_IDS: readonly number[] = [57];
 
 export const ROOM_MODES: RoomMode[] = [
   { text: "deathmatch", rule: 0, stage: 1, roomType: 4, weaponsFlag: 0x1ff },
@@ -55,6 +61,10 @@ export const ROOM_MODES: RoomMode[] = [
   { text: "modeHeadHunter", rule: 32, stage: 0, roomType: 4, weaponsFlag: 0x1ff, special: true, mapIds: HEADHUNTER_MAP_IDS },
   { text: "modeChaos", rule: 80, stage: 0, roomType: 4, weaponsFlag: 0x1ff, special: true, mapIds: CHAOS_MAP_IDS },
   { text: "modeBots", rule: 0, stage: 2, roomType: 4, weaponsFlag: 0x1ff, ai: true },
+  // Tutorial (Rules.xml Mode 10, Rule 0, StageOptions 0, Conditions 40): map 57 only, one seat, no bomb round and no
+  // opponent to wait for (server handleReady starts it straight away). The Special War window's row opens the create
+  // window on it; it is left out of the ordinary Mode combo (crossMap.ts SPECIAL_WAR / controller openCreate).
+  { text: "modeTutorial", rule: 0, stage: 0, roomType: 40, weaponsFlag: 0x1ff, tutorial: true, mapIds: TUTORIAL_MAP_IDS },
   // Bomb Mission = Rules.xml Mode 2 (Rule 128, StageOptions 1, Conditions 8); the BR client calls it "Destruição" (STR_HEADER_MODE_EXPLOSION)
   { text: "modeBomb", rule: 128, stage: 1, roomType: 8, weaponsFlag: 0x1ff, rounds: true },
   // Bomb Mission with a special weapon = Rules.xml Modes 22 / 23 / 24 (Rule 128, StageOptions 96 / 128 / 224, Conditions 8):
@@ -81,6 +91,9 @@ export const DESTROY_SERVER_MAP_IDS: ReadonlySet<number> = new Set([17, 51]);
 
 /** Matches.xml Mode 5 (Defence) maps: Black Panther 52, the one map with the tank objectives in the exported props */
 export const DEFENCE_SERVER_MAP_IDS: ReadonlySet<number> = new Set([52]);
+
+/** Matches.xml Mode 10 (Tutorial) map: Tutorial 57, the one stage of the solo tutorial room */
+export const TUTORIAL_SERVER_MAP_IDS: ReadonlySet<number> = new Set([57]);
 
 /** Index of the room's mode in ROOM_MODES (stage and type decide; the rule tells apart the modes that share them, HeadHunter
  * and Chaos are both stage 0 Deathmatch). Unknown stages fall back to Deathmatch. */

@@ -76,7 +76,10 @@ export const DEFAULT_PEOPLE = 16;
  * The server clamps to it (RoomModel.SetSlotCount); the Users combo only offers what fits. */
 const MAP_LIMIT_DM: Record<number, number> = { 9: 8, 10: 8, 41: 8, 105: 8, 106: 8 };
 const MAP_LIMIT_BOMB: Record<number, number> = { 89: 10 };
+/** Tutorial (map 57, Matches.xml Mode 10 Limit=1): the solo seat RoomModel.SetSlotCount forces on a Tutorial room */
+const MAP_LIMIT_TUTORIAL: Record<number, number> = { 57: 1 };
 export function mapPlayerLimit(mapId: number, bomb = false): number {
+  if (MAP_LIMIT_TUTORIAL[mapId]) return MAP_LIMIT_TUTORIAL[mapId];
   return (bomb ? MAP_LIMIT_BOMB : MAP_LIMIT_DM)[mapId] ?? DEFAULT_PEOPLE;
 }
 /** the Users combo options of a map: the steps that fit, plus the limit itself when it is not a step */

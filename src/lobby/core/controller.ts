@@ -53,7 +53,7 @@ import { detailPrize, stepPrize, type MissionPopup } from "./missions.ts";
 import { ClanClient, type ClanRoomInvite } from "../../net/clanClient.ts";
 import { MISSION_TABS, MS, buyBlock, cardSelectable, completeInfo, missionSet, rankBlock, rankBlockText, slotOfSet, tabSets } from "./missionLogic.ts";
 import { ALL_WEAPONS, DEFAULT_PEOPLE, DEFAULT_WATCH, STAGE_PASSWORD, STAGE_RANDOM_MAP, mapPlayerLimit, peopleOptions, WATCH, randomMapIds, randomMapMask, weaponChecksOf, weaponsFlagOf, type WeaponChecks } from "./roomRules.ts";
-import { DEFAULT_KILLTIME, DEFENCE_SERVER_MAP_IDS, DESTROY_SERVER_MAP_IDS, KILL_OPTS, ROOM_MODES, TIME_OPTS, conditionText, defaultKillTimeOf, modeIndex, modeLabel, type RoomMode } from "./roomModes.ts";
+import { DEFAULT_KILLTIME, DEFENCE_SERVER_MAP_IDS, DESTROY_SERVER_MAP_IDS, KILL_OPTS, ROOM_MODES, TIME_OPTS, TUTORIAL_SERVER_MAP_IDS, conditionText, defaultKillTimeOf, modeIndex, modeLabel, type RoomMode } from "./roomModes.ts";
 
 export interface Lobby2017Deps {
   serverUrl: string;
@@ -107,7 +107,8 @@ export function stageChoices(bomb = false, universe: ReadonlySet<number> = bomb 
 /** stageChoices of a room mode: the Deathmatch / Bomb list, narrowed to the mode's own rotation (RoomMode.mapIds) when it has one.
  * Destroy has its own list (Matches Mode 3, DESTROY_SERVER_MAP_IDS), Defence its (Matches Mode 5, DEFENCE_SERVER_MAP_IDS). */
 export function modeStageChoices(md: RoomMode): MapChoice[] {
-  const all = md.destroy ? stageChoices(true, DESTROY_SERVER_MAP_IDS) : md.defence ? stageChoices(true, DEFENCE_SERVER_MAP_IDS) : stageChoices(!!md.rounds);
+  const all = md.tutorial ? stageChoices(false, TUTORIAL_SERVER_MAP_IDS)
+    : md.destroy ? stageChoices(true, DESTROY_SERVER_MAP_IDS) : md.defence ? stageChoices(true, DEFENCE_SERVER_MAP_IDS) : stageChoices(!!md.rounds);
   return md.mapIds ? all.filter((m) => md.mapIds!.includes(m.mapId)) : all;
 }
 
@@ -817,6 +818,8 @@ export class Lobby2017 {
     this.openCreate();
     const cr = this.create!;
     this.setMode(cr, i);
+    // the Special War window is the only opener that offers a mode the ordinary Mode combo leaves out (Tutorial)
+    if (!cr.modeList.includes(i)) cr.modeList = [...cr.modeList, i];
     if (!name) return this.draw();
     cr.name = name;
     if (cr.map) void this.openRoom("create");
@@ -825,7 +828,7 @@ export class Lobby2017 {
   private openCreate(): void {
     if (this.guestRefused()) return;
     const maps = stageChoices();
-    const modeList = ROOM_MODES.map((_, i) => i);
+    const modeList = ROOM_MODES.map((m, i) => (m.tutorial ? -1 : i)).filter((i) => i >= 0); // Tutorial: the Special War row only
     this.create = {
       name: `room of ${this.nick()}`, map: maps[0] ?? null, maps, pick: 0, top: 0, busy: false, dd: null,
       mode: 0, modeList, killTime: DEFAULT_KILLTIME, edit: false, botCount: AI_COUNT_MAX, aiLevel: 1, botAllies: 0, balance: 0,
@@ -843,7 +846,7 @@ export class Lobby2017 {
     const mode = modeIndex(info.stage, info.roomType, info.rule);
     const maps = modeStageChoices(ROOM_MODES[mode]);
     const ai = !!ROOM_MODES[mode].ai;
-    const modeList = ROOM_MODES.map((m, i) => (!!m.ai === ai ? i : -1)).filter((i) => i >= 0);
+    const modeList = ROOM_MODES.map((m, i) => (!!m.ai === ai && (!m.tutorial || i === mode) ? i : -1)).filter((i) => i >= 0);
     const known = maps.find((m) => m.mapId === info.mapId);
     this.create = {
       name: info.name, map: known ?? { mapId: info.mapId, name: stageName(info.mapId) }, maps, pick: 0, top: 0, busy: false, dd: null,

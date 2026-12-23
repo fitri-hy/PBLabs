@@ -2514,7 +2514,7 @@ this.startAnnounce();
       : a?.balanceType === 2 ? this.str("STR_TBL_GUI_READY_TEAM_BALANCE_SKILLED", "Rank") : this.str("STR_TBL_GUI_LOBBY_NONE_TEXT", "No");
     const info: [string, string][] = [
       ["lbMapValue", r ? stageName(r.mapId) : ""],
-      ["lbModeValue", r ? modeLabel(r.rule, r.stage) : ""],
+      ["lbModeValue", r ? modeLabel(r.rule, r.stage, r.roomType) : ""],
       ["lbStateValue", state],
       // 0x8370fe: byte +0x23 of the room's LIST row (0x599f50 entry, not the add block) == 0x0f -> NONE, else LIMIT. 0x0f = the four
       // slot bits of weaponsFlag (grenade 1 / melee 2 / secondary 4 / primary 8), so the test is its low nibble. The row byte is
@@ -2551,7 +2551,7 @@ this.startAnnounce();
   private listMode(rule: number, stage: number, roomType: number): string {
     const m = ROOM_MODES.find((x) => x.rule === rule && x.stage === stage && x.roomType === roomType) ?? ROOM_MODES.find((x) => x.rule === rule && x.stage === stage);
     const k = m && LIST_MODE[m.text];
-    return k ? this.str(...k) : modeLabel(rule, stage);
+    return k ? this.str(...k) : modeLabel(rule, stage, roomType);
   }
 
   /** One GET_ROOMINFOADD at a time: the ACK carries no room id, so a newer pick waits for the answer in flight. */
@@ -2803,7 +2803,7 @@ this.startAnnounce();
       inp.disabled = !r.isLeader; // 0x7cdf24 / 0x7ce55e setInputDisable(rrPasswordValue)
       if (document.activeElement !== inp && inp.dataset.room !== shown) { inp.value = shown; inp.dataset.room = shown; }
     }
-    gui.setText("rrModeValue", info ? modeLabel(info.rule, info.stage) : "");
+    gui.setText("rrModeValue", info ? modeLabel(info.rule, info.stage, info.roomType) : "");
     gui.setText("rrTypeValue", rounds ? roundsText(kt) : killsText(kt));
     gui.setText("rrTimeValue", timeText(kt));
     gui.setText("rrMap", info ? stageName(info.mapId) : "");
@@ -2841,7 +2841,7 @@ this.startAnnounce();
         paintMark(gui, `rr${team}ClanMarkImage`, c.clan ? c.logo : null);
         gui.setText(`rr${team}TeamNameValue`, ""); // the team's FriendId name is not in the room [INFERIDO]
       }
-      gui.setText("rrClanBattleModeValue", info ? modeLabel(info.rule, info.stage) : "");
+      gui.setText("rrClanBattleModeValue", info ? modeLabel(info.rule, info.stage, info.roomType) : "");
       gui.setText("rrClanBattleTypeValue", rounds ? roundsText(kt) : killsText(kt));
       gui.setText("rrClanBattleTimeValue", timeText(kt));
     }
