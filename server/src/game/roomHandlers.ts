@@ -687,7 +687,10 @@ export function handleStartBattle(c: GameClient): void {
   // slot adds to one team), so the C# test is always true and a clan room spawned on the first STARTBATTLE with the other
   // team still loading. Intent [INFERIDO]: num1 == num4 (every loaded player ready, num4 = `total` here).
   const f5 = ch.type === 4 && rdy === total;
-  if (!(inBattle || f2 || f3 || f4 || f5)) return;
+  // [web] a Tutorial room (roomType 40) is solo by design (RoomModel.SetSlotCount keeps it at one seat): f3 never holds
+  // without a ready player on the other team, so it spawns on its own readiness, like a bot room with total <= 1 (f2).
+  const f6 = r.roomType === RoomCondition.Tutorial && !!L && L.state >= SlotState.BATTLE_READY;
+  if (!(inBattle || f2 || f3 || f4 || f5 || f6)) return;
   spawnReadyPlayers(r);
 }
 
