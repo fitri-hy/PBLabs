@@ -24,10 +24,10 @@
 import type { I3Gui } from "./i3Gui.ts";
 
 /** gunmetal-blue grade: keep the PB steel-blue, desaturate a touch and darken (server/channel family) */
-export const SKIN_FILTER = "saturate(0.82) contrast(1.08) brightness(0.82)";
+export const SKIN_FILTER = "saturate(0.82) contrast(1.08) brightness(0.82) opacity(0.9)";
 
 /** flat blue-grey wash behind each window (matte glass, matches .sc-root) */
-export const STAGE_TINT = "linear-gradient(180deg, rgba(18,25,34,.80), rgba(12,17,23,.86))";
+export const STAGE_TINT = "linear-gradient(180deg, rgba(18,25,34,.70), rgba(12,17,23,.76))";
 
 /** near-black blue stage behind the showroom (the 3D backdrop plane covers most of it; edges stay military black) */
 export const STAGE_BACKDROP = "linear-gradient(180deg, #0b1017 0%, #070b10 100%)";
